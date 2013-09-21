@@ -1,15 +1,17 @@
-#labels Featured
+# Introduction #
+
 This is the page concerning which subset of the standard features could be used in this project.
 
-= Introduction =
-
 C++03(ISO/IEC 14882:2003) is default to conform.
+
 Several C++11(ISO/IEC 14882:2011) features are used from 2011-05-03, build 206.
+
 C++03 features conflicted with C++11 are forbidden.  
 
-= Details =
+# Details #
 
 C++11 core language features and headers below now could be used.
+
 See Documentation::Designation[Designation.txt, zh-CN] @1.3.2.1 .
 
 Updated in 2011-05-03:
@@ -98,3 +100,4 @@ Updated in 2013-07-11:
 
 Updated in 2013-08-01:
   * Template aliases(N2258) (since b433[2013-08-01])
+
