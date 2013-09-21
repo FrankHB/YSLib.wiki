@@ -38,66 +38,84 @@ Updated in 2011-05-05:
   * New function declaration syntax for deduced return types(N2541)
 
 Updated in 2011-06-14:
+
   * <array>
   * <forward_list>
 
 Updated in 2011-07-05:
+
   * nullptr(N2431)
 
 Updated in 2011-09-23:
+
   * Generalized constant expressions(N2235)
 
 Updated in 2011-10-08:
+
   * Variadic templates v0.9(N2242)
 
 Updated in 2011-10-18:
+
   * New character types(N2249)
   * Unicode string literals(N2442)
 
 Updated in 2011-11-04:
+
   * C99 preprocessor(N1653)
 
 Updated in 2011-11-17:
+
   * Explicit conversion operators(N2437)
 
 Updated in 2011-11-19:
+
   * Strongly-typed enums(N2347)
 
 Updated in 2012-03-07:
+
   * <chrono>
 
 Updated in 2012-03-27:
+
   * Initializer lists(N2632)
 
 Updated in 2012-04-08(only for implementation in platform MinGW32):
+
   * <atomic>
   * <condition_variable>
   * <mutex>
   * <thread>
 
 Updated in 2012-05-25:
+
   * Delegating constructors(N1986)
   * Explicit virtual overrides v1.0(N3272)
 
 Updated in 2012-06-11:
+
   * Range-based for(N2930)
 
 Updated in 2012-07-25:
+
   * <atomic>
   * <condition_variable>
   * <mutex>
   * <thread>
 
 Updated in 2012-12-08:
+
   * RValue Reference v3.0(N3053) (since b230[2011-08-07])
   * Converting Lambdas to Function Pointers(N3052) (since b360[2012-12-07])
 
 Updated in 2013-05-05:
+
   * Non-static data member initializers(N2756) (since b360[2013-04-29])
 
 Updated in 2013-07-11:
+
   * Inline namespaces(N2535) (since b427[2013-07-11])
 
 Updated in 2013-08-01:
+
   * Template aliases(N2258) (since b433[2013-08-01])
 
