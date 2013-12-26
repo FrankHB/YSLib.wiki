@@ -159,10 +159,11 @@ hg clone https://yslib.googlecode.com/hg/ yslib
 
 ## Building/构建 ##
 
-### Microsoft Visual Studio 2010/2012 ###
+### Microsoft Visual Studio ###
 
-源代码包含 Microsoft Visual Studio 2010/2012 解决方案 .sln 文件。可以直接生成解决方案。注意若修改被依赖项目代码后直接生成，依赖项目也不会重新编译，需要手动清除或重新编译。
-目前包含了 DS 项目和 MinGW32 项目，但仅支持编译为 DS （需要 devkitPro 支持）。
+源代码包含 Microsoft Visual Studio 2012/2013 解决方案 .sln 文件。可以直接生成解决方案。注意若修改被依赖项目代码后直接生成，依赖项目也不会重新编译，需要手动清除或重新编译。
+
+当前包含了平台中立项目（便于源代码管理，不实际生成）、 DS 项目和 MinGW32 项目，但仅支持生成 DS 平台文件（需要 devkitPro 支持）。
 
 ### Code::Blocks ###
 
@@ -170,7 +171,9 @@ hg clone https://yslib.googlecode.com/hg/ yslib
 
 源代码包含 Code::Blocks 工作空间 .workspace 文件。
 
-对于 DS 可以分别编译各个项目，但不能运行。可以在工具菜单添加 DeSmuME 命令行运行。
+当前包含了平台中立项目（项目名不含下划线，便于源代码管理，不实际生成）、 DS 项目和 MinGW32 项目，支持构建 DS 项目和 MinGW32 项目，每个分别包含 debug 和 release 配置。除此之外， MinGW32 项目还支持 debug_DLL 配置和 release_DLL 配置，用于生成动态链接库或使用动态链接库生成可执行文件。
+
+对于 DS 可以分别编译其它各个项目，但不能运行。可以在工具菜单添加 DeSmuME 命令行运行。
 
 ### Command lines/命令行 ###
 
