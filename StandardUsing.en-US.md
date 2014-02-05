@@ -12,7 +12,7 @@ C++03 features conflicted with C++11 are forbidden.
 
 C++11 core language features and headers below now could be used.
 
-See Documentation::Designation[Designation.txt, zh-CN] @1.3.2.1 .
+See Documentation::Designation[Designation.txt, zh-CN] @ 1.3.2.1 .
 
 Updated in 2011-05-03:
 
