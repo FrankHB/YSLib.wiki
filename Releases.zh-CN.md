@@ -1,36 +1,36 @@
-# ¸ÅÒª #
+ï»¿# æ¦‚è¦ #
 
-µ±Ç°½ö PreAlpha ·¢²¼¡£
+å½“å‰ä»… PreAlpha å‘å¸ƒã€‚
 
-# ²âÊÔÇ°ÆÚ·¢²¼Ò³ #
+# æµ‹è¯•å‰æœŸå‘å¸ƒé¡µ #
 
 ## PreAlpha 1 ##
 
-http://tieba.baidu.com/p/767225536 ¡£
+http://tieba.baidu.com/p/767225536 ã€‚
 
-http://www.yayabo.cn/forum.php?mod=viewthread&tid=3878 ¡£
+http://www.yayabo.cn/forum.php?mod=viewthread&tid=3878 ã€‚
 
 ## PreAlpha 2 ##
 
-http://tieba.baidu.com/p/1043526998 ¡£
+http://tieba.baidu.com/p/1043526998 ã€‚
 
-http://www.yayabo.cn/forum.php?mod=viewthread&tid=17543 ¡£
+http://www.yayabo.cn/forum.php?mod=viewthread&tid=17543 ã€‚
 
 ## PreAlpha 3 ##
 
-http://tieba.baidu.com/p/1511876559 ¡£
+http://tieba.baidu.com/p/1511876559 ã€‚
 
-http://www.yayabo.cn/forum.php?mod=viewthread&tid=22988 ¡£
+http://www.yayabo.cn/forum.php?mod=viewthread&tid=22988 ã€‚
 
 ## PreAlpha 4 ##
 
-http://tieba.baidu.com/p/2288320823 ¡£
+http://tieba.baidu.com/p/2288320823 ã€‚
 
-http://www.yayabo.cn/forum.php?mod=viewthread&tid=25961 ¡£
+http://www.yayabo.cn/forum.php?mod=viewthread&tid=25961 ã€‚
 
 ## PreAlpha 5 ##
 
-http://tieba.baidu.com/p/3069607390 ¡£
+http://tieba.baidu.com/p/3069607390 ã€‚
 
-http://www.yayabo.cn/forum.php?mod=viewthread&tid=26450 ¡£
+http://www.yayabo.cn/forum.php?mod=viewthread&tid=26450 ã€‚
 
