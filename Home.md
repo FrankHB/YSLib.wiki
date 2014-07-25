@@ -113,7 +113,7 @@ hg clone https://yslib.googlecode.com/hg/ yslib
 
 下载：
 
- http://pan.baidu.com/share/link?shareid=190095&uk=3808735454#dir/path=%2FShared%2FYSLib%2Fbin
+ http://pan.baidu.com/s/1mgjxaY0#dir/path=%2FShared%2FYSLib%2Fbin
 
 
 依赖项下载：
@@ -127,7 +127,7 @@ hg clone https://yslib.googlecode.com/hg/ yslib
 
 下载：
 
- http://pan.baidu.com/share/link?shareid=190095&uk=3808735454#dir/path=%2FShared%2FYSLib%2Fdoc
+ http://pan.baidu.com/s/1mgjxaY0#dir/path=%2FShared%2FYSLib%2Fdoc
 
 ### 库文件/Libraries ###
 
@@ -137,7 +137,7 @@ hg clone https://yslib.googlecode.com/hg/ yslib
 
 下载：
 
- http://pan.baidu.com/share/link?shareid=190095&uk=3808735454#dir/path=%2FShared%2FYSLib%2Flib
+ http://pan.baidu.com/s/1mgjxaY0#dir/path=%2FShared%2FYSLib%2Flib
 
 ### 源代码包/Source Pack ###
 
@@ -145,7 +145,7 @@ hg clone https://yslib.googlecode.com/hg/ yslib
 
 下载：
 
- http://pan.baidu.com/share/link?shareid=190095&uk=3808735454#dir/path=%2FShared%2FYSLib%2Fsrc
+ http://pan.baidu.com/s/1mgjxaY0#dir/path=%2FShared%2FYSLib%2Fsrc
 
 ## Project Dependencies/项目依赖性 ##
 
