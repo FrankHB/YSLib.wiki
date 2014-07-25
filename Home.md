@@ -33,25 +33,25 @@ YBase 以及 YFramework 中的 CHRLib 和 YCLib（ DS 用，基于 libnds ）是
 
 http://tieba.baidu.com/p/767225536 。
 
-http://www.yayabo.cn/thread-3846-1.html 。
+http://www.yayabo.cn/forum.php?mod=viewthread&tid=3878 。
 
 ## PreAlpha 2 ##
 
 http://tieba.baidu.com/p/1043526998 。
 
-http://www.yayabo.cn/thread-17511-1.html 。
+http://www.yayabo.cn/forum.php?mod=viewthread&tid=17543 。
 
 ## PreAlpha 3 ##
 
 http://tieba.baidu.com/p/1511876559 。
 
-http://www.yayabo.cn/thread-22956-1.html 。
+http://www.yayabo.cn/forum.php?mod=viewthread&tid=22988 。
 
 ## PreAlpha 4 ##
 
 http://tieba.baidu.com/p/2288320823 。
 
-http://www.yayabo.cn/thread-25929-1.html 。
+http://www.yayabo.cn/forum.php?mod=viewthread&tid=25961 。
 
 # Development/开发 #
 
