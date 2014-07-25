@@ -2,12 +2,20 @@
 
 The YSLib Project is a project of platform-neutral framework consists of several multi-licensed open source libraries. See LICENSE.TXT in the source directory for licensing affairs.
 
-Currently supported platforms:
+The main part(except libraries not being maintained in this project) of the libraries is coded in C++, which is strictly conforming to ISO/IEC 14882. (For features being used, see [here](StandardUsing.en-US.md) .)
+
+See [here](Releases.zh-CN.md) for releases(zh-CN).
+
+某平台中立的框架试做品。目前可在 NDS 模拟器 [DeSmuME](DeSmuME.en-US.md) 上测试运行（每个更新的版本通过实机iDSL测试），以及 MinGW32 上的试验性移植。使用的许可证见源代码目录中的 LICENSE.TXT 。
+
+主要部分（非此项目维护的库除外）使用 C++ 编码，严格兼容于 ISO/IEC 14882 。（使用的 ISO 特性参见[这里](StandardUsing.en-US.md) ）。
+
+## Currently supported platforms/当前支持平台 ##
 
 * (Nintendo/iQue) DS (using [DeSmuME](DeSmuME.en-US.md) to run on PC)
 * MinGW32 (i686-w64-mingw32)
 
-The main part(except libraries not being maintained in this project) of the libraries is coded in C++, which is strictly conforming to ISO/IEC 14882. (For features being used, see [here](StandardUsing.en-US.md) .)
+## Documentation/文档 ##
 
 Documentation of the code can be generated using Doxygen.
 
@@ -15,13 +23,7 @@ The document in /doc/vsd can be viewed by Microsoft Office Visio or Microsoft Vi
 
 Other non-generated documents (all in simplified Chinese) are text files in the source directories, like Readme.txt & /doc .
 
-See [here](Releases.zh-CN.md) for releases(zh-CN).
-
-某平台中立的框架试做品。目前可在 NDS 模拟器 [DeSmuME](DeSmuME.en-US.md) 上测试运行（每个更新的版本通过实机iDSL测试），以及 MinGW32 上的试验性移植。
-
-关于许可证，见源代码目录中的 LICENSE.TXT 。
-
-主要部分（非此项目维护的库除外）使用 C++ 编码，严格兼容于 ISO/IEC 14882 。（使用的 ISO 特性参见[这里](StandardUsing.en-US.md) ）。
+文档可使用 Doxygen 生成。
 
 目录 /doc/vsd 下的文档可使用 Microsoft Office Visio 或 Microsoft Visual Studio 2013 查看。
 
