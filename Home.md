@@ -12,8 +12,13 @@ See [here](Releases.zh-CN.md) for releases(zh-CN).
 
 ## Currently supported platforms/当前支持平台 ##
 
-* (Nintendo/iQue) DS (using [DeSmuME](DeSmuME.en-US.md) to run on PC)
-* MinGW32 (i686-w64-mingw32)
+* (Nintendo/iQue) DS (arm-none-eabi)(using [DeSmuME](DeSmuME.en-US.md) to run on PC)
+* MinGW32 (i686-w64-mingw32, compatible with i686-pc-mingw32)
+
+## Pending supported platform/待定支持平台 ##
+
+* Android (arm-linux-androideabi)
+* MinGW64 (x86_64-w64-mingw32)
 
 ## Documentation/文档 ##
 
