@@ -53,6 +53,12 @@ http://tieba.baidu.com/p/2288320823 。
 
 http://www.yayabo.cn/forum.php?mod=viewthread&tid=25961 。
 
+## PreAlpha 5 ##
+
+http://tieba.baidu.com/p/3069607390 。
+
+http://www.yayabo.cn/forum.php?mod=viewthread&tid=26450 。
+
 # Development/开发 #
 
 ## Prerequisites/先决条件 ##
