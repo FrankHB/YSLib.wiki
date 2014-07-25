@@ -18,6 +18,8 @@ The document in /doc/vsd can be viewed by Microsoft Office Visio or Microsoft Vi
 
 Other non-generated documents (all in simplified Chinese) are text files in the source directories, like Readme.txt & /doc .
 
+See [here](Releases.zh-CN) for releases(zh-CN).
+
 某平台中立的框架试做品。目前可在 NDS 模拟器 [DeSmuME](DeSmuME.en-US) 上测试运行（每个更新的版本通过实机iDSL测试），以及 MinGW32 上的试验性移植。
 
 关于许可证，见源代码目录中的 LICENSE.TXT 。（要使用其它许可证，可以发邮件到<frankhb1989@gmail.com> 或在 http://tieba.baidu.com/f?kw=%BB%C3%A4%CE%C9%CF%B5%DB 发贴。）
@@ -31,37 +33,7 @@ Other non-generated documents (all in simplified Chinese) are text files in the 
 
 其它详细说明见源代码目录中的说明文档以及 /doc 目录。
 
-# 测试前期发布页/PreAlpha Release for Test(zh-CN) #
-
-## PreAlpha 1 ##
-
-http://tieba.baidu.com/p/767225536 。
-
-http://www.yayabo.cn/forum.php?mod=viewthread&tid=3878 。
-
-## PreAlpha 2 ##
-
-http://tieba.baidu.com/p/1043526998 。
-
-http://www.yayabo.cn/forum.php?mod=viewthread&tid=17543 。
-
-## PreAlpha 3 ##
-
-http://tieba.baidu.com/p/1511876559 。
-
-http://www.yayabo.cn/forum.php?mod=viewthread&tid=22988 。
-
-## PreAlpha 4 ##
-
-http://tieba.baidu.com/p/2288320823 。
-
-http://www.yayabo.cn/forum.php?mod=viewthread&tid=25961 。
-
-## PreAlpha 5 ##
-
-http://tieba.baidu.com/p/3069607390 。
-
-http://www.yayabo.cn/forum.php?mod=viewthread&tid=26450 。
+已经发布的版本参见[这里](Releases.zh-CN) 。
 
 # Development/开发 #
 
