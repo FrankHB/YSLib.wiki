@@ -109,3 +109,5 @@ $(NDSEmulator) $(TargetPath) --cflash-path=H:\NDS\efsroot
 
 这里 `H:\NDS\efsroot` 是 .nds 获取的文件系统默认目录，可以自行定义，运行时会加载其中的内容。
 
+**注意：DeSmuME svn4030 及之后版本会在载入 MPCF 映像时错误地忽略 --cflash-path 选项，以 仿真 → GBA 插槽 菜单中的设置指定正确的路径。**
+
