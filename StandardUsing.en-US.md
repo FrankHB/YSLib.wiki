@@ -17,19 +17,19 @@ See Documentation::Designation[Designation.txt, zh-CN] @ 1.3.2.1 .
 Updated in 2011-05-03:
 
   * Static assertions(N1720)
-  * long long(N1811)
+  * `long long`(N1811)
   * Right angle brackets(N1757)
   * Built-in type traits(N1836)
-  * auto-typed variables(N1984)
+  * `auto`-typed variables(N1984)
   * Extern templates(N1987)
   * Declared type of an expression(N2343)
   * Rvalue references v2.1(N2844+, CWG defect 1138)
   * Lambda expressions and closures v1.1(N2927) 
-  * <type_traits>
-  * <tuple>
-  * <unordered_map>
-  * <unordered_set>
-  * <utility>
+  * `<type_traits>`
+  * `<tuple>`
+  * `<unordered_map>`
+  * `<unordered_set>`
+  * `<utility>`
 
 Updated in 2011-05-05:
 
@@ -39,12 +39,12 @@ Updated in 2011-05-05:
 
 Updated in 2011-06-14:
 
-  * <array>
-  * <forward_list>
+  * `<array>`
+  * `<forward_list>`
 
 Updated in 2011-07-05:
 
-  * nullptr(N2431)
+  * `nullptr`(N2431)
 
 Updated in 2011-09-23:
 
@@ -73,7 +73,7 @@ Updated in 2011-11-19:
 
 Updated in 2012-03-07:
 
-  * <chrono>
+  * `<chrono>`
 
 Updated in 2012-03-27:
 
@@ -81,10 +81,10 @@ Updated in 2012-03-27:
 
 Updated in 2012-04-08(only for implementation in platform MinGW32):
 
-  * <atomic>
-  * <condition_variable>
-  * <mutex>
-  * <thread>
+  * `<atomic>`
+  * `<condition_variable>`
+  * `<mutex>`
+  * `<thread>`
 
 Updated in 2012-05-25:
 
@@ -97,10 +97,10 @@ Updated in 2012-06-11:
 
 Updated in 2012-07-25:
 
-  * <atomic>
-  * <condition_variable>
-  * <mutex>
-  * <thread>
+  * `<atomic>`
+  * `<condition_variable>`
+  * `<mutex>`
+  * `<thread>`
 
 Updated in 2012-12-08:
 
@@ -125,5 +125,5 @@ Updated in 2014-02-05:
 
 Updated in 2014-02-16:
 
-  * <system_error>
+  * `<system_error>`
 
