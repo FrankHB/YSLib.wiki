@@ -130,3 +130,13 @@ Updated in 2014-02-16:
 
   * `<system_error>`
 
+Updated in 2014-09-23:
+
+  * `cbegin` / `cend` / `crbegin` / `crend` from [N1913](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2005/n1913.pdf): A Proposal to Improve `const_iterator` Use (version 2) (since b206[2011-05-03])
+  * [LWG534](http://wg21.cmeerw.net/lwg/issue534): Missing basic_string members  (since b315[2012-06-08])
+  * Raw string literals from [N2442](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2442.htm): Raw and Unicode String Literals; Unified Proposal (Rev. 2) (since b434[2013-08-04])
+  * [LWG1040](http://wg21.cmeerw.net/lwg/issue1040): Clarify possible sameness of associative container's iterator and `const_iterator` (since b496[2014-05-01])
+  * `<future>` (since b520[2014-07-23])
+  * [N2350](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2350.pdf): Container `insert`/`erase` and iterator constness (Revision 1) (since b531[2014-08-31])
+  * [N2764](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2764.pdf): Forward declaration of enumerations (rev. 3) (since b538[2014-09-23])
+
