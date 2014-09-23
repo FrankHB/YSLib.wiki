@@ -2,11 +2,13 @@
 
 This is the page concerning which subset of the standard features could be used in this project.
 
-C++03(ISO/IEC 14882:2003) is default to conform.
+Several C++11(ISO/IEC 14882:2011) features are used since 2011-05-03, build 206 and All C++03 features conflicted with C++11 are forbidden.
 
-Several C++11(ISO/IEC 14882:2011) features are used from 2011-05-03, build 206.
+C++11 is now default to conform.
 
-C++03 features conflicted with C++11 are forbidden.  
+However, the codebase is still largely based on C++03(ISO/IEC 14882:2003).
+
+Following are the features introduced explicitly to clearify dependences on the language implementations.
 
 # Details #
 
