@@ -18,15 +18,16 @@ See Documentation::Designation[Designation.txt, zh-CN] @ 1.3.2.1 .
 
 Updated in 2011-05-03:
 
-  * Static assertions(N1720)
-  * `long long`(N1811)
-  * Right angle brackets(N1757)
-  * Built-in type traits(N1836)
-  * `auto`-typed variables(N1984)
-  * Extern templates(N1987)
-  * Declared type of an expression(N2343)
-  * Rvalue references v2.1(N2844+, CWG defect 1138)
-  * Lambda expressions and closures v1.1(N2927) 
+  * N1720: Proposal to Add Static Assertions to the Core Language (Revision 3)
+  * N1811: Adding the `long long` type to C++ (Revision 3)
+  * N1757: Right Angle Brackets (Revision 1)
+  * N1836: Draft Technical Report on C++ Library Extensions (Built-in type traits)
+  * `auto`-typed variables from N1984: Deducing the type of variable from its initializer expression (revision 4)
+  * N1987: Adding "extern template" (version 2)
+  * N2343: Decltype (revision 7)
+  * N2844: Fixing a Safety Problem with Rvalue References: Proposed Wording (Revision 1)
+    * CWG1138: Rvalue-ness check for rvalue reference binding is wrong
+  * N2927: New wording for C++0x Lambdas (rev. 2)
   * `<type_traits>`
   * `<tuple>`
   * `<unordered_map>`
@@ -35,9 +36,9 @@ Updated in 2011-05-03:
 
 Updated in 2011-05-05:
 
-  * Variadic templates(N2242)(Cancelled in 2011-05-07)
-  * Defaulted and deleted functions(N2346)
-  * New function declaration syntax for deduced return types(N2541)
+  * N2242: Proposed Wording for Variadic Templates (Revision 2) (Cancelled in 2011-05-07)
+  * N2346: Defaulted and Deleted Functions
+  * N2541: New Function Declarator Syntax Wording
 
 Updated in 2011-06-14:
 
@@ -46,32 +47,32 @@ Updated in 2011-06-14:
 
 Updated in 2011-07-05:
 
-  * `nullptr`(N2431)
+  * N2431: A name for the null pointer: `nullptr` (revision 4)
 
 Updated in 2011-09-23:
 
-  * Generalized constant expressions(N2235)
+  * N2235: Generalized Constant Expressions—Revision 5
 
 Updated in 2011-10-08:
 
-  * Variadic templates v0.9(N2242)
+  * N2242: Proposed Wording for Variadic Templates (Revision 2)
 
 Updated in 2011-10-18:
 
-  * New character types(N2249)
-  * Unicode string literals(N2442)
+  * N2249: New Character Types in C++
+  * Unicode string literals from N2442: Raw and Unicode String Literals; Unified Proposal (Rev. 2)
 
 Updated in 2011-11-04:
 
-  * C99 preprocessor(N1653)
+  * N1653: Working draft changes for C99 preprocessor synchronization
 
 Updated in 2011-11-17:
 
-  * Explicit conversion operators(N2437)
+  * N2437: Explicit Conversion Operator Draft Working Paper (revision 3)
 
 Updated in 2011-11-19:
 
-  * Strongly-typed enums(N2347)
+  * N2347: Strongly Typed Enums (revision 3)
 
 Updated in 2012-03-07:
 
@@ -81,7 +82,7 @@ Updated in 2012-03-27:
 
   * N2672: Initializer List proposed wording
 
-Updated in 2012-04-08(only for implementation in platform MinGW32):
+Updated in 2012-04-08 (only for implementation in platform MinGW32):
 
   * `<atomic>`
   * `<condition_variable>`
@@ -90,14 +91,14 @@ Updated in 2012-04-08(only for implementation in platform MinGW32):
 
 Updated in 2012-05-25:
 
-  * Delegating constructors(N1986)
-  * Explicit virtual overrides v1.0(N3272)
+  * N1986: Delegating Constructors (revision 3)
+  * N3272: Follow-up on `override` control
 
 Updated in 2012-06-11:
 
-  * Range-based for(N2930)
+  * N2930: Range-Based For Loop Wording (Without Concepts)
 
-Updated in 2012-07-25:
+Updated in 2012-07-25 (for all supported implementations):
 
   * `<atomic>`
   * `<condition_variable>`
@@ -106,24 +107,24 @@ Updated in 2012-07-25:
 
 Updated in 2012-12-08:
 
-  * RValue Reference v3.0(N3053) (since b230[2011-08-07])
-  * Converting Lambdas to Function Pointers(N3052) (since b360[2012-12-07])
+  * N3053: Defining Move Special Member Functions (since b230[2011-08-07])
+  * N3052: Converting Lambdas to Function Pointers (since b360[2012-12-07])
 
 Updated in 2013-05-05:
 
-  * Non-static data member initializers(N2756) (since b360[2013-04-29])
+  * N2756: Non-static data member initializers (since b360[2013-04-29])
 
 Updated in 2013-07-11:
 
-  * Inline namespaces(N2535) (since b427[2013-07-11])
+  * N2535: Namespace Association ("`inline namespace`") (since b427[2013-07-11])
 
 Updated in 2013-08-01:
 
-  * Template aliases(N2258) (since b433[2013-08-01])
+  * N2258: Templates Aliases (since b433[2013-08-01])
 
 Updated in 2014-02-05:
 
-  * Default template arguments for function templates(DR226) (since b387[2013-03-11])
+  * CWG226: Default template arguments for function templates (since b387[2013-03-11])
 
 Updated in 2014-02-16:
 
