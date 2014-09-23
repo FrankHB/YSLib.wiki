@@ -60,7 +60,7 @@ Updated in 2011-10-08:
 Updated in 2011-10-18:
 
   * [N2249](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2249.html): New Character Types in C++
-  * Unicode string literals from [N2442](): Raw and Unicode String Literals; Unified Proposal (Rev. 2)
+  * Unicode string literals from [N2442](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2442.htm): Raw and Unicode String Literals; Unified Proposal (Rev. 2)
 
 Updated in 2011-11-04:
 
