@@ -79,7 +79,7 @@ Updated in 2012-03-07:
 
 Updated in 2012-03-27:
 
-  * Initializer lists(N2632)
+  * N2672: Initializer List proposed wording
 
 Updated in 2012-04-08(only for implementation in platform MinGW32):
 
