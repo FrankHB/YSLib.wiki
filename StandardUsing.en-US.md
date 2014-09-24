@@ -28,13 +28,15 @@ New headers from C++11 used:
   * `<unordered_set>`
   * `<utility>`
 
-For all supported implementations, these headers are also used:
+For all implementations supporting multithreading, these headers are also used:
 
   * `<atomic>`
   * `<condition_variable>`
   * `<future>` (since b520[2014-07-23])
   * `<mutex>`
   * `<thread>`
+
+Note: [LWG1360](http://wg21.cmeerw.net/lwg/issue1360) specified single-threaded program should be able to use `<atomic>`, and resolved by [N3256](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2011/n3256.html). However, the current YSLib doesn't require it for single-threaded programs.
 
 Other C++11 core and library features used:
 
