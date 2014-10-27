@@ -1,10 +1,14 @@
 ﻿# 开发说明 #
 
-当前没有面向最终用户的说明。以下为面向开发者的说明。
+当前没有面向最终用户的说明。
+
+以下为面向开发者的说明。
 
 # 先决条件 #
 
 特定历史版本依赖的环境/平台库版本见文档。
+
+当前支持 GNU C++ 编译器 4.8 或以上版本（仅测试 4.8.2 和 4.9.1 ）。
 
 ## PC/DS(DS) ##
 
@@ -16,24 +20,27 @@
 
 ## PC(MinGW32) ##
 
-Microsoft Windows XP 或以上版本操作系统。 MinGW 工具链，包含 G++ 4.7.2 或以上。
+Microsoft Windows XP 或以上版本操作系统。 32 位(i686) MinGW 工具链（当前仅测试 MinGW-W64 ，历史版本曾经测试 MinGW.org 可用）。 64 位工具链在部分版本测试可用，但未正式支持。
 
-当前一般使用 [MinGW-W64](http://mingw-w64.sourceforge.net/) 发行版，如 [mingw-builds](http://sourceforge.net/projects/mingw-w64/files/latest/download) 。
+建议使用 [MSYS2](http://sourceforge.net/projects/msys2/files/latest/download) ，设置 `bash` 到 `PATH` 环境变量中，进入 `bash` （此处也可以使用其它 Shell ）后运行以下 POSIX Shell 脚本安装或更新所需工具：
+```
+Tools/msys2-pacman-update.sh
+```
+若需要确认，按 `Y` 。首先安装必要的工具，其次安装可选（但推荐）的工具。
 
-也可以使用 [MSYS2](http://sourceforge.net/projects/msys2/files/latest/download) ，使用以下命令行安装所需工具：
-```
-pacman -S mingw-w64-i686-gcc mingw-w64-i686-make
-```
-及其它开发和定制中可能使用的可选依赖：
-```
-pacman -S mingw-w64-i686-gdb mingw-w64-i686-nasm mingw-w64-i686-clang mingw-w64-i686-FreeImage mingw-w64-i686-freetype
-```
+也可使用 [MinGW-W64](http://mingw-w64.sourceforge.net/) 发行版，如 [mingw-builds](http://sourceforge.net/projects/mingw-w64/files/latest/download) ，并自行获得和配置以上工具。
+
+**注意** [GCC 4.9 起使用链接时优化(LTO) 默认不启用 -ffat-lto-objects 选项](http://gcc.gnu.org/gcc-4.9/changes.html)，因此需要链接器具有 LTO 插件支持，否则在启用 `-flto` 选项时会出现无法解析符号的链接错误。
+
+MSYS2 的 binutils-git 包的 `gnu-ar` 启用了 LTO 插件，可以直接使用。
 
 # 获取源代码 #
 
+建议通过 [Mercurial](http://mercurial.selenic.com/) 或 [Git](http://git-scm.com/) 获取仓库中的最新代码。
+
 ## 通过 Mercurial ##
 
-安装 [Mercurial](http://mercurial.selenic.com/) ，使用命令行
+安装 Mercurial ，使用命令行
 ```
 hg clone https://bitbucket.org/FrankHB/yslib YSLib
 ```
@@ -53,7 +60,7 @@ hg pull -u
 
 ## 通过 Git ##
 
-安装 [Git](http://git-scm.com/) ，使用以下命令行之一得到源代码的本地副本：
+安装 Git ，使用以下命令行之一得到源代码的本地副本：
 ```
 git clone https://github.com/FrankHB/YSLib.git YSLib
 ```
@@ -75,6 +82,8 @@ git pull
 ## 下载已发布版本 ##
 
 也可以在以下[归档](Archives.zh-CN.md)中获得特定发布版本的源代码。
+
+注意这些代码一般比仓库中的旧。
 
 # 项目依赖性 #
 
@@ -142,9 +151,13 @@ make -r BUILD=$(Configuration) clean
  
 ## SHBuild ##
 
-试验支持的命令行工具，位于 `/Tools/SHBuild` ，可以用来遍历目录编译链接本机程序。
+试验支持的命令行工具，位于 `Tools/SHBuild` ，可以用来遍历目录编译链接本机程序。当前仅支持 MinGW32/MinGW64 环境。
 
-**在 `Tools/SHBuild` 目录下** 运行`build.sh` 生成 SHBuild 可执行文件，然后使用 `SHBuild-YSLib.sh` 生成本机静态库。暂时不支持动态库。
+直接（不带参数）运行 `SHBuild` 查询使用方法和选项等说明。
+
+运行脚本 `Tools/SHBuild-build.sh` 生成 SHBuild 可执行文件，然后使用 `SHBuild-YSLib.sh` 生成本机 `release` （非调试）配置的静态库和动态库。暂时不支持其它配置。
+
+运行脚本 `Tools/SHBuild-self-host.sh` 自举测试使用上述脚本编译得到的 `SHBuild` 。
 
 # 运行 #
 
@@ -181,4 +194,36 @@ $(NDSEmulator) $(TargetPath) --cflash-path=H:\NDS\efsroot
 这里 `H:\NDS\efsroot` 是 .nds 获取的文件系统默认目录，可以自行定义，运行时会加载其中的内容。
 
 **注意：DeSmuME svn4030 及之后版本会在载入 MPCF 映像时错误地忽略 `--cflash-path` 选项，以 仿真 → GBA 插槽 菜单中的设置指定正确的路径。**
+
+## MinGW sysroot ##
+
+使用 `SHBuild` 构建和部署运行环境。
+
+**建议阅读以下关于选项的说明后再运行命令。**
+
+可进入 `bash` 运行以下 GNU bash 脚本：
+```
+Tools/install-sysroot.sh
+```
+直接构建和部署。
+
+构建时会调用 `Tools/Scripts` 目录下的脚本，按需构建 `SHBuild` 后间接调用 `SHBuild` 构建 `YBase` 和 `YFramework` 的静态库和动态库，再构建依赖于动态库的 `SHBuild` 。
+
+部署时会优先使用 `rsync` 更新文件和目录，调用 `cmd` 的 `mklink` 在必要时创建符号链接。若失败则改为复制。
+
+生成目录默认位于仓库副本下的 `sysroot` 。
+
+### 选项 ###
+
+脚本中使用以下配置传递至 `SHBuild` ：
+```
+: ${SHBuild_BuildOpt:="-xj,8"}
+: ${SHBuild_LogOpt:="-xlogfl,192"}
+: ${SHBuild_Opt:="${SHBuild_LogOpt} ${SHBuild_BuildOpt}"}
+```
+因此可以直接用 `export` 或直接在命令行指定变量覆盖默认行为，如
+```
+SHBuild_BuildOpt=-xj,2 Tools/install-sysroot.sh
+```
+使用 2 个并行线程构建。
 
