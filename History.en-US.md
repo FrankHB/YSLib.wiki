@@ -4,7 +4,11 @@ Update history for the project.
 
 # Details #
 
-See [http://code.google.com/p/yslib/source/browse/YSTest/doc/ex.cpp "YSTest/doc/ex.cpp" - $HISTORY] .
+The documents in "doc" directory is primarily reserved for developers' use.
 
-'$' is the identifier prefix which means using of natural language semantics.
+See "doc/ChangeLog.*.txt" for change logs.
+
+See "doc/Workflow.*.txt" for additional notes.
+
+The old "doc/ex.cpp" is no longer used.
 
