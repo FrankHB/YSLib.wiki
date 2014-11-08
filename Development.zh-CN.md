@@ -199,6 +199,15 @@ $(NDSEmulator) $(TargetPath) --cflash-path=H:\NDS\efsroot
 
 **注意：DeSmuME svn4030 及之后版本会在载入 MPCF 映像时错误地忽略 `--cflash-path` 选项，以 仿真 → GBA 插槽 菜单中的设置指定正确的路径。**
 
+在 `desmume.ini` 中有效的最小配置：
+```
+[GBAslot]
+type=1
+[GBAslot.CFlash]
+fileMode=0
+path=H:\NDS\efsroot\
+```
+
 ## MinGW sysroot ##
 
 ### 基础环境 ###
