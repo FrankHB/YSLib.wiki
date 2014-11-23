@@ -12,5 +12,6 @@
 
 # 开发 #
  * [构建](Build.zh-CN.md)
+   * [构建文档](BuildDocumentation.zh-CN.md)
  * [运行](Run.zh-CN.md)
 

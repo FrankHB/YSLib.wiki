@@ -28,7 +28,7 @@ The document in /doc/vsd can be viewed by Microsoft Office Visio or Microsoft Vi
 
 Other non-generated documents (all in simplified Chinese) are text files in the source directories, like Readme.txt & /doc .
 
-文档可使用 Doxygen 生成。
+文档可使用 Doxygen 生成，参见[构建文档](BuildDocumentation.zh-CN.md)。
 
 目录 /doc/vsd 下的文档可使用 Microsoft Office Visio 或 Microsoft Visual Studio 2013 查看。
 
@@ -42,6 +42,7 @@ Other non-generated documents (all in simplified Chinese) are text files in the 
      * [已经发布的版本](Releases.zh-CN.md)
      * [归档](Archives.zh-CN.md)
    * [构建](Build.zh-CN.md)
+     * [构建文档](BuildDocumentation.zh-CN.md)
    * [运行](Run.zh-CN.md)
  * [项目依赖性](ProjectDependencies.zh-CN.md)
  * [结构和特性](Features.zh-CN.md)

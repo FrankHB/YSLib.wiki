@@ -1,4 +1,12 @@
-﻿# 构建 #
+﻿# 准备 #
+
+ * 参见[开发说明](Development.zh-CN.md)。
+ 
+# 构建 #
+
+本文档描述构建项目的默认目标：库和示例程序。
+
+另见[构建文档](BuildDocumentation.zh-CN.md)。
 
 ## Microsoft Visual Studio ##
 
