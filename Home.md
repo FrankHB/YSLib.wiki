@@ -12,13 +12,13 @@ See [here](Releases.zh-CN.md) for releases(zh-CN).
 
 ## Currently supported platforms/当前支持平台
 
- * (Nintendo/iQue) DS (arm-none-eabi)(using [DeSmuME](DeSmuME.en-US.md) to run on PC)
- * MinGW32 (i686-w64-mingw32, compatible with i686-pc-mingw32)
+* (Nintendo/iQue) DS (arm-none-eabi)(using [DeSmuME](DeSmuME.en-US.md) to run on PC)
+* MinGW32 (i686-w64-mingw32, compatible with i686-pc-mingw32)
 
 ## Pending supported platform/待定支持平台
 
- * Android (arm-linux-androideabi)
- * MinGW64 (x86_64-w64-mingw32)
+* Android (arm-linux-androideabi)
+* MinGW64 (x86_64-w64-mingw32)
 
 ## Documentation/文档
 
@@ -36,22 +36,22 @@ Other non-generated documents (all in simplified Chinese) are text files in the 
 
 # Contents(zh-CN)/主题目录
 
- * [入门](GettingStarted.zh-CN.md)
- * [开发说明](Development.zh-CN.md)
-   * [先决条件](Prerequisitions.zh-CN.md)
-   * [获取源代码](GettingSources.zh-CN.md)
-     * [已经发布的版本](Releases.zh-CN.md)
-     * [归档](Archives.zh-CN.md)
-   * [构建](Build.zh-CN.md)
-     * [构建文档](BuildDocumentation.zh-CN.md)
-   * [运行](Run.zh-CN.md)
- * [项目依赖性](ProjectDependencies.zh-CN.md)
- * [结构和特性](Features.zh-CN.md)
- * 工具
-   * [SHBuild](Tools/SHBuild.zh-CN.md)
+* [入门](GettingStarted.zh-CN.md)
+* [开发说明](Development.zh-CN.md)
+	* [先决条件](Prerequisitions.zh-CN.md)
+	* [获取源代码](GettingSources.zh-CN.md)
+		* [已经发布的版本](Releases.zh-CN.md)
+		* [归档](Archives.zh-CN.md)
+	* [构建](Build.zh-CN.md)
+		* [构建文档](BuildDocumentation.zh-CN.md)
+	* [运行](Run.zh-CN.md)
+* [项目依赖性](ProjectDependencies.zh-CN.md)
+* [结构和特性](Features.zh-CN.md)
+* 工具
+	* [SHBuild](Tools/SHBuild.zh-CN.md)
 
 # Contacts/联系方式
 
- * 发邮件到[frankhb1989@gmail.com](mailto:frankhb1989@gmail.com)
- * 在[贴吧](http://tieba.baidu.com/f?kw=%BB%C3%A4%CE%C9%CF%B5%DB)发贴/Post [here](http://tieba.baidu.com/f?kw=%BB%C3%A4%CE%C9%CF%B5%DB)
+* 发邮件到[frankhb1989@gmail.com](mailto:frankhb1989@gmail.com)
+* 在[贴吧](http://tieba.baidu.com/f?kw=%BB%C3%A4%CE%C9%CF%B5%DB)发贴/Post [here](http://tieba.baidu.com/f?kw=%BB%C3%A4%CE%C9%CF%B5%DB)
 

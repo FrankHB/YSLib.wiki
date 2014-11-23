@@ -1,6 +1,6 @@
 ﻿# 准备
 
- * 参见[开发说明](Development.zh-CN.md)。
+* 参见[开发说明](Development.zh-CN.md)。
  
 # 构建
 
