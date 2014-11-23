@@ -12,6 +12,88 @@
 
 参照[运行](Run.zh-CN.md)中关于 MinGW sysroot 的说明，运行 `Tools/install-sysroot.sh` 脚本。然后，把 `sysroot/bin` 目录的完整路径加入 `PATH` 环境变量。
 
+# 开发教程
+
+## 编写 Hello World 程序
+
+新建 C++ 源文件（名称任意，但需要以 `.cpp` 作为扩展名），内容如下：
+
+```
+#include <ysbuild.h>
+#include YFM_Helper_GUIApplication
+#include YFM_YSLib_UI_Label
+#include YFM_Helper_HostedUI
+
+int
+main()
+{
+	using namespace YSLib;
+	GUIApplication app;
+	UI::Label wgt({480, 360, 160, 24});
+
+	wgt.Text = u"Hello world!";
+	Host::ShowTopLevel(wgt, WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX, 0);
+	Execute(app);
+}
+```
+
+### 关于头文件
+
+可以安全地重复包含头文件。
+
+注意到 `#include` 后可以是一个宏。这里表示路径的宏 `YFM_*` 由 `<ysbuild.h>` 保证定义，因此这个头文件需要在使用这些宏之前被包含。
+
+使用宏表示 YFramework 的大多数头文件名是兼容性的需要。用户程序不需要使用这种策略，尤其是集成开发环境可能会对这样引入的头文件的修改不敏感而导致的构建遗漏。
+
+MinGW32 平台的 Helper::HostedUI 的头文件已经保证包含了 `<Windows.h>` 中宿主窗口的声明，不需要显式包含。
+
+## 使用 SHBuild-BuildApp 脚本构建程序
+
+把上面的文件保存到**一个空的目录**下，以下以 `$SRC` 指定这个目录名。
+
+执行以下命令：
+
+```
+bash -c "cd $SRC; . SHBuild-BuildApp.sh; SHBuild_BuildApp ."
+```
+
+在目录 `$SRC/.shbuild` 下找到构建好的可执行文件（具体文件名取决于源文件名），执行观察结果。
+
+### 说明
+
+`bash -c` 启动新的 shell 执行命令。
+
+`cd $SRC` 切换 shell 的当前工作目录到源代码目录。
+
+`. SHBuild-BuildApp.sh` 包含脚本 `SHBuild-BuildApp.sh` 。详见[运行](Run.zh-CN.md)中关于 MinGW sysroot 的说明。这里的 `.` 是 `bash` 内建包含指令，也可以替换成 `source` 。
+
+`SHBuild_BuildApp .` 以表示当前工作目录（即 `$SRC` ）的 `.` 作为参数，调用上述脚本中的函数 `SHBuild_BuildApp` 。
+
+`SHBuild_BuildApp` 调用 `SHBuild` 构建，默认会递归扫描整个目录（除了名称以 `.` 起始的子目录外）。若存在多个源文件，这些文件都会被一起编译并链接。为了避免预期以外的结果，之前要求源文件在空目录中。
+
+### 使用自定义输出目录
+
+注意 `SHBuild_BuildApp` 的参数不需要是当前目录。若直接执行以下命令：
+
+```
+bash -c ". SHBuild-BuildApp.sh; SHBuild_BuildApp $SRC"
+```
+则输出在当前工作目录下的 `.shbuild` 子目录中。
+
+此外，也可以不启动新的 shell ，直接
+```
+. SHBuild-BuildApp.sh; SHBuild_BuildApp $SRC
+```
+这样 `SHBuild-BuildApp.sh` 中的函数直接被导入当前 shell ，之后可以省略这一步骤，直接调用：
+```
+SHBuild_BuildApp $SRC
+```
+`.shbuild` 目录可以由 `SHBuild-BuildApp.sh` 通过 `-c` 选项指定配置改变。注意 `SHBuild-BuildApp.sh` 的输出都有前缀 `.` 。如果需要任意自定义目录，直接调用 `SHBuild` 。
+
+### 清理
+
+当前不提供清理功能。包括中间文件的输出默认都在输出目录中。直接删除输出的目录即可。
+
 # 进一步阅读
 
 其它详细问题，参见[开发说明](Development.zh-CN.md)的相应章节。
