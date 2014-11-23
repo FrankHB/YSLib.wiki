@@ -69,7 +69,7 @@ bash -c "cd $SRC; . SHBuild-BuildApp.sh; SHBuild_BuildApp ."
 
 `SHBuild_BuildApp .` 以表示当前工作目录（即 `$SRC` ）的 `.` 作为参数，调用上述脚本中的函数 `SHBuild_BuildApp` 。
 
-`SHBuild_BuildApp` 调用 `SHBuild` 构建，默认会递归扫描整个目录（除了名称以 `.` 起始的子目录外）。若存在多个源文件，这些文件都会被一起编译并链接。为了避免预期以外的结果，之前要求源文件在空目录中。
+`SHBuild_BuildApp` 调用 [SHBuild](Tools/SHBuild.zh-CN.md) 构建，默认会递归扫描整个目录（除了名称以 `.` 起始的子目录外）。若存在多个源文件，这些文件都会被一起编译并链接。为了避免预期以外的结果，之前要求源文件在空目录中。
 
 ### 使用自定义输出目录
 
@@ -90,9 +90,13 @@ SHBuild_BuildApp $SRC
 ```
 `.shbuild` 目录可以由 `SHBuild-BuildApp.sh` 通过 `-c` 选项指定配置改变。注意 `SHBuild-BuildApp.sh` 的输出都有前缀 `.` 。如果需要任意自定义目录，直接调用 `SHBuild` 。
 
+### 其它方法
+
+也可以直接调用 `SHBuild` 或者编译器命令行，但需要手动指定调用编译器的参数以及链接的库等，较为复杂，在此从略。
+
 ### 清理
 
-当前不提供清理功能。包括中间文件的输出默认都在输出目录中。直接删除输出的目录即可。
+无论是 `SHBuild` 还是 `SHBuild-BuildApp.sh` 当前都不提供清理功能。因为包括中间文件的输出文件都在同一个输出目录中，直接删除输出的目录即可。
 
 # 进一步阅读
 

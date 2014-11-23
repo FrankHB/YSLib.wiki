@@ -47,6 +47,8 @@ Other non-generated documents (all in simplified Chinese) are text files in the 
    * [运行](Run.zh-CN.md)
  * [项目依赖性](ProjectDependencies.zh-CN.md)
  * [结构和特性](Features.zh-CN.md)
+ * 工具
+   * [SHBuild](Tools/SHBuild.zh-CN.md)
 
 # Contacts/联系方式
 
