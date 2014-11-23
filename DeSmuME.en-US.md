@@ -1,4 +1,4 @@
-﻿# Introduction #
+﻿# Introduction
 
 About DeSmuME.
 
@@ -9,7 +9,7 @@ Use "dev" version to debug with GDB.
 It is possible to debug with Visual Studio debugger with WinGDB.
 
 
-# Details #
+# Details
 
 See http://desmume.org/ .
 

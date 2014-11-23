@@ -1,4 +1,4 @@
-﻿# About/概要 #
+﻿# About/概要
 
 The YSLib Project is a project of platform-neutral framework consists of several multi-licensed open source libraries. See LICENSE.TXT in the source directory for licensing affairs.
 
@@ -10,17 +10,17 @@ See [here](Releases.zh-CN.md) for releases(zh-CN).
 
 主要部分（非此项目维护的库除外）使用 C++ 编码，严格兼容 ISO/IEC 14882 。（使用的 ISO 特性参见[这里(en-US)](StandardUsing.en-US.md) ）。
 
-## Currently supported platforms/当前支持平台 ##
+## Currently supported platforms/当前支持平台
 
  * (Nintendo/iQue) DS (arm-none-eabi)(using [DeSmuME](DeSmuME.en-US.md) to run on PC)
  * MinGW32 (i686-w64-mingw32, compatible with i686-pc-mingw32)
 
-## Pending supported platform/待定支持平台 ##
+## Pending supported platform/待定支持平台
 
  * Android (arm-linux-androideabi)
  * MinGW64 (x86_64-w64-mingw32)
 
-## Documentation/文档 ##
+## Documentation/文档
 
 Documentation of the code can be generated using Doxygen.
 
@@ -34,7 +34,7 @@ Other non-generated documents (all in simplified Chinese) are text files in the 
 
 其它详细说明见源代码目录中的说明文档以及 /doc 目录，以及以下列出的条目。
 
-# Contents(zh-CN)/主题目录 #
+# Contents(zh-CN)/主题目录
 
  * [开发说明](Development.zh-CN.md)
    * [先决条件](Prerequisitions.zh-CN.md)
@@ -47,7 +47,7 @@ Other non-generated documents (all in simplified Chinese) are text files in the 
  * [项目依赖性](ProjectDependencies.zh-CN.md)
  * [结构和特性](Features.zh-CN.md)
 
-# Contacts/联系方式 #
+# Contacts/联系方式
 
  * 发邮件到[frankhb1989@gmail.com](mailto:frankhb1989@gmail.com)
  * 在[贴吧](http://tieba.baidu.com/f?kw=%BB%C3%A4%CE%C9%CF%B5%DB)发贴/Post [here](http://tieba.baidu.com/f?kw=%BB%C3%A4%CE%C9%CF%B5%DB)

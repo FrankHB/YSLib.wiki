@@ -1,8 +1,8 @@
-﻿# Introduction #
+﻿# Introduction
 
 Update history for the project.
 
-# Details #
+# Details
 
 The documents in "doc" directory is primarily reserved for developers' use.
 

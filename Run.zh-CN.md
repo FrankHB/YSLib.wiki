@@ -1,11 +1,11 @@
-﻿# 准备 #
+﻿# 准备
 
  * 参见[构建](Build.zh-CN.md)。
  * 参见[开发说明](Development.zh-CN.md)。
  
-# 运行 #
+# 运行
 
-## 配置文件 ##
+## 配置文件
 
 文件 `yconf.txt` 为 YFramework 程序的公共配置。
 
@@ -28,7 +28,7 @@ YFramework
 
 后两者只要其中之一有效即可（若没有成功指定字体文件路径，则默认字体文件路径不确定。）
 
-## DS ##
+## DS
 
 环境变量 NDSEmulator 为 DeSmuME 可执行文件的绝对路径，运行命令行类似
 ```
@@ -48,9 +48,9 @@ fileMode=0
 path=H:\NDS\efsroot\
 ```
 
-## MinGW sysroot ##
+## MinGW sysroot
 
-### 基础环境 ###
+### 基础环境
 
 使用 `SHBuild` 构建和部署运行环境，包括库和工具。
 
@@ -68,7 +68,7 @@ Tools/install-sysroot.sh
 
 生成目录默认位于仓库副本下的 `sysroot` 。
 
-### 基础环境构建脚本的选项 ###
+### 基础环境构建脚本的选项
 
 脚本中使用以下配置传递至 `SHBuild` ：
 ```
@@ -82,7 +82,7 @@ SHBuild_BuildOpt=-xj,2 Tools/install-sysroot.sh
 ```
 使用 2 个并行线程构建。
 
-### 应用程序构建脚本 ###
+### 应用程序构建脚本
 
 可以利用工具脚本 `SHBuild-BuildApp.sh` 来构建特定_配置_ 下使用 YSLib 库和基础环境开发的应用程序。此脚本位于 `Tools/Scripts` 目录内，会被部署到基础环境的 `usr/bin` 目录下。
 

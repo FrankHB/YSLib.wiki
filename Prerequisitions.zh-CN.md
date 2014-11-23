@@ -1,10 +1,10 @@
-﻿# 先决条件 #
+﻿# 先决条件
 
 特定历史版本依赖的环境/平台库版本见文档。
 
 当前支持 GNU C++ 编译器 4.8 或以上版本（仅测试 4.8.2 和 4.9.1 ）。
 
-## PC/DS(DS) ##
+## PC/DS(DS)
 
 * ARM 目标平台 C/C++ 交叉编译环境
 * GNU make 3.78 或以上版本
@@ -12,7 +12,7 @@
 
 建议使用发布时最新版本的 [devkitPro](http://devkitpro.org/) 。
 
-## PC(MinGW32) ##
+## PC(MinGW32)
 
 Microsoft Windows XP 或以上版本操作系统。 32 位(i686) MinGW 工具链（当前仅测试 MinGW-W64 ，历史版本曾经测试 MinGW.org 可用）。 64 位工具链在部分版本测试可用，但未正式支持。
 

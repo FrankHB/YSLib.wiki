@@ -1,8 +1,8 @@
-﻿# 获取源代码 #
+﻿# 获取源代码
 
 建议通过 [Mercurial](http://mercurial.selenic.com/) 或 [Git](http://git-scm.com/) 获取仓库中的最新代码。
 
-## 通过 Mercurial ##
+## 通过 Mercurial
 
 安装 Mercurial ，使用命令行
 ```
@@ -22,7 +22,7 @@ hg pull -u
 
 或者安装客户端（如 [TortoiseHg](http://tortoisehg.bitbucket.org/) ）进行以上操作。具体使用参考软件附带的手册。
 
-## 通过 Git ##
+## 通过 Git
 
 安装 Git ，使用以下命令行之一得到源代码的本地副本：
 ```
@@ -43,7 +43,7 @@ git pull
 
 或者安装客户端（如 [TortoiseGit](http://tortoisegit.net/) ）进行以上操作。具体使用参考软件附带的手册。
 
-## 下载已发布版本 ##
+## 下载已发布版本
 
 [已经发布的版本](Releases.zh-CN.md)列出了可以直接下载的测试发布版本，一般比直接复制源代码旧。
 

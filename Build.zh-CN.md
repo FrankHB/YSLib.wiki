@@ -1,20 +1,20 @@
-﻿# 准备 #
+﻿# 准备
 
  * 参见[开发说明](Development.zh-CN.md)。
  
-# 构建 #
+# 构建
 
 本文档描述构建项目的默认目标：库和示例程序。
 
 另见[构建文档](BuildDocumentation.zh-CN.md)。
 
-## Microsoft Visual Studio ##
+## Microsoft Visual Studio
 
 源代码包含 Microsoft Visual Studio 2012/2013 解决方案 .sln 文件。可以直接生成解决方案。注意若修改被依赖项目代码后直接生成，依赖项目也不会重新编译，需要手动清除或重新编译。
 
 当前包含了平台中立项目（便于源代码管理，不实际生成）、 DS 项目和 MinGW32 项目，但仅支持生成 DS 平台文件（需要 devkitPro 支持）。
 
-## Code::Blocks ##
+## Code::Blocks
 
 从 b217 (2011-06-13) 起支持。
 
@@ -24,7 +24,7 @@
 
 对于 DS 可以分别编译其它各个项目，但不能运行。可以在工具菜单添加 DeSmuME 命令行运行。
 
-## 命令行（适用于 DS 等使用 Makefile 的平台） ##
+## 命令行（适用于 DS 等使用 Makefile 的平台）
 
 设 $(Configuration) 是生成配置名称，则
 
@@ -54,7 +54,7 @@ make -r BUILD=$(Configuration) clean
 
  YSTest 依赖于 YSTest_ARM7 和 YSTest_ARM9 。
  
-## SHBuild ##
+## SHBuild
 
 试验支持的命令行工具，位于 `Tools/SHBuild` ，可以用来遍历目录编译链接本机程序。当前仅支持 MinGW32/MinGW64 环境。
 

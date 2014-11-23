@@ -1,4 +1,4 @@
-﻿# 项目依赖性 #
+﻿# 项目依赖性
 
 示例项目 YSTest 在 DS 上依赖 YSTest_ARM7 和 YSTest_ARM9 两个项目， YSTest_ARM9 依赖于 YFramework ；在 MinGW32 上直接依赖 YFramework 。
 
@@ -6,7 +6,7 @@
 
 要手动增加库，把相应的 .a 文件加入相应的 lib 目录下，否则需要手动修改对应的 Makefile 。
 
-## 生成路径 ##
+## 生成路径
 
 设 $(Configuration) 是生成配置名称，则各个项目生成的文件在项目的 `$(Configuration)` 子目录下。
 

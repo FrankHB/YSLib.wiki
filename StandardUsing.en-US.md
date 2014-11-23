@@ -1,4 +1,4 @@
-﻿# Introduction #
+﻿# Introduction
 
 This is the page concerning which subset of the standard features could be used in this project.
 
@@ -12,7 +12,7 @@ Some core language feature have be fallback in C++03 (e.g. `constexpr`) or libra
 
 Following are the features introduced explicitly to clearify dependences on the language implementations.
 
-# Details #
+# Details
 
 C++11 core language features and headers below now could be used.
 
