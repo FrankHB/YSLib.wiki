@@ -36,6 +36,7 @@ Other non-generated documents (all in simplified Chinese) are text files in the 
 
 # Contents(zh-CN)/主题目录
 
+ * [入门](GettingStarted.zh-CN.md)
  * [开发说明](Development.zh-CN.md)
    * [先决条件](Prerequisitions.zh-CN.md)
    * [获取源代码](GettingSources.zh-CN.md)
