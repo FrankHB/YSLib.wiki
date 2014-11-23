@@ -8,17 +8,17 @@ See [here](Releases.zh-CN.md) for releases(zh-CN).
 
 某平台中立的框架试做品。目前可在 NDS 模拟器 [DeSmuME](DeSmuME.en-US.md) 上测试运行（每个更新的版本通过实机iDSL测试），以及 MinGW32 上的试验性移植。使用的许可证见源代码目录中的 LICENSE.TXT 。
 
-主要部分（非此项目维护的库除外）使用 C++ 编码，严格兼容于 ISO/IEC 14882 。（使用的 ISO 特性参见[这里](StandardUsing.en-US.md) ）。
+主要部分（非此项目维护的库除外）使用 C++ 编码，严格兼容 ISO/IEC 14882 。（使用的 ISO 特性参见[这里(en-US)](StandardUsing.en-US.md) ）。
 
 ## Currently supported platforms/当前支持平台 ##
 
-* (Nintendo/iQue) DS (arm-none-eabi)(using [DeSmuME](DeSmuME.en-US.md) to run on PC)
-* MinGW32 (i686-w64-mingw32, compatible with i686-pc-mingw32)
+ * (Nintendo/iQue) DS (arm-none-eabi)(using [DeSmuME](DeSmuME.en-US.md) to run on PC)
+ * MinGW32 (i686-w64-mingw32, compatible with i686-pc-mingw32)
 
 ## Pending supported platform/待定支持平台 ##
 
-* Android (arm-linux-androideabi)
-* MinGW64 (x86_64-w64-mingw32)
+ * Android (arm-linux-androideabi)
+ * MinGW64 (x86_64-w64-mingw32)
 
 ## Documentation/文档 ##
 
@@ -32,16 +32,22 @@ Other non-generated documents (all in simplified Chinese) are text files in the 
 
 目录 /doc/vsd 下的文档可使用 Microsoft Office Visio 或 Microsoft Visual Studio 2013 查看。
 
-其它详细说明见源代码目录中的说明文档以及 /doc 目录。
+其它详细说明见源代码目录中的说明文档以及 /doc 目录，以及以下列出的条目。
 
 # Contents(zh-CN)/主题目录 #
 
-* [已经发布的版本](Releases.zh-CN.md)
-* [结构和特性](Features.zh-CN.md)
-* [构建和运行方法](Development.zh-CN.md)
+ * [开发说明](Development.zh-CN.md)
+   * [先决条件](Prerequisitions.zh-CN.md)
+   * [获取源代码](GettingSources.zh-CN.md)
+     * [已经发布的版本](Releases.zh-CN.md)
+     * [归档](Archives.zh-CN.md)
+   * [构建](Build.zh-CN.md)
+   * [运行](Run.zh-CN.md)
+ * [项目依赖性](ProjectDependencies.zh-CN.md)
+ * [结构和特性](Features.zh-CN.md)
 
 # Contacts/联系方式 #
 
-* 发邮件到[frankhb1989@gmail.com](mailto:frankhb1989@gmail.com)
-* 在[贴吧](http://tieba.baidu.com/f?kw=%BB%C3%A4%CE%C9%CF%B5%DB)发贴/Post [here](http://tieba.baidu.com/f?kw=%BB%C3%A4%CE%C9%CF%B5%DB)
+ * 发邮件到[frankhb1989@gmail.com](mailto:frankhb1989@gmail.com)
+ * 在[贴吧](http://tieba.baidu.com/f?kw=%BB%C3%A4%CE%C9%CF%B5%DB)发贴/Post [here](http://tieba.baidu.com/f?kw=%BB%C3%A4%CE%C9%CF%B5%DB)
 
