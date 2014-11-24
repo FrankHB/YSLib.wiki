@@ -2,6 +2,7 @@
 
 * 参见[构建](Build.zh-CN.md)。
 * 参见[开发说明](Development.zh-CN.md)。
+* 配置满足[先决条件](Prerequisitions.zh-CN.md)的对应平台运行环境。
  
 # 运行
 
