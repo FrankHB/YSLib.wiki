@@ -37,6 +37,8 @@ Other non-generated documents (all in simplified Chinese) are text files in the 
 # Contents(zh-CN)/主题目录
 
 * [入门](GettingStarted.zh-CN.md)
+* [项目依赖性](ProjectDependencies.zh-CN.md)
+* [结构和特性](Features.zh-CN.md)
 * [开发说明](Development.zh-CN.md)
 	* [先决条件](Prerequisitions.zh-CN.md)
 	* [获取源代码](GettingSources.zh-CN.md)
@@ -45,10 +47,10 @@ Other non-generated documents (all in simplified Chinese) are text files in the 
 	* [构建](Build.zh-CN.md)
 		* [构建文档](BuildDocumentation.zh-CN.md)
 	* [运行](Run.zh-CN.md)
-* [项目依赖性](ProjectDependencies.zh-CN.md)
-* [结构和特性](Features.zh-CN.md)
+	* [Sysroot](Sysroot.zh-CN.md)
 * 工具
 	* [SHBuild](Tools/SHBuild.zh-CN.md)
+	* [脚本](Tools/Scripts.zh-CN.md)
 
 # Contacts/联系方式
 

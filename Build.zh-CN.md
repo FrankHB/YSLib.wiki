@@ -1,6 +1,7 @@
 ﻿# 准备
 
-* 参见[开发说明](Development.zh-CN.md)。
+* 参见[开发说明](Development.zh-CN.md)
+* 参见[项目依赖性](ProjectDependencies.zh-CN.md)了解子项目之间的联系
  
 # 构建
 

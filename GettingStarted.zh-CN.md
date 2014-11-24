@@ -10,7 +10,7 @@
 
 参照[先决条件](Prerequisitions.zh-CN.md)的**PC(MinGW32)**一节给出的链接下载 MSYS2 环境，配置环境变量，并执行脚本，按其中的安装所需的工具。
 
-参照[运行](Run.zh-CN.md)中关于 MinGW sysroot 的说明，运行 `Tools/install-sysroot.sh` 脚本。然后，把 `sysroot/bin` 目录的完整路径加入 `PATH` 环境变量。
+参照 [Sysroot](Sysroot.zh-CN.md) ，运行 `Tools/install-sysroot.sh` 脚本。然后，把 `sysroot/bin` 目录的完整路径加入 `PATH` 环境变量。
 
 # 开发教程
 
@@ -65,7 +65,7 @@ bash -c "cd $SRC; . SHBuild-BuildApp.sh; SHBuild_BuildApp ."
 
 `cd $SRC` 切换 shell 的当前工作目录到源代码目录。
 
-`. SHBuild-BuildApp.sh` 包含脚本 `SHBuild-BuildApp.sh` 。详见[运行](Run.zh-CN.md)中关于 MinGW sysroot 的说明。这里的 `.` 是 `bash` 内建包含指令，也可以替换成 `source` 。
+`. SHBuild-BuildApp.sh` 包含脚本 `SHBuild-BuildApp.sh` ，详见 [Sysroot](Sysroot.zh-CN.md) 。这里的 `.` 是 `bash` 内建包含指令，也可以替换成 `source` 。
 
 `SHBuild_BuildApp .` 以表示当前工作目录（即 `$SRC` ）的 `.` 作为参数，调用上述脚本中的函数 `SHBuild_BuildApp` 。
 
