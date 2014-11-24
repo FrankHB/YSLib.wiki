@@ -44,6 +44,8 @@ SHBuild_BuildOpt=-xj,2 Tools/install-sysroot.sh
 ```
 使用 2 个并行线程构建。
 
+当变量 `SHBuild_UseDebug` 非空时同时构建和安装 debug 配置的库，否则只构建和安装 release 配置的库。
+
 ## 应用程序构建脚本
 
 可以利用工具脚本 `SHBuild-BuildApp.sh` 来构建特定_配置_ 下使用 YSLib 库和基础环境开发的应用程序。此脚本位于 `Tools/Scripts` 目录内，会被部署到基础环境的 `usr/bin` 目录下。
