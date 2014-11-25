@@ -34,8 +34,8 @@
 
 脚本中使用以下配置传递至 `SHBuild` ：
 ```
-: ${SHBuild_BuildOpt:="-xj,8"}
-: ${SHBuild_LogOpt:="-xlogfl,192"}
+: ${SHBuild_BuildOpt:="-xj,6"}
+: ${SHBuild_LogOpt:="-xlogfl,128"}
 : ${SHBuild_Opt:="${SHBuild_LogOpt} ${SHBuild_BuildOpt}"}
 ```
 因此可以直接用 `export` 或直接在命令行指定变量覆盖默认行为，如
