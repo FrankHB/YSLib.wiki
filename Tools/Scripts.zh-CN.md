@@ -1,6 +1,6 @@
 ﻿# 概述
 
- YSLib 项目提供一系列工具脚本。这些脚本主要集中位于 `Tools/Scripts` 。其余特定局部用途的脚本可能位于其它目录。
+ YSLib 项目提供一系列工具脚本。这些脚本主要集中位于 `Tools` 和 `Tools/Scripts` 。其余特定局部用途的脚本可能位于其它目录。
  
 # 解释环境
 
@@ -18,13 +18,13 @@
 
 若脚本可以确保兼容 POSIX shell ，使用后者而不是前者。
  
-# Tools/Scripts
+# Tools
 
-这个目录的脚本可以用于整个项目。
+未归类的工具目录。这个目录的脚本可以用于整个项目或项目的一部分。
 
-## [Sysroot](../Sysroot.zh-CN.md) 安装脚本
+## Tools/install-sysroot.sh
 
-位于 `Tools/install-sysroot.sh` 。用于直接构建和部署基础环境。
+[Sysroot](../Sysroot.zh-CN.md) 安装脚本。用于直接构建和部署基础环境。
 
 构建时会调用 `Tools/Scripts` 目录下的脚本，按需构建 `SHBuild` 后间接调用 `SHBuild` 构建 `YBase` 和 `YFramework` 的静态库和动态库，再构建依赖于动态库的 `SHBuild` 。
 
@@ -46,9 +46,13 @@ SHBuild_BuildOpt=-xj,2 Tools/install-sysroot.sh
 
 当变量 `SHBuild_UseDebug` 非空时同时构建和安装 debug 配置的库，否则只构建和安装 release 配置的库。
 
-## 应用程序构建脚本
+# Tools/Scripts
 
-可以利用工具脚本 `SHBuild-BuildApp.sh` 来构建特定_配置_ 下使用 YSLib 库和基础环境开发的应用程序。此脚本位于 `Tools/Scripts` 目录内，会被部署到基础环境的 `usr/bin` 目录下。
+这个目录的脚本可以用于整个项目作为构建工具使用。
+
+## Tools/Scripts/SHBuild-BuildApp.sh
+
+应用程序构建脚本。可利用此工具脚本构建特定_配置_ 下使用 YSLib 库和基础环境开发的应用程序。此脚本位于 `Tools/Scripts` 目录内，会被部署到基础环境的 `usr/bin` 目录下。
 
 当前只支持构建，不支持部署。
 
