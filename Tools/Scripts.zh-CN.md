@@ -48,13 +48,25 @@ SHBuild_BuildOpt=-xj,2 Tools/install-sysroot.sh
 
 # Tools/Scripts
 
-这个目录的脚本可以用于整个项目作为构建工具使用。
+这个目录的脚本可用于整个项目或项目核心部分的构建工具使用。
+
+## Tools/Scripts/SHBuild-bootstrap.sh
+
+编译 [Stage1 SHBuild](SHBuild.zh-CN.md) 时被包含的脚本。
+
+其中指定了静态链接需要依赖的 YSLib 源文件以及头文件路径等。
+
+## Tools/Scripts/SHBuild-build.sh
+
+编译 [Stage1 SHBuild](SHBuild.zh-CN.md) 的脚本。
 
 ## Tools/Scripts/SHBuild-BuildApp.sh
 
 应用程序构建脚本。可利用此工具脚本构建特定_配置_ 下使用 YSLib 库和基础环境开发的应用程序。此脚本位于 `Tools/Scripts` 目录内，会被部署到基础环境的 `usr/bin` 目录下。
 
 当前只支持构建，不支持部署。
+
+**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到 `usr/bin` 目录下。
 
 ### 基本原理
 
@@ -104,4 +116,46 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 默认情况下，在 release 会在链接器中加入 `-mwindows` 。设置非空变量 `SHBuild_NoAdjustSubsystem` 禁用此行为。
 
 脚本已经导出了用于链接器的包含 YSLib 库命令行参数的变量 `LIBS` 。若有必要，可以重新赋值。
+
+## Tools/Scripts/SHBuild-common.sh
+
+被应用程序构建脚本包含的脚本，提供公共基础功能。
+
+**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到 `usr/bin` 目录下。
+
+## Tools/Scripts/SHBuild-options.sh
+
+被应用程序构建脚本包含的基础功能，提供默认的编译器和链接器命令行选项。
+
+**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到 `usr/bin` 目录下。
+
+## Tools/Scripts/SHBuild-toolchain.sh
+
+被应用程序构建脚本包含的基础功能，提供默认的编译器和链接器等工具的名称。
+
+**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到 `usr/bin` 目录下。
+
+## Tools/Scripts/SHBuild-self-host.sh
+
+ [SHBuild](SHBuild.zh-CN.md) 自举测试用脚本。
+ 
+使用 SHBuild 编译并静态链接构建 SHBuild 。和 Stage 1 SHBuild 类似，直接使用 YSLib 源文件。
+
+## Tools/Scripts/SHBuild-self-host-DLL.sh
+
+ [SHBuild](SHBuild.zh-CN.md) 自举测试用脚本。
+ 
+使用 SHBuild 编译并动态链接构建 SHBuild 。依赖 `/usr/lib` 中存在的 YFramework.dll 和 YBase.dll 。
+
+## Tools/Scripts/SHBuild-YSLib.sh
+
+使用 SHBuild 构建 release 配置的 YBase 和 YFramework 库，被 `Tools/install-sysroot.sh` 以 Stage1 SHBuild 调用。
+
+## Tools/Scripts/SHBuild-YSLib-common.sh
+
+被 `Tools/Scripts/SHBuild-YSLib.sh` 和 `Tools/Scripts/SHBuild-YSLib-debug.sh` 包含的公共脚本。
+
+## Tools/Scripts/SHBuild-YSLib.sh
+
+使用 SHBuild 构建 debug 配置的 YBase 和 YFramework 库，被 `Tools/install-sysroot.sh` 以 Stage1 SHBuild 在变量 `SHBuild_UseDebug` 非空时调用。
 
