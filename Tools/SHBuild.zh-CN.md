@@ -12,3 +12,20 @@
 
 关于使用 `bash` 构建库、测试项目和用户程序，以及基于 SHBuild 上的，参见[关于 **MinGW sysroot** 的说明](../Sysroot.zh-CN.md)。
 
+## 自举和多阶段构建
+
+SHBuild 支持本机自举，即在本机环境上直接构建 SHBuild 后继续使用 SHBuild 构建自身。
+
+使用[工具脚本](Scripts.zh-CN.md)安装 [Sysroot](../Sysroot.zh-CN.md) ，当前这个过程分为两步：
+* 第一阶段(stage 1) 。
+	* 调用脚本 `Tools/Scripts/SHBuild-build.sh` 。只依赖编译器进行编译链接。
+	* 这个阶段的 SHBuild 通过脚本直接选取 YSLib 中的源文件作为依赖进行构建。
+	* 因为直接调用编译器驱动链接，不支持显式指定并行编译，相对比较慢。编译的结果是静态链接的，文件体积比较大。
+	* 主要用于下一阶段使用。不建议直接使用。
+* 第二阶段(stage 2) 。
+	* 在脚本 `Tools/install-sysroot.sh` 内直接调用上一阶段构建的 `SHBuild` ，构建时链接到之前构建的 YFramework.dll 和 YBase.dll 。
+	* 这是当前最终生成的 SHBuild 。
+	* 链接和运行依赖 YFramework.dll 和 YBase.dll 。
+
+也可以直接使用 `SHBuild-self-host.sh` 和 `SHBuild-self-host-DLL.sh` 进行直接自举。这两个脚本主要用于内部测试。
+
