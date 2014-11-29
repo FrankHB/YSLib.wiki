@@ -123,6 +123,78 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 
 **这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到 `usr/bin` 目录下。
 
+### 函数 SHBuild_2u
+
+接受 1 个表示路径的参数。
+
+调用 `cygpath` 转换 Windows 路径到 UNIX 路径。
+
+当 `cygpath` 不存在时返回原路径。
+
+### 函数 SHBuild_2w
+
+接受 1 个表示路径的参数，调用 `cygpath` 转换 UNIX 路径到 Windows 路径。
+
+当 `cygpath` 不存在时返回原路径。
+
+### 函数 SHBuild_Install
+
+接受 2 个表示路径的参数，安装前者指定的文件到后者。
+
+首先调用 `rsync` ，若失败调用 `cp` 。
+
+### 函数 SHBuild_InstallDir
+
+接受 2 个表示路径的参数，安装前者指定的目录到后者。
+
+首先调用 `rsync` ，若失败调用 `cp` 。
+
+### 函数 SHBuild_Install_Exe
+
+接受 2 个表示路径的参数，安装前者指定的可执行文件到后者。
+
+首先调用 `SHBuild_Install` ，然后在目标上设置可执行权限。
+
+### 函数 SHBuild_Install_HardLink
+
+接受 2 个表示路径的参数，安装前者指定的文件到后者为硬链接。
+
+首先删除目标，其次调用 Windows 命令解释器的 `mklink` ，若失败调用 `ln` 。
+
+### 函数 SHBuild_Install_HardLink_Exe
+
+接受 2 个表示路径的参数，安装前者指定的可执行文件到后者为硬链接。
+
+首先调用 `SHBuild_Install_HardLink` ，然后在目标上设置可执行权限。
+
+### 函数 SHBuild_Install_Link
+
+接受 2 个表示路径的参数，安装前者指定的可执行文件到后者为符号链接。
+
+首先删除目标，其次调用 Windows 命令解释器的 `mklink` ，若失败调用 `ln` 。
+
+注意权限不足可能导致 `mklink` 失败。
+
+### 函数 SHBuild_Pushd
+
+同 `bash` 内建 `pushd` 但不回显标准输出。
+
+### 函数 SHBuild_Popd
+
+同 `bash` 内建 `popd` 但不回显标准输出。
+
+### 函数 SHBuild_EchoVar
+
+接受 2 个参数 x 和 y ，以特定颜色显示为 x = y 的形式。
+
+**已知缺陷** 重定向输出时不会忽略 ANSI 转义序列。
+
+### 函数 SHBuild_EchoVar_N
+
+接受 1 个参数 x ，调用 `SHBuild_EchoVar` 显示为 x = $x 的形式。
+
+右侧求值时会替换参数中的 `.` 为 `_` 。
+
 ## Tools/Scripts/SHBuild-options.sh
 
 被应用程序构建脚本包含的基础功能，提供默认的编译器和链接器命令行选项。
