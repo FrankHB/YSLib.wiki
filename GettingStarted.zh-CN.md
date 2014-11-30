@@ -10,7 +10,7 @@
 
 参照[先决条件](Prerequisitions.zh-CN.md)的**PC(MinGW32)**一节给出的链接下载 MSYS2 环境，配置环境变量，并执行脚本，按其中的安装所需的工具。
 
-参照 [Sysroot](Sysroot.zh-CN.md) ，运行 `Tools/install-sysroot.sh` 脚本。然后，把 `sysroot/bin` 目录的完整路径加入 `PATH` 环境变量。
+参照 [Sysroot](Sysroot.zh-CN.md) ，运行 `Tools/install-sysroot.sh` 脚本。然后，把 `sysroot/usr/bin` 目录的完整路径加入 `PATH` 环境变量。
 
 # 开发教程
 
