@@ -201,6 +201,52 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 
 **这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到 `usr/bin` 目录下。
 
+支持 GCC/C++ 和 Clang/Clang++ 。
+
+支持 ar 及与其兼容的工具。
+
+以下所有变量仅在空（包括未设置）时提供默认值。可在外部设置为非空值以避免被本脚本中的值覆盖。
+
+### 变量 CFLAGS_WARNING
+
+C 和 C++ 编译器共用的警告命令行选项。
+
+### 变量 CXXFLAGS_IMPL_WARNING
+
+和特定实现相关的 C++ 编译器警告命令行选项。
+
+### 变量 CXXFLAGS_IMPL_COMMON
+
+和特定实现相关的 C++ 编译器一般命令行选项。
+
+### 变量 CXXFLAGS_IMPL_OPT
+
+和特定工具相关的 C++ 编译器优化命令行选项。
+
+### 变量 CXXFLAGS_STD
+
+指定 C++ 标准的编译器命令行选项。
+
+### 变量 CXXFLAGS_COMMON
+
+C++ 编译器一般命令行选项。
+
+### 变量 CXXFLAGS_OPT_DBG
+
+C++ 编译器优化和调试相关的命令行选项。
+
+当变量 `CXXFLAGS_OPT_UseAssert` 没有被设置非空值时包括 `-NDEBUG` 。
+
+### 变量 CXXFLAGS
+
+C++ 编译器使用的命令行选项。
+
+### 变量 LDFLAGS
+
+链接器编译器使用的命令行选项。
+
+默认使用 `-Wl,` 传递链接器特定的命令行。
+
 ## Tools/Scripts/SHBuild-toolchain.sh
 
 被应用程序构建脚本包含的基础功能，提供默认的编译器和链接器等工具的名称。
