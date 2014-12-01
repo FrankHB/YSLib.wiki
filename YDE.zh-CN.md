@@ -4,7 +4,7 @@ YDE 是 YSLib Desktop Environment 的简称，预期作为一个基于 YFramewor
 
 当前是一个 YSLib 的顶级子项目，构建需要 [Sysroot](Sysroot.zh-CN.md) 支持。
 
-YDE 包含一系列的_包(package)_ 在单独的目录中作为次级子项目。
+YDE 包含一系列的*包(package)* 在单独的目录中作为次级子项目。
 
 # 构建
 
@@ -13,7 +13,7 @@ YDE 包含一系列的_包(package)_ 在单独的目录中作为次级子项目�
 ## 准备
 
 * 参见[开发说明](Development.zh-CN.md)
-* 参见[Sysroot](Sysroot.zh-CN.md) 和[入门](GettingStarted.zh-CN.md) 的说明配置环境
+* 参见 [Sysroot](Sysroot.zh-CN.md) 和[入门](GettingStarted.zh-CN.md) 的说明配置环境
 * 运行 `build-all.sh` ，可以提供参数
 
 构建的结果参见 SHBuild-BuildApp.sh 的文档。
@@ -24,7 +24,7 @@ YDE 包含一系列的_包(package)_ 在单独的目录中作为次级子项目�
 
 # 运行
 
-参见[运行](Run.zh-CN.md) 了解所有基于 YFramework 的程序的说明。
+参见[运行](Run.zh-CN.md)了解所有基于 YFramework 的程序的说明。
 
 ## ImageBrowser
 
