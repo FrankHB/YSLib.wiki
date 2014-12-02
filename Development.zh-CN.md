@@ -17,3 +17,76 @@
 * [运行](Run.zh-CN.md)
 * 使用 [Sysroot](Sysroot.zh-CN.md) 开发和部署程序
 
+# 库概述
+
+YSLib 项目由多个子项目组成。其中主要的有顶级子项目： YBase 和 YFramework 。它们是开发 YSLib 应用的必备的库。每个库被构建为单独的映像（静态库或动态库）。
+
+YSLib 支持不同的**目标平台**。类似 ISO C/C++ 平台分为两类：**独立(freestanding) 平台**和**宿主(hosted) 平台**。后者存在操作系统的支持而前者没有。
+
+YSLib 的组件有些是依赖于特定平台的，但更多是**平台中立**的。关于库的组件在此的不同，详见下文的解释。
+
+## 外部依赖项
+
+**外部依赖项**是不由本项目维护和单独发布的依赖项。
+
+关于依赖的语言特性，参见[这里(en-US)](StandardUsing.en-US.md) 。
+
+在所有目标平台上，除了**系统库**外，外部依赖项是相同的，但可能使用不同的版本，也不一定按相同的配置构建。系统库的概念和 [GNU GPLv3](http://www.gnu.org/licenses/gpl.html) 的 [system library exception](http://www.gnu.org/licenses/gpl-faq.html#SystemLibraryException) 中的 system library 定义类似，在此指特定平台或操作系统提供运行时支持的、由特定第三方环境提供开发支持的外部依赖，例如提供特定平台的 ISO C++ 标准库部分实现的 libstdc++ 和提供 Windows API 实现的 GDI32 等。
+
+YBase 只直接依赖 ISO C++ 标准库。
+
+YFramework 默认依赖经过修改的 FreeType2 和 FreeImage 。在源码目录的 `3rdparty` 查看修改。
+
+构建 YFramework 包含 `3rdpary/include` 目录的头文件，而使用库则不一定需要。
+
+[Sysroot](Sysroot.zh-CN.md) 安装脚本 [Tools/install-sysroot.sh](Tools/Scripts.zh-CN.md) 会复制包括上面的头文件在内的文件。
+
+## 模块
+
+YSLib 项目组织为一个逻辑上的树形结构，其叶节点称为**模块**。类似文件系统，非叶节点称为**模块目录**。在源码中使用**模块路径**来标识不同的模块，其分隔符为 `::` 。在 YSLib 项目下直接划分的**顶级子项目**的名称出现在模块路径中，完整模块路径从**次级子项目**的名称起始。
+
+对于 C/C++ 源码，一个模块包含一个头文件和一个源文件。
+
+关于模块的进一步说明以及模块路径的形式文法，参见源码中的 `doc/ProjectRules.txt` 。
+
+## 文件系统布局
+
+作为 C++ 项目， YSLib 把每个顶级子项目的头文件和源文件分开保存在不同的目录中，即 `include` 和 `source` 。
+
+特定于目标平台配置的代码会直接位于 `平台名` 目录下，称为**平台扩展**。对应的两个目录为 `平台名/include` 和 `平台名/source` 。
+
+除了平台扩展的内容，文件系统目录和模块目录的每一级对应。平台扩展的模块目录名是对应平台中立部分加上后缀 `_(平台名)` 。
+
+举例：顶级子项目 YFramework 下的次级子项目 Helper 的非平台扩展的源码在目录 `YFramework/include/Helper` 和 `YFrameowrk/source/Helper` 中，它的 DS 平台扩展的源码位于 `YFramework/DS/include/Helper` 和 `YFrameowrk/DS/source/Helper` 中。
+
+提供平台扩展的次级子项目只有 YCLib 和 Helper 。
+
+编译项目时包含的头文件是合并的，如编译器命令行 `-IYFramework/DS/include -IYFramework/include` 在一次编译中同时使用平台中立和特定于平台 DS 的模块的 YFramework 头文件。
+
+## YSLib 及其本体
+
+在 YBase 和 YFramework 分离之前， YSLib 是一整个库。原 YSLib 大部分仍然在 YFramework 中，仍然可称为 YSLib ，是一个 YFramework 下的次级子项目。注意和整个项目名的不同，以下称为 **YSLib 库**，以示区分。
+
+YSLib 库中， Adaptor 用于适配特定于具体外部依赖的接口。可以通过修改其中的代码替换外部依赖，包括部分标准库兼容接口。
+
+其它部分的接口和实现都是严格平台中立且不依赖外部特定接口而变化的，称为**本体**。本体中提供了 YSLib 的主要功能。
+
+## Helper
+
+如果需要开发依赖平台特定的应用，本体接口可能不足，而需要使用平台扩展。此外，可能需要一些便利功能。
+
+在 YSLib 库之上，Helper 对此类需求提供了一致而灵活的接口。
+
+若需要更接近特定平台实现的接口，可以使用 YCLib 及其平台扩展。
+
+YCLib 和 Helper 在宿主实现上都提供了更加丰富的功能。
+
+## 参考
+
+* 源码中的 `doc/Dependencies.txt` 了解组织结构、开发规则、默认使用的外部依赖项（包括语言实现）和相关约定
+* [结构和特性](Features.zh-CN.md) 中的树形结构
+* 源码中的 `doc/ProjectRules.txt` 了解组织结构、开发规则和相关约定
+* 源码中的 `doc/YBase.txt` 了解顶级子项目 YBase
+* 源码中的 `doc/YFramework.txt` 了解顶级子项目 YFramework
+* 源码中的 `doc/YSLib.txt` 了解 YFramework 的次级子项目 YSLib
+
