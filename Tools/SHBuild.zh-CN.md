@@ -17,6 +17,7 @@
 SHBuild 支持本机自举，即在本机环境上直接构建 SHBuild 后继续使用 SHBuild 构建自身。
 
 使用[工具脚本](Scripts.zh-CN.md)安装 [Sysroot](../Sysroot.zh-CN.md) ，当前这个过程分为两步：
+
 * 第一阶段(stage 1) 。
 	* 调用脚本 `Tools/Scripts/SHBuild-build.sh` 。只依赖编译器进行编译链接。
 	* 这个阶段的 SHBuild 通过脚本直接选取 YSLib 中的源文件作为依赖进行构建。

@@ -3,6 +3,7 @@
 Sysroot 是布局和 POSIX 系统的根目录兼容的目录。
 
 Sysroot 主要用于本机程序的开发环境构建和部署。在此之前有必要了解开发注意事项：
+
 * [构建](Build.zh-CN.md)
 * [先决条件](Prerequisitions.zh-CN.md)
 
@@ -11,6 +12,7 @@ Sysroot 主要用于本机程序的开发环境构建和部署。在此之前有
 # 安装脚本
 
 YSLib 项目提供打包 sysroot 的脚本，位于 `Tools/Scripts/install-sysroot.sh` 。默认输出的位置位于源码库根目录下的 `sysroot` 目录，其中的子目录布局如下：
+
 * .shbuild 使用 [SHBuild](Tools/SHBuild.zh-CN.md) 构建时的临时目录
 * usr
 	* bin 二进制文件
@@ -48,6 +50,7 @@ Tools/install-sysroot.sh
 当前不提供直接部署程序。构建得到的目标程序没有预设特定的位置限制，可按需转移。
 
 确保程序能找到二进制依赖项：
+
 * 确保[先决条件](Prerequisition.zh-CN.md)中的依赖项可以在 `PATH` 环境变量的目录被找到，或者复制到程序所在的目录。
 * 对于静态链接 YFramework 和 YBase 程序，不需要其它二进制程序文件的部署。
 * 使用 DLL 的程序可能依赖 YFramework.dll 和 YBase.dll ，或者 debug 配置的 YFrameworkd.dll 和 YBased.dll 。这些库已经在 sysroot 的 `bin` 目录下安装，因此可以直接把 `bin` 目录加入 `PATH` 环境变量，而不必复制或移动库文件。
