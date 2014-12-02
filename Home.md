@@ -52,6 +52,7 @@ Other non-generated documents (all in simplified Chinese) are text files in the 
 	* [SHBuild](Tools/SHBuild.zh-CN.md)
 	* [脚本](Tools/Scripts.zh-CN.md)
 * [YDE](YDE.zh-CN.md)
+* [教程](Tutorial.zh-CN.md)
 
 # Contacts/联系方式
 
