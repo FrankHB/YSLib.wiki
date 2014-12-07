@@ -18,7 +18,7 @@
 
 ## 编写 Hello World 程序
 
-新建 C++ 源文件（名称任意，但需要[以 `.cpp` 等作为扩展名以保证 SHBuild 作为 C++ 源文件处理](Tools/SHBuild.zh-CN.md#markdown-header-内建规则)），内容如下：
+新建 C++ 源文件（名称任意，但需要[以 `.cpp` 等作为扩展名以保证 SHBuild 作为 C++ 源文件处理](Tools/SHBuild.zh-CN.md#markdown-header-_1)），内容如下：
 
 ```
 #include <ysbuild.h>
