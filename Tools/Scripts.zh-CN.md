@@ -187,11 +187,15 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 
 同 `bash` 内建 `popd` 但不回显标准输出。
 
+### 函数 SHBuild_EchoEscape
+
+当标准输出使用终端时调用 `echo -ne` 输出参数指定的 ANSI 转义序列。
+
+**已知缺陷** 不检查 `$TERM` 支持。
+
 ### 函数 SHBuild_EchoVar
 
 接受 2 个参数 x 和 y ，以特定颜色显示为 x = y 的形式。
-
-**已知缺陷** 重定向输出时不会忽略 ANSI 转义序列。
 
 ### 函数 SHBuild_EchoVar_N
 
