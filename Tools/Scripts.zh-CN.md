@@ -4,6 +4,8 @@
  
 # 解释环境
 
+**脚本总是使用以下约定的扩展名。**
+
 除了 Windows 命令解释器使用的 `.cmd` 文件，所有脚本使用 [Shebang](http://zh.wikipedia.org/wiki/Shebang) 明确需要使用的解释环境。
 
 扩展名 `.sh` 的脚本是 shell 脚本，但其中大多数脚本需要使用 GNU bash 运行，即：
@@ -17,6 +19,8 @@
 ```
 
 若脚本可以确保兼容 POSIX shell ，使用后者而不是前者。
+
+**注意** 在一些环境中可能因为可执行权限问题导致无法立即执行脚本，参见[这里的说明](../GettingSources.zh-CN.md) 。
  
 # Tools
 
