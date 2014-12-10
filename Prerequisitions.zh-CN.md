@@ -53,3 +53,15 @@ Tools/msys2-pacman-update.sh
 
 MSYS2 的 binutils-git 包的 `gnu-ar` 启用了 LTO 插件，可以直接使用。
 
+### Windows 子系统(subsystem)
+
+[Windows NT 内核以上支持不同的称为*子系统* 的用户模式运行时环境](http://zh.wikipedia.org/wiki/Windows_NT%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84) ，主要包括 Win32 子系统、 OS/2 子系统和 POSIX 子系统。
+
+因为标准库实现以及 YFramework 的部分组件依赖 Win32 API ， YSLib 在 Windows 上的实现依赖只在 Win32 子系统。
+
+Microsoft Visual C++ 提供 [`/SUBSYSTEM` 链接器选项](http://msdn.microsoft.com/zh-cn/library/fcc1zstk.aspx)来指定不同的子系统。在此 `CONSOLE` 指定控制台程序，而 `WINDOWS` 指定非控制台的通常使用 GUI 的程序，它们都使用 Win32 子系统实现。两者的入口不同。
+
+在 MinGW 工具链的命令行中，选项 `-mconsole` 和 `-mwindows` 对应以上选项。若没有指定，一般默认为前者。通常 `-mwindows` 隐式使用一些附加的库，如 `-lgdi32 -lcomdlg32` 。和 VC++ 不同，当前使用的 MinGW 实现一般可以支持统一使用 `main` 作为入口，不需要特别修改。
+
+对 `gcc` 或 `g++` ，使用 `-dumpspecs` 查看内建支持的 specs 。 Clang/Clang++ 不适用 specs ，需要查看文档和源码。
+
