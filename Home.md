@@ -59,3 +59,15 @@ Other non-generated documents (all in simplified Chinese) are text files in the 
 * 发邮件到[frankhb1989@gmail.com](mailto:frankhb1989@gmail.com)
 * 在[贴吧](http://tieba.baidu.com/f?kw=%BB%C3%A4%CE%C9%CF%B5%DB)发贴/Post [here](http://tieba.baidu.com/f?kw=%BB%C3%A4%CE%C9%CF%B5%DB)
 
+# Copyright of this wiki
+
+© 2014 [FrankHB](mailto:frankhb1989@gmail.com) and wiki editors.
+
+Except where otherwise specified explicitly, materials in this repository are licensed under following terms:
+
+<a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="http://i.creativecommons.org/l/by-sa/4.0/88x31.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+
+# Rules to edit this wiki
+
+See [here](WikiRules.en-US.md).
+
