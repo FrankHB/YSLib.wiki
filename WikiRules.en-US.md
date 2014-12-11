@@ -24,3 +24,13 @@ Unless explicitly specified elsewhere, only common dialects are to be used. Curr
 
 Note: Use \<TAB\> instead of \<SPACE\>s to indent in markdown for list items to avoid some compatibility issues, e.g. [this](https://bitbucket.org/site/master/issue/7748/markdown-nested-lists-not-working-bb-8925).
 
+# Cross references
+
+This document may be referenced by other repositories. 
+
+**Except for the following list, do not edit unless ultimately necessary.**
+
+Known refereced by:
+
+* [Programing Language Documentations](https://github.com/FrankHB/pl-docs) by FrankHB
+
