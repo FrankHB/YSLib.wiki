@@ -14,15 +14,15 @@ Except at the first of line, each word which consists of [alphanumeric](http://e
 
 No [space characters](http://en.wikipedia.org/wiki/Space_characters#Spaces_in_Unicode) should be at [EOL](http://en.wikipedia.org/wiki/End-of-line).
 
-To keep the semantics rules clear, use \<TAB\> rather than \<SPACE\>s to indent, unless the text is verbatim quoted.
+To keep the semantics rules clear, use [horizontal tab character(U+0009)](http://en.wikipedia.org/wiki/Tab_key#Tab_characters) instead of [other spaces(i.e. U+0020)](http://en.wikipedia.org/wiki/Space_%28punctuation%29) to indent, unless the text is verbatim quoted.
 
 ## [Markdown](http://en.wikipedia.org/wiki/Markdown)
 
 Names of markdown files should be with .md extension.
 
-Unless explicitly specified elsewhere, only common dialects are to be used. Currently this should be [GFM](https://help.github.com/articles/github-flavored-markdown).
+Unless explicitly specified elsewhere, only common dialects are to be used. Currently this should be [GFM](https://help.github.com/articles/github-flavored-markdown). And if the content may be presented on [BitBucket](https://bitbucket.org) wiki, more strict rules applies, notably [there is currently no inline HTML support](https://bitbucket.org/site/master/issue/6930/support-some-or-all-html-in-markdown-bb).
 
-Note: Use \<TAB\> instead of \<SPACE\>s to indent in markdown for list items to avoid some compatibility issues, e.g. [this](https://bitbucket.org/site/master/issue/7748/markdown-nested-lists-not-working-bb-8925).
+As text files, markdown files shall obey the same rules above. The indentation rule is necessary to avoid some compatibility issues, e.g. [this](https://bitbucket.org/site/master/issue/7748/markdown-nested-lists-not-working-bb-8925).
 
 # Cross references
 
