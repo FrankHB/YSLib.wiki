@@ -230,19 +230,33 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 
 注意 G++ 和 Clang++ 不完全兼容。以下部分变量通过预先检查 `CXX` 程序名称判断 G++ 和 Clang ，并自动使用调用不同的选项默认值。因此直接通过符号链接等方式伪装会失效而导致错误。
 
-以下所有变量仅在空（包括未设置）时提供默认值。可在外部设置为非空值以避免被本脚本中的值覆盖。
+以下所有变量仅在空（包括未设置）时提供默认值，按顺序被指定。可在外部设置为非空值以避免被本脚本中的值覆盖。以下仅列出部分相对不容易变动的默认值，其它默认值参见脚本源代码。
+
+### 变量 C_CXXFLAGS_GC
+
+C/C++ 编译器 GC 选项，默认值为 `-fdata-sections -ffunction-sections` 。
+
+设置后会被检查是否支持，参见下文。
+
+### 变量 LDFLAGS_GC
+
+链接器 GC 选项，默认值为 `-Wl,--gc-sections` 。
+
+设置后会和 `C_CXXFLAGS_GC` 通过 `$CXX` 作为编译器编译链接简单程序测试是否支持。若不支持，此变量和 `C_CXXFLAGS_GC` 都会被置空。
+
+**已知限制** [Windows 上的工具链可能缺乏 `/dev/null` 的必要支持](http://sourceforge.net/p/msys2/discussion/general/thread/2d6adff2/?limit=25)，因此不进行此项检查。
 
 ### 变量 C_CXXFLAGS_COMMON
 
-C 和 C++ 编译器共用的公共选项。
+C 和 C++ 编译器共用的公共选项，默认值为 `-pipe $C_CXXFLAGS_GC -pedantic-errors` 。
 
 ### 变量 C_CXXFLAGS_OPT_LV
 
-C 和 C++ 编译器优化等级选项。
+C 和 C++ 编译器优化等级选项，默认值为 `-O3` 。
 
 ### 变量 CFLAGS_STD
 
-指定 C 标准的编译器命令行选项。
+指定 C 标准的编译器命令行选项，默认值为 `-std=c11` 。
 
 ### 变量 CFLAGS_WARNING
 
@@ -262,7 +276,7 @@ C 编译器警告命令行选项。当前也被 C++ 编译器共用。
 
 ### 变量 CXXFLAGS_STD
 
-指定 C++ 标准的编译器命令行选项。
+指定 C++ 标准的编译器命令行选项，默认值为 `-std=c++11` 。
 
 ### 变量 CXXFLAGS_COMMON
 
