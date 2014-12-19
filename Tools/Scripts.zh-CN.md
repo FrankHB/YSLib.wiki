@@ -1,6 +1,6 @@
 ﻿# 概述
 
- YSLib 项目提供一系列工具脚本。这些脚本主要集中位于 `Tools` 和 `Tools/Scripts` 。其余特定局部用途的脚本可能位于其它目录。
+YSLib 项目提供一系列工具脚本。这些脚本主要集中位于 `Tools` 和 `Tools/Scripts` 。其余特定局部用途的脚本可能位于其它目录。
  
 # 解释环境
 
@@ -49,6 +49,14 @@ SHBuild_BuildOpt=-xj,2 Tools/install-sysroot.sh
 使用 2 个并行线程构建。
 
 当变量 `SHBuild_UseDebug` 非空时同时构建和安装 debug 配置的库，否则只构建和安装 release 配置的库。
+
+脚本使用 `Tools/Scripts/SHBuild-common-toolchain.sh` 指定默认工具链，使用 `Tools/Scripts/SHBuild-common-options.sh` 指定对应选项。可以在此设置变量以覆盖，如：
+
+```
+CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
+```
+ 
+具体默认设置和注意事项见对应脚本的文档。
 
 # Tools/Scripts
 
@@ -207,15 +215,19 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 
 右侧求值时会替换参数中的 `.` 为 `_` 。
 
-## Tools/Scripts/SHBuild-options.sh
+## Tools/Scripts/SHBuild-common-options.sh
 
 被应用程序构建脚本包含的基础功能，提供默认的编译器和链接器命令行选项。
 
 **这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到 `usr/bin` 目录下。
 
-支持 GCC/C++ 和 Clang/Clang++ 。
+支持 GCC/G++ 和 Clang/Clang++ 。
 
 支持 ar 及与其兼容的工具。
+
+变量 `CXX` 指定 C++ 编译器。
+
+注意 G++ 和 Clang++ 不完全兼容。以下部分变量通过预先检查 `CXX` 程序名称判断 G++ 和 Clang ，并自动使用调用不同的选项默认值。因此直接通过符号链接等方式伪装会失效而导致错误。
 
 以下所有变量仅在空（包括未设置）时提供默认值。可在外部设置为非空值以避免被本脚本中的值覆盖。
 
@@ -275,21 +287,23 @@ C++ 编译器使用的命令行选项。
 
 默认使用 `-Wl,` 传递链接器特定的命令行。
 
-## Tools/Scripts/SHBuild-toolchain.sh
+## Tools/Scripts/SHBuild-common-toolchain.sh
 
 被应用程序构建脚本包含的基础功能，提供默认的编译器和链接器等工具的名称。
+
+默认使用 gcc/g++/ar 作为 C 编译器/ C++ 编译器和归档器，并使用 C++ 编译器命令作为链接器。
 
 **这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到 `usr/bin` 目录下。
 
 ## Tools/Scripts/SHBuild-self-host.sh
 
- [SHBuild](SHBuild.zh-CN.md) 自举测试用脚本。
+[SHBuild](SHBuild.zh-CN.md) 自举测试用脚本。
  
 使用 SHBuild 编译并静态链接构建 SHBuild 。和 Stage 1 SHBuild 类似，直接使用 YSLib 源文件。
 
 ## Tools/Scripts/SHBuild-self-host-DLL.sh
 
- [SHBuild](SHBuild.zh-CN.md) 自举测试用脚本。
+[SHBuild](SHBuild.zh-CN.md) 自举测试用脚本。
  
 使用 SHBuild 编译并动态链接构建 SHBuild 。依赖 `/usr/lib` 中存在的 YFramework.dll 和 YBase.dll 。
 
