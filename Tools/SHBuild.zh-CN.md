@@ -8,13 +8,21 @@
 
 当前 SHBuild 支持的命令行直接传递给后端，若需要构建复杂项目，可以使用其它的脚本支持。
 
-运行脚本 `Tools/SHBuild-build.sh` 生成 SHBuild 可执行文件，然后使用 `SHBuild-YSLib.sh` 生成本机 `release` （非调试）配置的静态库和动态库。暂时不支持其它配置。
+## 构建
+
+本节说明 SHBuild 的构建。使用 SHBuild 构建用户程序，参见之后的章节。
+
+关于使用 `bash` 构建库、 SHBuild 、测试项目和基于 SHBuild 上的用户程序，参见[关于 **MinGW sysroot** 的说明](../Sysroot.zh-CN.md)。
+
+### 直接构建
+
+运行脚本 `Tools/SHBuild-build.sh` 生成 SHBuild 可执行文件。
+
+如能成功使用以下的方法，一般不建议使用直接构建的版本。
+
+### 自举和多阶段构建
 
 运行脚本 `Tools/SHBuild-self-host.sh` 自举测试使用上述脚本编译得到的 `SHBuild` 。
-
-关于使用 `bash` 构建库、测试项目和用户程序，以及基于 SHBuild 上的，参见[关于 **MinGW sysroot** 的说明](../Sysroot.zh-CN.md)。
-
-## 自举和多阶段构建
 
 SHBuild 支持本机自举，即在本机环境上直接构建 SHBuild 后继续使用 SHBuild 构建自身。
 
@@ -51,6 +59,8 @@ SHBuild 支持本机自举，即在本机环境上直接构建 SHBuild 后继续
 对以上文件，对应的内建 C 和 C++ 编译器规则分别被调用。其它文件不被视为源文件。
 
 和 `make` 类似， SHBuild 的内建规则依赖文件修改时间(mtime) 判断一个目标是否最新。如果时间戳无法被正确更新（如编译器或者文件系统实现问题导致无法在命令执行后正确地更新被修改的文件时间，或者不恰当的缓存配置导致修改时间没有立即更新），可能导致冗余的重复构建。
+
+内建规则使用的编译器和环境变量参见直接运行 `SHBuild` 的使用说明。
 
 ## 其它平台
 
