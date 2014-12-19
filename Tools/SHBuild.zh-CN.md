@@ -1,6 +1,6 @@
 ﻿# SHBuild
 
-试验支持的命令行工具，位于 `Tools/SHBuild` ，可以用来遍历目录编译链接本机程序。当前仅支持 MinGW32/MinGW64 环境。
+位于 `Tools/SHBuild` ，是可以用来遍历目录编译链接本机程序的命令行工具。当前仅支持 MinGW32/MinGW64 环境。其它平台详见以下小节。
 
 直接（不带参数）运行 `SHBuild` 查询使用方法和选项等说明。
 
@@ -52,5 +52,22 @@ SHBuild 支持本机自举，即在本机环境上直接构建 SHBuild 后继续
 
 和 `make` 类似， SHBuild 的内建规则依赖文件修改时间(mtime) 判断一个目标是否最新。如果时间戳无法被正确更新（如编译器或者文件系统实现问题导致无法在命令执行后正确地更新被修改的文件时间，或者不恰当的缓存配置导致修改时间没有立即更新），可能导致冗余的重复构建。
 
+## 其它平台
+
+当前未正式支持 Linux 。但经过对 `ysbuild.h` 的以下修改，可以支持构建 stage 1 SHBuild ：
+
+```
+-#include YFM_Helper_HostedUI
++#if !YCL_Linux || YCL_Android
++#	include YFM_Helper_HostedUI
++#endif
+```
+
+因为 SHBuild 本身和直接依赖的代码已经保证了可移植性，所以静态链接可以成功。得到的可执行文件除了没有扩展名，用法和前述 MinGW 下相同。
+
+在进一步编译 YFramework 时会出错，因为 YFramework 中宿主 GUI 支持未在 Linux 上实现。这不影响已经构建的 SHBuild 的可用性。
+
 **已知问题** (2014-12-15) Arch Linux 上的 Btrfs 无法及时正确更新文件修改时间。
+
+当前不支持上述以外的其它平台。
 
