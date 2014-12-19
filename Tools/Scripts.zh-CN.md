@@ -10,15 +10,17 @@ YSLib 项目提供一系列工具脚本。这些脚本主要集中位于 `Tools`
 
 扩展名 `.sh` 的脚本是 shell 脚本，但其中大多数脚本需要使用 GNU bash 运行，即：
 ```
-#!/bin/bash
+#!/usr/bin/bash
 ```
 
 其它可以直接兼容 POSIX shell 的 `.sh` 脚本使用以下 Shebang ：
 ```
-#!/bin/sh
+#!/usr/bin/sh
 ```
 
 若脚本可以确保兼容 POSIX shell ，使用后者而不是前者。
+
+如果对应解释器位于其它目录，可以符号链接到上面指定的路径。
 
 **注意** 在一些环境中可能因为可执行权限问题导致无法立即执行脚本，参见[这里的说明](../GettingSources.zh-CN.md) 。
  
@@ -51,7 +53,6 @@ SHBuild_BuildOpt=-xj,2 Tools/install-sysroot.sh
 当变量 `SHBuild_UseDebug` 非空时同时构建和安装 debug 配置的库，否则只构建和安装 release 配置的库。
 
 脚本使用 `Tools/Scripts/SHBuild-common-toolchain.sh` 指定默认工具链，使用 `Tools/Scripts/SHBuild-common-options.sh` 指定对应选项。可以在此设置变量以覆盖，如：
-
 ```
 CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 ```
