@@ -64,14 +64,7 @@ SHBuild 支持本机自举，即在本机环境上直接构建 SHBuild 后继续
 
 ## 其它平台
 
-当前未正式支持 Linux 。但经过对 `ysbuild.h` 的以下修改，可以支持构建 stage 1 SHBuild ：
-
-```
--#include YFM_Helper_HostedUI
-+#if !YCL_Linux || YCL_Android
-+#	include YFM_Helper_HostedUI
-+#endif
-```
+除构建 stage 1 SHBuild 外，当前未正式支持 Linux 。
 
 因为 SHBuild 本身和直接依赖的代码已经保证了可移植性，所以静态链接可以成功。得到的可执行文件除了没有扩展名，用法和前述 MinGW 下相同。
 
