@@ -67,9 +67,17 @@ To keep the semantics rules clear, use [horizontal tab character(U+0009)](http:/
 
 Names of markdown files should be with .md extension.
 
+### Dialects
+
 Unless explicitly specified elsewhere, only common dialects are to be used. Currently this should be [GFM](https://help.github.com/articles/github-flavored-markdown). And if the content may be presented on [BitBucket](https://bitbucket.org) wiki, more strict rules applies, notably [there is currently no inline HTML support](https://bitbucket.org/site/master/issue/6930/support-some-or-all-html-in-markdown-bb).
 
+### Syntactic restrictions
+
 As text files, markdown files shall obey the same rules above. The indentation rule is necessary to avoid some compatibility issues, e.g. [this](https://bitbucket.org/site/master/issue/7748/markdown-nested-lists-not-working-bb-8925).
+
+The parentheses(`()`) in hyperlinks shall be encoded to make it more fault-tolerent for some editors.
+
+Headers should be prefixed by `#`s.
 
 # Cross references
 
