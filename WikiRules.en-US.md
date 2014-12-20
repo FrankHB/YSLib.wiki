@@ -1,8 +1,55 @@
-# Wiki Rules
+# General
 
-English wording of this repository is intended to be conforming to [the ISO/IEC directive, part 3](http://std.dkuug.dk/jtc1/sc22/wg9/isodir3.pdf). Note the use of modal verbs is distinct with [RFC 2119](http://www.ietf.org/rfc/rfc2119.txt).
+## Scope
 
-## Text File
+This document describs a set of rules for creating and maintaining documentations or some other kinds of materials, which is not project-specific. This document is also self-conforming to these rules.
+
+## Notation
+
+Terms are emphasized at first appearence in *italic*.
+
+## Terms and definitions
+
+### Resources
+
+Contents of materials are split as *resources* (e.g. [*files*](http://en.wikipedia.org/wiki/Computer_file)) in possibly nested *namespaces* (e.g. [*directories*](http://en.wikipedia.org/wiki/Directory_%28computing%29)). A namespace is also considered as a resource for convenience.
+
+### Paths and identifiers
+
+A *path* is used to identifying or locating a resource, which can be in various forms (e.g. filesystem [*path*](http://en.wikipedia.org/wiki/Path_%28computing%29) or [*URL*](http://en.wikipedia.org/wiki/Uniform_resource_locator)).
+
+A path may have several *components* denoting different *levels* of namespace or the last level non-namespace resource.
+
+An *empty path* is a path without any components.
+
+A path with more than one components shall have syntactic *separators* (e.g. a slash(`/`) or whitespace) to split different components.
+
+An *identifier* is a path with exactly one components without any separators, which can be used to differentiate resources in the same namespace or to collectively name some sets of resources in various namespaces.
+
+A resource may be denoted with not necessarily the unique identifier or path. However, all resources this document discussed below are named.
+
+## Languages
+
+English wording documentation is intended to be conforming to [the ISO/IEC directive, part 3](http://std.dkuug.dk/jtc1/sc22/wg9/isodir3.pdf). Note the use of modal verbs is distinct with [RFC 2119](http://www.ietf.org/rfc/rfc2119.txt).
+
+### Editions in languages
+
+A set of documentation may be in one language. The [IETF language tag](http://en.wikipedia.org/wiki/IETF_language_tag) with at least one subtag and additional prefix dot(`.`) shall be placed in the end of identifier of the resource before the dot and the extension name (if any). Otherwise the documentation shall be in multiple language, and no language code shall be in the identifier of the resource.
+
+When the additional dot and tag is removed, all different resource with same names shall refer the same set of contents only in different languages, or at least one of them shall be *incomplete* which means to be *complete* as in former case. The resource is one *edition* in specific language of the documentation.
+
+Unless explicitly specified, when the meaning is in conflict for multiple editions in different languages, the complete one shall be valid over others. If there are no only one complete edition, the validity is specified in following order:
+
+* en-US
+* en
+* zh-CN
+* zh
+
+If no one edition in above languages is complete, the documentation has defects.
+
+# Format specific rules
+
+## Text files
 
 All text files should be encoded as UTF-8 with [BOM](http://en.wikipedia.org/wiki/Byte_order_mark) enabled.
 
