@@ -302,6 +302,24 @@ C++ 编译器使用的命令行选项。
 
 链接器优化和调试相关的命令行选项。
 
+### 变量 LDFLAGS_DYN_BASE
+
+指定动态库基础链接选项。
+
+默认值通过判断 `uname` 是否包括 `MINGW` 或 `MSYS` 指定，若为 Windows 环境则使用 `-shared -Wl,--dll` 否则为 `-shared` 。
+
+### 变量 LDFLAGS_DYN_EXTRA
+
+指定动态库附加链接选项。
+
+默认值等价于 `-Wl,--no-undefined,--dynamic-list-data,--dynamic-list-cpp-new,--dynamic-list-cpp-typeinfo` 。
+
+### 变量 LDFLAGS_DYN
+
+指定动态库链接选项。不直接在本脚本内使用，需要用户指定。
+
+默认值为 `$LDFLAGS_DYN_EXTRA` 和 $LDFLAGS_DYN` 的总和。
+
 ### 变量 LDFLAGS
 
 链接器使用的命令行选项。
