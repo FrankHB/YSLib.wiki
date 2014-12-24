@@ -71,6 +71,12 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 这个目录的脚本可用于整个项目或项目核心部分的构建工具使用。
 
+当前有以下脚本忽略重复的 `.` 或 `source` ：
+
+* SHBuild-common.sh
+
+以前缀 `SHBuild_` 起始的名称保留使用。其中前缀 `SHBuild_Env_` 总是表示环境配置的只读变量名。
+
 ## Tools/Scripts/SHBuild-bootstrap.sh
 
 编译 [Stage1 SHBuild](SHBuild.zh-CN.md) 时被包含的脚本。
@@ -147,6 +153,38 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 被应用程序构建脚本包含的脚本，提供公共基础功能。
 
 **这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到 `usr/bin` 目录下。
+
+### 函数 SHBuild_AssertNonempty
+
+断言第一参数为名称的变量非空，否则显示出错并退出。
+
+使用 `eval` 实现。
+
+### 函数 SHBuild_CheckedCall
+
+断言第一参数为名称的变量非空，若空则使用 `eval` 对后续求值并初始化第一参数指定的只读变量。若发生初始化则在标准输出中显示。
+
+### 函数 SHBuild_InitReadonly
+
+检查第一参数为名称的命令存在，否则显示出错并退出。
+
+使用 `hash` 实现以优化性能。
+
+### 函数 SHBuild_CheckUName
+
+调用 `SHBuild_CheckedCall` 初始化只读变量 `SHBuild_Env_OS` 和 `SHBuild_Env_Arch` 的值。
+
+变量 `SHBuild_Env_OS` 的值标识操作系统：
+
+* `unkonwn` ： 不支持的系统
+* `OS_X` ： `uname` 结果符合 \*Darwin\* ，用于标识 OS X 系统
+* `Win32` ： `uname` 结果符合 \*MIGW\* 或 \*MSYS\* ，用于标识 Windows （桌面）系统
+* `Linux` ： `uname` 结果符合 \*Linux\* ，用于标识 Linux 系统
+
+变量 `SHBuild_Env_Arch` 的值标识体系结构：
+
+* `unkonwn` ： 不支持的体系结构
+* 其它值：当前支持的体系结构 `uname -m` 的结果，主要包括 i686 和 x86_64
 
 ### 函数 SHBuild_2u
 
@@ -327,6 +365,14 @@ C++ 编译器使用的命令行选项。
 指定动态库链接选项。不直接在本脚本内使用，需要用户指定。
 
 默认值为 `$LDFLAGS_DYN_EXTRA` 和 $LDFLAGS_DYN` 的总和。
+
+### 变量 LIBPFX
+
+库前缀。在 Windows 下默认不设置，否则默认值为 `lib` 。
+
+### 变量 DSOPFX
+
+动态库文件名后缀。在 Windows 下默认为 `.dll` ，否则默认值为 `.so` 。
 
 ### 变量 LDFLAGS
 
