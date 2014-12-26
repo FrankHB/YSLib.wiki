@@ -28,11 +28,15 @@ The document in /doc/vsd can be viewed by Microsoft Office Visio or Microsoft Vi
 
 Other non-generated documents (all in simplified Chinese) are text files in the source directories, like Readme.txt & /doc .
 
+Unless otherwise specified, the content of this wiki is fit for the current last master branch revision (i.e. the revision `tip` of `master` branch in the repository).
+
 文档可使用 Doxygen 生成，参见[构建文档](BuildDocumentation.zh-CN.md)。
 
 目录 /doc/vsd 下的文档可使用 Microsoft Office Visio 或 Microsoft Visual Studio 2013 查看。
 
 其它详细说明见源代码目录中的说明文档以及 /doc 目录，以及以下列出的条目。
+
+除非另行约定，本 wiki 的内容适合当前最新的主分支版本（即版本库 `master` 分支标识为 `tip` 的版本）。
 
 # Contents(zh-CN)/主题目录
 
