@@ -366,6 +366,10 @@ C++ 编译器使用的命令行选项。
 
 默认值为 `$LDFLAGS_DYN_EXTRA` 和 $LDFLAGS_DYN` 的总和。
 
+### 变量 LIBS_RPATH
+
+用于指定在运行时 ELF 映像需要的动态库的路径的链接器选项。 Win32 上不设置，其它平台默认值为 `-Wl,-rpath,'\$ORIGIN:\$ORIGIN/../lib'` 。
+
 ### 变量 LIBPFX
 
 库前缀。在 Windows 下默认不设置，否则默认值为 `lib` 。
@@ -373,6 +377,10 @@ C++ 编译器使用的命令行选项。
 ### 变量 DSOPFX
 
 动态库文件名后缀。在 Windows 下默认为 `.dll` ，否则默认值为 `.so` 。
+
+### 变量 EXEPFX
+
+可执行文件名后缀。在 Windows 下默认为 `.exe` ，否则默认不设置。
 
 ### 变量 LDFLAGS
 
