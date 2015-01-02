@@ -43,7 +43,7 @@ YFramework 默认依赖经过修改的 FreeType2 和 FreeImage 。在源码目�
 
 ## 模块
 
-YSLib 项目组织为一个逻辑上的树形结构，其叶节点称为**模块**。类似文件系统，非叶节点称为**模块目录**。在源码中使用**模块路径**来标识不同的模块，其分隔符为 `::` 。在 YSLib 项目下直接划分的**顶级子项目**的名称出现在模块路径中，完整模块路径从**次级子项目**的名称起始。
+YSLib 项目组织为一个逻辑上的树形结构，其叶节点称为**模块**。类似文件系统，非叶节点称为**模块目录**。在源码中使用**模块路径**来标识不同的模块，其分隔符为 `::` 。在 YSLib 项目下直接划分的**顶级子项目**的名称仅在必要时出现在模块路径中，完整模块路径一般从**次级子项目**的名称起始。
 
 对于 C/C++ 源码，一个模块包含一个头文件和一个源文件。
 
@@ -57,7 +57,7 @@ YSLib 项目组织为一个逻辑上的树形结构，其叶节点称为**模块
 
 除了平台扩展的内容，文件系统目录和模块目录的每一级对应。平台扩展的模块目录名是对应平台中立部分加上后缀 `_(平台名)` 。
 
-举例：顶级子项目 YFramework 下的次级子项目 Helper 的非平台扩展的源码在目录 `YFramework/include/Helper` 和 `YFrameowrk/source/Helper` 中，它的 DS 平台扩展的源码位于 `YFramework/DS/include/Helper` 和 `YFrameowrk/DS/source/Helper` 中。
+举例：顶级子项目 YFramework 下的次级子项目 Helper 的非平台扩展的源码在目录 `YFramework/include/Helper` 和 `YFramework/source/Helper` 中，它的 DS 平台扩展的源码位于 `YFramework/DS/include/Helper` 和 `YFramework/DS/source/Helper` 中。
 
 提供平台扩展的次级子项目只有 YCLib 和 Helper 。
 
