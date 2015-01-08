@@ -2,13 +2,19 @@
 
 The YSLib Project is a project of platform-neutral framework consists of several multi-licensed open source libraries. See LICENSE.TXT in the source directory for licensing affairs.
 
+It is aiming to develop native applications in a naturally cross-platform manner.
+
 The main part(except libraries not being maintained in this project) of the libraries is coded in C++, which is strictly conforming to ISO/IEC 14882. (For features being used, see [here](StandardUsing.en-US.md) .)
 
-See [here](Releases.zh-CN.md) for releases(zh-CN).
+It is currently in PreAlpha state. API may be not stable and ABI compatibility may not be retained between releases. See [here](Releases.zh-CN.md) for releases(zh-CN).
 
 某平台中立的框架试做品。目前可在 NDS 模拟器 [DeSmuME](DeSmuME.en-US.md) 上测试运行（每个更新的版本通过实机iDSL测试），以及 MinGW32 上的试验性移植。使用的许可证见源代码目录中的 LICENSE.TXT 。
 
+主要致力于以自然的方式开发跨平台本机应用。
+
 主要部分（非此项目维护的库除外）使用 C++ 编码，严格兼容 ISO/IEC 14882 。（使用的 ISO 特性参见[这里(en-US)](StandardUsing.en-US.md) ）。
+
+当前为 PreAlpha 状态。 API 可能不稳定，发布版本之间的 ABI 可能不兼容。已发布版本看[这里]。
 
 ## Currently supported platforms/当前支持平台
 
