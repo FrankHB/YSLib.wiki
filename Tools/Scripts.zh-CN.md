@@ -87,6 +87,10 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 编译 [Stage1 SHBuild](SHBuild.zh-CN.md) 的脚本。
 
+若变量 SHBuild_NoPCH 非空则跳过预编译头，否则使用预编译头包含标准库头。
+
+**已知缺陷** 不自动更新预编译头。
+
 ## Tools/Scripts/SHBuild-BuildApp.sh
 
 应用程序构建脚本。可利用此工具脚本构建特定_配置_ 下使用 YSLib 库和基础环境开发的应用程序。此脚本位于 `Tools/Scripts` 目录内，会被部署到基础环境的 `usr/bin` 目录下。
@@ -262,6 +266,10 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 
 右侧求值时会替换参数中的 `.` 为 `_` 。
 
+### 函数 SHBuild_BuildGCH
+
+接受第一个参数指定的路径的头文件安装到第二个参数指定的路径下并使用第三个参数指定的命令行构建 GNU 预编译头。
+
 ## Tools/Scripts/SHBuild-common-options.sh
 
 被应用程序构建脚本包含的基础功能，提供默认的编译器和链接器命令行选项。
@@ -412,6 +420,8 @@ C++ 编译器使用的命令行选项。
 
 使用 SHBuild 构建 release 配置的 YBase 和 YFramework 库，被 `Tools/install-sysroot.sh` 以 Stage1 SHBuild 调用。
 
+**使用预编译头选项和缺陷同 Tools/Scripts/SHBuild-build.sh。**
+
 ## Tools/Scripts/SHBuild-YSLib-common.sh
 
 被 `Tools/Scripts/SHBuild-YSLib.sh` 和 `Tools/Scripts/SHBuild-YSLib-debug.sh` 包含的公共脚本。
@@ -419,4 +429,6 @@ C++ 编译器使用的命令行选项。
 ## Tools/Scripts/SHBuild-YSLib.sh
 
 使用 SHBuild 构建 debug 配置的 YBase 和 YFramework 库，被 `Tools/install-sysroot.sh` 以 Stage1 SHBuild 在变量 `SHBuild_UseDebug` 非空时调用。
+
+**使用预编译头选项和缺陷同 Tools/Scripts/SHBuild-build.sh。**
 
