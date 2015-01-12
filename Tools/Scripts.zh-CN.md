@@ -73,6 +73,8 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
  
 其它具体默认设置和注意事项见对应脚本的文档。
 
+当变量 `SHBuild_NoDev` 非空时跳过 stage 2 SHBuild 后的开发工具构建和安装。
+
 # Tools/Scripts
 
 这个目录的脚本可用于整个项目或项目核心部分的构建工具使用。
@@ -82,6 +84,28 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 * SHBuild-common.sh
 
 以前缀 `SHBuild_` 起始的名称保留使用。其中前缀 `SHBuild_Env_` 总是表示环境配置的只读变量名。
+
+## Tools/Scripts/PatchRevision.sh
+
+开发过程中使用 [RevisionPatcher](RevisionPatcher.zh-CN.md) 维护源文件中版本号的脚本。
+
+当前只支持 Mercurial 版本库的已添加或修改的未提交文件。
+
+脚本首先把未提交的这些修改导出为补丁备份到版本库根目录的 `bak.patch` ，然后使用这些内容调用 RevisionPatcher 取得文件和对应的新的版本号列表，最后使用 `sed` 查找对应文件并更新版本号。
+
+若没有找到 `\version r` 模式的版本号前缀则忽略写入版本号。写入的版本号不影响换行符。
+
+### 变量 PatchBegin
+
+匹配版本号的起始行，应为一个表示行数的正整数。默认值为 `"1"` 。
+
+### 变量 PatchBegin
+
+匹配版本号的结束行，应为一个表示行数的正整数。默认值为 `"20"` 。
+
+### 变量 RevisionPatcher
+
+调用 RevisionPatcher 的命令。默认直接使用 `which RevisionPatcher` 的结果，一般要求可执行文件在环境变量 `PATH` 中。
 
 ## Tools/Scripts/SHBuild-bootstrap.sh
 
