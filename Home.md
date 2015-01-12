@@ -60,6 +60,7 @@ Unless otherwise specified, the content of this wiki is fit for the current last
 	* [Sysroot](Sysroot.zh-CN.md)
 * 工具
 	* [SHBuild](Tools/SHBuild.zh-CN.md)
+	* [RevisionPatcher](Tools/RevisionPatcher.zh-CN.md)
 	* [脚本](Tools/Scripts.zh-CN.md)
 * [YDE](YDE.zh-CN.md)
 * [教程](Tutorial.zh-CN.md)
