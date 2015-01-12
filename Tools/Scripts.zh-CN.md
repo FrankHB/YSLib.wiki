@@ -60,12 +60,18 @@ SHBuild_BuildOpt=-xj,2 Tools/install-sysroot.sh
 
 当变量 `SHBuild_UseDebug` 非空时同时构建和安装 debug 配置的库，否则只构建和安装 release 配置的库。
 
+当变量 `SHBuild_NoStatic` 非空时跳过静态库构建。
+
+当变量 `SHBuild_NoDynamic` 非空时跳过动态库构建。
+
+当变量 `SHBuild_No3rd` 非空时跳过第三方库安装。
+
 脚本使用 `Tools/Scripts/SHBuild-common-toolchain.sh` 指定默认工具链，使用 `Tools/Scripts/SHBuild-common-options.sh` 指定对应选项。可以在此设置变量以覆盖，如：
 ```
 CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 ```
  
-具体默认设置和注意事项见对应脚本的文档。
+其它具体默认设置和注意事项见对应脚本的文档。
 
 # Tools/Scripts
 
