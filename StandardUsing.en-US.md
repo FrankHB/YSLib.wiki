@@ -10,7 +10,7 @@ However, the codebase is still largely based on C++03(ISO/IEC 14882:2003).
 
 Some core language feature have be fallback in C++03 (e.g. `constexpr`) or library (e.g. `alignof`), mostly workaround in `ydef.h`, as well as some optional extensions (e.g. `__has_feature` and `__builtin_expect`) wrapped as implementation details.
 
-Following are the features introduced explicitly to clearify dependences on the language implementations.
+Following are the features introduced explicitly to clearify dependences on the language implementations. The date is in UTC+8.
 
 # Details
 
@@ -43,6 +43,7 @@ Other C++11 core and library features used:
 
 * [CWG226](http://wg21.cmeerw.net/cwg/issue226): Default template arguments for function templates (since b387[2013-03-11])
 * [LWG534](http://wg21.cmeerw.net/lwg/issue534): Missing basic_string members (since b315[2012-06-08])
+* [LWG993](http://wg21.cmeerw.net/lwg/issue993): _Exit needs better specification (since b565[2015-01-16])
 * [LWG1040](http://wg21.cmeerw.net/lwg/issue1040): Clarify possible sameness of associative container's iterator and `const_iterator` (since b496[2014-05-01])
 * [LWG1255](http://wg21.cmeerw.net/lwg/issue1255): `declval` should be added to the library (since b260[2011-11-14])
 * [LWG1382](http://wg21.cmeerw.net/lwg/issue1382): `pair` and `tuple` constructors should forward arguments (since b206[2011-05-03])
