@@ -2,7 +2,7 @@
 
 ## Scope
 
-This document describs a set of rules for creating and maintaining documentations or some other kinds of materials, which is not project-specific. This document is also self-conforming to these rules.
+This document describes a set of rules for creating and maintaining documentations or some other kinds of materials, which is not project-specific. This document is also self-conforming to these rules.
 
 ## Notation
 
@@ -51,11 +51,15 @@ If no one edition in above languages is complete, the documentation has defects.
 
 ## Text files
 
-All text files should be encoded as UTF-8 with [BOM](http://en.wikipedia.org/wiki/Byte_order_mark) enabled.
+Unless otherwise specified, all text files should be encoded as UTF-8 with [BOM](http://en.wikipedia.org/wiki/Byte_order_mark) enabled.
 
-Newlines shall be consistent. Default use of newline is [CR+LF](http://en.wikipedia.org/wiki/CRLF).
+Any use of encoding which may not be converted verbatim and losslessly in binary form to UTF-8 shall be explicit specified in documantation.
 
-Two subsequent newlines indicates an [EOF](http://en.wikipedia.org/wiki/End-of-file) logically. Subsequent newlines should only be used at EOF.
+BOM should be omitted for text files dedicated to tools without capability of properly handling it. Otherwise, BOM shall be used as possible when it can clarify the encoding being used.
+
+Unless definitely intended and explictly specified in documentation, newlines shall be consistent. Default use of newline is [CR+LF](http://en.wikipedia.org/wiki/CRLF).
+
+Two subsequent newlines indicates an [EOF](http://en.wikipedia.org/wiki/End-of-file) logically. Subsequent newlines out of verbatim quoted text (including source code) should only be used at EOF.
 
 Except at the first of line, each word which consists of [alphanumeric](http://en.wikipedia.org/wiki/Alphanumeric) characters should be seperated by a single space character(U+0020) with other words.
 
@@ -81,7 +85,7 @@ Headers should be prefixed by `#`s.
 
 # Cross references
 
-This document may be referenced by other repositories. 
+This document is used by the YSLib project. It may be also referenced by other repositories. 
 
 **Except for the following list, do not edit unless ultimately necessary.**
 
