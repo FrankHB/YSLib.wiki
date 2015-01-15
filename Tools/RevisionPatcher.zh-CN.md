@@ -16,3 +16,7 @@
 
 依赖 YBase 和 YFramework 库，没有特别的构建支持，可以使用 stage 2 [`SHBuild`](SHBuild.zh-CN.md) ，详见 [sysroot 安装脚本](Scripts.zh-CN.md) 。
 
+### 清单(manifest) 文件
+
+因为文件名包含 `patch` ， Windows 可能默认要求以管理员权限运行。安装脚本使用 manifest 文件指定免除此需要。
+
