@@ -66,6 +66,8 @@ SHBuild_BuildOpt=-xj,2 Tools/install-sysroot.sh
 
 当变量 `SHBuild_No3rd` 非空时跳过第三方库安装。
 
+当变量 `SHBuild_NoDev` 非空时跳过可选的开发工具构建和安装。
+
 脚本使用 `Tools/Scripts/SHBuild-common-toolchain.sh` 指定默认工具链，使用 `Tools/Scripts/SHBuild-common-options.sh` 指定对应选项。可以在此设置变量以覆盖，如：
 ```
 CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
