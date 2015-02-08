@@ -74,6 +74,7 @@ It is intended to reference every pages of this wiki in this page.
 		* [归档](Archives.zh-CN.md)
 	* [构建](Build.zh-CN.md)
 		* [构建文档](BuildDocumentation.zh-CN.md)
+	* [测试](Test.zh-CN.md)
 	* [运行](Run.zh-CN.md)
 	* [Sysroot](Sysroot.zh-CN.md)
 * 工具
