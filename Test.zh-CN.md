@@ -1,4 +1,10 @@
-﻿# 准备
+﻿# 概述
+
+这是单列的测试顶级子项目。
+
+预期覆盖整个项目中的各个[库](Features.zh-CN.md)，但目前仅测试 YBase 。框架部分的主要测试由示例程序 YReader 完成。
+
+# 准备
 
 * 参见[构建](Build.zh-CN.md)
 * 参见[开发说明](Development.zh-CN.md)
