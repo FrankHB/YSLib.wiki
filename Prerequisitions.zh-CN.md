@@ -41,13 +41,38 @@
 	* libgcc_s_dw2-1.dll
 	* libstdc++-6.dll
 
-建议使用 [MSYS2](http://sourceforge.net/projects/msys2/files/latest/download) ，设置 `bash` 到 `PATH` 环境变量中，进入 `bash` （此处也可以使用其它 Shell ）后运行以下 POSIX Shell 脚本安装或更新所需工具：
-```
-Tools/msys2-pacman-update.sh
-```
-若需要确认，按 `Y` 。首先安装必要的工具，其次安装可选（但推荐）的工具。
+### MSYS2
 
-也可使用 [MinGW-W64](http://mingw-w64.sourceforge.net/) 发行版，如 [mingw-builds](http://sourceforge.net/projects/mingw-w64/files/latest/download) ，并自行获得和配置以上工具。
+建议使用 [MSYS2](http://sourceforge.net/projects/msys2) ，主要配置步骤如下：
+
+* 进入[这里](http://sourceforge.net/projects/msys2/files)，进入其中一个子目录下载 MSYS2 基本环境
+	* 目录 `i686` 和 `x86_64` 针对 MSYS2 而非 MinGW32 目标，两者都可以安装 32 位和 64 位的 MinGW 包； 32 位 Windows 只能使用 `i686` ，而 x64 可以任选
+	* 尽量选择较新的版本
+	* 如果有能解压 `.xz` 的软件，可以直接下载压缩包，否则选择 `.exe` 文件；对应版本内容一致
+* 解压（对于压缩包）或安装（对于可执行文件） MSYS2 基本环境到自定义的目录（以下称为**MSYS2 根目录**）
+* 设置环境变量
+	* 可以使用 MSYS2 根目录下自带的批处理文件（对于 32 位的目标为 `mingw32_shell.bat` ）打开 终端（默认是 mintty ），会自动在终端环境的 `PATH` 前加入对应所需的路径，不需要另行设置
+	* 也可以直接设置 Windows 系统环境变量（注意需要符合 Windows 的路径格式，每个路径之间以分号分隔），这样可以对其它命令行环境生效
+		* 需要设置 `bash` 所在的 MSYS 工具的目录（即 MSYS2 根目录下的 `/usr/bin` ）以及 MinGW 目标编译器和其它工具所在的目录（对 32 位的目标为 MSYS2 根目录下的 `/mingw32/bin` ）
+		* 注意顺序，一般建议 MinGW 在 MSYS 目录之前
+	* 进入 `bash` （此处也可以使用其它 Shell ）后运行 POSIX Shell 脚本 `Tools/msys2-pacman-update.sh`
+
+上述脚本调用 MSYS2 的包管理器 `pacman` 分批下载安装或更新所需工具：首先安装必要的工具，其次安装可选（但推荐）的工具。具体内容详见脚本代码。若安装工具时需要确认，按 `Y` 并回车。
+
+若 `pacman` 下载过慢，可用文本编辑器打开 MSYS 根目录下的 `/etc/pacman.d` 中的配置文件，编辑对应的镜像地址。如对于 32 位的 MinGW 包，在 `mirrorlist.mingw32` 的其它非注释行之前插入：
+
+```
+##中国科学技术大学开源软件镜像
+Server = http://mirrors.ustc.edu.cn/msys2/REPOS/MINGW/i686
+##北京理工大学镜像
+Server = http://mirror.bit.edu.cn/msys2/REPOS/MINGW/i686
+```
+
+### MinGW-Builds
+
+除了 MSYS2 ，也可使用 [MinGW-W64](http://mingw-w64.sourceforge.net/) 发行版，如 [mingw-builds](http://sourceforge.net/projects/mingw-w64/files/latest/download) ，并自行获得和配置脚本 `Tools/msys2-pacman-update.sh` 中被安装的工具。
+
+### 链接器要求
 
 **注意** [GCC 4.9 起使用链接时优化(LTO) 默认不启用 -ffat-lto-objects 选项](http://gcc.gnu.org/gcc-4.9/changes.html)，因此需要链接器具有 LTO 插件支持，否则在启用 `-flto` 选项时会出现无法解析符号的链接错误。
 
