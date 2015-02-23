@@ -57,7 +57,7 @@ MSYS2 的 binutils-git 包的 `gnu-ar` 启用了 LTO 插件，可以直接使用
 
 [Windows NT 内核以上支持不同的称为*子系统* 的用户模式运行时环境](http://zh.wikipedia.org/wiki/Windows_NT%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84) ，主要包括 Win32 子系统、 OS/2 子系统和 POSIX 子系统。
 
-因为标准库实现以及 YFramework 的部分组件依赖 Win32 API ， YSLib 在 Windows 上的实现依赖只在 Win32 子系统。
+因为标准库实现以及 YFramework 的部分组件依赖 Win32 API ， YSLib 在 Windows 上的实现依赖 Win32 子系统。
 
 Microsoft Visual C++ 提供 [`/SUBSYSTEM` 链接器选项](http://msdn.microsoft.com/zh-cn/library/fcc1zstk.aspx)来指定不同的子系统。在此 `CONSOLE` 指定控制台程序，而 `WINDOWS` 指定非控制台的通常使用 GUI 的程序，它们都使用 Win32 子系统实现。两者的入口不同。
 
