@@ -39,6 +39,11 @@ Tools/install-sysroot.sh
 ```
 直接构建和部署基础环境。
 
+**注意** 当前构建脚本使用 `uname` 判断目标的体系结构。对于 MSYS2 等环境，结果为基本系统的体系结构而不一定和目标系统相同。若使用 64 位基本系统构建 32 位目标，使用以下命令代替：
+```
+SHBuild_Env_Arch=i686 Tools/install-sysroot.sh
+```
+
 ## 应用程序构建脚本
 
 参见[脚本](Tools/Scripts.zh-CN.md)的对应章节。

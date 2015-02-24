@@ -45,11 +45,12 @@
 
 建议使用 [MSYS2](http://sourceforge.net/projects/msys2) ，主要配置步骤如下：
 
-* 进入[这里](http://sourceforge.net/projects/msys2/files)，进入其中一个子目录下载 MSYS2 基本环境
+* 进入[这里](http://sourceforge.net/projects/msys2/files)，进入其中一个子目录下载 MSYS2 基础环境
 	* 目录 `i686` 和 `x86_64` 针对 MSYS2 而非 MinGW32 目标，两者都可以安装 32 位和 64 位的 MinGW 包； 32 位 Windows 只能使用 `i686` ，而 x64 可以任选
 	* 尽量选择较新的版本
 	* 如果有能解压 `.xz` 的软件，可以直接下载压缩包，否则选择 `.exe` 文件；对应版本内容一致
-* 解压（对于压缩包）或安装（对于可执行文件） MSYS2 基本环境到自定义的目录（以下称为**MSYS2 根目录**）
+	* **注意** 基本系统的体系结构会影响 `uname` 的结果而导致目标体系结构的自动判断结果不同，当前可能会影响后续需要的命令，详见 [MinGW sysroot 开发指令](Sysroot.zh-CN.md)
+* 解压（对于压缩包）或安装（对于可执行文件） MSYS2 基础环境到自定义的目录（以下称为**MSYS2 根目录**）
 * 设置环境变量
 	* 可以使用 MSYS2 根目录下自带的批处理文件（对于 32 位的目标为 `mingw32_shell.bat` ）打开 终端（默认是 mintty ），会自动在终端环境的 `PATH` 前加入对应所需的路径，不需要另行设置
 	* 也可以直接设置 Windows 系统环境变量（注意需要符合 Windows 的路径格式，每个路径之间以分号分隔），这样可以对其它命令行环境生效
