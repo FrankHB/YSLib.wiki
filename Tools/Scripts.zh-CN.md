@@ -342,13 +342,13 @@ C 和 C++ 编译器共用的公共选项，默认值为 `-pipe $C_CXXFLAGS_GC -p
 
 C 和 C++ 编译器优化等级选项，默认值为 `-O3` 。
 
-### 变量 CFLAGS_STD
+### 变量 C_CXXFLAGS_WARNING
 
-指定 C 标准的编译器命令行选项，默认值为 `-std=c11` 。
+C 和 C++ 编译器共用的警告命令行选项。
 
-### 变量 CFLAGS_WARNING
+### 变量 C_CXXFLAGS_IMPL_WARNING
 
-C 编译器警告命令行选项。当前也被 C++ 编译器共用。
+和特定实现相关的 C 和 C++ 编译器共用的警告命令行选项。
 
 ### 变量 CXXFLAGS_IMPL_WARNING
 
@@ -361,6 +361,14 @@ C 编译器警告命令行选项。当前也被 C++ 编译器共用。
 ### 变量 CXXFLAGS_IMPL_OPT
 
 和特定工具相关的 C++ 编译器优化命令行选项。
+
+### 变量 CFLAGS_STD
+
+指定 C 标准的编译器命令行选项，默认值为 `-std=c11` 。
+
+### 变量 CFLAGS_WARNING
+
+C 编译器警告命令行选项。
 
 ### 变量 CXXFLAGS_STD
 
