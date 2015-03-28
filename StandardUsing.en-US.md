@@ -24,6 +24,7 @@ New headers from C++11 used:
 * `<chrono>` (since b291[2012-03-07])
 * `<forward_list>` (since b218[2011-06-14])
 * `<type_traits>` (since b206[2011-05-03])
+* `<typeindex>` (since b468[2014-01-20])
 * `<tuple>` (since b206[2011-05-03])
 * `<system_error>` (since b476[2014-02-16])
 * `<unordered_map>` (since b206[2011-05-03])
@@ -42,6 +43,8 @@ Note: [LWG1360](http://wg21.cmeerw.net/lwg/issue1360) specified single-threaded 
 Other C++11 core and library features used:
 
 * [CWG226](http://wg21.cmeerw.net/cwg/issue226): Default template arguments for function templates (since b387[2013-03-11])
+* [CWG382](http://wg21.cmeerw.net/cwg/issue382): Allow typename outside of templates (b421[2013-07-03])
+* [CWG1104](http://wg21.cmeerw.net/cwg/issue1104): Global-scope template arguments vs the `<:` digraph (since b493[2014-04-16])
 * [LWG534](http://wg21.cmeerw.net/lwg/issue534): Missing basic_string members (since b315[2012-06-08])
 * [LWG993](http://wg21.cmeerw.net/lwg/issue993): _Exit needs better specification (since b565[2015-01-16])
 * [LWG1040](http://wg21.cmeerw.net/lwg/issue1040): Clarify possible sameness of associative container's iterator and `const_iterator` (since b496[2014-05-01])
@@ -74,6 +77,7 @@ Other C++11 core and library features used:
 * [N2535](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2535.htm): Namespace Association ("`inline namespace`") (since b427[2013-07-11])
 * [N2540](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2540.htm): Inheriting Constructors (revision 5) (since b538[2014-09-24])
 * [N2541](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2541.htm): New Function Declarator Syntax Wording (since b207[2011-05-05])
+* [N2541](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2544.pdf):  	Unrestricted Unions (Revision 2) (since b569[2015-01-29])
 * [N2559](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2559.htm): Nesting Exception Objects (Revision 1) (since b477[2014-02-19])
 	* [CWG819](http://wg21.cmeerw.net/lwg/issue819): `rethrow_if_nested` (since b477[2014-02-19])
 * [N2672](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2672.htm): Initializer List proposed wording (since b297[2012-03-27])
