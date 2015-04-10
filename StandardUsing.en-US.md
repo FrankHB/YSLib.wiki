@@ -43,6 +43,7 @@ Note: [LWG1360](http://wg21.cmeerw.net/lwg/issue1360) specified single-threaded 
 Other C++11 core and library features used:
 
 * [CWG226](http://wg21.cmeerw.net/cwg/issue226): Default template arguments for function templates (since b387[2013-03-11])
+* [CWG339](http://wg21.cmeerw.net/cwg/issue339): Overload resolution in operand of `sizeof` in constant expression (since b591[2015-04-10])
 * [CWG382](http://wg21.cmeerw.net/cwg/issue382): Allow typename outside of templates (b421[2013-07-03])
 * [CWG1104](http://wg21.cmeerw.net/cwg/issue1104): Global-scope template arguments vs the `<:` digraph (since b493[2014-04-16])
 * [LWG534](http://wg21.cmeerw.net/lwg/issue534): Missing basic_string members (since b315[2012-06-08])
@@ -81,6 +82,7 @@ Other C++11 core and library features used:
 * [N2541](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2544.pdf): Unrestricted Unions (Revision 2) (since b569[2015-01-29])
 * [N2559](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2559.htm): Nesting Exception Objects (Revision 1) (since b477[2014-02-19])
 	* [CWG819](http://wg21.cmeerw.net/lwg/issue819): `rethrow_if_nested` (since b477[2014-02-19])
+* [N2634](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2634.html): Solving the SFINAE problem for expressions (since b591[2015-04-10])
 * [N2672](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2672.htm): Initializer List proposed wording (since b297[2012-03-27])
 * [N2756](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2756.htm): Non-static data member initializers (since b360[2013-04-29])
 * [N2844](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2009/n2844.html): Fixing a Safety Problem with Rvalue References: Proposed Wording (Revision 1) (since b206[2011-05-03])
