@@ -47,6 +47,7 @@ Other C++11 core and library features used:
 * [CWG1104](http://wg21.cmeerw.net/cwg/issue1104): Global-scope template arguments vs the `<:` digraph (since b493[2014-04-16])
 * [LWG534](http://wg21.cmeerw.net/lwg/issue534): Missing basic_string members (since b315[2012-06-08])
 * [LWG993](http://wg21.cmeerw.net/lwg/issue993): `_Exit` needs better specification (since b565[2015-01-16])
+* [LWG1040](http://wg21.cmeerw.net/lwg/issue1019): Make `integral_constant` objects useable in `integral-constant-expression`s (since b590[2015-04-10])
 * [LWG1040](http://wg21.cmeerw.net/lwg/issue1040): Clarify possible sameness of associative container's iterator and `const_iterator` (since b496[2014-05-01])
 * [LWG1255](http://wg21.cmeerw.net/lwg/issue1255): `declval` should be added to the library (since b260[2011-11-14])
 * [LWG1382](http://wg21.cmeerw.net/lwg/issue1382): `pair` and `tuple` constructors should forward arguments (since b206[2011-05-03])
