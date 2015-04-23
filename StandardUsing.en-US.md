@@ -12,14 +12,72 @@ Some core language feature have be fallback in C++03 (e.g. `constexpr`) or libra
 
 Following are the features introduced explicitly to clearify dependences on the language implementations. The date is in UTC+8.
 
-# Details
+# General status
 
 C++11 core language features and headers below now could be used.
 
-See Documentation::Designation[Designation.txt, zh-CN] @ 1.3.2.1 .
+## Reviewed
+
+The following editor report has been fully reviewed (b593[2015-04-23]), which means all the resolutions in the paper are categorized in the following clauses:
+
+* [N2370](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2370.html)
+
+## To be done
+
+Reviewing of following defect reports are work in progress.
+
+* [CWG446](http://wg21.cmeerw.net/cwg/issue446): Does an lvalue-to-rvalue conversion on the "`?`" operator produce a temporary?
+* [CWG462](http://wg21.cmeerw.net/cwg/issue462): Lifetime of temporaries bound to comma expressions
+
+Reviewing of following editor reports are work in progress.
+
+* [N2008](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n2008.html)
+* [N2799](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2799.html)
+
+# No actions
+
+There are nothing to do of coding and further documentations for some resolutions.
+
+These post-C++03 draft resolutions would __never__ be depended on because they are only intended useful for language implementations and there shall be no compatibility problems for conforming code (revised b593[2015-04-23]):
+
+* [N2194](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2194.pdf): `decltype` for the C++0x Standard Library
+
+These post-C++03 draft resolutions are outdated, purely editorial or conceptional, so no actions could be taken (revised b593[2015-04-23]):
+
+* [CWG452](http://wg21.cmeerw.net/cwg/issue452): Wording nit on description of `this`, [partially adopted](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2370.html)
+* [CWG627](http://wg21.cmeerw.net/cwg/issue627): Values behaving as types
+* [LWG628](http://wg21.cmeerw.net/lwg/issue628): Inconsistent definition of `basic_regex` constructor
+* [LWG640](http://wg21.cmeerw.net/lwg/issue640): 27.6.2.5.2 does not handle (`unsigned`) `long long` (i.e. for `ostream::operator<<`), [outdated](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2370.html)
+* [N2775](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2775.htm): Small library thread-safety revisions
+
+These features was once adopted by the working paper but later was superseded or removed away, so no actions would be taken:
+
+* [CWG86](http://wg21.cmeerw.net/cwg/issue86): Lifetime of temporaries in query expressions (resolved by [CWG446](http://wg21.cmeerw.net/cwg/issue446) and [CWG462](http://wg21.cmeerw.net/cwg/issue462))
+* [N2620](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2620.pdf): Concepts for the C++0x Standard Library: Diagnostics library
+* [N2736](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2736.pdf): Concepts for the C++0x Standard Library: Numerics (Revision 3)
+* [N2755](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2755.htm): Concepts for the C++0x Standard Library: Chapter 17 -Introduction (Revision 2)
+* [N2758](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2758.pdf): Iterator Concepts for the C++0x Standard Library (Revision 5)
+* [N2759](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2759.pdf): Concepts for the C++0x Standard Library: Algorithms (Revision 5)
+* [N2768](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2768.pdf): Allocator Concepts, part 1 (revision 2)
+* [N2770](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2770.pdf): Concepts for the C++0x Standard Library: Utilities (Revision 5)
+* [N2773](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2773.pdf): Proposed Wording for Concepts (Revision 9)
+* [N2774](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2774.pdf): Foundational Concepts for the C++0x Standard Library (Revision 5)
+* [N2776](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2776.pdf): Concepts for the C++0x Standard Library: Containers (Revision 4)
+* [N2777](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2777.pdf): Concepts for the C++0x Standard Library: Iterators (Revision 4)
+* [N2778](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2778.htm): Wording for range-based `for`-loop (revision 4) (see [N2930](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2009/n2930.html))
+* [N2779](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2779.pdf): Concepts for Clause 18: Part 2
+* [N2780](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2780.pdf): Named Requirements for C++0X Concepts, version 2
+* [N2786](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2786.pdf): Simplifying `unique_copy` (Revision 1)
+
+# Adopted changes
+
+C++11 core language features and headers below now are being used.
+
+## Headers
 
 New headers from C++11 used:
 
+* `<atomic>` (for all platforms from b590[2015-04-03]; for platforms supporting multithreading since b328[2011-07-25]; for platform MinGW32 since b299[2013-04-08])
 * `<array>` (since b218[2011-06-14])
 * `<chrono>` (since b291[2012-03-07])
 * `<forward_list>` (since b218[2011-06-14])
@@ -32,7 +90,6 @@ New headers from C++11 used:
 
 For all implementations supporting multithreading, these headers are also used:
 
-* `<atomic>` (since b328[2011-07-25]; for platform MinGW32 since b299[2013-04-08])
 * `<condition_variable>` (since b328[2011-07-25]; for platform MinGW32 since b299[2013-04-08])
 * `<future>` (since b520[2014-07-23])
 * `<mutex>` (since b328[2011-07-25]; for platform MinGW32 since b299[2013-04-08])
@@ -40,7 +97,20 @@ For all implementations supporting multithreading, these headers are also used:
 
 Note: [LWG1360](http://wg21.cmeerw.net/lwg/issue1360) specified single-threaded program should be able to use `<atomic>`, and resolved by [N3256](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2011/n3256.html). However, the current YSLib doesn't require it for single-threaded programs.
 
-Other C++11 core and library features used:
+## Technicle Reports
+
+TR1 features was once used, but now retired:
+
+* TR1 `<type_traits>` including metafunctions and `std::tr1::aligned_storage` (since b175[2010-12-23])
+
+## Adopted features
+
+C++11 library features used indirectly (not required, but with design in mind that could make more interface usable, e.g. macro substitution or template instantiations):
+
+* [N2345](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2345.pdf): Placement Insert for Containers (Revision 2) (since b338[2012-09-13])
+* [N2761](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2761.pdf): Towards support for attributes in C++ (Revision 6)
+ 
+Other C++11 core and library features used directly:
 
 * [CWG226](http://wg21.cmeerw.net/cwg/issue226): Default template arguments for function templates (since b387[2013-03-11])
 * [CWG339](http://wg21.cmeerw.net/cwg/issue339): Overload resolution in operand of `sizeof` in constant expression (since b591[2015-04-10])
@@ -50,27 +120,35 @@ Other C++11 core and library features used:
 * [LWG993](http://wg21.cmeerw.net/lwg/issue993): `_Exit` needs better specification (since b565[2015-01-16])
 * [LWG1040](http://wg21.cmeerw.net/lwg/issue1019): Make `integral_constant` objects useable in `integral-constant-expression`s (since b590[2015-04-10])
 * [LWG1040](http://wg21.cmeerw.net/lwg/issue1040): Clarify possible sameness of associative container's iterator and `const_iterator` (since b496[2014-05-01])
+* [LWG1192](http://wg21.cmeerw.net/lwg/issue1192): `basic_string` missing definitions for `cbegin` / `cend` / `crbegin` / `crend` (since b546[2014-10-17])
 * [LWG1255](http://wg21.cmeerw.net/lwg/issue1255): `declval` should be added to the library (since b260[2011-11-14])
 * [LWG1382](http://wg21.cmeerw.net/lwg/issue1382): `pair` and `tuple` constructors should forward arguments (since b206[2011-05-03])
 * [N1653](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2004/n1653.htm): Working draft changes for C99 preprocessor synchronization (since b257[2011-11-04]; used GCC extensions previously for variadic macros and empty macro arguments only)
 * [N1720](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2004/n1720.html): Proposal to Add Static Assertions to the Core Language (Revision 3) (since b206[2011-05-03])
 * [N1757](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2005/n1757.html): Right Angle Brackets (Revision 1) (since b206[2011-05-03])
 * [N1811](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2005/n1811.pdf): Adding the `long long` type to C++ (Revision 3) (since b206[2011-05-03])
+* [N1822](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2005/n1822.pdf): A Proposal to add a max significant decimal digits value to the C++ Standard Library Numeric limits (since b260[2011-11-12]; i.e. `numeric_limits::max_digits10`)
 * [N1836](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2005/n1836.pdf): Draft Technical Report on C++ Library Extensions (Built-in type traits) (since b206[2011-05-03])
 * `cbegin`/`cend`/`crbegin`/`crend` from [N1913](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2005/n1913.pdf): A Proposal to Improve `const_iterator` Use (version 2) (since b206[2011-05-03])
-* `auto`-typed variables from [N1984](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n1984.pdf): Deducing the type of variable from its initializer expression (revision 4) (since b206[2011-05-03])
+* [N1984](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n1984.pdf): Deducing the type of variable from its initializer expression (revision 4) (since b206[2011-05-03]; i.e. `auto`-typed variables)
 * [N1986](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n1986.pdf): Delegating Constructors (revision 3) (since b311[2011-05-25])
-* [N1987](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n1987.htm): Adding "extern template" (version 2) (since b206[2011-05-03])
+* [N1987](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n1987.htm): Adding "`extern template`" (version 2) (since b206[2011-05-03])
+* [N2179](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2179.html): Language Support for Transporting Exceptions between Threads (since b538[2014-09-28])
 * [N2235](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2235.pdf): Generalized Constant Expressions—Revision 5 (since b246[2011-09-23]; i.e. `constexpr`)
 * [N2242](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2242.pdf): Proposed Wording for Variadic Templates (Revision 2) (since b251[2011-10-08])
 * [N2249](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2249.html): New Character Types in C++ (since b253[2011-10-18])
 * [N2258](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2258.pdf): Templates Aliases (since b433[2013-08-01])
-* features except `std::aligned_union` from [N2341](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2341.pdf): (i.e. `alignof`): Adding Alignment Support to the C++ Programming Language / Wording (b315[2012-06-08])
-	* `std::tr1::aligned_storage` used since b175[2010-12-23]
-	* compatible `std::aligned_storage` used since b206[2011-05-03]
+* [N2299](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2299.html): Concatenating `tuple`s, [with modification](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2370.html) (since b303[2012-04-23])
+* features(e.g. `alignof`) from [N2341](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2341.pdf): Adding Alignment Support to the C++ Programming Language / Wording
+	* `std::aligned_storage` used instead of `std::tr1::aligned_storage` since b206[2011-05-03]
+	* other features except `std::aligned_union` used since b315[2012-06-08]
+* [N2342](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2342.htm): POD's Revisited; Resolving Core Issue 568 (Revision 5) (since b206[2011-05-03])
+	* [CWG568](http://wg21.cmeerw.net/cwg/issue568): Definition of POD is too strict  (since b206[2011-05-03])
 * [N2343](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2343.pdf): Decltype (revision 7) (since b206[2011-05-03])
 * [N2346](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2346.htm): Defaulted and Deleted Functions (since b207[2011-05-05])
-* [N2347](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2347.pdf): Strongly Typed Enums (revision 3) (since b261[2011-11-19])
+* [N2347](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2347.pdf): Strongly Typed Enums (revision 3), [with modification](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2370.html) (since b261[2011-11-19])
+* [N2348](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2348.pdf): Wording for `std::numeric_limits<T>::lowest()` (since b242[2011-09-16])
+* [N2349](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2349.pdf): Constant Expressions in the Standard Library — Revision 2, [with modification](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2370.html) (since b260[2011-11-12])
 * [N2350](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2350.pdf): Container `insert`/`erase` and iterator constness (Revision 1) (since b531[2014-08-31])
 * [N2431](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2431.pdf): A name for the null pointer: `nullptr` (revision 4) (since b206[2011-05-03]; compatible layer introduced since b204[2011-04-26])
 * [N2437](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2437.pdf): Explicit Conversion Operator Draft Working Paper (revision 3) (since b260[2011-11-15])
@@ -85,11 +163,15 @@ Other C++11 core and library features used:
 	* [CWG819](http://wg21.cmeerw.net/lwg/issue819): `rethrow_if_nested` (since b477[2014-02-19])
 * [N2634](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2634.html): Solving the SFINAE problem for expressions (since b591[2015-04-10])
 * [N2672](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2672.htm): Initializer List proposed wording (since b297[2012-03-27])
+* [N2709](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2709.html): Packaging Tasks for Asynchronous Execution (since b520[2014-07-23]; i.e. `packaged_task`)
 * [N2756](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2756.htm): Non-static data member initializers (since b360[2013-04-29])
 * [N2844](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2009/n2844.html): Fixing a Safety Problem with Rvalue References: Proposed Wording (Revision 1) (since b206[2011-05-03])
 	* [CWG1138](http://wg21.cmeerw.net/cwg/issue1138): Rvalue-ness check for rvalue reference binding is wrong (since b206[2011-05-03])
 * [N2927](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2009/n2927.pdf): New wording for C++0x Lambdas (rev. 2) (since b206[2011-05-03])
 * [N2930](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2009/n2930.html): Range-Based For Loop Wording (Without Concepts) (since b316[2011-06-11])
+* features from [N2982](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2009/n2982.pdf): Allocators post Removal of C++ Concepts (Rev 1) (since b592[2015-04-19])
+	* `std::addressof` used since b288[2012-02-26]
+	* `std::allocator_traits` used since b592[2015-04-19]
 * [N3050](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2010/n3050.html): Allowing Move Constructors to Throw (Rev. 1) (since b319[2012-06-24]; i.e. `noexcept` and `std::move_if_noexcept`)
 * [N3052](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2010/n3052.html): Converting Lambdas to Function Pointers (since b360[2012-12-07])
 * features except in `<type_traits>` from [N3053](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2010/n3053.html): Defining Move Special Member Functions (since b230[2011-08-07])
@@ -102,4 +184,30 @@ Beyond C++11 core and library features used conditionally:
 	* [CWG73](http://wg21.cmeerw.net/cwg/issue73): Pointer equality 
 	* [CWG1512](http://wg21.cmeerw.net/cwg/issue1512): Pointer comparison vs qualification conversions
 * [N3493](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2013/n3493.html): Compile-time integer sequences (since b589[2015-04-03])
+* [N4200](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4200.htm): Feature-testing recommendations for C++ (since b591[2015-04-15])
+
+## Tentatively not applied
+
+These post-C++03 library resolutions are __not__ depended on __currently__ (revised b593[2015-04-23]) but confirmed still being compatible:
+
+* [LWG531](http://wg21.cmeerw.net/lwg/issue531): array forms of unformatted input functions (i.e. for `istream::get`)
+* [LWG551](http://wg21.cmeerw.net/lwg/issue551): `<ccomplex>`
+* [LWG566](http://wg21.cmeerw.net/lwg/issue566): array forms of unformatted input function undefined for zero-element arrays (i.e. for `istream::get`)
+* [LWG643](http://wg21.cmeerw.net/lwg/issue643): Impossible "as if" clauses
+* [LWG646](http://wg21.cmeerw.net/lwg/issue646): `const` incorrect `match_result` members
+* [N1981](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n1981.html): Uniform Use of `std::string` Revision 1
+* [N1990](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n1990.htm): Proposed Text for `minmax` (N1840) (i.e. `minmax` and `minmax_element` in `<algorithm>`)
+* [N1991](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n1991.htm): Proposed Text for `defaultfloat` (N1842) (i.e. `defaultfloat` in `<ios>`)
+* [N2007](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n2007.html): Proposed Library Additions for Code Conversion
+* [N2292](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2292.html): Standard Library Applications for Deleted Functions
+* [N2308](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2308.html): Adding allocator support to `std::function` for C++0x, [with modification](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2370.html)
+* [N2321](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2321.html): Enhancing the time_get facet for POSIX® compatibility, Revision 2
+* [N2340](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2340.htm): C99 Compatibility : `__func__` and predeclared identifiers (revision 2)
+* [N2351](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2351.htm): Improving `shared_ptr` for C++0x, Revision 2
+* [N2353](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2353.html): A Specification for `vector<bool>`
+* [N2530](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2530.html): Making It Easier to Use `std::type_info` as an Index in an Associative Container (i.e. `type_info::hash_code`)
+* [N2764](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2764.pdf): Forward declaration of enumerations (rev. 3)
+* [N2760](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2760.htm): Input/Output Library Thread Safety
+* [N2765](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2765.pdf): User-defined Literals (aka. Extensible Literals (revision 5))
+* [N2782](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2782.htm): C++ Data-Dependency Ordering: Function Annotation (i.e. `[[carries_dependency]]`)
 
