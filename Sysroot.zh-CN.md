@@ -44,6 +44,13 @@ Tools/install-sysroot.sh
 SHBuild_Env_Arch=i686 Tools/install-sysroot.sh
 ```
 
+构建过程中的部分警告可以被安全地忽略：
+* 构建 [stage1 SHBuild](Tools/SHBuild.zh-CN.md) 最后的链接器警告
+* 因为升级或更换编译器和/或选项，导致预编译头文件（ .gch 文件）不能被识别，此时编译器应能自动忽略这些文件
+	* 若需要预编译头文件在后续重复构建时的性能提升，可以手动搜索构建目录（默认在版本库下的 `/build` 目录构建，安装 stage 1 SHBuild 后默认在部署的 `/sysroot/.shbuild` 目录下继续构建）中所有 .gch 文件并删除后再运行构建脚本
+	* 若不需要使用预编译头文件，可参考[脚本](Tools/Scripts.zh-CN.md)说明设置变量
+	* 若仅需避免产生警告，确保编译器命令行使用恰当选项，如添加 `-Wno-invalid-pch`
+
 ## 应用程序构建脚本
 
 参见[脚本](Tools/Scripts.zh-CN.md)的对应章节。
