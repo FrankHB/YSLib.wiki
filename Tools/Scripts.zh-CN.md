@@ -8,15 +8,25 @@ YSLib 项目提供一系列工具脚本。这些脚本主要集中位于 `Tools`
 
 除了 Windows 命令解释器使用的 `.cmd` 文件，所有脚本使用 [Shebang](http://zh.wikipedia.org/wiki/Shebang) 明确需要使用的解释环境。
 
-扩展名 `.sh` 的脚本是 shell 脚本，但其中大多数脚本需要使用 GNU bash 运行，即：
+扩展名 `.sh` 的脚本是 shell 脚本，但其中大多数脚本需要使用 GNU bash 运行，如：
 ```
 #!/usr/bin/bash
 ```
+需要考虑兼容性时，一般使用
+```
+#!/usr/bin/env bash
+```
+代替。
 
-其它可以直接兼容 POSIX shell 的 `.sh` 脚本使用以下 Shebang ：
+其它可以直接兼容 POSIX shell 的 `.sh` 脚本使用 Shebang 如：
 ```
 #!/usr/bin/sh
 ```
+需要考虑兼容性时，一般使用
+```
+#!/usr/bin/env sh
+```
+代替。
 
 若脚本可以确保兼容 POSIX shell ，使用后者而不是前者。
 
@@ -219,7 +229,7 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 
 变量 `SHBuild_Env_Arch` 的值标识体系结构：
 
-* `unkonwn` ： 不支持的体系结构
+* `unknown` ： 不支持的体系结构
 * 其它值：当前支持的体系结构 `uname -m` 的结果，主要包括 i686 和 x86_64
 
 ### 函数 SHBuild_2u
