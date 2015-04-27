@@ -67,7 +67,9 @@ MSYS2 同时支持 MSYS2 和 i686 (x86) 和 x86_64(x64) 的 MinGW 三个目标�
 	* 可以直接在命令行执行 `gcc -v` 查看输出，确认 `Target: ` 带有后缀 `-w64-mingw32`
 * 进入 `bash` （此处也可以使用其它 Shell ）后运行 POSIX Shell 脚本 `Tools/msys2-pacman-update.sh`
 	* 可以预先手动执行 `pacman -Syu` 自行升级，或 `pacman -S` 安装自定义的包；脚本不会重复安装已经安装的包
-	* 若执行 `pacman` 升级后持续出错，可关闭窗口或用任务管理器终止 `sh.exe` 和 `bash.exe` 等进程并尽量确保没有基于 MSYS2 环境的其它程序正在被运行，然后重新进入 `bash` 继续执行原脚本（不会重复升级）
+	* 若执行 `pacman` 升级后持续出错，可在执行以下步骤（参考[这里](http://sourceforge.net/p/msys2/tickets/74/)）后，重新进入 `bash` 继续执行原脚本（不会重复升级）
+		* 关闭窗口或用任务管理器终止 `sh.exe` 和 `bash.exe` 等进程并尽量确保没有基于 MSYS2 环境的其它程序正在被运行
+		* 执行 MSYS 根目录下的 `autorebase.bat`
 
 上述脚本调用 MSYS2 的包管理器 `pacman` 分批下载安装或更新所需工具：首先安装必要的工具，其次安装可选（但推荐）的工具。具体内容详见脚本代码。若安装工具时需要确认，按 `Y` 并回车。
 
