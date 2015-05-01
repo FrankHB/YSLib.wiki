@@ -22,6 +22,8 @@ The following editor report has been fully reviewed (b593[2015-04-23]), which me
 
 * [N2370](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2370.html)
 
+**NOTE** There might exist minor differences between editor's report and the paper in the list, e.g. [N3059](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2010/n3059.pdf) (rev 5.2) in [N3091](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2010/n3091.html) is (rev 5.1). There would also be different versions on the site, e.g. [N4081](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4081.html) was modified between Nov. 2014 and Apr. 2015. For these cases, only the later revisions at the point of time are reviewed and probably would not be updated unless necessary.
+
 ## To be done
 
 Reviewing of following defect reports are work in progress.
@@ -32,7 +34,9 @@ Reviewing of following defect reports are work in progress.
 Reviewing of following editor reports are work in progress.
 
 * [N2008](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n2008.html)
+* [N2589](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2589.html)
 * [N2799](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2799.html)
+* [N3091](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2010/n3091.html)
 
 # No actions
 
@@ -53,6 +57,8 @@ These post-C++03 draft resolutions are outdated, purely editorial or conceptiona
 These features was once adopted by the working paper but later was superseded or removed away, so no actions would be taken:
 
 * [CWG86](http://wg21.cmeerw.net/cwg/issue86): Lifetime of temporaries in query expressions (resolved by [CWG446](http://wg21.cmeerw.net/cwg/issue446) and [CWG462](http://wg21.cmeerw.net/cwg/issue462))
+* [N2525](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2525.pdf): Allocator-specific Swap and Move Behavior (i.e. `allocator_propagate_*`)
+* [N2550](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2550.pdf): Lambda Expressions and Closures: Wording for Monomorphic Lambdas (Revision 4) (see [N2927](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2009/n2927.pdf))
 * [N2620](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2620.pdf): Concepts for the C++0x Standard Library: Diagnostics library
 * [N2736](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2736.pdf): Concepts for the C++0x Standard Library: Numerics (Revision 3)
 * [N2755](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2755.htm): Concepts for the C++0x Standard Library: Chapter 17 -Introduction (Revision 2)
@@ -69,24 +75,33 @@ These features was once adopted by the working paper but later was superseded or
 * [N2780](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2780.pdf): Named Requirements for C++0X Concepts, version 2
 * [N2786](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2786.pdf): Simplifying `unique_copy` (Revision 1)
 
+There are actions taken by the committee to remove away some former working draft features which are never used here:
+
+* [N2549](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2549.htm): Excision of Clause 31 (i.e. `<date_time>`)
+
 # Adopted changes
 
 C++11 core language features and headers below now are being used.
 
-## Headers
+## Imported TR1 Headers
 
-New headers from C++11 used:
+TR1 headers imported to C++11 are used:
 
-* `<atomic>` (for all platforms from b590[2015-04-03]; for platforms supporting multithreading since b328[2011-07-25]; for platform MinGW32 since b299[2013-04-08])
 * `<array>` (since b218[2011-06-14])
-* `<chrono>` (since b291[2012-03-07])
-* `<forward_list>` (since b218[2011-06-14])
 * `<type_traits>` (since b206[2011-05-03])
-* `<typeindex>` (since b468[2014-01-20])
 * `<tuple>` (since b206[2011-05-03])
-* `<system_error>` (since b476[2014-02-16])
 * `<unordered_map>` (since b206[2011-05-03])
 * `<unordered_set>` (since b206[2011-05-03])
+
+## Headers
+
+New non-TR1 headers from C++11 are used:
+
+* `<atomic>` (for all platforms from b590[2015-04-03]; for platforms supporting multithreading since b328[2011-07-25]; for platform MinGW32 since b299[2013-04-08])
+* `<chrono>` (since b291[2012-03-07])
+* `<forward_list>` (since b218[2011-06-14]; see [N2543](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2543.htm))
+* `<typeindex>` (since b468[2014-01-20])
+* `<system_error>` (since b476[2014-02-16])
 
 For all implementations supporting multithreading, these headers are also used:
 
@@ -99,7 +114,7 @@ Note: [LWG1360](http://wg21.cmeerw.net/lwg/issue1360) specified single-threaded 
 
 ## Technicle Reports
 
-TR1 features was once used, but now retired:
+TR1 features was once used, but now retired and corresponding ISO C++ features shall be used, since [they are imported from TR1](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n2008.html):
 
 * TR1 `<type_traits>` including metafunctions and `std::tr1::aligned_storage` (since b175[2010-12-23])
 
@@ -143,7 +158,7 @@ Other C++11 core and library features used directly:
 	* `std::aligned_storage` used instead of `std::tr1::aligned_storage` since b206[2011-05-03]
 	* other features except `std::aligned_union` used since b315[2012-06-08]
 * [N2342](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2342.htm): POD's Revisited; Resolving Core Issue 568 (Revision 5) (since b206[2011-05-03])
-	* [CWG568](http://wg21.cmeerw.net/cwg/issue568): Definition of POD is too strict  (since b206[2011-05-03])
+	* [CWG568](http://wg21.cmeerw.net/cwg/issue568): Definition of POD is too strict
 * [N2343](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2343.pdf): Decltype (revision 7) (since b206[2011-05-03])
 * [N2346](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2346.htm): Defaulted and Deleted Functions (since b207[2011-05-05])
 * [N2347](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2347.pdf): Strongly Typed Enums (revision 3), [with modification](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2370.html) (since b261[2011-11-19])
@@ -158,7 +173,10 @@ Other C++11 core and library features used directly:
 * [N2535](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2535.htm): Namespace Association ("`inline namespace`") (since b427[2013-07-11])
 * [N2540](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2540.htm): Inheriting Constructors (revision 5) (since b538[2014-09-24])
 * [N2541](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2541.htm): New Function Declarator Syntax Wording (since b207[2011-05-05])
-* [N2541](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2544.pdf): Unrestricted Unions (Revision 2) (since b569[2015-01-29])
+* [N2543](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2543.htm): STL singly linked lists (revision 3) (since b218[2011-06-04]; i.e. `<forward_list>`)
+* [N2544](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2544.pdf): Unrestricted Unions (Revision 2) (since b569[2015-01-29])
+* [N2546](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2546.pdf): Removal of `auto` as a storage-class specifier (since b206[2011-05-03])
+	* [CWG629](http://wg21.cmeerw.net/cwg/issue629): `auto` parsing ambiguity 
 * [N2559](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2559.htm): Nesting Exception Objects (Revision 1) (since b477[2014-02-19])
 	* [CWG819](http://wg21.cmeerw.net/lwg/issue819): `rethrow_if_nested` (since b477[2014-02-19])
 * [N2634](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2634.html): Solving the SFINAE problem for expressions (since b591[2015-04-10])
@@ -180,15 +198,17 @@ Other C++11 core and library features used directly:
 
 Beyond C++11 core and library features used conditionally:
 
+* [LWG2285](http://wg21.cmeerw.net/lwg/issue2285): `make_reverse_iterator` (since b595[2015-05-01])
 * [N3478](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2012/n3478.html): Core Issue 1512: Pointer comparison vs qualification conversions (since b562[2014-12-22])
 	* [CWG73](http://wg21.cmeerw.net/cwg/issue73): Pointer equality 
 	* [CWG1512](http://wg21.cmeerw.net/cwg/issue1512): Pointer comparison vs qualification conversions
 * [N3493](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2013/n3493.html): Compile-time integer sequences (since b589[2015-04-03])
+* [N3655](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2013/n3655.pdf): TransformationTraits Redux, v2 (since b595[2015-05-01])
 * [N4200](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4200.htm): Feature-testing recommendations for C++ (since b591[2015-04-15])
 
 ## Tentatively not applied
 
-These post-C++03 library resolutions are __not__ depended on __currently__ (revised b593[2015-04-23]) but confirmed still being compatible:
+These post-C++03 library resolutions are __not__ depended on __currently__ (revised b595[2015-05-02]) but confirmed still being compatible:
 
 * [LWG531](http://wg21.cmeerw.net/lwg/issue531): array forms of unformatted input functions (i.e. for `istream::get`)
 * [LWG551](http://wg21.cmeerw.net/lwg/issue551): `<ccomplex>`
@@ -206,8 +226,12 @@ These post-C++03 library resolutions are __not__ depended on __currently__ (revi
 * [N2351](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2351.htm): Improving `shared_ptr` for C++0x, Revision 2
 * [N2353](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2353.html): A Specification for `vector<bool>`
 * [N2530](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2530.html): Making It Easier to Use `std::type_info` as an Index in an Associative Container (i.e. `type_info::hash_code`)
+* [N2547](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2547.htm): Allow atomics use in signal handlers
+* [N2554](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2554.pdf): The Scoped Allocator Model (Rev 2)
 * [N2764](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2764.pdf): Forward declaration of enumerations (rev. 3)
 * [N2760](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2760.htm): Input/Output Library Thread Safety
 * [N2765](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2765.pdf): User-defined Literals (aka. Extensible Literals (revision 5))
 * [N2782](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2782.htm): C++ Data-Dependency Ordering: Function Annotation (i.e. `[[carries_dependency]]`)
+* [N3059](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2010/n3059.pdf): Proposal to simplify `pair` (rev 5.2) (i.e. `piecewise_construct_t`, etc.)
+	* [LWG1321](http://wg21.cmeerw.net/lwg/issue1321): `scoped_allocator_adaptor` `construct` and `destroy` don't use `allocator_traits`
 
