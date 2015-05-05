@@ -104,3 +104,11 @@ Microsoft Visual C++ 提供 [`/SUBSYSTEM` 链接器选项](http://msdn.microsoft
 
 对 `gcc` 或 `g++` ，使用 `-dumpspecs` 查看内建支持的 specs 。 Clang/Clang++ 不适用 specs ，需要查看文档和源码。
 
+# 其它构建环境
+
+集成开发环境是可选的，参见[构建](Build.zh-CN.md)。
+
+关于文档构建需要的依赖，参见[构建文档](BuildDocumentation.zh-CN.md)。
+
+关于执行工具脚本需要的环境，参见[脚本](Tools/Scripts.zh-CN.md)。
+

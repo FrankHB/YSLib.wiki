@@ -14,14 +14,15 @@ Sysroot 主要用于本机程序的开发环境构建和部署。在此之前有
 YSLib 项目提供打包 sysroot 的脚本，位于 `Tools/Scripts/install-sysroot.sh` 。默认输出的位置位于源码库根目录下的 `sysroot` 目录，其中的子目录布局如下：
 
 * .shbuild 使用 [SHBuild](Tools/SHBuild.zh-CN.md) 构建时的临时目录
-* usr
+* usr 被部署的用户空间目录，其中的内容使用 [Linux](http://www.tldp.org/LDP/Linux-Filesystem-Hierarchy/html/usr.html) 等现代 UNIX 变体类似的约定
 	* bin 二进制文件
 	* include 头文件
 	* lib 库文件
+	* share 共享的数据文件
 
-临时子目录可以在部署后手动删除。
+临时目录可以在部署后手动删除。
 
- bin 目录可以加入环境变量。
+目录 `usr/bin` 可以加入环境变量 `PATH` 中以便其中的程序被命令行执行。当前若使用 [YDE](YDE.zh-CN.md) 构建脚本，这是必要的。
 
 关于脚本的其它行为，参见[脚本](Tools/Scripts.zh-CN.md)的有关说明。
 

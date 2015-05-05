@@ -9,6 +9,12 @@
 
 另见[构建文档](BuildDocumentation.zh-CN.md)。
 
+## SHBuild
+
+宿主平台的建议方式。
+
+详见 [SHBuild](Tools/SHBuild.zh-CN.md) 和 [Sysroot](Sysroot.zh-CN.md) 。
+
 ## Microsoft Visual Studio
 
 源代码包含 Microsoft Visual Studio 2012/2013 解决方案 .sln 文件。可以直接生成解决方案。注意若修改被依赖项目代码后直接生成，依赖项目也不会重新编译，需要手动清除或重新编译。
@@ -55,7 +61,3 @@ make -r BUILD=$(Configuration) clean
 
  YSTest 依赖于 YSTest_ARM7 和 YSTest_ARM9 。
  
-## SHBuild
-
-参见 [SHBuild](Tools/SHBuild.zh-CN.md) 。
-

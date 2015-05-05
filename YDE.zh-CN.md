@@ -13,7 +13,7 @@ YDE 包含一系列的*包(package)* 在单独的目录中作为次级子项目�
 ## 准备
 
 * 参见[开发说明](Development.zh-CN.md)
-* 参见 [Sysroot](Sysroot.zh-CN.md) 和[入门](GettingStarted.zh-CN.md) 的说明配置环境
+* 参见 [Sysroot](Sysroot.zh-CN.md) 和[入门](GettingStarted.zh-CN.md) 的说明配置环境，确保 Sysroot 部署的 `usr/bin` 目录在 `PATH` 中
 * 运行 `build-all.sh` ，可以提供参数
 
 构建的结果参见 SHBuild-BuildApp.sh 的文档。
