@@ -1,0 +1,47 @@
+﻿# About
+
+The YSLib Project is a project of platform-neutral framework consists of several multi-licensed open source libraries. It is aiming to develop native applications in a naturally cross-platform manner.
+
+See LICENSE.TXT in the source directory for licensing affairs.
+
+The main part(except libraries not being maintained in this project) of the libraries is coded in C++, which is strictly conforming to ISO/IEC 14882. (For features being used, see [here](StandardUsing.en-US.md) .)
+
+It is currently in PreAlpha state. API may be not stable and ABI compatibility may not be retained between releases. See [here(zh-CN)](Releases.zh-CN.md) for releases.
+
+## Currently supported platforms
+
+* (Nintendo/iQue) DS (arm-none-eabi)(using [DeSmuME](DeSmuME.en-US.md) to run on PC)
+* MinGW32 (i686-w64-mingw32, compatible with i686-pc-mingw32)
+
+## Pending supported platform
+
+* Android (arm-linux-androideabi)
+* MinGW64 (x86_64-w64-mingw32)
+* Linux32 (i686-linux-gnu)
+* Linux64 (x86_64-linux-gnu)
+
+## Documentation
+
+### Documentation in the YSLib project
+
+Documentation of the code can be generated using Doxygen.
+
+The document in /doc/vsd can be viewed by Microsoft Office Visio or Microsoft Visual Studio 2013.
+
+Other non-generated documents (all in simplified Chinese) are text files in the source directories, like Readme.txt & /doc .
+
+### About this wiki
+
+This wiki is a project related to the YSLib project. They are currently the only two members in the same project group, each has separated repository. Both common documentation for the project group and general user documentation for the YSLib project are dominated by this wiki. Documentation in the YSLib project is mainly for maintainers. They are bidirectionally referenced, namely the content of this wiki may be refenenced in the YSLib project and vice versa.
+
+Unless otherwise specified, the content of this wiki is fit for the current last master branch revision (i.e. the revision `tip` of `master` branch in the repository).
+
+See [here](WikiRules.en-US.md) for rules to edit this wiki.
+
+It is intended to reference every pages of this wiki in this page.
+
+# Contacts
+
+* Mail to: [frankhb1989@gmail.com](mailto:frankhb1989@gmail.com)
+* Post [here](http://tieba.baidu.com/f?kw=%BB%C3%A4%CE%C9%CF%B5%DB) (mainly zh-CN)
+
