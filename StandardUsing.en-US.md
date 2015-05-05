@@ -22,7 +22,7 @@ The following editor report has been fully reviewed (b593[2015-04-23]), which me
 
 * [N2370](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2370.html)
 
-**NOTE** There might exist minor differences between editor's report and the paper in the list, e.g. [N3059](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2010/n3059.pdf) (rev 5.2) in [N3091](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2010/n3091.html) is (rev 5.1). There would also be different versions on the site, e.g. [N4081](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4081.html) was modified between Nov. 2014 and Apr. 2015. For these cases, only the later revisions at the point of time are reviewed and probably would not be updated unless necessary.
+**NOTE** There might exist minor differences between editor's report and the paper in the list, e.g. [N3059](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2010/n3059.pdf) (rev 5.2) in [N3091](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2010/n3091.html) is (rev 5.1). For these cases, only the later revisions at the point of time are reviewed and probably would not be updated unless necessary.
 
 ## To be done
 
@@ -196,7 +196,16 @@ Other C++11 core and library features used directly:
 * [N3143](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2010/n3143.html): Proposed wording for US 90 (since b206[2011-05-03])
 * [N3272](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2011/n3272.htm): Follow-up on `override` control (since b311[2011-05-25])
 
-Beyond C++11 core and library features used conditionally:
+## Tentatively adopted
+
+All adopted changes are confirmed being included in the newest working paper and would not be removed in future unless they are not in the working paper or published standard any longer.
+
+The conformance of following stronger restrictions beyond C++11 are concerned and took into account:
+
+* [CWG1629](http://wg21.cmeerw.net/cwg/issue1629): Can a closure class be a literal type?
+* [CWG1672](http://wg21.cmeerw.net/cwg/issue1672): Layout compatibility with multiple empty bases
+
+Beyond C++11 core and library features used **conditionally**:
 
 * [LWG2285](http://wg21.cmeerw.net/lwg/issue2285): `make_reverse_iterator` (since b595[2015-05-01])
 * [N3478](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2012/n3478.html): Core Issue 1512: Pointer comparison vs qualification conversions (since b562[2014-12-22])
