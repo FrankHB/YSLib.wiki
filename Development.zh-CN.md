@@ -21,9 +21,25 @@
 
 YSLib 项目由多个子项目组成。其中主要的有顶级子项目： YBase 和 YFramework 。它们是开发 YSLib 应用的必备的库。每个库被构建为单独的映像（静态库或动态库）。
 
-YSLib 支持不同的**目标平台**。类似 ISO C/C++ 平台分为两类：**独立(freestanding) 平台**和**宿主(hosted) 平台**。后者存在操作系统的支持而前者没有。
+YSLib 支持不同的**目标平台**。类似 ISO C/C++ 的独立实现(freestanding implementation) 和宿主实现(hosted implementation) ，平台分为两类：**独立实现平台**和**宿主实现平台**。后者存在操作系统的支持而前者没有。
 
 YSLib 的组件有些是依赖于特定平台的，但更多是**平台中立**的。关于库的组件在此的不同，详见下文的解释。
+
+## 平台环境
+
+YSLib 项目约定一个体系结构和使用的外部依赖是一个**平台(platform)** 。
+
+运行开发环境的平台称为**构建平台(build platform)** ，运行最终目标代码的平台称为**目标平台(target platform)** ，被目标平台代码生成直接依赖的平台称为**宿主平台(host platform)** 。
+
+**注意** 此处的宿主平台具有相对意义，不脱离被运行的目标平台。一个宿主平台通常自身是宿主实现平台，但这点不被保证。
+
+完整的定义详见源码中的 `doc/ProjectRules.txt` 。
+
+## 平台模拟
+
+YSLib 项目中，**平台模拟(platform emulation)**主要指直接以运行时环境适配层嵌入宿主平台运行时，在具体程序中提供类似被模拟的目标平台的具体特性和接口。
+
+完整的定义详见源码中的 `doc/CommonRules.txt` 。
 
 ## 外部依赖项
 
@@ -40,6 +56,8 @@ YFramework 默认依赖经过修改的 FreeType2 和 FreeImage 。在源码目�
 构建 YFramework 包含 `3rdpary/include` 目录的头文件，而使用库则不一定需要。
 
 [Sysroot](Sysroot.zh-CN.md) 安装脚本 [Tools/install-sysroot.sh](Tools/Scripts.zh-CN.md) 会复制包括上面的头文件在内的文件。
+
+当前已经使用的详细外部依赖项详见源码中的 `doc/Dependencies.txt` 。
 
 ## 模块
 

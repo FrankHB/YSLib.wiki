@@ -4,6 +4,18 @@
 * 参见[开发说明](Development.zh-CN.md)
 * 配置满足[先决条件](Prerequisitions.zh-CN.md)的对应平台运行环境
  
+# 平台环境
+
+**注意** 示例程序最大化地使用了 YSLib 的平台模拟特性，支持特定的[目标平台](Development.zh-CN.md)在运行时作为[宿主平台](Development.zh-CN.md)对另一平台的[平台模拟](Development.zh-CN.md)，即运行的原生示例程序和被模拟平台的原生程序保持基本相同的功能效果；但并不保证所有其它 YSLib 程序同样支持。
+
+被正式支持的平台模拟列表如下：
+
+* PC 模拟 DS
+
+被非正式支持的平台模拟列表如下：
+
+* Android 模拟 DS
+
 # 运行
 
 ## 配置文件
