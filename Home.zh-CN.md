@@ -26,9 +26,11 @@ YSLib 项目是一个提供多个开源库组成的平台中立框架的项目�
 
 文档可使用 Doxygen 生成，参见[构建文档](BuildDocumentation.zh-CN.md)。
 
-目录 /doc/vsd 下的文档可使用 Microsoft Office Visio 或 Microsoft Visual Studio 2013 查看。
+当前源代码中的 Doxygen 命令主要编码为简体中文。未来计划使用 Doxygen 的 `~[LanguageId]` 命令生成多种语言的文档。其它注释主要使用英文。
 
-其它详细说明见源代码目录中的说明文档以及 /doc 目录，以及以下列出的条目。
+目录 `/doc/vsd` 下的文档可使用 Microsoft Office Visio 或 Microsoft Visual Studio 2013 查看。
+
+其它非生成的文档版本库中的文本文件，如 `Readme.zh-CN.txt` 和 `/doc` 目录下的文件。
 
 ### 关于本 wiki
 

@@ -26,9 +26,11 @@ It is currently in PreAlpha state. API may be not stable and ABI compatibility m
 
 Documentation of the code can be generated using Doxygen.
 
-The document in /doc/vsd can be viewed by Microsoft Office Visio or Microsoft Visual Studio 2013.
+Currently the Doxygen commands in the source code are mainly coded in simplified Chinese. It is planned to utilize Doxygen's `~[LanguageId]` command to generate multilingual documents in future. All other comments, however, should be in English by default.
 
-Other non-generated documents (all in simplified Chinese) are text files in the source directories, like Readme.txt & /doc .
+The document in `/doc/vsd` can be viewed by Microsoft Office Visio or Microsoft Visual Studio 2013.
+
+Other non-generated documents are text files in the source repository, like `Readme.zh-CN.txt` & files in `/doc` .
 
 ### About this wiki
 
