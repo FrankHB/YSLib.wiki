@@ -145,7 +145,7 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 **配置** 是特定用途的一组程序输出的集合。常见软件配置可以区分目标平台，是否为调试配置等。
 
-脚本通过设置特定的环境变量并调用 `SHBuild` 递归扫描指定目录完成构建。
+脚本通过设置特定的环境变量并调用 [`SHBuild`](SHBuild.zh-CN.md) 递归扫描指定目录完成构建。
 
 脚本支持区分 debug 和非 debug 配置以及静态和 DLL 配置。详见以下说明。
 
@@ -193,6 +193,8 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 默认情况下，在 release 会在链接器中加入 `-mwindows` 。设置非空变量 `SHBuild_NoAdjustSubsystem` 禁用此行为。
 
 脚本已经导出了用于链接器的包含 YSLib 库命令行参数的变量 `LIBS` 。若有必要，可以重新赋值。
+
+脚本导出 SHBuild_CFLAGS 和 SHBuild_CXXFLAGS 变量传递给 SHBuild 。
 
 ## Tools/Scripts/SHBuild-common.sh
 
