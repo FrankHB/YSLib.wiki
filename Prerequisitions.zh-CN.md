@@ -34,6 +34,10 @@
 * 目标 64 位(x86_64) MinGW GCC 工具链（目标平台三元组 x86_64-w64-mingw32 或 x86_64-pc-mingw32 ）
 * 以上工具链中使用 LLVM-Clang++ 代替 GCC
 
+对 i686 平台， YSLib 版本库中 `/YFramework/MinGW32/lib-i686` 目录附带外部依赖项 FreeType2 和修改版 FreeImage 的二进制文件。
+
+对 x86_64 平台，需要自行编译依赖项。若构建环境存在可二进制兼容的 FreeType2 ，只需要编译修改版本的 FreeImage 。
+
 支持的运行环境：
 
 * Microsoft Windows XP 或以上版本操作系统
@@ -84,9 +88,21 @@ Server = http://mirrors.ustc.edu.cn/msys2/REPOS/MINGW/i686
 Server = http://mirror.bit.edu.cn/msys2/REPOS/MINGW/i686
 ```
 
+因为包 mingw-w64-x86_64-freetype 的 FreeType2 可二进制兼容， x86_64 平台只需要编译修改版本的 FreeImage 。
+
 ### MinGW-Builds
 
 除了 MSYS2 ，也可使用 [MinGW-W64](http://mingw-w64.sourceforge.net/) 发行版，如 [mingw-builds](http://sourceforge.net/projects/mingw-w64/files/latest/download) ，并自行获得和配置脚本 `Tools/msys2-pacman-update.sh` 中被安装的工具。
+
+当前未测试。
+
+### Nuwen.net
+
+对 x86_64 平台可以使用 [newen.net](http://nuwen.net/mingw.html) 提供的 MinGW 发行版。需要自行编译依赖项。
+
+因为附带 FreeType2 可二进制兼容，只需要编译修改版本的 FreeImage 。
+
+当前未测试。
 
 ### 链接器要求
 
