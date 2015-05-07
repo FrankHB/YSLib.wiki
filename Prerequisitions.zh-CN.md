@@ -27,6 +27,8 @@
 
 * 目标 32 位(i686) MinGW GCC 工具链
 	* 支持 MinGW-W64 （目标三元组 i686-w64-mingw32 ）和 MinGW.org （目标平台三元组 i686-pc-mingw32 ），但一般提交时仅测试前者
+	* 要求标准库多线程支持，否则只支持构建 YBase ，不支持构建 YFramework
+		* 当前 libstdc++ 只提供线程模型 POSIX 的支持，不支持 Win32 线程模型
 	* 仅测试 Windows 上的本机构建（构建平台三元组同目标平台三元组）
 
 非正式支持的构建环境：
@@ -94,13 +96,15 @@ Server = http://mirror.bit.edu.cn/msys2/REPOS/MINGW/i686
 
 除了 MSYS2 ，也可使用 [MinGW-W64](http://mingw-w64.sourceforge.net/) 发行版，如 [mingw-builds](http://sourceforge.net/projects/mingw-w64/files/latest/download) ，并自行获得和配置脚本 `Tools/msys2-pacman-update.sh` 中被安装的工具。
 
+只支持 POSIX 线程模型，否则只可用 YBase 。
+
 当前未测试。
 
 ### Nuwen.net
 
 对 x86_64 平台可以使用 [newen.net](http://nuwen.net/mingw.html) 提供的 MinGW 发行版。需要自行编译依赖项。
 
-因为附带 FreeType2 可二进制兼容，只需要编译修改版本的 FreeImage 。
+因为未支持 POSIX 线程模型，不支持生成 YFramework ，只支持生成 YBase 。
 
 当前未测试。
 
