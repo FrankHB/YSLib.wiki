@@ -34,6 +34,7 @@ Reviewing of following defect reports are work in progress.
 Reviewing of following editor reports are work in progress.
 
 * [N2008](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n2008.html)
+* [N2283](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2283.html)
 * [N2589](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2589.html)
 * [N2799](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2799.html)
 * [N3091](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2010/n3091.html)
@@ -57,6 +58,9 @@ These post-C++03 draft resolutions are outdated, purely editorial or conceptiona
 These features was once adopted by the working paper but later was superseded or removed away, so no actions would be taken:
 
 * [CWG86](http://wg21.cmeerw.net/cwg/issue86): Lifetime of temporaries in query expressions (resolved by [CWG446](http://wg21.cmeerw.net/cwg/issue446) and [CWG462](http://wg21.cmeerw.net/cwg/issue462))
+* [LWG1029](http://wg21.cmeerw.net/cwg/issue86): Specialized algorithms for memory management need to be concept-constrained templates 
+* [LWG1001](http://wg21.cmeerw.net/lwg/issue1001): Pointers, concepts and headers (see [LWG1178](http://wg21.cmeerw.net/lwg/issue1178))
+* [N2192](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2192.pdf): Variadic Templates for the C++0x Standard Library (Revision 1) (see [N2242](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2242.pdf))
 * [N2525](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2525.pdf): Allocator-specific Swap and Move Behavior (i.e. `allocator_propagate_*`)
 * [N2550](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2550.pdf): Lambda Expressions and Closures: Wording for Monomorphic Lambdas (Revision 4) (see [N2927](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2009/n2927.pdf))
 * [N2620](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2620.pdf): Concepts for the C++0x Standard Library: Diagnostics library
@@ -101,7 +105,7 @@ New non-TR1 headers from C++11 are used:
 * `<chrono>` (since b291[2012-03-07])
 * `<forward_list>` (since b218[2011-06-14]; see [N2543](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2543.htm))
 * `<typeindex>` (since b468[2014-01-20])
-* `<system_error>` (since b476[2014-02-16])
+* `<system_error>` (since b476[2014-02-16]; see [N2241](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2241.html))
 
 For all implementations supporting multithreading, these headers are also used:
 
@@ -130,11 +134,15 @@ Other C++11 core and library features used directly:
 * [CWG226](http://wg21.cmeerw.net/cwg/issue226): Default template arguments for function templates (since b387[2013-03-11])
 * [CWG339](http://wg21.cmeerw.net/cwg/issue339): Overload resolution in operand of `sizeof` in constant expression (since b591[2015-04-10])
 * [CWG382](http://wg21.cmeerw.net/cwg/issue382): Allow typename outside of templates (b421[2013-07-03])
+* [CWG637](http://wg21.cmeerw.net/cwg/issue637): Sequencing rules and example disagree (since b297[2012-03-27])
+	* [CWG222](http://wg21.cmeerw.net/cwg/issue222): Sequence points and lvalue-returning operators
 * [CWG1104](http://wg21.cmeerw.net/cwg/issue1104): Global-scope template arguments vs the `<:` digraph (since b493[2014-04-16])
 * [LWG534](http://wg21.cmeerw.net/lwg/issue534): Missing basic_string members (since b315[2012-06-08])
 * [LWG993](http://wg21.cmeerw.net/lwg/issue993): `_Exit` needs better specification (since b565[2015-01-16])
 * [LWG1040](http://wg21.cmeerw.net/lwg/issue1019): Make `integral_constant` objects useable in `integral-constant-expression`s (since b590[2015-04-10])
 * [LWG1040](http://wg21.cmeerw.net/lwg/issue1040): Clarify possible sameness of associative container's iterator and `const_iterator` (since b496[2014-05-01])
+* [LWG1178](http://wg21.cmeerw.net/lwg/issue1178): Header dependencies (since b338[2012-09-13])
+	* [LWG343](http://wg21.cmeerw.net/lwg/issue343): Unspecified library header dependencies (see also [N2259](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2259.html))
 * [LWG1192](http://wg21.cmeerw.net/lwg/issue1192): `basic_string` missing definitions for `cbegin` / `cend` / `crbegin` / `crend` (since b546[2014-10-17])
 * [LWG1255](http://wg21.cmeerw.net/lwg/issue1255): `declval` should be added to the library (since b260[2011-11-14])
 * [LWG1382](http://wg21.cmeerw.net/lwg/issue1382): `pair` and `tuple` constructors should forward arguments (since b206[2011-05-03])
@@ -150,9 +158,18 @@ Other C++11 core and library features used directly:
 * [N1987](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n1987.htm): Adding "`extern template`" (version 2) (since b206[2011-05-03])
 * [N2179](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2179.html): Language Support for Transporting Exceptions between Threads (since b538[2014-09-28])
 * [N2235](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2235.pdf): Generalized Constant Expressions—Revision 5 (since b246[2011-09-23]; i.e. `constexpr`)
+* [N2238](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2238.html): Minimal Unicode support for the standard library (revision 3) (since b253[2011-10-18])
+* [N2239](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2239.html): A finer-grained alternative to sequence points (revised) (since b297[2012-03-27]; notably order of aggregate initialization)
+* [N2240](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2240.html): Two missing traits: enable_if and conditional, [added specification when `B` is `false`](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2283.html) (since b206[2011-05-03])
+* [N2241](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2241.html): Diagnostics Enhancements for C++0x (Rev. 1), [reworded](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2283.html) (since b476[2014-02-16]; i.e. `<system_error>`)
 * [N2242](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2242.pdf): Proposed Wording for Variadic Templates (Revision 2) (since b251[2011-10-08])
-* [N2249](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2249.html): New Character Types in C++ (since b253[2011-10-18])
+* [N2244](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2244.html): Wording for `decay`, `make_pair` and `make_tuple` (since b206[2011-05-03])
+* features from [N2246](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2246.html): 2 of the least crazy ideas for the standard library in C++0x (i.e. `next`/`prev`/`is_sorted_until`/`is_heap_until`)
+	* `next`/`prev` (since b375[2013-01-22])
+* [N2249](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2249.html): New Character Types in C++, [library part reworded](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2283.html) (since b253[2011-10-18])
+* [N2255](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2255.html): Minor Modifications to the type traits Wording Revision 2, [reworded](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2283.html) (since b206[2011-05-03])
 * [N2258](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2258.pdf): Templates Aliases (since b433[2013-08-01])
+* [N2259](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2259.html): Specify header dependency for `<iostream>` (since b338[2012-09-13]; see also [LWG343](http://wg21.cmeerw.net/lwg/issue343))
 * [N2299](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2299.html): Concatenating `tuple`s, [with modification](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2370.html) (since b303[2012-04-23])
 * features(e.g. `alignof`) from [N2341](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2341.pdf): Adding Alignment Support to the C++ Programming Language / Wording
 	* `std::aligned_storage` used instead of `std::tr1::aligned_storage` since b206[2011-05-03]
@@ -196,7 +213,7 @@ Other C++11 core and library features used directly:
 * [N3143](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2010/n3143.html): Proposed wording for US 90 (since b206[2011-05-03])
 * [N3272](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2011/n3272.htm): Follow-up on `override` control (since b311[2011-05-25])
 
-## Tentatively adopted
+## Tentatively applied
 
 All adopted changes are confirmed being included in the newest working paper and would not be removed in future unless they are not in the working paper or published standard any longer.
 
@@ -224,10 +241,14 @@ These post-C++03 library resolutions are __not__ depended on __currently__ (revi
 * [LWG566](http://wg21.cmeerw.net/lwg/issue566): array forms of unformatted input function undefined for zero-element arrays (i.e. for `istream::get`)
 * [LWG643](http://wg21.cmeerw.net/lwg/issue643): Impossible "as if" clauses
 * [LWG646](http://wg21.cmeerw.net/lwg/issue646): `const` incorrect `match_result` members
+* [LWG659](http://wg21.cmeerw.net/lwg/issue659): istreambuf_iterator should have an `operator->()`
+* [LWG900](http://wg21.cmeerw.net/lwg/issue900): Stream move-assignment
+* [LWG911](http://wg21.cmeerw.net/lwg/issue911): I/O streams and move/swap semantic
 * [N1981](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n1981.html): Uniform Use of `std::string` Revision 1
 * [N1990](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n1990.htm): Proposed Text for `minmax` (N1840) (i.e. `minmax` and `minmax_element` in `<algorithm>`)
 * [N1991](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n1991.htm): Proposed Text for `defaultfloat` (N1842) (i.e. `defaultfloat` in `<ios>`)
 * [N2007](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n2007.html): Proposed Library Additions for Code Conversion
+* [N2253](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2253.html): Extending sizeof to apply to non-static data members without an object (revision 1)
 * [N2292](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2292.html): Standard Library Applications for Deleted Functions
 * [N2308](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2308.html): Adding allocator support to `std::function` for C++0x, [with modification](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2370.html)
 * [N2321](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2321.html): Enhancing the time_get facet for POSIX® compatibility, Revision 2
