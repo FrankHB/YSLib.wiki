@@ -161,9 +161,9 @@ debug 配置总称 debug 模式。非 debug 配置总称 release 模式。
 
 一般步骤：
 
-* 新建一个 GNU bash 脚本（以下称为_用户构建脚本_ ），通过 `source` 或 `.` 包含此脚本（若无法在 `PATH` 找到，需要使用完整路径）。
-* 以源代码所在目录的路径作为参数，执行通过此脚本包含的 SHBuild_BuildApp 函数，等待构建完成。
-* 直接包含后的脚本仍可使用 `--help` 作为第一个参数调用用户构建脚本查看选项和说明。
+* 新建一个 GNU bash 脚本（以下称为_用户构建脚本_ ），通过 `source` 或 `.` 包含此脚本（若无法在 `PATH` 找到，需要使用完整路径）
+* 以源代码所在目录的路径作为参数，执行通过此脚本包含的 `SHBuild_BuildApp` 函数，等待构建完成
+* 直接包含后的脚本仍可使用 `--help` 作为第一个参数调用用户构建脚本查看选项和说明
 
 简化操作：也可以不创建用户构建脚本，直接在命令行中执行，例子见[入门](../GettingStarted.zh-CN.md)。
 
@@ -173,9 +173,14 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 ```
 指定相对于用户构建脚本上一层目录的build子目录下作为基准输出路径。若不显式设置此变量，工具脚本会指定其默认值为用户构建脚本所在的目录。
 
-调用函数 `SHBuild_BuildApp` ，加入必要的参数调用 SHBuild 。此函数隐含调用参数包括 `-xid,include` 和编译器的库配置（包含路径以及使用 DLL 需要的宏定义 `-DYF_DLL -DYB_DLL` ），无需重复输入。特别注意，此函数执行**以输出基准路径作为当前工作目录**，需要以此为基准指定源文件路径（ SHBuild 使用的 SRCPATH 参数）。
+调用函数 `SHBuild_BuildApp` 。函数会自动加入必要的参数调用 SHBuild ，传递的参数依次具体如下：
+* 中间变量 `SHBOPT` 的值，包括根据配置决定的目录设置选项、 `-xid,include -xmode,2` 以及用户在脚本命令行指定的剩余选项 `SHBOPT_BASE`
+* 传递给函数的参数
+* `SHBuild_BuildApp` 的值，用于编译器的库配置（包含路径以及使用 DLL 需要的宏定义 `-DYF_DLL -DYB_DLL` ），由脚本根据静态或动态库配置自动确定，无需重复输入类似选项
 
-同 `SHBuild` 一样可以使用参数进行调整，如 `-xj,2` 指定 2 个并行线程构建。
+特别注意，此函数执行**以输出基准路径作为当前工作目录**，需要以此为基准指定源文件路径（ `SHBuild` 使用的 `SRCPATH` 参数）。
+
+通过脚本命令行间接传递给 `SHBuild` 的参数 `SHBOPT_BASE` 以及函数 `SHBuild_BuildApp` 的参数都可以进一步对构建过程进行调整，如 `-xj,2` 指定 2 个并行线程构建。
 
 ### 配置设置
 
@@ -190,11 +195,11 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 
 脚本根据变量 `SHBuild_Debug` 和 `SHBuild_Static` 是否为空确定具体配置。
 
-默认情况下，在 release 会在链接器中加入 `-mwindows` 。设置非空变量 `SHBuild_NoAdjustSubsystem` 禁用此行为。
+默认情况下， release 配置会在链接器命令行加入 `-mwindows` ，[和 debug 配置编译的程序行为不保证相同](../Prerequisitions.zh-CN.md)。设置非空变量 `SHBuild_NoAdjustSubsystem` 禁用此行为。
 
 脚本已经导出了用于链接器的包含 YSLib 库命令行参数的变量 `LIBS` 。若有必要，可以重新赋值。
 
-脚本导出 SHBuild_CFLAGS 和 SHBuild_CXXFLAGS 变量传递给 SHBuild 。
+脚本导出变量 `SHBuild_CFLAGS` 和 `SHBuild_CXXFLAGS` 传递给 SHBuild 。
 
 ## Tools/Scripts/SHBuild-common.sh
 
