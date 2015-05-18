@@ -37,13 +37,13 @@
 
 在各个项目目录下运行
 ```
-make -r BUILD=$(Configuration) 2>&1 | sed -e %27s/\(.[a-zA-Z]\+\):\([0-9]\+\):/\1(\2):/%27
+make -r BUILD=$(Configuration)
 ```
 即可生成。
 
 在各个项目目录下运行
 ```
-make -r BUILD=$(Configuration) rebuild 2>&1 | sed -e %27s/\(.[a-zA-Z]\+\):\([0-9]\+\):/\1(\2):/%27
+make -r BUILD=$(Configuration) rebuild
 ```
 即可重新生成。
 
@@ -55,9 +55,9 @@ make -r BUILD=$(Configuration) clean
 
 对于 DS 项目，注意项目依赖性以确定生成顺序：
 
- YSLib 依赖于 YCLib ；
+YSLib 依赖于 YCLib ；
 
- YSTest_ARM9 依赖于 YSLib ；
+YSTest_ARM9 依赖于 YSLib ；
 
- YSTest 依赖于 YSTest_ARM7 和 YSTest_ARM9 。
+YSTest 依赖于 YSTest_ARM7 和 YSTest_ARM9 。
  
