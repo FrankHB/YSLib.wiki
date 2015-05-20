@@ -16,6 +16,8 @@
 * 工具
 	* [SHBuild](Tools/SHBuild.zh-CN.md)
 	* [RevisionPatcher](Tools/RevisionPatcher.zh-CN.md)
+	* [SXML2XML](Tools/SXML2XML.zh-CN.md)
+	* [ProjectGenerator](Tools/ProjectGenerator.zh-CN.md)
 	* [脚本](Tools/Scripts.zh-CN.md)
 * [YDE](YDE.zh-CN.md)
 * [教程](Tutorial.zh-CN.md)
