@@ -97,6 +97,18 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 以前缀 `SHBuild_` 起始的名称保留使用。其中前缀 `SHBuild_Env_` 总是表示环境配置的只读变量名。
 
+## Tools/Scripts/GenerateProjects.sh
+
+调用 [ProjectGenerator](ProjectGenerator.zh-CN.md) 生成项目文件。
+
+当前支持生成所有 `.cbp` 文件。
+
+要求可使用 `hg` 或 `git` 命令取版本库根目录，否则不保证输出到正确的路径。
+
+### 变量 ProjectGenerator
+
+调用 RevisionPatcher 的命令。默认直接使用 `which ProjectGenerator` 的结果，一般要求可执行文件在环境变量 `PATH` 中。
+
 ## Tools/Scripts/PatchRevision.sh
 
 开发过程中使用 [RevisionPatcher](RevisionPatcher.zh-CN.md) 维护源文件中版本号的脚本。
