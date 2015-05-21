@@ -242,9 +242,9 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 变量 `SHBuild_Env_OS` 的值标识操作系统：
 
 * `unkonwn` ： 不支持的系统
-* `OS_X` ： `uname` 结果符合 \*Darwin\* ，用于标识 OS X 系统
-* `Win32` ： `uname` 结果符合 \*MIGW\* 或 \*MSYS\* ，用于标识 Windows （桌面）系统
-* `Linux` ： `uname` 结果符合 \*Linux\* ，用于标识 Linux 系统
+* `OS_X` ： `uname` 结果匹配 \*Darwin\* ，用于标识 OS X 系统
+* `Win32` ： `uname` 结果匹配 \*MIGW\* 或 \*MSYS\* ，用于标识 Windows （桌面）系统
+* `Linux` ： `uname` 结果匹配 \*Linux\* ，用于标识 Linux 系统
 
 变量 `SHBuild_Env_Arch` 的值标识体系结构：
 
@@ -271,11 +271,15 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 
 首先调用 `rsync` ，若失败调用 `cp` 。
 
+**注意** 防火墙可能导致 `rsync` 超时失败。
+
 ### 函数 SHBuild_InstallDir
 
 接受 2 个表示路径的参数，安装前者指定的目录到后者。
 
 首先调用 `rsync` ，若失败调用 `cp` 。
+
+**注意** 防火墙可能导致 `rsync` 超时失败。
 
 ### 函数 SHBuild_Install_Exe
 
@@ -295,13 +299,15 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 
 首先调用 `SHBuild_Install_HardLink` ，然后在目标上设置可执行权限。
 
+**注意** `mklink` 需要 Windows Vista 后的命令解释器(`cmd`) 的支持。硬链接需要文件系统（如 NTFS ）支持。
+
 ### 函数 SHBuild_Install_Link
 
 接受 2 个表示路径的参数，安装前者指定的可执行文件到后者为符号链接。
 
 首先删除目标，其次调用 Windows 命令解释器的 `mklink` ，若失败调用 `ln` 。
 
-注意权限不足可能导致 `mklink` 失败。
+**注意** `mklink` 需要 Windows Vista 后的命令解释器(`cmd`) 的支持。符号链接需要文件系统（如 NTFS ）支持。权限不足可能导致 `mklink` 创建符号链接失败，可在组策略改变相关默认行为。在一些版本的系统上，可能需要[进一步的配置](https://support.microsoft.com/en-us/kb/2856739/en-us)以通过链接执行文件。
 
 ### 函数 SHBuild_Pushd
 
