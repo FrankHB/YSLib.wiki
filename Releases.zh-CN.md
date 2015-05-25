@@ -36,6 +36,14 @@ Beta 阶段开始提供部署方案。
 
 正式版对应的开发和测试版本使用以上除 PreAlpha 以外的阶段，具有上述相同的要求。
 
+# Alpha 发布页
+
+## 0.6
+
+http://tieba.baidu.com/p/3747376832 。
+
+http://www.yayabo.cn/forum.php?mod=viewthread&tid=26718 。
+
 # PreAlpha 测试前期发布页
 
 ## PreAlpha 1
