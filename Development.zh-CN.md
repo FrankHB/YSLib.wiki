@@ -1,6 +1,6 @@
 ﻿# 开发说明
 
-当前没有面向最终用户的说明。
+关于环境配置，详见[运行](Run.zh-CN.md)。当前没有其它的面向最终用户的说明。
 
 以下为面向开发者的说明。
 
@@ -45,19 +45,37 @@ YSLib 项目中，**平台模拟(platform emulation)**主要指直接以运行�
 
 **外部依赖项**是不由本项目维护和单独发布的依赖项。
 
-关于依赖的语言特性，参见[这里(en-US)](StandardUsing.en-US.md) 。
+YSLib 项目严格使用 ISO C++ 的子集和特定实现的可选的扩展。关于依赖的语言特性，参见[这里(en-US)](StandardUsing.en-US.md) 。
 
 在所有目标平台上，除了**系统库**外，外部依赖项是相同的，但可能使用不同的版本，也不一定按相同的配置构建。系统库的概念和 [GNU GPLv3](http://www.gnu.org/licenses/gpl.html) 的 [system library exception](http://www.gnu.org/licenses/gpl-faq.html#SystemLibraryException) 中的 system library 定义类似，在此指特定平台或操作系统提供运行时支持的、由特定第三方环境提供开发支持的外部依赖，例如提供特定平台的 ISO C++ 标准库部分实现的 libstdc++ 和提供 Windows API 实现的 GDI32 等。
 
+除了系统库外，一部分外部依赖项可选或必须使用自行构建的（可能被修改的）版本。这些外部依赖项的修改和构建脚本位于版本库的 `3rdparty` 目录，默认按原始许可证发行。
+
 YBase 只直接依赖 ISO C++ 标准库。
 
-YFramework 默认依赖经过修改的 FreeType2 和 FreeImage 。在源码目录的 `3rdparty` 查看修改。
+YFramework 默认依赖经过修改的 FreeType2 和 FreeImage 。其中前者当前仅修改头文件，经过特别处理和官方发布的直接构建的版本二进制兼容，可以被系统库替换。不同平台对应的静态库(`.a`)文件查找的目录如下：
 
-构建 YFramework 包含 `3rdpary/include` 目录的头文件，而使用库则不一定需要。
+* /YFramework/DS/lib
+* /YFramework/MinGW32/lib-i686
+* /YFramework/MinGW32/lib-x86_64
+* /YFramework/Android/lib
+* /YFramework/Linux/lib-i686
+* /YFramework/Linux/lib-x86_64
 
-[Sysroot](Sysroot.zh-CN.md) 安装脚本 [Tools/install-sysroot.sh](Tools/Scripts.zh-CN.md) 会复制包括上面的头文件在内的文件。
+构建 YFramework 时需包含 `3rdparty/include` 目录的头文件。 [Sysroot](Sysroot.zh-CN.md) 安装脚本 [Tools/install-sysroot.sh](Tools/Scripts.zh-CN.md) 会复制包括上面的头文件在内的文件。
 
 当前已经使用的详细外部依赖项详见源码中的 `doc/Dependencies.txt` 。
+
+**注意** 版本库历史中包括静态库(`.a`) 文件，但为减少版本库大小，不再更新且可能移除，使用外部源或自行构建的方式替代。版本库历史的静态库位于以下位置：
+
+* /YFramework/DS/lib
+* /YFramework/MinGW32/lib-i686
+* /YFramework/Android/lib
+* /YFramework/Linux/lib-x86_64
+
+其中 Android 平台只包括 FreeType2 ， Linux 平台只包括 FreeImage 。其它平台包括 FreeType2 和 FreeImage 库文件。
+
+关于自行构建外部依赖项的方法，参见[构建说明](Build.zh-CN.md)。
 
 ## 模块
 
