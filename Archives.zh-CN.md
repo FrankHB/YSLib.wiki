@@ -6,7 +6,7 @@
 
 # 命名规约
 
-文件名使用 [体系结构名-]包名-版本[-配置].后缀 。“[]”中为可选项。
+文件名使用 [体系结构名-]包名-版本[-配置].后缀 。“[]”中为可选项。特定平台的目录名可参照此规约。
 
 对于二进制文件和库文件，体系结构名使用目标三元组(target triplet)分类：platform-OS-toolchain ；不限定体系结构的使用 "any" 。
 
@@ -14,20 +14,29 @@
 
 ## 二进制文件
 
-说明：
+运行时依赖参见[运行说明](Run.zh-CN.md)。
 
- .nds 可以直接在 DeSmuMe 中运行，但需要指定 MPCF 路径。
+### 下载
 
- .exe 依赖于下述 lib 类型和 [mingw-builds](http://sourceforge.net/projects/mingwbuilds) 中的运行时动态库文件(libgcc-sjlj/libstdc++/libwinpthread) 。
+http://pan.baidu.com/s/1mgjxaY0#dir/path=%2FShared%2FYSLib%2Fbin
 
-下载：
+### [Sysroot](Sysroot.zh-CN.md)
 
- http://pan.baidu.com/s/1mgjxaY0#dir/path=%2FShared%2FYSLib%2Fbin
+b600 起提供在 release 配置下构建部署的 MinGW Sysroot 。
 
+因为归档文件限制，符号链接压缩为空文件。如需使用符号链接位置的库，可以手动恢复，流程参见[构建脚本](Tools/Scripts.zh-CN.md)。
 
-依赖项下载：
+### [YDE](YDE.zh-CN.md)
 
- build 400 依赖的镜像可在：http://pan.baidu.com/share/link?shareid=190095&uk=3808735454#dir/path=%2FShared%2Fsf.net%2Fmingwbuilds 下载 x32-4.8.0-release-posix-sjlj-rev0.7z 。
+b600 起提供 release 配置下在 Sysroot 上构建的 YDE 。
+
+其中的可执行文件依赖 YBase 和 YFramework 动态库。
+
+### 依赖项下载
+
+build 400 依赖的镜像可在：http://pan.baidu.com/share/link?shareid=190095&uk=3808735454#dir/path=%2FShared%2Fsf.net%2Fmingwbuilds 下载 x32-4.8.0-release-posix-sjlj-rev0.7z 。
+ 
+build 600 起[版本库中不再保持二进制文件](Development.zh-CN.md)。源码包 `src-*.7z` 中包括已经编译的外部依赖项。此外，各个平台目录下的 `External-*.7z` 单独对依赖项打包，可参照前文中的位置自行放置。
 
 ## 文档
 
