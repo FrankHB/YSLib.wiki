@@ -53,18 +53,20 @@
 
 建议使用 [MSYS2](http://sourceforge.net/projects/msys2) 。
 
-MSYS2 同时支持 MSYS2 和 i686 (x86) 和 x86_64(x64) 的 MinGW 三个目标平台。当前 YSLib 不支持 MSYS 目标。
+MSYS2 同时支持 MSYS2 和 i686(x86) 和 x86_64(x64) 的 MinGW 三个目标平台。当前 YSLib 不支持 MSYS 目标。
+
+MSYS2 使用从 [Arch Linux](https://wiki.archlinux.org/index.php/Main_page_%28简体中文%29) 移植的 [pacman](https://wiki.archlinux.org/index.php/Pacman_%28简体中文%29) 作为包管理器，可以直接通过命令行安装和移除不同的包，包括开发工具。以下环境也可用于开发其它 MSYS2 或 MinGW 应用（忽略标注为 YSLib 的步骤即可）。
 
 主要配置步骤如下：
 
-* 进入[这里](http://sourceforge.net/projects/msys2/files)，进入其中一个子目录下载 MSYS2 基础环境
+* 进入[官方发布站点](http://sourceforge.net/projects/msys2/files)/[中国大陆镜像1](http://mirrors.ustc.edu.cn/msys2/Base/)/[中国大陆镜像2](http://mirror.bit.edu.cn/msys2/Base/)的其中一个子目录下载 MSYS2 基础环境
 	* 目录 `i686` 和 `x86_64` 针对 MSYS2 而非 MinGW32 目标，两者都可以安装 32 位和 64 位的 MinGW 包； 32 位 Windows 只能使用 `i686` ，而 x64 可以任选
-	* 尽量选择较新的版本
-	* 如果有能解压 `.xz` 的软件，可以直接下载压缩包，否则选择 `.exe` 文件；对应版本内容一致
+	* 一般尽量选择较新的版本
+	* 如果有能解压缩 `.xz` 的软件，可以直接下载压缩包，否则选择 `.exe` 文件；对应版本内容一致
 	* **注意** 基本系统的体系结构会影响 `uname` 的结果而导致目标体系结构的自动判断结果不同，当前可能会影响后续需要的命令，详见 [MinGW sysroot 开发指令](Sysroot.zh-CN.md)
 * 解压（对于压缩包）或安装（对于可执行文件） MSYS2 基础环境到自定义的目录（以下称为**MSYS2 根目录**）
 * 设置环境变量
-	* 可以使用 MSYS2 根目录下自带的批处理文件（对于 32 位的目标为 `mingw32_shell.bat` ）打开 终端（默认是 `mintty` ），会自动在终端环境的 `PATH` 前加入对应所需的路径，不需要另行设置
+	* 可以使用 MSYS2 根目录下自带的批处理文件（对于 32 位的目标为 `mingw32_shell.bat` ）打开 终端（默认是 `mintty` ），会自动在终端环境的 `PATH` 变量前加入对应所需的路径，不需要另行设置
 	* 也可以直接设置 Windows 系统环境变量（注意需要符合 Windows 的路径格式，每个路径之间以分号分隔），这样可以对其它命令行环境生效
 		* 需要设置 `bash` 所在的 MSYS 工具的目录（即 MSYS2 根目录下的 `/usr/bin` ）以及 MinGW 目标编译器和其它工具所在的目录（对 32 位的目标为 MSYS2 根目录下的 `/mingw32/bin` ）
 		* **注意** 因为 MSYS 和 MinGW 是不同的目标，使用不同的 GCC ，需要保证 MinGW 编译器被优先搜索，所以 MinGW 目录一般应在 MSYS 目录之前 
@@ -73,11 +75,13 @@ MSYS2 同时支持 MSYS2 和 i686 (x86) 和 x86_64(x64) 的 MinGW 三个目标�
 	* 可以进入 Shell 执行命令 `/usr/bin/which gcc` ，确定输出的结果为 MinGW 编译器（默认为 `/mingw32/bin/gcc.exe` 和 `/mingw64/bin/gcc.exe` 之一）而不是 MSYS 编译器（默认为 `/usr/bin/gcc.exe` ）
 	* 若已确保 MSYS 根目录下 `/usr/bin` 目录在环境变量 `PATH` 中，直接进入 `cmd` 或 Shell 直接执行 `which gcc` ，方法和效果与上述方法相同
 	* 可以直接在命令行执行 `gcc -v` 查看输出，确认 `Target: ` 带有后缀 `-w64-mingw32`
-* 进入 `bash` （此处也可以使用其它 Shell ）后运行 POSIX Shell 脚本 `Tools/msys2-pacman-update.sh`
-	* 可以预先手动执行 `pacman -Syu` 自行升级，或 `pacman -S` 安装自定义的包；脚本不会重复安装已经安装的包
+* 建议手动执行 `pacman -Syu` 自行升级，或 `pacman -S` 安装自定义的包
 	* 若执行 `pacman` 升级后持续出错，可在执行以下步骤（参考[这里](http://sourceforge.net/p/msys2/tickets/74/)）后，重新进入 `bash` 继续执行原脚本（不会重复升级）
 		* 关闭窗口或用任务管理器终止 `sh.exe` 和 `bash.exe` 等进程并尽量确保没有基于 MSYS2 环境的其它程序正在被运行
 		* 执行 MSYS 根目录下的 `autorebase.bat`
+* 进入 `bash` （此处也可以使用其它 Shell ）后运行 POSIX Shell 脚本 `Tools/msys2-pacman-update.sh` 以确保 YSLib 构建需要的依赖项被安装
+	* 脚本不会重复安装已经安装的包
+	* 执行 `pacman` 出错解决方法同上
 
 上述脚本调用 MSYS2 的包管理器 `pacman` 分批下载安装或更新所需工具：首先安装必要的工具，其次安装可选（但推荐）的工具。具体内容详见脚本代码。若安装工具时需要确认，按 `Y` 并回车。
 
