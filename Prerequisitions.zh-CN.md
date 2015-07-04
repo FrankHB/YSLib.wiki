@@ -59,7 +59,7 @@ MSYS2 使用从 [Arch Linux](https://wiki.archlinux.org/index.php/Main_page_%28�
 
 主要配置步骤如下：
 
-* 进入[官方发布站点](http://sourceforge.net/projects/msys2/files)/[中国大陆镜像1](http://mirrors.ustc.edu.cn/msys2/Base/)/[中国大陆镜像2](http://mirror.bit.edu.cn/msys2/Base/)的其中一个子目录下载 MSYS2 基础环境
+* 进入[官方发布站点](http://sourceforge.net/projects/msys2/files)/[北京理工大学镜像](http://mirror.bit.edu.cn/msys2/Base/)/[清华大学 TUNA 镜像](http://mirrors.tuna.tsinghua.edu.cn/msys2/Base/)/[中国科学技术大学开源软件镜像](http://mirrors.ustc.edu.cn/msys2/Base/)的其中一个子目录下载 MSYS2 基础环境
 	* 目录 `i686` 和 `x86_64` 针对 MSYS2 而非 MinGW32 目标，两者都可以安装 32 位和 64 位的 MinGW 包； 32 位 Windows 只能使用 `i686` ，而 x64 可以任选
 	* 一般尽量选择较新的版本
 	* 如果有能解压缩 `.xz` 的软件，可以直接下载压缩包，否则选择 `.exe` 文件；对应版本内容一致
@@ -88,10 +88,12 @@ MSYS2 使用从 [Arch Linux](https://wiki.archlinux.org/index.php/Main_page_%28�
 若 `pacman` 下载过慢，可用文本编辑器打开 MSYS 根目录下的 `/etc/pacman.d` 中的配置文件，编辑对应的镜像地址。如对于 32 位的 MinGW 包，在 `mirrorlist.mingw32` 的其它非注释行之前插入：
 
 ```
-##中国科学技术大学开源软件镜像
-Server = http://mirrors.ustc.edu.cn/msys2/REPOS/MINGW/i686
 ##北京理工大学镜像
 Server = http://mirror.bit.edu.cn/msys2/REPOS/MINGW/i686
+##清华大学 TUNA 镜像
+Server = http://mirrors.tuna.tsinghua.edu.cn/msys2/REPOS/MINGW/i686
+##中国科学技术大学开源软件镜像（最后更新 2015-06-18 ）
+Server = http://mirrors.ustc.edu.cn/msys2/REPOS/MINGW/i686
 ```
 
 因为包 mingw-w64-x86_64-freetype 的 FreeType2 可二进制兼容， x86_64 平台只需要编译修改版本的 FreeImage 。
