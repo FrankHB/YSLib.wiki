@@ -20,7 +20,7 @@
 
 ## 配置文件
 
-文件 `yconf.txt` 为 YFramework 程序的公共配置。
+文件 `yconf.txt` 为 YFramework 程序的公共[配置](Tutorial/Configuration.zh-CN.md)。
 
 在 MinGW 上一个正确的配置可能是这样的：
 ```

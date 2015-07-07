@@ -96,7 +96,7 @@
 		* ProgressBar ：进度条
 		* Loader ：动态部件加载
 		* Console ：控制台（仅简单包装平台接口）
-	* NPL
+	* [NPL](Features/NPL.zh-CN.md)
 		* Lexical ：词法解析
 		* SContext ：上下文、值对象和节点序列化
 		* Configuration ：配置读取和保存支持

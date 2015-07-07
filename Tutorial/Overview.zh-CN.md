@@ -61,4 +61,5 @@ YSLib 提供称为 Shell 的抽象使交互式程序易于被分隔为不同的�
 # 进一步阅读
 
 * [GUI 应用开发](GUI.zh-CN.md)
+* [程序配置](Configuration.zh-CN.md)
 

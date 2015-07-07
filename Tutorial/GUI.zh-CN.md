@@ -162,9 +162,15 @@ Host::ShowTopLevel(ctl);
 
 类似 `UI::Label` 可以显示文本，但它是一个控件，可以点击并添加 `UI::Click` 事件回调。
 
+## 动态加载
+
+模块 YSLib::UI::Loader 提供了在运行时读取 [NPLA1](../Features/NPL.zh-CN.md) 配置加载部件视图树的 API 。
+
+这些 API 当前相对不稳定，可能较容易改变，因此不作详细介绍。具体用法可参照[示例程序 YReader](../Features.zh-CN.md) 的源代码。
+
 # 小结
 
-通过以上讨论，读者可以回顾[入门](GettingStarted.zh-CN.md)中的示例，分析其中的各个部分的具体意义。
+通过以上讨论，读者可以回顾[入门](../GettingStarted.zh-CN.md)中的示例，分析其中的各个部分的具体意义。
 
 在这个基础上，参阅 Doxygen 文档查找 `UI` 命名空间下的其它 API 以开发自己的 GUI 应用。
 
