@@ -1,17 +1,36 @@
 ﻿# 先决条件
 
-特定历史版本依赖的详细环境和平台库版本参见开发文档 `doc/Dependencies.txt` 。以下仅为当前最新主分支版本的概要。
+特定历史版本依赖的详细环境和平台库版本参见开发文档 `doc/Dependencies.txt` 。以下仅为当前最新主分支版本的概要和环境配置说明。
 
 除非另行约定，支持的 C++ 实现为 GNU C++ 4.9 或以上版本。
 
 关于运行环境，另见[运行时平台环境的说明](Run.zh-CN.md)。
 
+## 公共构建环境
+
+除非另行约定，构建环境的命令兼容 POSIX shell 。
+
+使用 `make` 的平台需要 POSIX shell 支持。
+
+除非另行约定， `make` 使用 GNU make ，版本 3.78 以上（建议使用 4.0 以上版本， YSLib makefile 不适用不兼容的特性）。
+
+POSIX shell 实现可使用[和工具脚本兼容的脚本解释环境](Tools/Scripts.zh-CN.md) ，一般即 `bash` （建议版本 4.0 或以上）。
+
+以下的 MSYS2 基础环境符合此要求。发布和一般提交时仅测试 MSYS2 。
+
+除了自动检测环境（ Win32 或非 Win32 下使用 ANSI 转义序列）开启的彩色（前景色）文本，构建环境没有使用依赖特定终端的字符界面。因此可以使用不同的控制台或终端模拟器。
+
+**注意** 在 Windows 平台上若使用 ConEmu 出现 0xC0000005 错误，尝试[升级到最新版本后勾选 Inject ConEmuHk 选项](https://code.google.com/p/conemu-maximus5/wiki/MicrosoftBugs) ，或直接使用 `cmd` 代替。
+
 ## PC/DS(DS)
 
 支持的构建环境：
 
-* ARM 目标平台 C/C++ 交叉编译环境和 GNU make 3.78 或以上版本以及生成 .nds 的 ndstool 工具
-	* 发布和一般提交时仅测试 devkitPro 最新版本，目标平台三元组 arm-none-eabi
+* DS 交叉编译环境，包括
+	* 使用 `make` 的公共构建环境
+	* ARM 目标平台 C/C++ 交叉编译环境
+	* 生成 .nds 文件的 `ndstool` 工具
+	* 环境变量 `DEVKITARM` 指定工具路径（见以下说明）
 
 支持的运行环境：
 
@@ -19,7 +38,16 @@
 	* 仅测试了 iQue DS Lite
 * DeSmuME 0.9.9 **（注意新版本因为存在 bug 暂时不支持运行自制程序。）**
 
+环境变量 `DEVKITARM` 指定一个 POSIX 路径，其中的 `bin` 子目录下包括工具。示例（ POSIX shell 使用 Windows 路径）：
+```
+export DEVKITARM=/C/devkitPro/devkitARM
+```
+
 建议使用发布时最新版本的 [devkitPro](http://devkitpro.org/) 。
+
+devkitPro 在 Windows 下提供 MSYS ，在 devkitPro 安装目录下 `msys/bin` 包含 `bash` 等程序。可把此路径添加到环境变量 `PATH` 。也可使用 MSYS2 替代。
+ 
+发布和一般提交时仅测试 devkitPro 最新版本，目标平台三元组 arm-none-eabi。
 
 ## PC(MinGW32)
 
@@ -48,6 +76,12 @@
 	* libwinpthread-1.dll
 	* libgcc_s_dw2-1.dll
 	* libstdc++-6.dll
+
+注意以上运行库，未在发布版本中打包。此处依赖的详细说明参见开发文档 `doc/Dependencies.txt` @1.5.2 。
+
+若缺少 DLL ，也可在 MinGW32 GCC 发行版中的 `bin` 目录下找到。
+
+**特别注意** 应当使用对应的正确的线程模型（使用 POSIX 而不是 Win32 ，后者没有实现标准库的线程支持）以及异常模型（ Dwarf2 和 SjLj 之一，特定构建版本相关）。
 
 ### MSYS2
 
@@ -133,6 +167,23 @@ Microsoft Visual C++ 提供 [`/SUBSYSTEM` 链接器选项](http://msdn.microsoft
 在 MinGW 工具链的命令行中，选项 `-mconsole` 和 `-mwindows` 对应以上选项。若没有指定，一般默认为前者。通常 `-mwindows` 隐式使用一些附加的库，如 `-lgdi32 -lcomdlg32` 。和 VC++ 不同，当前使用的 MinGW 实现一般可以支持统一使用 `main` 作为入口，不需要特别修改。
 
 对 `gcc` 或 `g++` ，使用 `-dumpspecs` 查看内建支持的 specs 。 Clang/Clang++ 不适用 specs ，需要查看文档和源码。
+
+## PC/Android
+
+支持的构建环境：
+
+* Android 开发环境（仅测试了 Windows x64 宿主环境），包括
+	* 使用 `make` 的公共构建环境
+	* JDK（仅测试 JDK8 ）
+	* Android SDK
+	* Android SDK Build-tools
+	* 使用 Android NDK 打包的用于交叉编译的独立工具链（构建脚本参见 `Tools/make-clang-android.sh` ，之后不需使用 NDK ）
+	* 用于打包 APK 的私钥（用 Tools/create-android-debug-keystore.sh 可生成默认私钥）
+
+支持的运行环境：
+
+* Android 模拟器，运行操作系统 Android 2.3 （对应 API level 9 ），或更高版本（未测试，可能有兼容性问题）
+* 真实机器，操作系统要求同上（未正式测试，可能有兼容性问题）
 
 # 其它构建环境
 

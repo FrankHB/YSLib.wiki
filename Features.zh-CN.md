@@ -1,4 +1,40 @@
-﻿# 结构和特性
+﻿# 根目录结构和文件说明
+
+以下只包括一级目录和少数特定的二级目录说明。
+
+* `/.git` Git 目录（可通过 hg-git 同步）
+* `/.hg` Mercurial 目录
+* `/3rdparty` 第三方依赖项
+* `/Data` 最终用户环境中部署的数据目录
+* `/Tools` 开发使用的（辅助）工具
+* `/Tools/SHBuild` SHBuild 构建工具
+* `/Tools/Scripts` 用于构建和建立 SHBuild 环境的工具脚本
+* `/YBase` 顶级子项目 YBase
+* `/YFramework` 顶级子项目 YFramework
+* `/YSTest/Android` 示例项目 YReader 的 Android 平台项目（未完成正式支持）
+* `/YSTest/DS_ARM7` 示例项目 YReader 的 ARM7 项目（仅用于 DS 平台，用于生成 ARM7 ELF 二进制映像）
+* `/YSTest/DS_ARM9` 示例项目 YReader 的 ARM9 项目（包括 DS 平台 ARM9 部分，于生成 ARM9 ELF 二进制映像；源代码和其它平台共享）
+* `/YSTest/DS` 示例项目 YReader 的 DS 平台可执行文件项目（仅用于 DS 平台，用于生成 NDS 文件）
+* `/YSTest/MinGW32` 示例项目 YReader 的 MinGW32 平台可执行文件项目（仅用于 MinGW32 平台，用于生成 EXE 文件）
+* `/build` 默认生成文件目录
+* `/doc` 开发文档
+* `/doc/vsd` 架构示意 Visio 文档
+* `/test` 测试项目目录
+* `/.hgignore` Mercurial 忽略文件
+* `/.hgtags` Mercurial 标签文件
+* `/CC BY-SA 3.0 legalcode.txt` 文档许可证： Creative Commons Legal Code Attribution-ShareAlike 3.0 Unported
+* `/Doxyfile` Doxygen 配置文件
+* `/FTL.TXT` 许可证： The FreeType Project LICENSE
+* `/gpl-2.0.txt` 许可证： GNU GENERAL PUBLIC LICENSE Version 2
+* `/gpl-3.0.txt` 许可证： GNU GENERAL PUBLIC LICENSE Version 3
+* `/LICENSE.txt` 整体许可证
+* `/LICENSE_HISTORY.txt` 整体许可证：历史版本
+* `/license-fi.txt` 许可证： FreeImage Public License - Version 1.0
+* `/Readme.zh-CN.txt` 自述文件
+* `/YSTest.sln` Visual Studio 解决方案文件
+* `/YSTest.workspace` Code::Blocks 工作空间文件
+
+# 结构和特性
 
 ## YBase ：YFramework 基础库
 

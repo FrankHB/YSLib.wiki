@@ -1,6 +1,6 @@
 ﻿# SHBuild
 
-位于 `Tools/SHBuild` ，是可以用来遍历目录编译链接本机程序的命令行工具。当前仅支持 MinGW32/MinGW64 环境。其它平台详见以下小节。
+位于 `Tools/SHBuild` ，是可以用来递归遍历目录编译链接本机程序的命令行工具。当前仅支持 MinGW32/MinGW64 环境。其它平台详见以下小节。
 
 直接（不带参数）运行 `SHBuild` 查询使用方法和选项等说明。
 
@@ -26,7 +26,7 @@
 
 运行脚本 `Tools/SHBuild-self-host.sh` 自举测试使用上述脚本编译得到的 `SHBuild` 。
 
-SHBuild 支持本机自举，即在本机环境上直接构建 SHBuild 后继续使用 SHBuild 构建自身。
+SHBuild 支持本机自举，即在本机环境上直接构建 SHBuild 后继续使用 SHBuild 构建自身。这个过程需要需要 C++ 工具链和 shell ，不需要直接调用 `make` ，但 GCC 使用 `-flto` 进行优化仍然需要 GNU make 。
 
 使用[工具脚本](Scripts.zh-CN.md)安装 [Sysroot](../Sysroot.zh-CN.md) ，当前这个过程分为两步：
 
@@ -44,7 +44,7 @@ SHBuild 支持本机自举，即在本机环境上直接构建 SHBuild 后继续
 
 ## 内建规则
 
-遍历扫描目录时， `SHBuild` 识别名称符合特定模式串的文件。
+遍历扫描目录时，不需要使用领域特定语言的外部脚本， `SHBuild` 识别名称符合特定模式串的文件。
 
 当前支持后缀名。
 

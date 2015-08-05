@@ -1,7 +1,7 @@
 ﻿# 项目依赖性
 
-示例项目 YSTest 在 DS 上依赖 YSTest_ARM7 和 YSTest_ARM9 两个项目。
-YSTest_ARM9 依赖于 YFramework ；在其它平台直接依赖 YFramework 。
+示例项目 YSTest 在 DS 上依赖 YSTest/DS_ARM7 和 YSTest/DS_ARM9 两个项目。
+YSTest/DS_ARM9 依赖于 YFramework ；在其它平台直接依赖 YFramework 。
 
 YFramework 依赖 YBase 。
 

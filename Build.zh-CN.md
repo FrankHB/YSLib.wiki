@@ -1,7 +1,7 @@
 ﻿# 准备
 
 * 参见[开发说明](Development.zh-CN.md)
-* 参见[项目依赖性](ProjectDependencies.zh-CN.md)了解子项目之间的联系
+* 参见[项目依赖性](ProjectDependencies.zh-CN.md)了解 YSLib 子项目之间的联系
  
 # 外部依赖项构建
 
@@ -30,13 +30,20 @@ build 600 起用于发布和测试的二进制文件使用此方式构建。
 
 源代码包含 Microsoft Visual Studio 2012/2013 解决方案 .sln 文件。可以直接生成解决方案。注意若修改被依赖项目代码后直接生成，依赖项目也不会重新编译，需要手动清除或重新编译。
 
-当前包含了平台中立项目（便于源代码管理，不实际生成）、 DS 项目和 MinGW32 项目，但仅支持生成 DS 平台文件（需要 devkitPro 支持）。
+当前包含了平台中立项目（便于源代码管理，不实际生成）、 DS 项目 、 MinGW32 项目和 Android 项目，但仅支持生成使用 make 的平台（ DS 和 Android ，需要对应的工具链支持）。因为正确支持的语言特性不足， Visual Studio 使用的编译器不能正常生成 Win32 项目。
+
+使用 Microsoft Visual Studio 打开文件，需以下环境变量以保证路径 DS 项目解析正确（以下路径仅为示例）：
+```
+DKP_HOME = F:\devkitPro
+```
 
 ## Code::Blocks
 
 从 b217 (2011-06-13) 起支持。
 
-源代码包含 Code::Blocks 工作空间 .workspace 文件。
+源代码包含 Code::Blocks 工作空间 .workspace 文件，建议使用 Code::Blocks 12.11 或以上版本打开。
+
+**注意** 打开工作空间后直接生成，其中的项目不都能成功构建，因为并非所有项目都保证能生成。项目名没有平台后缀的不用于构建，仅作为项目原型便于开发。
 
 当前包含了平台中立项目（项目名不含下划线，便于源代码管理，不实际生成）、 DS 项目和 MinGW32 项目，支持构建 DS 项目和 MinGW32 项目，每个分别包含 debug 和 release 配置。除此之外， MinGW32 项目还支持 debug_DLL 配置和 release_DLL 配置，用于生成动态链接库或使用动态链接库生成可执行文件。
 
@@ -46,25 +53,26 @@ b599 (2015-05-21) 起支持通过[脚本 GenerateProjects.sh](Tools/Scripts.zh-C
 
 build 600 前用于发布和测试的二进制文件使用此方式构建。因为编译时使用的文件路径不同等原因，构建的二进制文件和 SHBuild 不完全等价。
 
-## 命令行（适用于 DS 等使用 Makefile 的平台）
 
-设 $(Configuration) 是生成配置名称，则
+## make 命令行（适用于 DS 等使用 Makefile 的平台）
+
+设 $Configuration 是生成配置名称，则
 
 在各个项目目录下运行
 ```
-make -r BUILD=$(Configuration)
+make -r BUILD=$Configuration
 ```
 即可生成。
 
 在各个项目目录下运行
 ```
-make -r BUILD=$(Configuration) rebuild
+make -r BUILD=$Configuration rebuild
 ```
 即可重新生成。
 
 在各个项目目录下运行
 ```
-make -r BUILD=$(Configuration) clean
+make -r BUILD=$Configuration clean
 ```
 即可清除生成。
 
@@ -72,7 +80,7 @@ make -r BUILD=$(Configuration) clean
 
 YSLib 依赖于 YCLib ；
 
-YSTest_ARM9 依赖于 YSLib ；
+YSTest/DS_ARM9 依赖于 YSLib ；
 
-YSTest 依赖于 YSTest_ARM7 和 YSTest_ARM9 。
+YSTest 依赖于 YSTest/DS_ARM7 和 YSTest/DS_ARM9 。
  
