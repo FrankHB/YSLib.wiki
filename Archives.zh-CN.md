@@ -1,66 +1,98 @@
 ﻿# 概要
 
-归档文件目前存放于百度云网盘中。
+归档文件目前存放于[百度云网盘](http://pan.baidu.com)中。进入 [YSLib 主仓库](http://pan.baidu.com/s/1mgjxaY0#path=%2FYSLib)查看所有发布的文件，可转存或直接下载。
 
 因为分享限制，地址可能需要更新。
 
 # 命名规约
 
-文件名使用 [体系结构名-]包名-版本[-配置].后缀 。“[]”中为可选项。特定平台的目录名可参照此规约。
+文件名使用 `[体系结构名-]包名-版本[-配置]`.后缀 。“`[]`”中为可选项。特定平台的目录名可参照此规约。
 
-对于二进制文件和库文件，体系结构名使用目标三元组(target triplet)分类：platform-OS-toolchain ；不限定体系结构的使用 "any" 。
+对于二进制文件和库文件，体系结构名使用目标三元组(target triplet)分类：`platform-OS-toolchain` ；不限定体系结构的使用 "`any`" 。
 
-# 归档
+## 顶级目录结构
 
-## 二进制文件
+* `src` 源代码包
+* `example` 示例代码
+* `doc` 文档（打包的 Doxygen 文档）
+* `any` 体系结构中立的文件（头文件和数据文件）
+* `arm-ds-eabi` DS 平台文件
+* `i686-w64-mingw32` Win32 平台文件
+* `x86_64-linux-gnu` Linux x64 平台文件
+* `arm-linux-androideabi` Android ARM 平台文件
 
-运行时依赖参见[运行说明](Run.zh-CN.md)。
+## 包概要
 
-### 下载
+以下为各个体系结构目录下的包的概要。
 
-http://pan.baidu.com/s/1mgjxaY0#dir/path=%2FShared%2FYSLib%2Fbin
+* `External` 外部依赖项（二进制库文件）
+* `YSTest` YSTest 二进制文件
+* `YDE` YDE 二进制文件
+* `sysroot` sysroot 文件
 
-### [Sysroot](Sysroot.zh-CN.md)
+以下为 any 目录下的包的概要。
 
-b600 起提供在 release 配置下构建部署的 MinGW Sysroot 。
+* `yslib-data` YSLib 运行时依赖的数据文件，参见[运行说明](Run.zh-CN.md)
+* `ybase-header` YBase 头文件
+* `yframework-header` YFramework 头文件
+
+除此之外，源代码包名以 `-src` 为后缀，而 `doxygen-html` 和 `Doxygen-html` 是通过 Doxygen 生成的 HTML 文档的包名。
+
+# 二进制文件说明
+
+## [Sysroot](Sysroot.zh-CN.md)
+
+b600 起提供在 release 配置下构建部署的 MinGW Sysroot ，包名为 `sysroot` 。
 
 因为归档文件限制，符号链接压缩为空文件。如需使用符号链接位置的库，可以手动恢复，流程参见[构建脚本](Tools/Scripts.zh-CN.md)。
 
-### [YDE](YDE.zh-CN.md)
+## [YDE](YDE.zh-CN.md)
 
-b600 起提供 release 配置下在 Sysroot 上构建的 YDE 。
+b600 起提供 release 配置下在 Sysroot 上构建的 YDE 合集，包名为 `YDE` 。
 
 其中的可执行文件依赖 YBase 和 YFramework 动态库。
 
-### 依赖项下载
+## 外部依赖项
 
-build 400 依赖的镜像可在：http://pan.baidu.com/share/link?shareid=190095&uk=3808735454#dir/path=%2FShared%2Fsf.net%2Fmingwbuilds 下载 x32-4.8.0-release-posix-sjlj-rev0.7z 。
- 
 build 600 起[版本库中不再保持二进制文件](Development.zh-CN.md)。源码包 `src-*.7z` 中包括已经编译的外部依赖项。此外，各个平台目录下的 `External-*.7z` 单独对依赖项打包，可参照前文中的位置自行放置。
 
-## 文档
+# 构建环境
 
- Doxygen 生成的 HTML 文档。
+[这里](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared)提供了 YSLib 历史和当前版本使用的构建环境相关的归档，其中 YSLib 目录即上述发布仓库。
 
-下载：
+## 基本环境和工具链
 
- http://pan.baidu.com/s/1mgjxaY0#dir/path=%2FShared%2FYSLib%2Fdoc
+仅提供宿主环境操作系统为 Windows 的二进制文件。
 
-## 库文件
+### MinGW32 目标和宿主环境
 
- /any 包含平台无关的文件，即头文件和运行时需要加载的数据文件。
+* [mingw-builds](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Fsf.net%2Fmingwbuilds)
+* [合并到 mingw-w64 发布的 mingw-builds](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Fsf.net%2Fmingw-w64%2Fmingw-builds)
+* [MSYS2](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Fsf.net%2FMSYS2%2FBase)
+* [MSYS2 MinGW 包](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Fsf.net%2FMSYS2%2FREPOS%2FMINGW)
 
-其它目录中为已编译的库文件。
+### DS
 
-下载：
+* [devkitPro](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Fsf.net%2FdevkitPro)
 
- http://pan.baidu.com/s/1mgjxaY0#dir/path=%2FShared%2FYSLib%2Flib
+### Android
 
-## 源代码包
+* [Android 独立工具链和 SDK 工具](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2FProgram%2FAndroid%2Fwindows-x86_64)
 
-已经打包好的源代码。
+### Linux
 
-下载：
+* [ArchLinux 包](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Farchlinux.org)
+ 
+## 文档工具
 
- http://pan.baidu.com/s/1mgjxaY0#dir/path=%2FShared%2FYSLib%2Fsrc
+* [Doxygen](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Fdoxygen.nl)
+	* [GraphViz](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Fgraphviz.org)
+
+## 外部依赖项的源代码
+
+* [FreeType2](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Fsf.net%2Ffreetype)
+* [FreeImage](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Fsf.net%2Ffreeimage%2FSource%20Distribution)
+	* [LibJPEG-Turbo](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Fsf.net%2Flibjpeg-turbo)
+	* [LibPNG](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Fsf.net%2Flibpng)
+		* [ZLib](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Fsf.net%2Flibpng%2Fzlib)
 
