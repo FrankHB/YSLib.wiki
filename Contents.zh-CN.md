@@ -21,4 +21,5 @@
 	* [脚本](Tools/Scripts.zh-CN.md)
 * [YDE](YDE.zh-CN.md)
 * [教程](Tutorial.zh-CN.md)
+* [术语概要](Terminology.zh-CN.md)
 
