@@ -17,15 +17,9 @@
 * [运行](Run.zh-CN.md)
 * 使用 [Sysroot](Sysroot.zh-CN.md) 开发和部署程序
 
-# 库概述
+# 平台环境
 
-YSLib 项目由多个子项目组成。其中主要的有顶级子项目： YBase 和 YFramework 。它们是开发 YSLib 应用的必备的库。每个库被构建为单独的映像（静态库或动态库）。
-
-YSLib 支持不同的**目标平台**。类似 ISO C/C++ 的独立实现(freestanding implementation) 和宿主实现(hosted implementation) ，平台分为两类：**独立实现平台**和**宿主实现平台**。后者存在操作系统的支持而前者没有。
-
-YSLib 的组件有些是依赖于特定平台的，但更多是**平台中立**的。关于库的组件在此的不同，详见下文的解释。
-
-## 平台环境
+维护者参考的细节和一般规则详见源码中的 `doc/ProjectRules.txt` ；术语的完整定义详见源码中的 `doc/CommonRules.txt` 。
 
 YSLib 项目约定一个体系结构和使用的外部依赖是一个**平台(platform)** 。
 
@@ -33,7 +27,60 @@ YSLib 项目约定一个体系结构和使用的外部依赖是一个**平台(pl
 
 **注意** 此处的宿主平台具有相对意义，不脱离被运行的目标平台。一个宿主平台通常自身是宿主实现平台，但这点不被保证。
 
-完整的定义详见源码中的 `doc/ProjectRules.txt` 。
+YSLib 支持不同的**目标平台**。类似 ISO C/C++ 的独立实现(freestanding implementation) 和宿主实现(hosted implementation) ，平台分为两类：**独立实现平台**和**宿主实现平台**。后者存在操作系统的支持而前者没有。
+
+## 语言使用和实现要求
+
+本节适用于本项目，不直接限制依赖项和用户程序。项目中特定部分的规则及适用性详见源码中的 `doc/ProjectRules.txt` 。
+
+使用 ISO C++ 作为主要开发语言。
+
+不使用和 ISO C++03 以后被接受的特性不兼容的特性，包括但不限于：
+
+* 被取消的特性，如 `export` 关键字；
+* 在 ISO C++03 中标记为 deprecated 而在之后版本去除的特性，如 const char 数组类型左值到 char* 右值的转换，
+* 在 ISO C++03 中标记为 deprecated 但在之后版本重新取消 deprecated 的特性，如修饰命名空间作用域声明的 `static` ；
+* 实现的 Defect Report ，如 [CWG615](http://wg21.cmeerw.net/cwg/issue615) 。
+
+注意即使使用特定模式，一些实现也可能引入之后的 Defect Report 而不保证兼容，如 [GCC PR65890](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=65890) 。
+
+关于精确的特性使用规则、具体使用及备选的特性的清单等，详见[标准使用（英文）](StandardUsing.en-US.md) 。
+
+以下对语言实现的要求和支持情况适用整个项目。具体内容可能会在未来变动。
+
+### 基准实现要求
+
+默认基于 ISO C++11 环境，但并不要求实现完整支持所有特性。
+
+依赖 ISO C++ 独立实现或宿主实现，附加以下例外：
+
+标准库要求等同于 ISO C++11 定义的宿主实现；
+
+* 需要定宽整数 `std::intN_t` 和 `std::uintN_t` （其中 N 为 8 、 16 、 32 或 64 ）支持（ ISO C++11 中为可选支持）。
+* 假定特定类型的默认构造函数无异常抛出（但不依赖异常规范的行为），当前包括：
+	* `std::string` （ [WG21/N4002](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4002.pdf) 引入了显式指定 `noexcept` ，仅从标准草案 [WG21/N4296](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4296.pdf) 起有效）。
+
+### 可选实现支持
+
+允许使用 ISO C++11 以后兼容最新标准草案的正式标准中的特性（可通过 `__cplusplus` 宏和 [SG10 建议的特性检查宏](https://isocpp.org/std/standing-documents/sd-6-sg10-feature-test-recommendations)判断）。
+
+## 平台模拟
+
+平台模拟指适配和运行为不同平台设计的程序，广义上包括以下两类：
+
+* 环境模拟(environment emulation) ：使用模拟器(emulator) 或虚拟机(virtual machine) 等作为宿主平台的程序，模拟运行环境的通用解决方案；
+* 程序模拟(program emulation) ：直接以运行时环境适配层嵌入宿主平台运行时，在具体程序中提供类似被模拟的目标平台的具体特性和接口。
+
+两者的主要差异为是否独立的、专用的宿主平台程序作为中介以维护目标平台和宿主平台的隔离。
+
+除非另行约定，文档中的狭义概念指后者。
+
+# 库概述
+
+YSLib 项目由多个子项目组成。其中主要的有顶级子项目： YBase 和 YFramework 。它们是开发 YSLib 应用的必备的库。每个库被构建为单独的映像（静态库或动态库）。
+
+
+YSLib 的组件有些是依赖于特定平台的，但更多是**平台中立**的。关于库的组件在此的不同，详见下文的解释。
 
 ## 平台模拟
 
@@ -125,7 +172,7 @@ YSLib 库中， Adaptor 用于适配特定于具体外部依赖的接口。可�
 
 YCLib 和 Helper 在宿主实现上都提供了更加丰富的功能。
 
-## 参考
+# 参考
 
 * 源码中的 `doc/Dependencies.txt` 了解组织结构、开发规则、默认使用的外部依赖项（包括语言实现）和相关约定
 * [结构和特性](Features.zh-CN.md) 中的树形结构
