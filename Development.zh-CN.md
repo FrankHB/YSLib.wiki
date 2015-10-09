@@ -9,6 +9,9 @@
 * 了解[先决条件](Prerequisitions.zh-CN.md)
 * [获取源代码](GettingSources.zh-CN.md)
 * 了解[项目依赖性](ProjectDependencies.zh-CN.md)
+* 了解[术语概要](Terminology.zh-CN.md)的体例以备参考
+
+维护者参考的细节和一般规则详见源码中的 `doc/ProjectRules.txt` ；术语的完整定义详见源码中的 `doc/CommonRules.txt` 。
 
 # 开发
 
@@ -17,17 +20,13 @@
 * [运行](Run.zh-CN.md)
 * 使用 [Sysroot](Sysroot.zh-CN.md) 开发和部署程序
 
-# 平台环境
+# 平台
 
-维护者参考的细节和一般规则详见源码中的 `doc/ProjectRules.txt` ；术语的完整定义详见源码中的 `doc/CommonRules.txt` 。
+关于**外部依赖**、**平台**、**目标平台**和**宿主平台**等概念的一般定义参见[术语概要](Terminology.zh-CN.md)。
 
-YSLib 项目约定一个体系结构和使用的外部依赖是一个**平台(platform)** 。
+YSLib 项目约定一个体系结构和使用的外部依赖是一个平台。
 
-运行开发环境的平台称为**构建平台(build platform)** ，运行最终目标代码的平台称为**目标平台(target platform)** ，被目标平台代码生成直接依赖的平台称为**宿主平台(host platform)** 。
-
-**注意** 此处的宿主平台具有相对意义，不脱离被运行的目标平台。一个宿主平台通常自身是宿主实现平台，但这点不被保证。
-
-YSLib 支持不同的**目标平台**。类似 ISO C/C++ 的独立实现(freestanding implementation) 和宿主实现(hosted implementation) ，平台分为两类：**独立实现平台**和**宿主实现平台**。后者存在操作系统的支持而前者没有。
+YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestanding implementation) 和宿主实现(hosted implementation) ，平台分为两类：**独立实现平台**和**宿主实现平台**。后者存在操作系统的支持而前者没有。
 
 ## 语言使用和实现要求
 
