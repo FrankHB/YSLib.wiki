@@ -30,7 +30,7 @@ Currently the Doxygen commands in the source code are mainly coded in simplified
 
 The document in `/doc/vsd` can be viewed by Microsoft Office Visio or Microsoft Visual Studio 2013.
 
-Other non-generated documents are text files in the source repository, like `Readme.zh-CN.txt` & files in `/doc` .
+Other non-generated documents are text files in the source repository, like `Readme.zh-CN.txt` & files in `/doc`, are intended to be used by the project maintainers.
 
 ### About this wiki
 

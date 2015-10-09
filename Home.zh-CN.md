@@ -30,7 +30,7 @@ YSLib 项目是一个提供多个开源库组成的平台中立框架的项目�
 
 目录 `/doc/vsd` 下的文档可使用 Microsoft Office Visio 或 Microsoft Visual Studio 2013 查看。
 
-其它非生成的文档版本库中的文本文件，如 `Readme.zh-CN.txt` 和 `/doc` 目录下的文件。
+其它非生成的文档版本库中的文本文件，如 `Readme.zh-CN.txt` 和 `/doc` 目录下的文件，主要供项目维护者参考。
 
 ### 关于本 wiki
 
