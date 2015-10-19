@@ -61,7 +61,18 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 
 ### 可选实现支持
 
-允许使用 ISO C++11 以后兼容最新标准草案的正式标准中的特性（可通过 `__cplusplus` 宏和 [SG10 建议的特性检查宏](https://isocpp.org/std/standing-documents/sd-6-sg10-feature-test-recommendations)判断）。
+允许使用 ISO C++11 以后兼容最新标准草案的正式标准中的特性（可通过 `__cplusplus` 宏和 [SG10 建议的特性检查](https://isocpp.org/std/standing-documents/sd-6-sg10-feature-test-recommendations)判断）。
+
+## 保留名称
+
+YSLib 项目中，除了 YBase.LibDefect 是对标准库实现的修正外，并不是语言的实现，因此公开接口遵循 ISO C++ 对保留名称的使用，如不引入以 `__` 起始的标识符。
+
+对实现环境已经以保留标识符提供的接口，适用以下规则：
+
+* `<ydef.h>` 提供宏包装特定实现的标识符。
+* 除标准预定义的（如 `__cplusplus` ）和用于特性检查的标识符（以 `__cpp` 或 `__has` 起始），以及上述被包装时的宏定义，不在注解（作为宏 `YB_ATTR` 和 `YB_ATTR_STD` 的参数）外直接使用保留标识符。
+
+`<ydef.h>` 和其它一些 YSLib 项目头文件保留特定的不被标准保留的标识符，详见源码中的 `doc/Definitions.txt` 。
 
 ## 平台模拟
 
