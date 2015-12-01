@@ -4,13 +4,16 @@ The YSLib Project is a project of platform-neutral framework consists of several
 
 See LICENSE.TXT in the source directory for licensing affairs.
 
-The main part(except libraries not being maintained in this project) of the libraries is coded in C++, which is strictly conforming to ISO/IEC 14882. (For features being used, see [here](StandardUsing.en-US.md) .)
+The main part(except libraries not being maintained in this project) of the libraries is coded in C++, which is strictly conforming to ISO/IEC 14882. (For features being used, see [here](StandardUsing.en-US.md).)
 
-It is currently in PreAlpha state. API may be not stable and ABI compatibility may not be retained between releases. See [here(zh-CN)](Releases.zh-CN.md) for releases.
+It is currently in PreAlpha state. API may be not stable and ABI compatibility may not be retained between releases.
+
+See [here(zh-CN)](Releases.zh-CN.md) for releases and plans.
 
 ## Currently supported platforms
 
-* (Nintendo/iQue) DS (arm-none-eabi)(using [DeSmuME](DeSmuME.en-US.md) to run on PC)
+* ([Nintendo](https://en.wikipedia.org/wiki/Nintendo)/[iQue](https://en.wikipedia.org/wiki/IQue)) [DS](https://en.wikipedia.org/wiki/Nintendo_DS_line#Nintendo_DS_family) (arm-none-eabi)
+	* using [DeSmuME](DeSmuME.en-US.md) to run on PC
 * MinGW32 (i686-w64-mingw32, compatible with i686-pc-mingw32)
 
 ## Pending supported platform
@@ -24,7 +27,7 @@ It is currently in PreAlpha state. API may be not stable and ABI compatibility m
 
 ### Documentation in the YSLib project
 
-Documentation of the code can be generated using Doxygen.
+Documentation of the code can be generated using Doxygen, see [building documentation(zh-CN)](BuildDocumentation.zh-CN.m) .
 
 Currently the Doxygen commands in the source code are mainly coded in simplified Chinese. It is planned to utilize Doxygen's `~[LanguageId]` command to generate multilingual documents in future. All other comments, however, should be in English by default.
 
@@ -41,6 +44,22 @@ Unless otherwise specified, the content of this wiki is fit for the current last
 See [here](WikiRules.en-US.md) for rules to edit this wiki.
 
 It is intended to reference every pages of this wiki in this page.
+
+# Contributions
+
+Contributions to the projects are welcomed. Provided materials thereby shall be adjusted by contributors (and the project maintainer) to conform the license of the corresponding projects if necessary.
+
+**Rules in this wiki are treated as consensus.** Rules in project documentation have effect on maintainers but not other contributors. However, the contents in the projects shall always be conforming to the project rules.
+
+To feedback or report issues, use [BitBucket issue tracker](https://bitbucket.org/FrankHB/yslib/issues/), or contact the project maintainer as noted below.
+
+## Rules for project contents
+
+The following philosophy are generally accommodated throughout the projects.
+
+* **Do not [reinvent the wheel](https://en.wikipedia.org/wiki/Reinventing_the_wheel).** Projects here only accepts modular components which would be better elsewhere. Here "better" is defined as "superior than current solution in at least one aspect for consensually known need".
+
+* **Decline premature optimization.** However, what is "premature" is determined by the need, which would be probably variable.
 
 # Contacts
 

@@ -6,11 +6,14 @@ YSLib 项目是一个提供多个开源库组成的平台中立框架的项目�
 
 主要部分（非此项目维护的库除外）使用 C++ 编码，严格兼容 ISO/IEC 14882 。（使用的 ISO 特性参见[这里(en-US)](StandardUsing.en-US.md) ）。
 
-当前为 PreAlpha 状态。 API 可能不稳定，发布版本之间的 ABI 可能不兼容。已发布版本看[这里](Releases.zh-CN.md)。
+当前为 PreAlpha 状态。 API 可能不稳定，发布版本之间的 ABI 可能不兼容。
+
+目前已发布版本、进展和计划看[这里](Releases.zh-CN.md)。
 
 ## 当前支持平台
 
-* (Nintendo/iQue) DS (arm-none-eabi)（在 PC 上使用[DeSmuME](DeSmuME.en-US.md)运行）
+* ([Nintendo](https://zh.wikipedia.org/wiki/%E4%BB%BB%E5%A4%A9%E5%A0%82)/[iQue](https://zh.wikipedia.org/wiki/%E7%A5%9E%E6%B8%B8%E7%A7%91%E6%8A%80)) [DS](https://zh.wikipedia.org/wiki/%E4%BB%BB%E5%A4%A9%E5%A0%82DS%E5%AE%B6%E6%97%8F#.E4.BB.BB.E5.A4.A9.E5.A0.82DS.E5.AE.B6.E6.97.8F) (arm-none-eabi)
+	* 在 PC 上使用[DeSmuME(en-US)](DeSmuME.en-US.md) 运行
 * MinGW32 (i686-w64-mingw32, compatible with i686-pc-mingw32)
 
 ## 待定支持平台
@@ -41,6 +44,22 @@ YSLib 项目是一个提供多个开源库组成的平台中立框架的项目�
 编辑本 wiki 的规则参见[这里(en-US)](WikiRules.en-US.md) 。
 
 本页面有意引用所有本 wiki 的所有页面。
+
+# 贡献
+
+对项目的贡献受到欢迎。由此提供的材料应在必要时由贡献者（及项目维护者）调整，以符合相应项目的许可证。
+
+**这个 wiki 规则被视为共识。**在项目文档内部的规则对维护者而不是其他贡献者有效。但是，项目中的内容应符合项目规则。
+
+要反馈或报告问题，使用 [BitBucket 问题追踪系统](https://bitbucket.org/FrankHB/yslib/issues/)，或按如下方式联系项目维护者。
+
+## 项目内容规则
+
+下列指导原则一般地适用于所有项目。
+
+* **不[重复发明轮子](https://zh.wikipedia.org/wiki/%E9%87%8D%E9%80%A0%E8%BD%AE%E5%AD%90)。**这里的项目只接受比别处更好的模块化组件。此处“更好”定义为“在至少一个方面比现有解决方案更有效地满足一致同意的已知需求”。
+
+* **拒绝不成熟的优化。**然而，何谓“不成熟”由需求决定，这很可能变化。
 
 # 联系方式
 
