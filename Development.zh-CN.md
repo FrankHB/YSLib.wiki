@@ -51,11 +51,12 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 
 默认基于 ISO C++11 环境，但并不要求实现完整支持所有特性。
 
-依赖 ISO C++ 独立实现或宿主实现，附加以下例外：
+依赖 ISO C++ 独立实现或宿主实现，附加以下要求：
 
-标准库要求等同于 ISO C++11 定义的宿主实现；
-
-* 需要定宽整数 `std::intN_t` 和 `std::uintN_t` （其中 N 为 8 、 16 、 32 或 64 ）支持（ ISO C++11 中为可选支持）。
+* 标准库要求等同于 ISO C++11 定义的宿主实现；
+* 需以下整数类型（ ISO C++11 中为可选支持）：
+	* 定宽整数 `std::intN_t` 和 `std::uintN_t` （其中 N 为 8 、 16 、 32 或 64 ）；
+	* 类型 `std::uintptr_t` 。
 * 假定特定类型的默认构造函数无异常抛出（但不依赖异常规范的行为），当前包括：
 	* `std::string` （ [WG21/N4002](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4002.pdf) 引入了显式指定 `noexcept` ，仅从标准草案 [WG21/N4296](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4296.pdf) 起有效）。
 
