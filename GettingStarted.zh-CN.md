@@ -6,7 +6,9 @@
 
 # 入门
 
-本文档说明开发 YSLib 程序的简易操作。以下仅提供操作步骤和主要意义的解释。若需自行构建，参照以下引用的文档的全文，而非某个特定章节。
+本文档说明开发 YSLib 程序的简易操作。以下仅提供操作步骤和主要意义的解释。
+
+**注意** 若需自行定制构建，参照以下引用的文档的全文，而非某个特定章节；再按照[构建](Build.zh-CN.md)中的步骤执行。
 
 当前只有关于 Windows 下使用 MinGW32 的内容，基于 MSYS2 环境。
 
@@ -14,7 +16,9 @@
 
 参照[先决条件](Prerequisitions.zh-CN.md)的**PC(MinGW32)**一节给出的链接下载 MSYS2 并配置环境，执行脚本安装所需的工具。
 
-参照 [Sysroot](Sysroot.zh-CN.md) ，运行 `Tools/install-sysroot.sh` 脚本。然后，把 `sysroot/usr/bin` 目录的完整路径加入 `PATH` 环境变量（一般应添加在最前端）。
+[获取源代码](GettingSources.zh-CN.md)。若使用直接从版本库获取的版本，可能缺少外部依赖项（直接构建会连接错误），可以[从归档仓库下载](Archives.zh-CN.md)。
+
+参照 [Sysroot](Sysroot.zh-CN.md) ，运行 `Tools/install-sysroot.sh` 脚本以构建 YSLib 并安装头所需的文件，得到 Sysroot 环境。然后，把 `sysroot/usr/bin` 目录的完整路径加入 `PATH` 环境变量（一般应添加在最前端）。
 
 **注意** 除非了解确切的作用，不要添加 YSLib 中的其它目录到 `PATH` ；添加不合适的目录可能会导致脚本运行失败。
 

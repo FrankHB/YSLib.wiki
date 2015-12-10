@@ -72,7 +72,7 @@ Beta 阶段开始提供面向非开发者的部署方案。
 
 提供有限的构建自动化(build automation) 支持。
 
-关于使用的构建工具，参见[先决条件](Prerequisitions.zh-CN.md)。
+关于使用的构建工具，参见[先决条件](Prerequisitions.zh-CN.md)，并参见[构建](Build.zh-CN.md)过程。
 
 在宿主环境下使用项目内自行开发的工具支持，参见 [SHBuild](Tools/SHBuild.zh-CN.md) 和 [Sysroot](Sysroot.zh-CN.md) 。
 

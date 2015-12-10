@@ -19,4 +19,3 @@ MinGW 使用 Code::Block 或 [Sysroot](Sysroot.zh-CN.md) 构建。
 
 默认生成配置名称可以是 `debug` 或 `release`（注意此项的大小写会在 `Makefile` 中表现出区别）。
 
-

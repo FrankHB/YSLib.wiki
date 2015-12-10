@@ -19,6 +19,8 @@ YSLib 发布的文件和对应使用的外部依赖项可以[从归档仓库下�
 
 以下描述构建项目的默认目标：库和示例程序。
 
+**注意** 除了 [SHBuild](Tools/SHBuild.zh-CN.md) 外，当前没有实现子项目间的依赖管理。由于[非正式版不保证二进制兼容性](Releases.zh-CN.md)，直接增量构建可能在更新代码后失败。此时可手动清理构建生成的中间目录即 `build`。
+
 另见[构建文档](BuildDocumentation.zh-CN.md)。
 
 ## SHBuild
@@ -39,6 +41,9 @@ build 600 起用于发布和测试的二进制文件使用此方式构建。
 ```
 DKP_HOME = F:\devkitPro
 ```
+**注意** Visual Studio 项目使用的 makefile 命令行依赖 `bash` 以及时检测到错误停止生成，可参见[先决条件](Prerequisitions.zh-CN.md)配置宿主环境。
+
+支持生成的 Visual Studio 项目包含依赖性，不需要另行设置；也支持清理命令。
 
 ## Code::Blocks
 
@@ -79,7 +84,9 @@ make -r BUILD=$Configuration clean
 ```
 即可清除生成。
 
-对于 DS 项目，注意项目依赖性以确定生成顺序：
+**注意** 因为不同子项目的 makefile 之间不追溯依赖关系，直接运行 makefie 需明确依赖顺序，参见[项目依赖性](ProjectDependencies.zh-CN.md)。
+
+对于 DS 项目，注意附加的项目依赖性以确定生成顺序：
 
 YSLib 依赖于 YCLib ；
 

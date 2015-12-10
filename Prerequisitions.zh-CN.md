@@ -148,7 +148,7 @@ MSYS2 自身也存在不同的体系结构而成为目标平台。和 MinGW32 �
 	* 若已确保 MSYS 根目录下 `/usr/bin` 目录在环境变量 `PATH` 中，直接进入 `cmd` 或 Shell 直接执行 `which gcc` ，方法和效果与上述方法相同
 	* 可以直接在命令行执行 `gcc -v` 查看输出，确认 `Target: ` 带有后缀 `-w64-mingw32`
 * 建议手动执行 `pacman -Syu` 自行升级，或 `pacman -S` 安装自定义的包
-* 进入 `bash` （此处也可以使用其它 Shell ）后运行 POSIX Shell 脚本 `Tools/msys2-pacman-update.sh` 以确保 YSLib 构建需要的依赖项被安装
+* 若用于构建 YSLib ，建议[获取源代码](GettingSources.zh-CN.md)后，进入 `bash` （此处也可以使用其它 Shell ）后运行 POSIX Shell 脚本 `Tools/msys2-pacman-update.sh` 以确保 YSLib 构建需要的依赖项被安装
 	* 脚本不会重复安装已经安装的包
 
 上述脚本调用 MSYS2 的包管理器 `pacman` 分批下载安装或更新所需工具：首先安装必要的工具，其次安装可选（但推荐）的工具。具体内容详见脚本代码。若安装工具时需要确认，按 `Y` 并回车。
@@ -162,7 +162,7 @@ MSYS2 自身也存在不同的体系结构而成为目标平台。和 MinGW32 �
 Server = http://mirror.bit.edu.cn/msys2/REPOS/MINGW/i686
 ##清华大学 TUNA 镜像
 Server = http://mirrors.tuna.tsinghua.edu.cn/msys2/REPOS/MINGW/i686
-##中国科学技术大学开源软件镜像（最后更新 2015-06-18 ）
+##中国科学技术大学开源软件镜像（之前曾停止更新，最后更新 2015-06-18 ； 2015-11-01 已恢复）
 Server = http://mirrors.ustc.edu.cn/msys2/REPOS/MINGW/i686
 ```
 
