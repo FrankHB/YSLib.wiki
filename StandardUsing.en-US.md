@@ -73,8 +73,6 @@ Reviewing of following defect reports and resolutions are work in progress.
 	* [CWG1145](http://wg21.cmeerw.net/cwg/issue1145): Defaulting and triviality
 	* [CWG1149](http://wg21.cmeerw.net/cwg/issue1149): Trivial non-public copy operators in subobjects
 	* [CWG1208](http://wg21.cmeerw.net/cwg/issue1208): Explicit noexcept in defaulted definition
-* [N2657](http://www.open-std.org/JTC1/SC22/WG21/docs/papers/2008/n2657.htm): Local and Unnamed Types as Template Arguments
-	* [CWG488](http://wg21.cmeerw.net/cwg/issue488): Local types, overload resolution, and template argument deduction
 
 Reviewing of following editor reports are work in progress.
 
@@ -126,6 +124,7 @@ These resolutions are already adopted as TC1(Technical Corrigendum 1), i.e. in C
 
 These issues are resolved as NAD(not a defect) editorial and thus nothing to do for user code:
 
+* [CWG1384](http://wg21.cmeerw.net/cwg/issue1384): `reinterpret_cast` in constant expressions
 * [CWG1415](http://wg21.cmeerw.net/cwg/issue435): Change "declararation or definition" to "declaration"
 * [CWG1520](http://wg21.cmeerw.net/cwg/issue1520): Alias template specialization vs pack expansion (see also [CWG1558](http://wg21.cmeerw.net/cwg/issue1558))
 * [LWG580](http://wg21.cmeerw.net/lwg/issue580): unused allocator members
@@ -178,6 +177,10 @@ These papers are superseded and newer revisions have been reviewed, so no furthe
 * [N2778](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2778.htm): Wording for range-based `for`-loop (revision 4) (see [N2930](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2009/n2930.html))
 * [N3149](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2010/n3149.html): From *Throws: Nothing* to `noexcept` (see [N3195](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2010/n3195.htm))
 * [N3248](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2011/n3248.pdf): `noexcept` Prevents Library Validation (see [N3279](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2011/n3279.pdf))
+* [N3727](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2013/n3727.html): A proposal to add `invoke` function template (see [N4169](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4169.html))
+* [N4017](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4017.htm): Non-member `size()` and more (see [N4155](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4155.htm))
+* [N4151](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4151.html): TriviallyCopyable `reference_wrapper` (see [N4277](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4277.html))
+* [N4155](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4155.htm): Non-member `size()` and more (Revision 1) (see [N4280](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4280.pdf))
 
 These features are still under development but the approved versions are superseded (note that the superseded versions may still newer than currently adopted version):
 
@@ -243,6 +246,10 @@ TR1(see [N1836](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2005/n1836.pd
 * `<array>` (since b218[2011-06-14])
 * `<type_traits>` (since b206[2011-05-03])
 * `<tuple>` (since b206[2011-05-03])
+	* with [LWG1382](http://wg21.cmeerw.net/lwg/issue1382): `pair` and `tuple` constructors should forward arguments
+	* with [LWG1384](http://wg21.cmeerw.net/lwg/issue1384): Function `pack_arguments` is poorly named (i.e. `forward_as_tuple`; since b206[2011-05-03])
+	* with [N2244](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2244.html): Wording for `decay`, `make_pair` and `make_tuple`
+	* with [N2299](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2299.html): Concatenating `tuple`s, [with modification](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2370.html) (since b303[2012-04-23])
 * `<unordered_map>` (since b206[2011-05-03])
 * `<unordered_set>` (since b206[2011-05-03])
 
@@ -296,11 +303,17 @@ Other C++11 core and library features used directly:
 * [CWG637](http://wg21.cmeerw.net/cwg/issue637): Sequencing rules and example disagree (since b297[2012-03-27])
 	* [CWG222](http://wg21.cmeerw.net/cwg/issue222): Sequence points and lvalue-returning operators
 * [CWG1104](http://wg21.cmeerw.net/cwg/issue1104): Global-scope template arguments vs the `<:` digraph (since b493[2014-04-16])
-* [LWG49](http://wg21.cmeerw.net/lwg/issue49): Underspecification of `ios_base::sync_with_stdio` (since b565[2005-01-16])
+* [LWG49](http://wg21.cmeerw.net/lwg/issue49): Underspecification of `ios_base::sync_with_stdio` (since b565[2015-01-16])
+* [LWG91](http://wg21.cmeerw.net/lwg/issue91): Description of `operator>>` and `getline()` for `string<>` might cause endless loop (since b663[2015-12-18])
 * [LWG376](http://wg21.cmeerw.net/lwg/issue376): `basic_streambuf` semantics (since b616[2015-07-21])
 * [LWG534](http://wg21.cmeerw.net/lwg/issue534): Missing `basic_string` members (since b315[2012-06-08])
 * [LWG596](http://wg21.cmeerw.net/lwg/issue596): 27.8.1.3 Table 112 omits `"a+"` and `"a+b"` modes (since b326[2012-07-19])
 * [LWG762](http://wg21.cmeerw.net/lwg/issue762): `std::unique_ptr` requires complete type? (since b238[2011-09-07])
+* [CWG765](http://wg21.cmeerw.net/cwg/issue765): Local types in inline functions with external linkage (since b282[2012-02-04])
+	* with extra assumption of the identity of types in function templates or in functions of class templates across translation units [which is potentially a core language defect](http://stackoverflow.com/questions/34717823/can-using-a-lambda-in-header-files-violate-the-odr/34721371#34721371)
+		* see also [here(zh-CN)](Development.zh-CN.md) for detailed explanation and requiremnts on implementation
+	* applied to [N2657](http://www.open-std.org/JTC1/SC22/WG21/docs/papers/2008/n2657.htm)
+	* applied to [N2927](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2009/n2927.pdf)
 * [LWG771](http://wg21.cmeerw.net/lwg/issue771): Impossible throws clause in [string.conversions] (since b375[2013-01-22])
 * [LWG772](http://wg21.cmeerw.net/lwg/issue772): Impossible return clause in [string.conversions] (since b375[2013-01-22])
 * [LWG806](http://wg21.cmeerw.net/lwg/issue806): `unique_ptr::reset` effects incorrect, too permissive (since b206[2011-05-03])
@@ -350,7 +363,6 @@ Other C++11 core and library features used directly:
 * [N2255](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2255.html): Minor Modifications to the type traits Wording Revision 2, [reworded](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2283.html) (since b206[2011-05-03])
 * [N2258](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2258.pdf): Templates Aliases (since b433[2013-08-01])
 * [N2259](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2259.html): Specify header dependency for `<iostream>` (since b338[2012-09-13]; see also [LWG343](http://wg21.cmeerw.net/lwg/issue343))
-* [N2299](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2299.html): Concatenating `tuple`s, [with modification](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2370.html) (since b303[2012-04-23])
 * features(e.g. `alignof`) from [N2341](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2341.pdf): Adding Alignment Support to the C++ Programming Language / Wording
 	* `std::aligned_storage` used instead of `std::tr1::aligned_storage` since b206[2011-05-03]
 	* other features except `std::aligned_union` used since b315[2012-06-08]
@@ -381,6 +393,9 @@ Other C++11 core and library features used directly:
 	* [CWG819](http://wg21.cmeerw.net/lwg/issue819): `rethrow_if_nested` (since b477[2014-02-19])
 * [N2634](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2634.html): Solving the SFINAE problem for expressions (since b591[2015-04-10])
 	* [CWG339](http://wg21.cmeerw.net/cwg/issue339): Overload resolution in operand of `sizeof` in constant expression
+* [N2657](http://www.open-std.org/JTC1/SC22/WG21/docs/papers/2008/n2657.htm): Local and Unnamed Types as Template Arguments (since b206[2011-05-03])
+	* [CWG488](http://wg21.cmeerw.net/cwg/issue488): Local types, overload resolution, and template argument deduction
+	* with [CWG765](http://wg21.cmeerw.net/cwg/issue765) above
 * [N2659](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2659.htm): Thread-Local Storage (since b425[2013-07-08])
 	* with [CWG810](http://wg21.cmeerw.net/cwg/issue810): Block-scope `thread_local` variables should be implicitly `static` (since b425[2013-07-08])
 * [N2672](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2672.htm): Initializer List proposed wording (since b297[2012-03-27])
@@ -390,7 +405,8 @@ Other C++11 core and library features used directly:
 * [N2764](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2764.pdf): Forward declaration of enumerations (rev. 3) (since b658[2015-12-08])
 * [N2844](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2009/n2844.html): Fixing a Safety Problem with Rvalue References: Proposed Wording (Revision 1) (since b206[2011-05-03])
 	* [CWG1138](http://wg21.cmeerw.net/cwg/issue1138): Rvalue-ness check for rvalue reference binding is wrong (since b206[2011-05-03])
-* [N2927](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2009/n2927.pdf): New wording for C++0x Lambdas (rev. 2) (since b206[2011-05-03])
+* [N2927](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2009/n2927.pdf): New wording for C++0x Lambdas (rev. 2) (since b212[2011-05-27])
+	* with [CWG765](http://wg21.cmeerw.net/cwg/issue765) above
 * [N2930](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2009/n2930.html): Range-Based For Loop Wording (Without Concepts) (since b316[2011-06-11])
 * features from [N2982](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2009/n2982.pdf): Allocators post Removal of C++ Concepts (Rev 1)
 	* `std::addressof` used since b288[2012-02-26]
@@ -426,12 +442,20 @@ The conformance of following clearer specification (and possible stronger restri
 * [CWG1885](http://wg21.cmeerw.net/cwg/issue1885): Return value of a function is underspecified
 * [N3436](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2012/n3436.html): `std::result_of` and SFINAE
 
-The conformance of following clearer drafting specification (and possible stronger restrictions to user code) beyond C++14 (with Ready state, still not in the working paper when adopted) are concerned and took into account:
+The conformance of following clearer drafting specification (and possible stronger restrictions to user code) beyond C++14 (with Ready state for proposed resolutions still not in the working paper when adopted, or open/drafting with the problems themselves) are concerned and took into account:
 
+* [CWG1581](http://wg21.cmeerw.net/cwg/issue1581): When are constexpr member functions defined?
+* [LWG2013](http://wg21.cmeerw.net/lwg/issue2013): Do library implementers have the freedom to add `constexpr`? (see also [here](http://stackoverflow.com/questions/22182432/is-gcc-considering-builtins-of-non-constant-expression-functions-to-be-constant))
 * [LWG2072](http://wg21.cmeerw.net/lwg/issue2072): Unclear wording about capacity of temporary buffers
 
 Beyond C++11 core and library features used **conditionally**:
 
+* [CWG616](http://wg21.cmeerw.net/cwg/issue616): Definition of “indeterminate value” (since b663[2016-01-11]) (see also [CWG1213](http://wg21.cmeerw.net/cwg/issue1213))
+	* without [CWG129](http://wg21.cmeerw.net/cwg/issue129): Stability of uninitialized auto variables
+	* without [CWG240](http://wg21.cmeerw.net/cwg/issue240): Uninitialized values and undefined behavior (see also [CWG129](http://wg21.cmeerw.net/cwg/issue129))
+		* without [WG14/DR338](http://www.open-std.org/jtc1/sc22/wg14/www/docs/dr_338.htm)
+	* without [CWG312](http://wg21.cmeerw.net/cwg/issue312): “use” of invalid pointer value not defined (see also [CWG623](http://wg21.cmeerw.net/cwg/issue623))
+	* without [CWG623](http://wg21.cmeerw.net/cwg/issue623): Use of pointers to deallocated storage (see also [CWG312](http://wg21.cmeerw.net/cwg/issue623))
 * [CWG1558](http://wg21.cmeerw.net/cwg/issue1558): Unused arguments in alias template specializations (since b653[2015-11-25]; see also [CWG1430](http://wg21.cmeerw.net/cwg/issue1430), [CWG1520](http://wg21.cmeerw.net/cwg/issue1520) and [CWG1554](http://wg21.cmeerw.net/cwg/issue1554))
 * [LWG2285](http://wg21.cmeerw.net/lwg/issue2285): `make_reverse_iterator` (since b595[2015-05-01])
 * [N3478](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2012/n3478.html): Core Issue 1512: Pointer comparison vs qualification conversions (since b562[2014-12-22])
@@ -441,9 +465,9 @@ Beyond C++11 core and library features used **conditionally**:
 * [N3655](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2013/n3655.pdf): TransformationTraits Redux, v2 (since b595[2015-05-01])
 * [N3656](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2013/n3656.htm): `make_unique` (Revision 1) (since b617[2015-07-23])
 * [N3671](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2013/n3671.html): Making non-modifying sequence operations more robust: Revision 2 (since b627[2015-08-30])
+* [N4169](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4169.html): A proposal to add `invoke` function template (Revision 1) (since b617[2015-07-23])
 * [N4200](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4200.htm): Feature-testing recommendations for C++ (since b591[2015-04-15]; i.e. `__has_cpp_attribute`, etc)
 * [N4389](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4389.html): Wording for `bool_constant`, revision 1 (since b617[2015-07-23])
-* [N4446](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4446.html): The missing INVOKE related trait (since b617[2015-07-23])
 * [N4535](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4535.html): Feature-testing preprocessor predicates for C++17 (i.e. `__has_include` and `__has_cpp_attribute`, see below)
 	* `__has_cpp_attribute` adopted, see also [N4200](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4200.htm) above
 	* Note some Clang++ extensions are also **conditionally** supported (considered for conditional inclusion) previously
@@ -457,7 +481,14 @@ The following changes about standard library are not depended on, but were consi
 
 * [N4002](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4002.pdf): Cleaning‐up `noexcept` in the Library
 
-These post-C++03 resolutions are **not** depended on **currently** (revised b658[2015-12-08]) but confirmed still being compatible:
+These post-C++14 library features are **not** depended on **currently** (revised b664[2016-01-15]) but direct replacement (to be used **conditionally** once the draft standard is approved) is provided in YBase:
+
+* [N3911](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n3911.pdf): TransformationTrait Alias `void_t` (replaced by `ystdex::void_t`, with workaround for [CWG1558](http://wg21.cmeerw.net/cwg/issue1558); see also [N3843](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n3843.pdf) for motivation)
+* [N4277](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4277.html): TriviallyCopyable `reference_wrapper` (Revision 1) (replaced by `ystdex::lref`)
+* [N4280](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4280.pdf): Non-member `size()` and more (Revision 2) (replaced by `size`, `empty` and `data` in namespace `ystdex`, also `ystdex::range_size` with addtional interface for `std::initializer_list`)
+* [N4436](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4436.pdf): Proposing Standard Library Support for the C++ Detection Idiom (partially replaced by `is_detected`, `detected_t`, `detected_or`, `detected_or_t`, `is_detected_exact` and `is_detected_convertile` in namespace `ystdex`)
+
+These post-C++03 resolutions are **not** depended on **currently** (revised b664[2016-01-15]) but confirmed still being compatible:
 
 * [CWG446](http://wg21.cmeerw.net/cwg/issue446): Does an lvalue-to-rvalue conversion on the "`?`" operator produce a temporary?
 	* [CWG86](http://wg21.cmeerw.net/cwg/issue86): Lifetime of temporaries in query expressions
@@ -466,15 +497,16 @@ These post-C++03 resolutions are **not** depended on **currently** (revised b658
 * [CWG475](http://wg21.cmeerw.net/cwg/issue475): When is `std::uncaught_exception()` `true`? (take 2)
 * [CWG569](http://wg21.cmeerw.net/cwg/issue569): Spurious semicolons at namespace scope should be allowed
 * [CWG573](http://wg21.cmeerw.net/cwg/issue573): Conversions between function pointers and `void*` (see also [CWG195](http://wg21.cmeerw.net/cwg/issue195)/[CWG1120](http://wg21.cmeerw.net/cwg/issue1120))
-* [CWG616](http://wg21.cmeerw.net/cwg/issue616): Definition of “indeterminate value”
 * [CWG1120](http://wg21.cmeerw.net/cwg/issue1120): `reinterpret_cast` and `void*` (depends on [CWG573](http://wg21.cmeerw.net/cwg/issue573))
 * [CWG1164](http://wg21.cmeerw.net/cwg/issue1164): Partial ordering of `f(T&)` and `f(T&&)`
+* [CWG1213](http://wg21.cmeerw.net/cwg/issue1213): Array subscripting and xvalues (see also [CWG616](http://wg21.cmeerw.net/cwg/issue616))
 * [CWG1301](http://wg21.cmeerw.net/cwg/issue1301): Value initialization of union
 	* [CWG1324](http://wg21.cmeerw.net/cwg/issue1324): Value initialization and defaulted constructors
 	* [CWG1368](http://wg21.cmeerw.net/cwg/issue1368): Value initialization and defaulted constructors (part 2)
 * [CWG1402](http://wg21.cmeerw.net/cwg/issue1402): Move functions too often deleted
 * [CWG1412](http://wg21.cmeerw.net/cwg/issue1412): Problems in specifying pointer conversions
 * [CWG1579](http://wg21.cmeerw.net/cwg/issue1579): Return by converting move constructor
+* [CWG1591](http://wg21.cmeerw.net/cwg/issue1591): Deducing array bound and element type from initializer list
 * [CWG1693](http://wg21.cmeerw.net/cwg/issue1693): Superfluous semicolons in class definitions (depends on [CWG569](http://wg21.cmeerw.net/cwg/issue569))
 * [CWG1875](http://wg21.cmeerw.net/cwg/issue1875): Reordering declarations in class scope
 * [CWG1952](http://wg21.cmeerw.net/cwg/issue1952): Constant expressions and library undefined behavior
@@ -526,5 +558,7 @@ These post-C++03 resolutions are **not** depended on **currently** (revised b658
 	* [CWG1000](http://wg21.cmeerw.net/cwg/issue1000): Mistaking member `typedef`s for constructors
 * [N3059](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2010/n3059.pdf): Proposal to simplify `pair` (rev 5.2) (i.e. `piecewise_construct_t`, etc.)
 	* [LWG1321](http://wg21.cmeerw.net/lwg/issue1321): `scoped_allocator_adaptor` `construct` and `destroy` don't use `allocator_traits`
+* [N3843](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n3843.pdf): A SFINAE-Friendly `std::common_type`
+* [N4446](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4446.html): The missing INVOKE related trait (i.e. `is_callable`)
 * [P0096R0](http://www.open-std.org/JTC1/SC22/WG21/docs/papers/2015/p0096r0.html): Feature-testing recommendations for C++ (see [EWG22](http://wg21.cmeerw.net/ewg/issue22) and [N4200](http://open-std.org/JTC1/SC22/WG21/docs/papers/2014/n4200.htm))
 
