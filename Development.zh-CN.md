@@ -66,6 +66,8 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 			* 已知当前所有版本的 Microsoft VC++ 编译器都[没有实现这个特性且会在内联代码后引起未预期的行为，计划在下一版本修复](https://www.reddit.com/r/cpp/comments/40lm8o/lambdas_are_dangerous/)。
 		* 命名空间作用域中的 lambda 表达式，或所在函数体在其它实体，包括函数模板、类模板的成员函数以及类模板的成员函数模板。这是[未被提交和解决的 ISO C++ 缺陷](http://stackoverflow.com/questions/34717823/can-using-a-lambda-in-header-files-violate-the-odr/34721371#34721371)。此处的假定作为用于避免这个问题。
 	* 基于 [Itanium ABI](https://mentorembedded.github.io/cxx-abi/abi.html#closure-types) 的实现符合这个条件。
+* 满足以下实现定义行为的要求：
+	* 至少支持 `std::placeholders::_7` （按 ISO C++11 Annex B [implimits] ，符合标准的下限为 10 ）。
 
 ### 可选实现支持
 
@@ -180,6 +182,63 @@ YSLib 库中， Adaptor 用于适配特定于具体外部依赖的接口。可�
 若需要更接近特定平台实现的接口，可以使用 YCLib 及其平台扩展。
 
 YCLib 和 Helper 在宿主实现上都提供了更加丰富的功能。
+
+# 代码规范
+
+YSLib 项目维护的代码规范符合源码中的文档约定的规则，包括：
+
+* `doc/CommonRules.txt` 一般规范
+* `doc/ProjectRules.txt` 项目规范
+* `doc/LanguageConvention.txt` 语言使用约定
+
+## 代码格式化
+
+`doc/CommonRules.txt` 中规定了命名风格和参考的代码格式。由于格式化代码涉及语义分析，并不保证可以完全自动化进行，需要在编码时注意调整。
+
+以下工具配置可以把其中的主要工作自动化进行：
+
+* `clang-format`
+	* 可通过 MSYS2 包 `mingw-w64-i686-clang` 或 `mingw-w64-x86_64-clang` 安装，以下配置以这里的 3.7 版本为基准测试
+	* 配置选项的文档参见[这里](http://clang.llvm.org/docs/ClangFormatStyleOptions.html)
+	* 通过命令行 `-style=` 指定使用选项文件 `Tools/YSLib.clang-format`
+	* **注意** 至少以下格式需要手动调整
+		* [只支持 `template <` 而不支持 `template<`](http://stackoverflow.com/questions/34423615/cpp-template-spacing-using-clang-format-3-6-not-working-as-expected)
+		* 行末的 `\` 前可能附加多个空格
+		* `{}` 会被拆分
+		* 部分宏会被作为块的起始叠加缩进
+		* 选项 `AlwaysBreakAfterReturnType` 未被支持，部分函数和函数模板声明的返回类型后缺少换行
+	* 通过命令行 `-i` 直接编辑文件而不是打印结果到标准输出
+	* 命令行示例： `find YBase YFramework YSTest -name "*.h" -o -name "*.hpp" -o -name "*. cpp" | xargs clang-format -i -style=file`
+	* 命令行示例（同时替换 `template <` ）： `find YBase YFramework YSTest -name "*.h" -o -name "*.hpp" -o -name "*. cpp" | xargs -i sh -c "clang-format -i -style=file {} && sed -bi 's/template </template</g' {}"`
+
+* `astyle`
+	* 可通过 MSYS2 包 `mingw-w64-i686-astyle` 或 `mingw-w64-x86_64-astyle` 安装，以下命令行以这里的 2.05.1 版本为基准测试
+	* （版本 2.05 ）命令行选项的文档参见[这里](http://astyle.sourceforge.net/astyle.html)
+		* `--help` 取得的文档可能[有问题](https://github.com/Alexpux/MINGW-packages/issues/1011)， `--delete-empty-lines` 对应的短选项应为 `-xe` 而不是 `-xd`
+	* 使用命令行选项 `-A1 -T -p -U -k1 -xj -xy -xC80`
+		* 短选项可以缩写
+		* 和上述 `clang-format` 比较，少了部分功能，主要有
+			* `AlignAfterOpenBracket: DontAlign`
+			* `AlignTrailingComments: true`
+			* `AlwaysBreakAfterReturnType: All`
+			* `MaxEmptyLinesToKeep: 2`
+	* **注意** 至少以下格式需要手动调整
+		* 无法正确识别 `constexpr` 导致错误的缩进
+		* 虽然[右值引用识别问题](http://sourceforge.net/p/astyle/bugs/265/)已解决，但实测对模板参数无效
+		* 对 `extern "C"` 块冗余缩进
+		* 断行后的缩进
+		* lambda 表达式的捕获列表中的 `=` 周围的冗余空格以及对应的 `{` 断行
+		* `static_cast` 等关键字后的 `<>` 周围的冗余空格
+		* 宏实际参数列表头部的 `(` 和作为第一个参数的标点可能有冗余空格
+		* 宏实际参数列表尾部的 `,)` 没有以空格隔离
+		* 初始化数组的列表 `{` 和之前的 `]` 存在冗余空格
+	* 不使用 `-xp` ，尽管一些注释需要（移除行首 `*` 后保持一级缩进）的此类格式，但它会不必要地影响大部分 Doxygen 注释块
+	* 默认备份文件后缀 `.orig` ；可选使用 `-n` 取消备份文件，或 `--suffix=` 修改备份文件后缀
+	* 使用 `-r` 递归处理子目录
+	* 可选使用 `-v` 显示详细过程
+	* 可选使用 `-Q` 只显示被处理的文件
+	* 可选使用 `--dry-run` 不实际处理文件
+	* 命令行示例： `astyle -vQnrA1TpUk1xjxyxC80 YBase/*.h* YBase/*.cpp YFramework/*.h* YFramework/*.cpp YSTest/*.h* YSTest/*.cpp`
 
 # 参考
 
