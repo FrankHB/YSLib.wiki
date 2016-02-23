@@ -27,7 +27,7 @@ See [here(zh-CN)](Releases.zh-CN.md) for releases and plans.
 
 ### Documentation in the YSLib project
 
-Documentation of the code can be generated using Doxygen, see [building documentation(zh-CN)](BuildDocumentation.zh-CN.m) .
+Documentation of the code can be generated using Doxygen, see [building documentation(zh-CN)](BuildDocumentation.zh-CN.md) .
 
 Currently the Doxygen commands in the source code are mainly coded in simplified Chinese. It is planned to utilize Doxygen's `~[LanguageId]` command to generate multilingual documents in future. All other comments, however, should be in English by default.
 
@@ -51,13 +51,14 @@ Contributions to the projects are welcomed. Provided materials thereby shall be 
 
 **Rules in this wiki are treated as consensus.** Rules in project documentation have effect on maintainers but not other contributors. However, the contents in the projects shall always be conforming to the project rules.
 
-To feedback or report issues, use [BitBucket issue tracker](https://bitbucket.org/FrankHB/yslib/issues/), or contact the project maintainer as noted below.
+To feedback or report issues, use [Bitbucket issue tracker](https://bitbucket.org/FrankHB/yslib/issues/), or contact the project maintainer as noted below.
 
 ## Rules for project contents
 
 The following philosophy are generally accommodated throughout the projects.
 
 * **Do not [reinvent the wheel](https://en.wikipedia.org/wiki/Reinventing_the_wheel).** Projects here only accepts modular components which would be better elsewhere. Here "better" is defined as "superior than current solution in at least one aspect for consensually known need".
+	* See the notes in [features(zh-CN)](Features.zh-CN.md) for the list of invented wheels and the rationale.
 
 * **Decline premature optimization.** However, what is "premature" is determined by the need, which would be probably variable.
 
