@@ -155,3 +155,28 @@
 	* 书签设置、读取和保存
 * HexBrowser：十六进制浏览
 
+# 轮子列表
+
+本项目发明了一些轮子。为了符合[不重复发明轮子的项目内容规则](Home.zh-CN.md)，在发现更好的替代时，其中一些会被逐渐移除。但是，其余一些轮子，因为特定的原因，不视为对此规则的违反而得以保留。主要包括以下内容：
+
+* YBase.YStandardEx
+	* 为了兼容性需要，一些标准库接口的实现会被保留。但当合适的版本可用时，通过条件包含选择别名声明，优先使用标准库提供的版本。
+	* Any
+		* 接口类似 [Boost.Any](http://www.boost.org/doc/libs/1_60_0/doc/html/any.html) ，包括内部非公开的 `unsafe_any_cast` 作为扩展；此外 `any` 成员也有一些扩展。
+		* 除了 `any` 外还提供底层实现相关的扩展，用于实现 AnyIterator ，**这无法被简单取代**。
+		* Any 的[提案](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n1939.html)最早于 2006 年基于 Boost.Any 提出，未考虑 C++11 特性。此实现早于标准库提案的[后续修订版本](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2012/n3390.html)实现。
+		* 现在和 [WG21/N4081](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4081.html) 的 `std::experimental::any` 同步，但仍然保持扩展。
+		* 使用了小对象优化实现，这也符合后来[更新的提案](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2013/n3804.html)中的建议。
+			* 空间性能**明显比 Boost.Any 高效**。
+			* **libstdc++ 的 `std::experimental::any` 也使用了类似的实现，但[比此处的实现晚 1 年以上](https://gcc.gnu.org/ml/libstdc++/2014-06/msg00093.html)**。早期 libstdc++ 实现还存在[遗漏考虑对齐](https://gcc.gnu.org/ml/libstdc++/2015-05/msg00052.html)和[自赋值](https://gcc.gnu.org/ml/libstdc++/2015-07/msg00091.html)的缺陷，这些问题在此处一开始就被考虑到了。
+* YFramework
+	* 一些接口存在第三方的高效实现，但不足以同时在性能和功能上取代现有接口和实现。（以下性能测试因为实际环境基准问题当前未公开。）
+	* CHRLib
+		* 提供的 UTF-8 解码实现之一在主要支持平台（即 MinGW32 ）上实测为当前已知最快的实现。
+			* 第二快的是 [RapidJSON](https://github.com/miloyip/rapidjson) 。虽然同样使用状态转移查找表，它使用刻意避免分支判断的实现机制，使用的表较大而对缓存可能不友好，导致在典型的实现中反而不一定更快。此外实测表明，使用 GCC 的 `__attribute__((flatten))` 即能明显影响这里的性能，程度和算法优化相比无法忽视。
+			* 其它朴素实现都明显落后于[使用状态查找表](http://bjoern.hoehrmann.de/utf-8/decoder/dfa/)算法的性能。
+	* YSLib.Core.YEvent
+		* 在不进行体系结构和 ABI 相关优化的限制前提下， `YSLib::GEvent` 的性能超过[这里](https://github.com/FrankHB/nano-signal-slot)的除了 jl_signal 所有实现。而后者基于特定实现的 ABI 进行了较为复杂的优化。（待定：整合[新的测试](https://github.com/NoAvailableAlias/signal-slot-benchmarks)。）
+		* 除了没有 Boost.Signal2 的线程安全和定制返回类型策略的接口外，所有功能都不弱于上述测试中的例子。
+		* 此外，基于 `ystdex::make_expanded` 提供允许省略未使用的参数这个实用特性，是以上测试用例都不具备的。事实上，尚没有已知的 C++ 库中提供类似的特性。其它语言可能提供类似的特性简化 GUI 开发，如 [{x:Bind}](https://msdn.microsoft.com/en-us/library/windows/apps/mt204783.aspx) ，但实现原理上，其运行时性能不可能超过此处的方式（静态语言在翻译时确定参数列表）。
+
