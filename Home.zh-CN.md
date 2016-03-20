@@ -6,7 +6,7 @@ YSLib 项目是一个提供多个开源库组成的平台中立框架的项目�
 
 主要部分（非此项目维护的库除外）使用 C++ 编码，严格兼容 ISO/IEC 14882 。（使用的 ISO 特性参见[这里(en-US)](StandardUsing.en-US.md) ）。
 
-当前为 PreAlpha 状态。 API 可能不稳定，发布版本之间的 ABI 可能不兼容。
+当前为 [Alpha 状态](Releases.zh-CN.md)。 API 可能不稳定，发布版本之间的 ABI 可能不兼容。
 
 目前已发布版本、进展和计划看[这里](Releases.zh-CN.md)。
 

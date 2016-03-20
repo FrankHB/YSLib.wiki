@@ -6,7 +6,7 @@ See LICENSE.TXT in the source directory for licensing affairs.
 
 The main part(except libraries not being maintained in this project) of the libraries is coded in C++, which is strictly conforming to ISO/IEC 14882. (For features being used, see [here](StandardUsing.en-US.md).)
 
-It is currently in PreAlpha state. API may be not stable and ABI compatibility may not be retained between releases.
+It is currently in [Alpha state(zh-CN)](Releases.zh-CN.md). API may be not stable and ABI compatibility may not be retained between releases.
 
 See [here(zh-CN)](Releases.zh-CN.md) for releases and plans.
 
@@ -27,7 +27,7 @@ See [here(zh-CN)](Releases.zh-CN.md) for releases and plans.
 
 ### Documentation in the YSLib project
 
-Documentation of the code can be generated using Doxygen, see [building documentation(zh-CN)](BuildDocumentation.zh-CN.md) .
+Documentation of the code can be generated using Doxygen, see [building documentation(zh-CN)](BuildDocumentation.zh-CN.md).
 
 Currently the Doxygen commands in the source code are mainly coded in simplified Chinese. It is planned to utilize Doxygen's `~[LanguageId]` command to generate multilingual documents in future. All other comments, however, should be in English by default.
 

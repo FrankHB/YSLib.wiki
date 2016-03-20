@@ -6,7 +6,7 @@
 
 # Copyright of this wiki
 
-© 2014 [FrankHB](mailto:frankhb1989@gmail.com) and wiki editors.
+© 2014-2016 [FrankHB](mailto:frankhb1989@gmail.com) and wiki editors.
 
 Except where otherwise specified explicitly, materials in this repository are licensed under following terms:
 
