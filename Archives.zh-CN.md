@@ -1,6 +1,6 @@
 ﻿# 概要
 
-归档文件目前存放于[百度云网盘](http://pan.baidu.com)中。进入 [YSLib 主仓库](http://pan.baidu.com/s/1mgjxaY0#path=%2FYSLib)查看所有发布的文件，可转存或直接下载。
+归档文件目前存放于[百度云网盘](http://pan.baidu.com)中。进入 [YSLib 主仓库](http://pan.baidu.com/s/1mgjxaY0#path=%2FShared%2FYSLib)查看所有发布的文件，可转存或直接下载。
 
 因为分享限制，地址可能需要更新。
 
