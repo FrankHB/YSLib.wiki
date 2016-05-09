@@ -16,7 +16,9 @@
 
 参照[先决条件](Prerequisitions.zh-CN.md)的**PC(MinGW32)**一节给出的链接下载 MSYS2 并配置环境，执行脚本安装所需的工具。
 
-[获取源代码](GettingSources.zh-CN.md)。若使用直接从版本库获取的版本，可能缺少外部依赖项（直接构建会连接错误），可以[从归档仓库下载](Archives.zh-CN.md)。
+[获取源代码](GettingSources.zh-CN.md)。
+
+若直接从版本库获取，直接构建可能找不到库而在链接时失败。可以自行参照文档构建缺少的外部依赖项，或[从归档仓库下载](Archives.zh-CN.md)二进制文件放置到指定的库文件路径中，详见[开发说明](Development.zh-CN.md)。
 
 参照 [Sysroot](Sysroot.zh-CN.md) ，运行 `Tools/install-sysroot.sh` 脚本以构建 YSLib 并安装头所需的文件，得到 Sysroot 环境。然后，把 `sysroot/usr/bin` 目录的完整路径加入 `PATH` 环境变量（一般应添加在最前端）。
 
@@ -44,7 +46,7 @@ YSLib 支持各种用户应用程序。为了简便起见，以下只介绍 GUI 
 新建 C++ 源文件（名称任意，但需要[以 `.cpp` 等作为扩展名以保证 SHBuild 作为 C++ 源文件处理](Tools/SHBuild.zh-CN.md#markdown-header-_1)），内容如下：
 
 ```
-#include <ysbuild.h>
+#include <YSBuild.h>
 #include YFM_Helper_GUIApplication
 #include YFM_YSLib_UI_Label
 #include YFM_Helper_HostedUI
@@ -66,7 +68,7 @@ main()
 
 可以安全地重复包含头文件。
 
-注意到 `#include` 后可以是一个宏。这里表示路径的宏 `YFM_*` 由 `<ysbuild.h>` 保证定义，因此这个头文件需要在使用这些宏之前被包含。
+注意到 `#include` 后可以是一个宏。这里表示路径的宏 `YFM_*` 由 `<YSBuild.h>` 保证定义，因此这个头文件需要在使用这些宏之前被包含。
 
 使用宏表示 YFramework 的大多数头文件名是兼容性的需要。用户程序不需要使用这种策略，尤其是集成开发环境可能会对这样引入的头文件的修改不敏感而导致的构建遗漏。
 
