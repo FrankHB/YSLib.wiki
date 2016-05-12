@@ -1,28 +1,39 @@
 ﻿# 概述
 
-Sysroot 是布局和 POSIX 系统的根目录兼容的目录。
+Sysroot 是具有特定逻辑布局根目录兼容的目录，一般在文件系统中实现。
 
-Sysroot 主要用于本机程序的开发环境构建和部署。在此之前有必要了解开发注意事项：
+Sysroot 主要用于本机程序的开发环境构建和部署，以后也可能用于交叉构建(cross building) 。
+
+在利用 Sysroot 开发之前有必要了解开发注意事项：
 
 * [构建](Build.zh-CN.md)
 * [先决条件](Prerequisitions.zh-CN.md)
 
-当前 sysroot 仅支持 MinGW 环境。
+YSLib 使用的 Sysroot 具有以下约束：
 
-# 安装脚本
+* 不依赖兼容 POSIX 的文件系统和路径表示
+    * 特别地，不依赖文件系统是否具有文件名的大小写敏感性
+    * **推论** 为保证可移植性， Sysroot 中的路径需显式明确大小写；可兼容 FAT 等文件系统
+* 要求支持符合 YSLib 项目规范的开发（参见项目的 `doc/ProjectRules.txt` ）
 
-YSLib 项目提供打包 sysroot 的脚本，位于 `Tools/Scripts/install-sysroot.sh` 。默认输出的位置位于源码库根目录下的 `sysroot` 目录，其中的子目录布局如下：
+当前 Sysroot 仅支持 MinGW 环境。
 
-* .shbuild 使用 [SHBuild](Tools/SHBuild.zh-CN.md) 构建时的临时目录
-* usr 被部署的用户空间目录，其中的内容使用 [Linux](http://www.tldp.org/LDP/Linux-Filesystem-Hierarchy/html/usr.html) 等现代 UNIX 变体类似的约定
+# 布局
+
+在满足前述要求的前提下， Sysroot 和 [一般类 UNIX 系统使用的布局](https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard)同构，子目录布局如下：
+
+* `.shbuild` 使用 [SHBuild](Tools/SHBuild.zh-CN.md) 构建时的临时目录（可以在部署后手动删除）
+* `usr` 被部署的用户空间目录，其中的内容使用 [Linux](http://www.tldp.org/LDP/Linux-Filesystem-Hierarchy/html/usr.html) 等现代 UNIX 变体类似的约定
 	* bin 二进制文件
 	* include 头文件
 	* lib 库文件
 	* share 共享的数据文件
 
-临时目录可以在部署后手动删除。
-
 目录 `usr/bin` 可以加入环境变量 `PATH` 中以便其中的程序被命令行执行。当前若使用 [YDE](YDE.zh-CN.md) 构建脚本，这是必要的。
+
+# 安装脚本
+
+YSLib 项目提供打包 sysroot 的脚本，位于 `Tools/Scripts/install-sysroot.sh` 。默认输出的位置为源码库根目录下的 `sysroot` 目录。
 
 关于脚本的其它行为，参见[脚本](Tools/Scripts.zh-CN.md)的有关说明。
 
@@ -46,11 +57,12 @@ SHBuild_Env_Arch=i686 Tools/install-sysroot.sh
 ```
 
 构建过程中的部分警告可以被安全地忽略：
-* 构建 [stage1 SHBuild](Tools/SHBuild.zh-CN.md) 最后的链接器警告
-* 因为升级或更换编译器和/或选项，导致预编译头文件（ .gch 文件）不能被识别，此时编译器应能自动忽略这些文件
+
+* 构建 [stage 1 SHBuild](Tools/SHBuild.zh-CN.md) 最后的链接器警告
+* 因为升级或更换编译器和/或选项，导致预编译头文件（ `.gch` 文件）不能被识别，此时编译器应能自动忽略这些文件
 	* 若需要预编译头文件在后续重复构建时的性能提升，可以手动搜索构建目录中所有 .gch 文件并删除后再运行构建脚本；默认包括以下位置：
-		* 版本库下的 `/Tools/SHBuild` 用于 stage1 SHBuild 构建
-		* 版本库下的 `/build` 构建目录
+		* 项目中的 `/Tools/SHBuild` 用于 stage 1 SHBuild 构建
+		* 项目中的 `/Tools/SHBuild` 用于 stage 1 SHBuild 构建
 		* 安装 stage 1 SHBuild 后默认在部署的 `/sysroot/.shbuild` 继续构建目录
 	* 若不需要使用预编译头文件，可参考[脚本](Tools/Scripts.zh-CN.md)说明设置变量
 	* 若仅需避免产生警告，确保编译器命令行使用恰当选项，如添加 `-Wno-invalid-pch`
