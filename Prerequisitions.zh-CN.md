@@ -4,9 +4,7 @@
 
 关于本项目对平台的定义和项目保持的环境约束，包括开发需要的以下基础环境外的其它第三方依赖，在了解下文内容后，参见[开发说明](Development.zh-CN.md)。
 
-**注意** [获取到源代码](GettingSources.zh-CN.md)并不表示能够直接构建 YSLib 。如需自行构建，应注意[开发说明](Development.zh-CN.md)中有关外部依赖项的部分获取必要的其它文件。
-
-除非另行约定，直接支持的 C++ 实现为 GNU C++ 4.9 或以上版本。
+**注意** [获取到源代码](GettingSources.zh-CN.md)并不保证能够直接构建 YSLib （特别是对于直接从版本库获取的途径）。如需自行构建，应注意[开发说明](Development.zh-CN.md)中有关外部依赖项的部分获取必要的其它文件。
 
 关于运行环境，另见[运行时平台环境的说明](Run.zh-CN.md)。
 
@@ -16,11 +14,13 @@
 
 使用 `make` 的平台需要 POSIX shell 支持。
 
-除非另行约定， `make` 使用 GNU make ，版本 3.78 以上（建议使用 4.0 以上版本， YSLib makefile 不适用不兼容的特性）；不使用 `mingw32-make` 。
+除非另行约定， `make` 使用 GNU make ，版本 3.78 以上（建议使用 4.0 以上版本，虽然 YSLib makefile 不使用不兼容的特性）；不使用 `mingw32-make` 。
 
 POSIX shell 实现可使用[和工具脚本兼容的脚本解释环境](Tools/Scripts.zh-CN.md) ，一般即 `bash` （建议版本 4.0 或以上）。
 
-以下的 MSYS2 基础环境符合此要求。发布和一般提交（包括本机平台和交叉构建）时仅测试 MSYS2 。
+除非另行约定，直接支持的 C++ 实现为 GNU C++ 4.9 或以上版本。
+
+以下的 MSYS2 基础环境符合此要求。当前发布和一般提交（包括本机平台和交叉构建）时仅测试 MSYS2 。
 
 ### 控制台和终端
 
@@ -52,7 +52,7 @@ MSYS2 的 MinGW 目标的 binutils-git 包的 `gnu-ar` 较早启用了 LTO 插�
 
 * Nintendo/iQue DS[Lite/i/LL]
 	* 仅测试了 iQue DS Lite
-* DeSmuME 0.9.9 **（注意新版本因为存在 bug 暂时不支持运行自制程序。）**
+* DeSmuME 0.9.9 **（注意新版本因为[自动 DLDI](http://wiki.desmume.org/index.php?title=Faq#How_can_I_run_homebrew_games_that_require_DLDI_patching_.3F) 存在缺陷，暂时不支持运行自制程序。）**
 
 环境变量 `DEVKITARM` 指定一个 POSIX 路径，其中的 `bin` 子目录下包括工具。示例（ POSIX shell 使用 Windows 路径）：
 ```
@@ -91,21 +91,21 @@ devkitPro 在 Windows 下提供 MSYS ，在 devkitPro 安装目录下 `msys/bin`
 * Microsoft Windows XP 或以上版本操作系统
 	* 对于 64 位目标工具链构建的程序，需要 64 位操作系统
 * 构建环境匹配的附加运行库，默认支持的工具链包括：
-	* libwinpthread-1.dll
-	* libgcc_s_dw2-1.dll
-	* libstdc++-6.dll
+	* `libwinpthread-1.dll`
+	* `libgcc_s_dw2-1.dll`
+	* `libstdc++-6.dll`
 
 注意以上运行库，未在发布版本中打包。此处依赖的详细说明参见开发文档 `doc/Dependencies.txt` @1.5.2 。
 
 若缺少 DLL ，也可在 MinGW32 GCC 发行版中的 `bin` 目录下找到。
 
-**特别注意** 应当使用对应的正确的线程模型（使用 POSIX 而不是 Win32 ，后者没有实现标准库的线程支持）以及异常模型（ Dwarf2 和 SjLj 之一，特定构建版本相关）。
+**特别注意** 应使用对应的正确的线程模型（使用 POSIX 而不是 Win32 ，后者没有实现标准库的线程支持）以及异常模型（ Dwarf2 和 SjLj 之一，特定构建版本相关）。运行时 DLL 不匹配会导致错误。
 
 ### MSYS2
 
-建议使用 [MSYS2](http://sourceforge.net/projects/msys2) 。
+建议使用 [MSYS2](http://sourceforge.net/projects/msys2) ，相关问题可参考[官方 Wiki](https://sourceforge.net/p/msys2/wiki/Home/) 。
 
-MSYS2 使用从 [Arch Linux](https://wiki.archlinux.org/index.php/Main_page_%28简体中文%29) 移植的 [pacman](https://wiki.archlinux.org/index.php/Pacman_%28简体中文%29) 作为包管理器，可以直接通过命令行安装和移除不同的包，包括开发工具。以下环境也可用于开发其它 MSYS2 或 MinGW32 应用（忽略标注为 YSLib 的步骤即可）。
+MSYS2 以从 [Arch Linux](https://wiki.archlinux.org/index.php/Main_page_%28简体中文%29) 移植的 [pacman](https://wiki.archlinux.org/index.php/Pacman_%28简体中文%29) 作为包管理器，可以直接通过命令行安装和移除不同的包，包括开发工具。以下环境也可用于开发其它 MSYS2 或 MinGW32 应用（忽略标注为 YSLib 的步骤即可）。
 
 #### 体系结构和命令行调用
 
@@ -131,15 +131,22 @@ MSYS2 自身也存在不同的体系结构而成为目标平台。和 MinGW32 �
 
 #### 主要配置步骤
 
-* 进入[官方发布站点](http://sourceforge.net/projects/msys2/files)/[北京理工大学镜像](http://mirror.bit.edu.cn/msys2/Base/)/[清华大学 TUNA 镜像](http://mirrors.tuna.tsinghua.edu.cn/msys2/Base/)/[中国科学技术大学开源软件镜像](http://mirrors.ustc.edu.cn/msys2/Base/)的其中一个子目录下载 MSYS2 基础环境
+（某些步骤和原理也可参考[官方 Wiki](https://sourceforge.net/p/msys2/wiki/MSYS2%20installation/) 。）
+
+* 进入[官方发布站点](http://sourceforge.net/projects/msys2/files)/[北京理工大学镜像](http://mirror.bit.edu.cn/msys2/Base/)/[清华大学 TUNA 镜像](https://mirrors.tuna.tsinghua.edu.cn/msys2/distrib/)/[中国科学技术大学开源软件镜像](http://mirrors.ustc.edu.cn/msys2/Base/)的其中一个子目录下载 MSYS2 基础环境
 	* 目录 `i686` 和 `x86_64` 针对 MSYS2 而非 MinGW32 目标
-	* 一般尽量选择较新的版本
+	* 一般尽量选择较新的 `x86_64` 版本
 	* 如果有能解压缩 `.xz` 的软件，可以直接下载压缩包，否则选择 `.exe` 文件；对应版本内容一致
 
-* 解压（对于压缩包）或安装（对于可执行文件） MSYS2 基础环境到自定义的目录（以下称为**MSYS2 根目录**）
+* 安装 MSYS2 基础环境到自定义的目录如 `C:\msys2` （以下称为**MSYS2 根目录**）
+    * 注意 Win32 下 `PATH_MAX` 为 `260` ，此处最好避免过长的路径以使一些软件具有更好的兼容性
+    * 对压缩包直接利用现有工具解压；对可执行文件直接执行安装 
+    * 之后，**必须**执行 MSYS2 根目录下的 `msys2_shell.bat` 确保完成安装
 * 设置环境变量
-	* 可使用 MSYS2 根目录下自带的批处理文件（对于 32 位的目标为 `mingw32_shell.bat` ）打开 终端（默认是 `mintty` ），会自动在终端环境的 `PATH` 变量前加入对应所需的路径，不需要另行设置
-	* 也可直接设置 Windows 系统环境变量（注意需要符合 Windows 的路径格式，每个路径之间以分号分隔），这样可以对其它命令行环境生效
+	* 可总是使用 MSYS2 根目录下自带的批处理文件打开 终端（默认是 `mintty` ），会自动在终端环境的 `PATH` 变量前加入对应所需的路径，不需要另行设置
+	    * 对较新的版本（安装了 `filesystem-2016.05-2` 或更新版本的包）的 MSYS2 基础环境安装，分别运行 `msys2_shell.cmd -msys` 、 `msys2_shell.cmd -mingw32` 和 `mingw64_shell.bat -mingw64` 进入对应的 MSYS2 、 MinGW32 和 MinGW64 的 shell
+	    * 对未更新 `filesystem-2016.05-2` 或更新版本的包的 MSYS2 旧版本基础环境安装，分别运行 `msys2_shell.cmd` 、 `mingw32_shell.bat` 和 `mingw64_shell.bat` 进入对应的 MSYS2 、 MinGW32 和 MinGW64 的 shell
+	* 也可直接一次性设置 Windows 系统环境变量（注意需要符合 Windows 的路径格式，每个路径之间以分号分隔），这样可以对其它命令行环境（如 `cmd` ）生效
 		* 需要设置 `bash` 所在的 MSYS 工具的目录（即 MSYS2 根目录下的 `/usr/bin` ）以及 MinGW 目标编译器和其它工具所在的目录（对 32 位的目标为 MSYS2 根目录下的 `/mingw32/bin` ）
 		* **注意** 因为 MSYS 和 MinGW 是不同的目标，使用不同的 GCC （可能被同时安装），需要保证 MinGW 编译器被优先搜索，所以 MinGW 目录一般应在 MSYS 目录之前
 	* [一些构建环境可能会依赖环境变量 `MSYSTEM` 的值， MSYS2 根目录下的不同批处理文件对此有不同的设置](http://sourceforge.net/p/msys2/tickets/4/)，但当前 YSLib 不依赖此变量，可以不另行设置
@@ -147,7 +154,7 @@ MSYS2 自身也存在不同的体系结构而成为目标平台。和 MinGW32 �
 	* 可以进入 Shell 执行命令 `/usr/bin/which gcc` ，确定输出的结果为 MinGW 编译器（默认为 `/mingw32/bin/gcc.exe` 和 `/mingw64/bin/gcc.exe` 之一）而不是 MSYS 编译器（默认为 `/usr/bin/gcc.exe` ）
 	* 若已确保 MSYS 根目录下 `/usr/bin` 目录在环境变量 `PATH` 中，直接进入 `cmd` 或 Shell 直接执行 `which gcc` ，方法和效果与上述方法相同
 	* 可以直接在命令行执行 `gcc -v` 查看输出，确认 `Target: ` 带有后缀 `-w64-mingw32`
-* 建议手动执行 `pacman -Syu` 自行升级，或 `pacman -S` 安装自定义的包
+* 建议手动执行 `pacman -Syu` 自行升级，或 `pacman -S` 安装所需的包的最新版本
 * 若用于构建 YSLib ，建议[获取源代码](GettingSources.zh-CN.md)后，进入 `bash` （此处也可以使用其它 Shell ）后运行 POSIX Shell 脚本 `Tools/msys2-pacman-update.sh` 以确保 YSLib 构建需要的依赖项被安装
 	* 脚本不会重复安装已经安装的包
 
@@ -179,7 +186,7 @@ MSYS2 类似 Cygwin ，依赖 `fork` 调用创建新进程。这可能会出错�
 
 也可以参考 [Cygwin 的解决方法](https://www.cygwin.com/faq.html#faq.using.fixing-fork-failures)。
 
-混用 x86/x64 程序（不管是 Win32 还是 MSYS 程序）导致的类似问题可能经以上步骤仍然无法修复。变通做法是只使用固定目标的程序，例如只使用 i686 MSYS 基础系统执行 i686 MinGW32 GCC 。注意 i686 MinGW32 GCC 是 x86 的 Win32 程序。尽管它不是 MSYS2 程序，但它可在 LTO 时调用 MSYS2 程序 `make` ，这时候可能出错。
+混用 x86/x64 程序（不管是 Win32 还是 MSYS 程序）导致的类似问题可能经以上步骤仍然无法修复，这可由 MSYS2 [在特定操作系统上的一个缺陷](http://sourceforge.net/p/msys2/tickets/208/)引起。变通做法是只使用固定目标的程序，例如只使用 i686 MSYS 基础系统执行 i686 MinGW32 GCC 。注意 i686 MinGW32 GCC 是 x86 的 Win32 程序。尽管它不是 MSYS2 程序，但可在 LTO 时调用 MSYS2 程序 `make` ，这时候可能出错。
 
 如果确定只使用少数程序，在命令行指定替换。例如 x86_64 的 MSYS2 bash 环境中使用 i686 MinGW32 GCC ，指定 LTO 调用的 `make` ：
 
