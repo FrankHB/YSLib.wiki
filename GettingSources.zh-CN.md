@@ -8,10 +8,6 @@
 ```
 hg clone https://bitbucket.org/FrankHB/yslib YSLib
 ```
-或
-```
-hg clone https://yslib.googlecode.com/hg/ YSLib
-```
 得到源代码的本地副本。
 
 若已有本地副本，可使用
@@ -27,9 +23,6 @@ hg pull -u
 安装 Git ，使用以下命令行之一得到源代码的本地副本：
 ```
 git clone https://github.com/FrankHB/YSLib.git YSLib
-```
-```
-git clone https://gitcafe.com/FrankHB/YSLib.git YSLib
 ```
 ```
 git clone http://git.oschina.net/FrankHB/yslib.git YSLib
@@ -62,4 +55,11 @@ find -type f -name *.sh -exec chmod +x {} \;
 ```
 
 因为约定[总是使用 `*.sh` 作为可执行的脚本的扩展名](Tools/Scripts.zh-CN.md)，不需要考虑其它文件。
+
+## 历史资源
+
+因为代码托管站点不再提供服务，以下曾可用的资源当前无法使用。
+
+* [Googe Code](https://code.google.com/) `hg clone https://yslib.googlecode.com/hg/ YSLib`
+* [GitCafe](http://gitcafe.com) `git clone https://gitcafe.com/FrankHB/YSLib.git YSLib`
 
