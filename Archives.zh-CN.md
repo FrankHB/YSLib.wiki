@@ -4,15 +4,19 @@
 
 因为分享限制，地址可能需要更新。
 
+**注意** 作为归档的压缩包文件一般统一使用 7z ，但不同的归档使用不同的压缩算法和选项，对系统资源要求不尽相同。作为极端情况， V0.6 后的 `doc` 下的压缩包使用具有 1.5GiB 字典的 PPMd 达到约 5% 的压缩比，这一般也要求解压缩时需**预留 20 倍压缩包大小的空余空间，以及 1.5GiB 空余（物理）内存**。
+
 # 命名规约
 
 文件名使用 `[体系结构名-]包名-版本[-配置]`.后缀 。“`[]`”中为可选项。特定平台的目录名可参照此规约。
 
 对于二进制文件和库文件，体系结构名使用目标三元组(target triplet)分类：`platform-OS-toolchain` ；不限定体系结构的使用 "`any`" 。
 
+发布时若文件没有更新，则不另行更新版本。若某个包不存在预期的版本，尝试使用之前最近的版本代替。
+
 ## 顶级目录结构
 
-* `src` 源代码包
+* `src` 可用于直接构建的源代码（包括外部依赖项的二进制库文件）包
 * `example` 示例代码
 * `doc` 文档（打包的 Doxygen 文档）
 * `any` 体系结构中立的文件（头文件和数据文件）
@@ -28,7 +32,7 @@
 * `External` 外部依赖项（二进制库文件）
 * `YSTest` YSTest 二进制文件
 * `YDE` YDE 二进制文件
-* `sysroot` sysroot 文件
+* `Sysroot` 打包的 Sysroot 文件
 
 以下为 any 目录下的包的概要。
 
@@ -36,13 +40,15 @@
 * `ybase-header` YBase 头文件
 * `yframework-header` YFramework 头文件
 
-除此之外，源代码包名以 `-src` 为后缀，而 `doxygen-html` 和 `Doxygen-html` 是通过 Doxygen 生成的 HTML 文档的包名。
+V0.6 起不单独提供头文件，可使用源代码包或 Sysroot 包代替。
+
+此外，源代码包名以 `-src` 为后缀，在 `src` 目录下；而 `Doxygen-html` 是通过 Doxygen 生成的 HTML/XHTML 文档的包名，在 `doc` 目录下。
 
 # 二进制文件说明
 
 ## [Sysroot](Sysroot.zh-CN.md)
 
-b600 起提供在 release 配置下构建部署的 MinGW Sysroot ，包名为 `sysroot` 。
+b600 起提供在 release 配置下构建部署的 MinGW Sysroot ，包名为 `Sysroot` 。
 
 因为归档文件限制，符号链接压缩为空文件。如需使用符号链接位置的库，可以手动恢复，流程参见[构建脚本](Tools/Scripts.zh-CN.md)。
 
@@ -54,7 +60,7 @@ b600 起提供 release 配置下在 Sysroot 上构建的 YDE 合集，包名为 
 
 ## 外部依赖项
 
-build 600 起[版本库中不再保持二进制文件](Development.zh-CN.md)。源码包 `src-*.7z` 中包括已经编译的外部依赖项。此外，各个平台目录下的 `External-*.7z` 单独对依赖项打包，可参照前文中的位置自行放置。
+V0.6(build 600) 起[版本库中不再保持二进制文件](Development.zh-CN.md)。源码包 `src-*.7z` 中包括已经编译的外部依赖项。此外，各个平台目录下的 `External-*.7z` 单独对依赖项打包，可参照前文中的位置自行放置。
 
 # 构建环境
 
