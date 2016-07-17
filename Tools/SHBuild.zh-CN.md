@@ -1,6 +1,6 @@
 ﻿# SHBuild
 
-位于 `Tools/SHBuild` ，是可以用来递归遍历目录编译链接本机程序的命令行工具。当前仅支持 MinGW32/MinGW64 环境。其它平台详见以下小节。
+位于 `Tools/SHBuild` ，是可以用来递归遍历目录编译链接本机程序的命令行工具。当前仅支持 MinGW32/MinGW64 环境。其它平台详见以下章节。
 
 直接（不带参数）运行 `SHBuild` 查询使用方法和选项等说明。
 
@@ -12,35 +12,56 @@
 
 ## 构建
 
-本节说明 SHBuild 的构建。使用 SHBuild 构建用户程序，参见之后的章节。
+本节说明 SHBuild 的构建。关于使用 SHBuild 构建用户程序，参见前述概要和之后的章节。
+
+除非另行约定，其它章节也适用于本节内构建的非最终阶段 SHBuild 。本章仅补充仅适用于这些 SHBuild 的特点和功能。
 
 关于使用 `bash` 构建库、 SHBuild 、测试项目和基于 SHBuild 上的用户程序，参见[关于 **MinGW sysroot** 的说明](../Sysroot.zh-CN.md)。
 
-### 直接构建
+当前只支持[本机构建](Terminology.zh-CN.md)。
+
+除了指定调用编译器等工具的名称外的其它情形对 SHBuild 是*透明(transparent)* 的，即 SHBuild 不使用[目标平台的标识](Terminology.zh-CN.md)执行不同逻辑。这样，也可能不经修改调用命令的情况下成功[交叉构建](Terminology.zh-CN.md)，但当前未测试。
+
+### 引导(bootstrapping)
+
+SHBuild 支持引导，即在受支持的构建环境中直接构建 SHBuild ，不依赖预先构建的 SHBuild 二进制映像。
 
 运行脚本 `Tools/SHBuild-build.sh` 生成 SHBuild 可执行文件。
 
-如能成功使用以下的方法，一般不建议使用直接构建的版本。
+脚本直接选取 YSLib 中的源文件作为依赖进行构建。因为直接调用编译器驱动链接，不支持显式指定并行编译，相对比较慢。编译的结果是静态链接的，二进制映像较大。
 
-### 自举和多阶段构建
+这个过程只需要 C++ 工具链和 shell ，不需要直接调用 `make` ，但 GCC 使用 `-flto` 进行优化仍然需要 GNU make 。
 
-运行脚本 `Tools/SHBuild-self-host.sh` 自举测试使用上述脚本编译得到的 `SHBuild` 。
+当前构建最后的链接器警告可以安全忽略。
 
-SHBuild 支持本机自举，即在本机环境上直接构建 SHBuild 后继续使用 SHBuild 构建自身。这个过程需要需要 C++ 工具链和 shell ，不需要直接调用 `make` ，但 GCC 使用 `-flto` 进行优化仍然需要 GNU make 。
+如能成功使用以下的多阶段构建方法（会按需调用引导脚本），一般不建议使用直接构建的版本。
 
-使用[工具脚本](Scripts.zh-CN.md)安装 [Sysroot](../Sysroot.zh-CN.md) ，当前这个过程分为两步：
+### 自举(self hosting)
 
-* 第一阶段(stage 1) 。
-	* 调用脚本 `Tools/Scripts/SHBuild-build.sh` 。只依赖编译器进行编译链接。
-	* 这个阶段的 SHBuild 通过脚本直接选取 YSLib 中的源文件作为依赖进行构建。
-	* 因为直接调用编译器驱动链接，不支持显式指定并行编译，相对比较慢。编译的结果是静态链接的，文件体积比较大。
+SHBuild 支持自举，即可使用构建的 SHBuild 继续构建自身。
+
+除需 `SHBuild` 外，对外部环境的要求和引导一致。
+
+SHBuild 一直使用简单的源代码结构，设计初期即支持自举，现时仍不限制自举需要的版本。但由于仅测试相同版本的自举构建，因此一般建议使用相同版本。
+
+以下多阶段构建在引导的基础上自举构建 SHBuild 。
+
+此外，也可以直接使用 `SHBuild-self-host.sh` 和 `SHBuild-self-host-DLL.sh` 进行直接自举。这两个脚本主要用于内部测试。
+
+### 多阶段构建
+
+使用[工具脚本](Scripts.zh-CN.md)安装 [Sysroot](../Sysroot.zh-CN.md) 时，按需构建 SHBuild 。当前这个过程分为两步：
+
+* 第一阶段(stage 1) ：引导。
+	* 调用脚本 `Tools/Scripts/SHBuild-build.sh` 构建 stage 1 SHBuild 。只依赖编译器进行编译链接。
 	* 主要用于下一阶段使用。不建议直接使用。
-* 第二阶段(stage 2) 。
-	* 在脚本 `Tools/install-sysroot.sh` 内直接调用上一阶段构建的 `SHBuild` ，构建时链接到之前构建的 YFramework.dll 和 YBase.dll 。
-	* 这是当前最终生成的 SHBuild 。
-	* 链接和运行依赖 YFramework.dll 和 YBase.dll 。
+* 第二阶段(stage 2) ：自举。
+	* 在脚本 `Tools/install-sysroot.sh` 内直接调用成功引导的 `SHBuild` ，构建时链接到之前构建的 `YFramework.dll` 和 `YBase.dll` 。
+	* 自举结果为 stage 2 SHBuild ，这是当前最终生成的 SHBuild ，链接和运行依赖 YFramework.dll 和 YBase.dll 。
 
-也可以直接使用 `SHBuild-self-host.sh` 和 `SHBuild-self-host-DLL.sh` 进行直接自举。这两个脚本主要用于内部测试。
+这些阶段需要的外部环境对应称为 stage 1 环境和 stage 2 环境。
+
+由于[多平台构建](Terminology.zh-CN.md)的自然要求，这些环境需要相同（本机构建），或至少保持兼容性。当前工具脚本没有另行显示指定使用不同平台的接口，因此只支持本机构建。
 
 ## 内建规则
 
@@ -63,6 +84,10 @@ SHBuild 支持本机自举，即在本机环境上直接构建 SHBuild 后继续
 和 `make` 类似， SHBuild 的内建规则依赖文件修改时间(mtime) 判断一个目标是否最新。
 
 内建规则使用的编译器和环境变量参见直接运行 `SHBuild` 的使用说明。
+
+## 构建应用程序
+
+使用 SHBuild 构建应用程序所需的环境和多阶段构建的最后一个阶段的相同。当前和自举时相同，即 stage 2 环境。
 
 ## 其它平台
 

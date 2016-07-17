@@ -12,15 +12,15 @@ Sysroot 主要用于本机程序的开发环境构建和部署，以后也可能
 YSLib 使用的 Sysroot 具有以下约束：
 
 * 不依赖兼容 POSIX 的文件系统和路径表示
-    * 特别地，不依赖文件系统是否具有文件名的大小写敏感性
-    * **推论** 为保证可移植性， Sysroot 中的路径需显式明确大小写；可兼容 FAT 等文件系统
+	* 特别地，不依赖文件系统是否具有文件名的大小写敏感性
+	* **推论** 为保证可移植性， Sysroot 中的路径需显式明确大小写；可兼容 FAT 等文件系统
 * 要求支持符合 YSLib 项目规范的开发（参见项目的 `doc/ProjectRules.txt` ）
 
 当前 Sysroot 仅支持 MinGW 环境。
 
 # 布局
 
-在满足前述要求的前提下， Sysroot 和 [一般类 UNIX 系统使用的布局](https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard)同构，子目录布局如下：
+在满足前述要求的前提下， Sysroot 和[一般类 UNIX 系统使用的布局](https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard)同构，子目录布局如下：
 
 * `.shbuild` 使用 [SHBuild](Tools/SHBuild.zh-CN.md) 构建时的临时目录（可以在部署后手动删除）
 * `usr` 被部署的用户空间目录，其中的内容使用 [Linux](http://www.tldp.org/LDP/Linux-Filesystem-Hierarchy/html/usr.html) 等现代 UNIX 变体类似的约定
@@ -56,16 +56,17 @@ Tools/install-sysroot.sh
 SHBuild_Env_Arch=i686 Tools/install-sysroot.sh
 ```
 
-构建过程中的部分警告可以被安全地忽略：
+构建过程包括 `SHBuild` 可用的[多阶段构建](Tools/SHBuild.zh-CN.md)。
 
-* 构建 [stage 1 SHBuild](Tools/SHBuild.zh-CN.md) 最后的链接器警告
-* 因为升级或更换编译器和/或选项，导致预编译头文件（ `.gch` 文件）不能被识别，此时编译器应能自动忽略这些文件
-	* 若需要预编译头文件在后续重复构建时的性能提升，可以手动搜索构建目录中所有 .gch 文件并删除后再运行构建脚本；默认包括以下位置：
-		* 项目中的 `/Tools/SHBuild` 用于 stage 1 SHBuild 构建
-		* 项目中的 `/Tools/SHBuild` 用于 stage 1 SHBuild 构建
-		* 安装 stage 1 SHBuild 后默认在部署的 `/sysroot/.shbuild` 继续构建目录
-	* 若不需要使用预编译头文件，可参考[脚本](Tools/Scripts.zh-CN.md)说明设置变量
-	* 若仅需避免产生警告，确保编译器命令行使用恰当选项，如添加 `-Wno-invalid-pch`
+除引导 [stage 1 SHBuild](Tools/SHBuild.zh-CN.md) 最后的链接器警告外，因为升级或更换编译器和/或选项，导致预编译头文件（ `.gch` 文件）不能被识别的警告也可被安全忽略。
+
+* 此时编译器应能自动忽略这些文件
+* 若需要预编译头文件在后续重复构建时的性能提升，可以手动搜索构建目录中所有 .gch 文件并删除后再运行构建脚本；默认包括以下位置：
+	* 项目中的 `/Tools/SHBuild` 用于 stage 1 SHBuild 构建
+	* 项目中的 `/Tools/SHBuild` 用于 stage 1 SHBuild 构建
+	* 安装 stage 1 SHBuild 后默认在部署的 `/sysroot/.shbuild` 继续构建目录
+* 若不需要使用预编译头文件，可参考[脚本](Tools/Scripts.zh-CN.md)说明设置变量
+* 若仅需避免产生警告，确保编译器命令行使用恰当选项，如添加 `-Wno-invalid-pch`
 
 ## 应用程序构建脚本
 
