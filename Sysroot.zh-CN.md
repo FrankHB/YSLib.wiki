@@ -9,12 +9,7 @@ Sysroot 主要用于本机程序的开发环境构建和部署，以后也可能
 * [构建](Build.zh-CN.md)
 * [先决条件](Prerequisitions.zh-CN.md)
 
-YSLib 使用的 Sysroot 具有以下约束：
-
-* 不依赖兼容 POSIX 的文件系统和路径表示
-	* 特别地，不依赖文件系统是否具有文件名的大小写敏感性
-	* **推论** 为保证可移植性， Sysroot 中的路径需显式明确大小写；可兼容 FAT 等文件系统
-* 要求支持符合 YSLib 项目规范的开发（参见项目的 `doc/ProjectRules.txt` ）
+Sysroot 使用的文件系统路径满足[运行](Run.zh-CN.md)环境对外部文件的路径的约定。
 
 当前 Sysroot 仅支持 MinGW 环境。
 
@@ -76,13 +71,7 @@ SHBuild_Env_Arch=i686 Tools/install-sysroot.sh
 
 ## 部署
 
-当前不提供直接部署程序。构建得到的目标程序没有预设特定的位置限制，可按需转移。
+当前不提供直接部署程序。
 
-确保程序能找到二进制依赖项：
-
-* 确保[先决条件](Prerequisition.zh-CN.md)中的依赖项可以在 `PATH` 环境变量的目录被找到，或者复制到程序所在的目录。
-* 对于静态链接 YFramework 和 YBase 程序，不需要其它二进制程序文件的部署。
-* 使用 DLL 的程序可能依赖 YFramework.dll 和 YBase.dll ，或者 debug 配置的 YFrameworkd.dll 和 YBased.dll 。这些库已经在 sysroot 的 `bin` 目录下安装，因此可以直接把 `bin` 目录加入 `PATH` 环境变量，而不必复制或移动库文件。
-
-参照[运行](Run.zh-CN.md)调整运行时的配置。
+参照[运行](Run.zh-CN.md)确定二进制依赖项位置和调整运行时的配置。
 
