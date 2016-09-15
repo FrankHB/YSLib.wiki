@@ -8,9 +8,9 @@
 
 # 命名规约
 
-文件名使用 `[体系结构名-]包名-版本[-配置]`.后缀 。“`[]`”中为可选项。特定平台的目录名可参照此规约。
+文件名使用 `[平台环境标识-]包名-版本[-配置]`.后缀 。“`[]`”中为可选项。特定平台的目录名可参照此规约。
 
-对于二进制文件和库文件，体系结构名使用目标三元组(target triplet)分类：`platform-OS-toolchain` ；不限定体系结构的使用 "`any`" 。
+对于二进制文件和库文件，[平台环境标识](Terminology.zh-CN.md)使用目标三元组分类：`archc-OS-toolchain` ；不限定体系结构的使用 "`any`" 。
 
 发布时若文件没有更新，则不另行更新版本。若某个包不存在预期的版本，尝试使用之前最近的版本代替。
 
@@ -22,19 +22,21 @@
 * `any` 体系结构中立的文件（头文件和数据文件）
 * `arm-ds-eabi` DS 平台文件
 * `i686-w64-mingw32` Win32 平台文件
-* `x86_64-linux-gnu` Linux x64 平台文件
 * `arm-linux-androideabi` Android ARM 平台文件
+* `x86_64-linux-gnu` Linux x64 平台文件
 
 ## 包概要
 
-以下为各个体系结构目录下的包的概要。
+以下为各个具体体系结构目录下的包的概要（并不一定保证每个体系结构具有所有这些包）。
 
-* `External` 外部依赖项（二进制库文件）
-* `YSTest` YSTest 二进制文件
-* `YDE` YDE 二进制文件
+* `External` 外部依赖项
 * `Sysroot` 打包的 Sysroot 文件
+* `YSTest` YSTest 二进制文件
+* `YDE` 二进制文件
 
-以下为 any 目录下的包的概要。
+内容详见以下二进制文件说明。
+
+以下为 `any` 目录下的包的概要。
 
 * `yslib-data` YSLib 运行时依赖的数据文件，参见[运行说明](Run.zh-CN.md)
 * `ybase-header` YBase 头文件
@@ -46,21 +48,31 @@ V0.6 起不单独提供头文件，可使用源代码包或 Sysroot 包代替。
 
 # 二进制文件说明
 
+[Beta 阶段](Releases.zh-CN.md)前，二进制文件不用于对所有被支持的平台提供完整可用的环境。
+
+除以下另行指定， V0.6(build 600) 起，仅第一类支持（支持等级详见 YSLib 项目中的 `doc/ProjectRules.txt` ）且具有 Sysroot 的平台配置提供完整的二进制文件，包括库和示例项目等。
+
+## External
+
+单独[构建](Build.zh-CN.md)的[外部依赖项](Development.zh-CN.md)，一般是二进制库文件。对所有支持的平台提供。
+
+V0.6(build 600) 起[版本库中不再保持二进制文件](Development.zh-CN.md)。源码包 `src-*.7z` 中包括已经编译的外部依赖项。此外，各个平台目录下的 `External-*.7z` 单独对依赖项打包，可参照前文中的位置自行放置。
+
 ## [Sysroot](Sysroot.zh-CN.md)
 
 b600 起提供在 release 配置下构建部署的 MinGW Sysroot ，包名为 `Sysroot` 。
 
 因为归档文件限制，符号链接压缩为空文件。如需使用符号链接位置的库，可以手动恢复，流程参见[构建脚本](Tools/Scripts.zh-CN.md)。
 
+## YSTest
+
+源码树中默认构建的[测试用示例项目](Features.zh-CN.md)，按内容命名为 YReader 。
+
 ## [YDE](YDE.zh-CN.md)
 
 b600 起提供 release 配置下在 Sysroot 上构建的 YDE 合集，包名为 `YDE` 。
 
 其中的可执行文件依赖 YBase 和 YFramework 动态库。
-
-## 外部依赖项
-
-V0.6(build 600) 起[版本库中不再保持二进制文件](Development.zh-CN.md)。源码包 `src-*.7z` 中包括已经编译的外部依赖项。此外，各个平台目录下的 `External-*.7z` 单独对依赖项打包，可参照前文中的位置自行放置。
 
 # 构建环境
 

@@ -11,6 +11,7 @@
 * `/Tools/Scripts` 用于构建和建立 SHBuild 环境的工具脚本
 * `/YBase` 顶级子项目 YBase
 * `/YFramework` 顶级子项目 YFramework
+* `/YSTest` 测试用示例项目目录（项目名为 YSTest ，以实际内容命名的项目名为 YReader ）
 * `/YSTest/Android` 示例项目 YReader 的 Android 平台项目（未完成正式支持）
 * `/YSTest/DS_ARM7` 示例项目 YReader 的 ARM7 项目（仅用于 DS 平台，用于生成 ARM7 ELF 二进制映像）
 * `/YSTest/DS_ARM9` 示例项目 YReader 的 ARM9 项目（包括 DS 平台 ARM9 部分，于生成 ARM9 ELF 二进制映像；源代码和其它平台共享）
@@ -199,7 +200,7 @@
 		* 主要接口兼容 C++14 的 `std::integer_sequence` ，但早于提案 [N3493](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2013/n3493.html) 。
 		* 提供了更丰富的底层接口如 `make_peano_sequence` 。
 	* 其它元编程设施
-		* 因为没有被标准化、风格和可用性问题，提供了 C++14 兼容的元函数和类似 Range-v3(https://github.com/ericniebler/range-v3) 及 Boost.Hana(http://boostorg.github.io/hana/) 的实现使用的接口。
+		* 因为没有被标准化、风格和可用性问题，提供了 C++14 兼容的元函数和类似 [Range-v3](https://github.com/ericniebler/range-v3) 及 [Boost.Hana](http://boostorg.github.io/hana/) 的实现使用的接口。
 	* Operators
 		* 接口类似 [Boost.Operators](http://www.boost.org/doc/libs/1_60_0/libs/utility/operators.htm) ，但有以下不同：
 			* 要求 C++11 支持。
@@ -216,7 +217,7 @@
 		* 接口类似 [Boost.Any](http://www.boost.org/doc/libs/1_60_0/doc/html/any.html) ，包括内部非公开的 `unsafe_any_cast` 作为扩展；此外 `any` 成员也有一些扩展。
 		* 除了 `any` 外还提供底层实现相关的扩展，用于实现 AnyIterator ，**这无法被简单取代**。
 		* Any 的[提案](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n1939.html)最早于 2006 年基于 Boost.Any 提出，未考虑 C++11 特性。此实现早于标准库提案的[后续修订版本](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2012/n3390.html)实现。
-		* 现在和 [WG21/N4081](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4081.html) 的 `std::experimental::any` 同步，但仍然保持扩展。
+		* 现在和 [WG21 N4081](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4081.html) 的 `std::experimental::any` 同步，但仍然保持扩展。
 		* 使用了小对象优化实现，这也符合后来[更新的提案](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2013/n3804.html)中的建议。
 			* 空间性能**明显比 Boost.Any 高效**。
 			* **libstdc++ 的 `std::experimental::any` 也使用了类似的实现，但[比此处的实现晚 1 年以上](https://gcc.gnu.org/ml/libstdc++/2014-06/msg00093.html)**。早期 libstdc++ 实现还存在[遗漏考虑对齐](https://gcc.gnu.org/ml/libstdc++/2015-05/msg00052.html)和[自赋值](https://gcc.gnu.org/ml/libstdc++/2015-07/msg00091.html)的缺陷，这些问题在此处从不存在。
@@ -240,7 +241,7 @@
 			* 支持迭代器提示参数。使用比当前(2016-03) 最新开发版本的 libstdc++ 更紧凑的实现（而 [libc++ 对 `map::try_emplace`，用 `lower_bound` 近似](http://stackoverflow.com/questions/34382073/re-implementing-stdmaptry-emplace-from-c17-in-c11)，也包括对用户代码提供提示参数的情况（直接忽略提示），后者尽管满足复杂度要求但特定情况下容易更低效。
 	* 其它可在 C++11 下使用的标准库扩展
 		* ISO/IEC TS 19568:2015 C++ Extensions for Library Fundamentals （最终草案 [N4480](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4480.html)） 以及 ISO/IEC DTS 19568 C++ Extensions for Library Fundamentals, Version 2 （草案 [N4564](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4564.pdf)）的一些接口在 C++11 下的实现和 YStandardEx 扩展。
-			* 提供元函数 `and_` 、 `or_` 和 `not_` ，是早于提案 [P0013R0](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/p0013r0.html) 的实现（后续版本的提案内已更名），比原始提案及 libstdc++ 中使用的实现更简单。
+			* 提供元函数 `and_` 、 `or_` 和 `not_` ，是早于提案 [P0013R0](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/p0013r0.html) 的实现，比原始提案及 libstdc++ 中使用的实现更简单；以别名模板的形式支持 [P0013R1](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/p0013r1.html) 。
 			* 函数模板 `apply` 利用更加强大（投影到不同参数位置进行调用）的 `call_projection` 实现，而非直接基于 `integer_sequence` 。
 			* 类模板 `optional` 。
 			* 类 `any` 大体兼容这里的接口规范。
@@ -248,6 +249,8 @@
 			* 类模板 `observer_ptr` 。
 			* 部分比较操作使用 Operators 实现，保证一般预期的可用性同时简化实现及改善编译性能，但不完全和规范一致。
 		* 函数模板 `destroy` 是早于提案 [P0040R0](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/p0040r0.html) 的实现。
+			* 使用不同的参数形式被重命名为 `destruct` 等模板。
+			* 实现和 [P0040R2](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/p0040r0.html) 兼容的相关接口。
 * YFramework
 	* 一些接口存在第三方的高效实现，但不足以同时在性能和功能上取代现有接口和实现。（以下性能测试因为实际环境基准问题当前未公开。）
 	* CHRLib
