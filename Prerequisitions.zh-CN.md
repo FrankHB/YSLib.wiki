@@ -165,11 +165,11 @@ MSYS2 自身也存在不同的体系结构而成为目标平台。和 MinGW32 �
 若 `pacman` 下载过慢，可用文本编辑器打开 MSYS 根目录下的 `/etc/pacman.d` 中的配置文件，编辑对应的镜像地址。如对于 32 位的 MinGW 包，在 `mirrorlist.mingw32` 的其它非注释行之前插入：
 
 ```
-##北京理工大学镜像
+## 北京理工大学镜像
 Server = http://mirror.bit.edu.cn/msys2/REPOS/MINGW/i686
-##清华大学 TUNA 镜像
-Server = http://mirrors.tuna.tsinghua.edu.cn/msys2/REPOS/MINGW/i686
-##中国科学技术大学开源软件镜像（之前曾停止更新，最后更新 2015-06-18 ； 2015-11-01 已恢复）
+## 清华大学 TUNA 镜像（ 2016-09-23 已变更，注意大小写）
+Server = http://mirrors.tuna.tsinghua.edu.cn/msys2/mingw/i686
+## 中国科学技术大学开源软件镜像（之前曾停止更新，最后更新 2015-06-18 ； 2015-11-01 已恢复）
 Server = http://mirrors.ustc.edu.cn/msys2/REPOS/MINGW/i686
 ```
 
