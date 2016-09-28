@@ -28,6 +28,26 @@ POSIX shell 实现可使用[和工具脚本兼容的脚本解释环境](Tools/Sc
 
 **注意** 在 Windows 平台上若使用 ConEmu 出现 0xC0000005 错误，尝试[升级到最新版本后勾选 Inject ConEmuHk 选项](https://code.google.com/p/conemu-maximus5/wiki/MicrosoftBugs) ，或直接使用 `cmd` 代替。
 
+### 线程执行环境
+
+除非另行约定，线程执行环境使用 ISO C++ 的定义，参见 [ISO C++ 1.10](http://www.eel.is/c++draft/intro.multithread) 。
+
+库或接口的集合对多线程环境的依赖性满足以下要求：
+
+* 明确**不依赖多线程执行环境**时，保证在指定[平台](Terminology.zh-CN.md)上可用的的公开 API 可构建并满足接口约定的语义，可在单线程执行环境中运行。
+* 明确**严格不依赖多线程执行环境**时，在不依赖多线程执行环境的要求上，还应保证语义一致。
+* 否则，不保证接口提供的功能可用。
+ 
+YSLib 整体不依赖多线程执行环境。特定的依赖多线程执行的情形包括以下话题：
+
+* 使用 ISO C++ 线程环境（首先要求实现满足[整体要求](Development.zh-CN.md)）：
+	* 运行时环境需要部署的线程支持库，参见以下章节对各个平台的说明。
+	* 特定的依赖线程环境语义的接口，参见具体组件的开发文档（如 `doc/YSLib.txt` ）及源码中的 API 注释或以此[构建 API 文档](BuildDocumentation.zh-CN.md)。
+* 特定的平台实现使用非 ISO C++ 线程模型或实现（不保证[平台中立](Terminology.zh-CN.md)）：
+	* 不会作为对所有平台必要的公开接口。
+	* YCLib 提供 POSIX API 封装。
+	* 其它实现细节参见开发文档 `doc/YCLib.txt` 等。
+
 ### 链接时优化(LTO)
 
 YSLib 默认在 release 构建配置下通过向编译器和链接器传递命令行参数 `-flto` 等启用 LTO 。若工具链不支持 LTO ，可能需要自行修改脚本去除相关选项——这不被正式支持。
@@ -99,7 +119,7 @@ devkitPro 在 Windows 下提供 MSYS ，在 devkitPro 安装目录下 `msys/bin`
 
 若缺少 DLL ，也可在 MinGW32 GCC 发行版中的 `bin` 目录下找到。
 
-**特别注意** 应使用对应的正确的线程模型（使用 POSIX 而不是 Win32 ，后者没有实现标准库的线程支持）以及异常模型（ Dwarf2 和 SjLj 之一，特定构建版本相关）。运行时 DLL 不匹配会导致错误。
+**特别注意** 应使用对应的正确的线程模型（使用 POSIX 而不是 Win32 ，后者没有实现标准库的线程支持）以及异常模型（对 i686 为 Dwarf2 和 SjLj 之一，特定构建版本相关）。运行时 DLL 不匹配会导致错误。
 
 ### MSYS2
 
@@ -139,17 +159,17 @@ MSYS2 自身也存在不同的体系结构而成为目标平台。和 MinGW32 �
 	* 如果有能解压缩 `.xz` 的软件，可以直接下载压缩包，否则选择 `.exe` 文件；对应版本内容一致
 
 * 安装 MSYS2 基础环境到自定义的目录如 `C:\msys2` （以下称为**MSYS2 根目录**）
-    * 注意 Win32 下 `PATH_MAX` 为 `260` ，此处最好避免过长的路径以使一些软件具有更好的兼容性
-    * 对压缩包直接利用现有工具解压；对可执行文件直接执行安装 
-    * 之后，**必须**执行 MSYS2 根目录下的 `msys2_shell.bat` 确保完成安装
+	* 注意 Win32 下 `PATH_MAX` 为 `260` ，此处最好避免过长的路径以使一些软件具有更好的兼容性
+	* 对压缩包直接利用现有工具解压；对可执行文件直接执行安装 
+	* 之后，**必须**执行 MSYS2 根目录下的 `msys2_shell.bat` 确保完成安装
 * 设置环境变量
 	* 可总是使用 MSYS2 根目录下自带的批处理文件打开 终端（默认是 `mintty` ），会自动在终端环境的 `PATH` 变量前加入对应所需的路径，不需要另行设置
-	    * 对较新的版本（安装了 `filesystem-2016.05-2` 或更新版本的包）的 MSYS2 基础环境安装，分别运行 `msys2_shell.cmd -msys` 、 `msys2_shell.cmd -mingw32` 和 `mingw64_shell.bat -mingw64` 进入对应的 MSYS2 、 MinGW32 和 MinGW64 的 shell
-	    * 对未更新 `filesystem-2016.05-2` 或更新版本的包的 MSYS2 旧版本基础环境安装，分别运行 `msys2_shell.cmd` 、 `mingw32_shell.bat` 和 `mingw64_shell.bat` 进入对应的 MSYS2 、 MinGW32 和 MinGW64 的 shell
+		* 对较新的版本（安装了 `filesystem-2016.05-2` 或更新版本的包）的 MSYS2 基础环境安装，分别运行 `msys2_shell.cmd -msys` 、 `msys2_shell.cmd -mingw32` 和 `mingw64_shell.bat -mingw64` 进入对应的 MSYS2 、 MinGW32 和 MinGW64 的 shell
+		* 对未更新 `filesystem-2016.05-2` 或更新版本的包的 MSYS2 旧版本基础环境安装，分别运行 `msys2_shell.cmd` 、 `mingw32_shell.bat` 和 `mingw64_shell.bat` 进入对应的 MSYS2 、 MinGW32 和 MinGW64 的 shell
 	* 也可直接一次性设置 Windows 系统环境变量（注意需要符合 Windows 的路径格式，每个路径之间以分号分隔），这样可以对其它命令行环境（如 `cmd` ）生效
 		* 需要设置 `bash` 所在的 MSYS 工具的目录（即 MSYS2 根目录下的 `/usr/bin` ）以及 MinGW 目标编译器和其它工具所在的目录（对 32 位的目标为 MSYS2 根目录下的 `/mingw32/bin` ）
 		* **注意** 因为 MSYS 和 MinGW 是不同的目标，使用不同的 GCC （可能被同时安装），需要保证 MinGW 编译器被优先搜索，所以 MinGW 目录一般应在 MSYS 目录之前
-	* [一些构建环境可能会依赖环境变量 `MSYSTEM` 的值， MSYS2 根目录下的不同批处理文件对此有不同的设置](http://sourceforge.net/p/msys2/tickets/4/)，但当前 YSLib 不依赖此变量，可以不另行设置
+	* [一些构建环境可能会依赖环境变量 `MSYSTEM` 的值， MSYS2 根目录批处理文件进入的不同环境对此有不同的设置](http://sourceforge.net/p/msys2/tickets/4/)，但当前 YSLib 不依赖此变量，可以不另行设置
 * 确保能搜索到正确的 MinGW 编译器
 	* 可以进入 Shell 执行命令 `/usr/bin/which gcc` ，确定输出的结果为 MinGW 编译器（默认为 `/mingw32/bin/gcc.exe` 和 `/mingw64/bin/gcc.exe` 之一）而不是 MSYS 编译器（默认为 `/usr/bin/gcc.exe` ）
 	* 若已确保 MSYS 根目录下 `/usr/bin` 目录在环境变量 `PATH` 中，直接进入 `cmd` 或 Shell 直接执行 `which gcc` ，方法和效果与上述方法相同
