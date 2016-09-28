@@ -6,7 +6,12 @@ See LICENSE.TXT in the source directory for licensing affairs.
 
 The main part(except libraries not being maintained in this project) of the libraries is coded in C++, which is strictly conforming to ISO/IEC 14882. (For features being used, see [here](StandardUsing.en-US.md).)
 
-It is currently in [Alpha state(zh-CN)](Releases.zh-CN.md). API may be not stable and ABI compatibility may not be retained between releases.
+The project is currently in [Alpha state(zh-CN)](Releases.zh-CN.md) with following interface compatibility strategies:
+
+* [ABI](https://en.wikipedia.org/wiki/Application_binary_interface) compatibility for any revision depending on specific platform, toolchain or build configuration is never guaranteed.
+* ABI compatibility may not be retained between releases with same platform, toolchain and build configuration.
+* [API](https://en.wikipedia.org/wiki/Application_programming_interface) of libraries may be modified locally and there is no guarantee for compatibility between releases.
+* [UI](https://en.wikipedia.org/wiki/User_interface) of tools (see [contents(zh-CN)](Contents.zh-CN.md) for the list) may be modified progressively across builds; unless specified elsewhere, added features are kept being [backward compatible](https://en.wikipedia.org/wiki/Backward_compatibility) within at least one next releases.
 
 See [here(zh-CN)](Releases.zh-CN.md) for releases and plans.
 
@@ -37,7 +42,7 @@ Other non-generated documents are text files in the source repository, like `Rea
 
 ### About this wiki
 
-This wiki is a project related to the YSLib project. They are currently the only two members in the same project group, each has separated repository. Both common documentation for the project group and general user documentation for the YSLib project are dominated by this wiki. Documentation in the YSLib project is mainly for maintainers. They are bidirectionally referenced, namely the content of this wiki may be refenenced in the YSLib project and vice versa.
+This wiki is a project related to the YSLib project. They are currently the only two members in the same project group, each has separated repository. Common documentation for the project group, general user documentation and list of significant features for the YSLib project are dominated by this wiki. Documentation in the YSLib project is mainly for maintainers of the project. They are bidirectionally referenced, namely the content of this wiki may be refenenced in the YSLib project and vice versa.
 
 Unless otherwise specified, the content of this wiki is fit for the current last master branch revision (i.e. the revision `tip` of `master` branch in the repository).
 
