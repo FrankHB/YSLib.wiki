@@ -97,6 +97,8 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 以前缀 `SHBuild_` 起始的名称保留使用。其中前缀 `SHBuild_Env_` 总是表示环境配置的只读变量名。
 
+**警告** 小心处理路径。当前脚本直接或间接使用的所有涉及文件系统递归操作均不假设检查遍历的目标之间是否重复，若使用不恰当的目录链接，可能造成未预期的行为（如复制指向父目录的目录链接时可引起无限递归）。部署时应提前确保不存在这样的链接。
+
 ## Tools/Scripts/GenerateProjects.sh
 
 调用 [ProjectGenerator](ProjectGenerator.zh-CN.md) 生成项目文件。
@@ -133,13 +135,13 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 ## Tools/Scripts/SHBuild-bootstrap.sh
 
-编译 [Stage1 SHBuild](SHBuild.zh-CN.md) 时被包含的脚本。
+编译 [stage 1 SHBuild](SHBuild.zh-CN.md) 时被包含的脚本。
 
 其中指定了静态链接需要依赖的 YSLib 源文件以及头文件路径等。
 
 ## Tools/Scripts/SHBuild-build.sh
 
-编译 [Stage1 SHBuild](SHBuild.zh-CN.md) 的脚本。
+编译 [stage 1 SHBuild](SHBuild.zh-CN.md) 的脚本。
 
 若变量 SHBuild_NoPCH 非空则跳过预编译头，否则使用预编译头包含标准库头。
 
@@ -218,6 +220,18 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 被应用程序构建脚本包含的脚本，提供公共基础功能。
 
 **这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到 `usr/bin` 目录下。
+
+### 函数 SHBuild_Put
+
+使用 `printf` 输出非格式字符串。
+
+### 函数 SHBuild_Puts
+
+使用 `printf` 输出非格式的换行的字符串。
+
+换行符由变量 `SHBuild_EOL` 指定。当前默认值通过检查 `$COMSPEC` 是否定义，以确保 Windows 环境（包括 MSYS ）使用 CR+LF ，其它情况使用 LF 。
+
+**注意** 具体的检查逻辑实现可能在以后改变。
 
 ### 函数 SHBuild_AssertNonempty
 
@@ -487,7 +501,7 @@ C++ 编译器使用的命令行选项。
 
 [SHBuild](SHBuild.zh-CN.md) 自举测试用脚本。
  
-使用 SHBuild 编译并静态链接构建 SHBuild 。和 Stage 1 SHBuild 类似，直接使用 YSLib 源文件。
+使用 SHBuild 编译并静态链接构建 SHBuild 。和 stage 1 SHBuild 类似，直接使用 YSLib 源文件。
 
 ## Tools/Scripts/SHBuild-self-host-DLL.sh
 
@@ -497,7 +511,7 @@ C++ 编译器使用的命令行选项。
 
 ## Tools/Scripts/SHBuild-YSLib.sh
 
-使用 SHBuild 构建 release 配置的 YBase 和 YFramework 库，被 `Tools/install-sysroot.sh` 以 Stage1 SHBuild 调用。
+使用 SHBuild 构建 release 配置的 YBase 和 YFramework 库，被 `Tools/install-sysroot.sh` 以 stage 1 SHBuild 调用。
 
 **使用预编译头选项和缺陷同 Tools/Scripts/SHBuild-build.sh。**
 
@@ -507,7 +521,7 @@ C++ 编译器使用的命令行选项。
 
 ## Tools/Scripts/SHBuild-YSLib.sh
 
-使用 SHBuild 构建 debug 配置的 YBase 和 YFramework 库，被 `Tools/install-sysroot.sh` 以 Stage1 SHBuild 在变量 `SHBuild_UseDebug` 非空时调用。
+使用 SHBuild 构建 debug 配置的 YBase 和 YFramework 库，被 `Tools/install-sysroot.sh` 以 stage 1 SHBuild 在变量 `SHBuild_UseDebug` 非空时调用。
 
 **使用预编译头选项和缺陷同 Tools/Scripts/SHBuild-build.sh。**
 
