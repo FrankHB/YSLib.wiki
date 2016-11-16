@@ -50,9 +50,11 @@ YSLib 项目提供一系列工具脚本。这些脚本主要集中位于 `Tools`
 
 [Sysroot](../Sysroot.zh-CN.md) 安装脚本。用于直接构建和部署基础环境。
 
-构建时会调用 `Tools/Scripts` 目录下的脚本，按需构建 `SHBuild` 后间接调用 `SHBuild` 构建 `YBase` 和 `YFramework` 的静态库和动态库，再构建依赖于动态库的 `SHBuild` 。
+构建时会调用 `Tools/Scripts` 目录下的脚本，按需构建 [stage 1 SHBuild](SHBuild.zh-CN.md) 后间接调用 `SHBuild` 构建 `YBase` 和 `YFramework` 的静态库和动态库，再构建依赖于动态库的 `SHBuild` 。
 
-部署时会优先使用 `rsync` 更新文件和目录，调用 `cmd` 的 `mklink` 在必要时创建符号链接或硬链接；若失败则改为普通复制。仅当被部署的文件为中间目标启用硬链接，以免后续操作意外覆盖源文件。注意在 Windows 上创建符号链接可能因为权限不足失败，取决于用户和组策略。建议使用系统管理权限运行以避免可能的权限问题。
+当前所有部署都指定到 YSLib 版本库根目录下的 `build/$SHBuild_Host_Platform` 目录，其中 $SHBuild_Host_Platform 是宿主平台目录名，调用 `SHBuild-common.sh` 中的函数 `SHBuild_CheckHostPlatform` 后。 
+
+部署时使用 stage 1 SHBuild 更新文件和目录，在必要时创建符号链接或硬链接，若失败则改为普通复制。仅当被部署的文件为中间目标启用硬链接，以免后续操作意外覆盖源文件。注意在 Windows 上创建符号链接可能因为权限不足失败，取决于用户和组策略。建议使用系统管理权限运行以避免可能的权限问题。
 
 ### 选项
 
@@ -143,7 +145,9 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 编译 [stage 1 SHBuild](SHBuild.zh-CN.md) 的脚本。
 
-若变量 SHBuild_NoPCH 非空则跳过预编译头，否则使用预编译头包含标准库头。
+使用变量 `SHBuild_Output` 指定输出路径。默认值为 `SHBuild` ，即在当前工作目录下生成名为 `SHBuild` 的可执行文件（视宿主平台不同可能带后缀如 Win32 带 `.exe` ）。
+
+调用函数 `SHBuild_CheckPCH` 检查预编译头：若变量 SHBuild_NoPCH 非空则跳过预编译头，否则使用预编译头包含标准库头。预编译的头文件目标由 YBase 下的 `stdinc.h` ，之后构建时包含预编译头路径为 `$SHBuild_PCH_stdinc_h` 。后者的默认路径为当前工作目录下的 `stdinc.h` 。
 
 **已知缺陷** 不自动更新预编译头。
 
@@ -185,7 +189,7 @@ debug 配置总称 debug 模式。非 debug 配置总称 release 模式。
 ```
 SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 ```
-指定相对于用户构建脚本上一层目录的build子目录下作为基准输出路径。若不显式设置此变量，工具脚本会指定其默认值为用户构建脚本所在的目录。
+指定相对于用户构建脚本上一层目录的 `build` 子目录下作为基准输出路径。若不显式设置此变量，工具脚本会指定其默认值为用户构建脚本所在的目录。
 
 调用函数 `SHBuild_BuildApp` 。函数会自动加入必要的参数调用 SHBuild ，传递的参数依次具体如下：
 * 中间变量 `SHBOPT` 的值，包括根据配置决定的目录设置选项、 `-xid,include -xmode,2` 以及用户在脚本命令行指定的剩余选项 `SHBOPT_BASE`
@@ -350,6 +354,20 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 ### 函数 SHBuild_BuildGCH
 
 接受第一个参数指定的路径的头文件安装到第二个参数指定的路径下并使用第三个参数指定的命令行构建 GNU 预编译头。
+
+### 函数 SHBuild_CheckHostPlatform
+
+调用 `SHBuild_CheckUName` ，初始化非空只读变量 `SHBuild_Host_Platform` 的值。
+
+初始化的值为宿主平台的名称，用于初始化构成路径等。
+
+当前 `Win32` 系统的结果为 `MinGW32` ，其它和 `SHBuild_CheckUName` 结果一致。
+
+### 函数 SHBuild_CheckPCH
+
+检查是否设置了非空的 `SHBuild_NoPCH` ，否则调用 `SHBuild_BuildGCH` 并生成 GNU 风格预编译头文件并设置内部变量 `SHBuild_IncPCH` 为合适的命令行选项用于包含生成的预编译头文件。
+
+支持两个参数，同 `SHBuild_BuildGCH` 的前两个参数。
 
 ## Tools/Scripts/SHBuild-common-options.sh
 
