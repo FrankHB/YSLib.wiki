@@ -34,9 +34,9 @@ English wording documentation is intended to be conforming to [the ISO/IEC direc
 
 ### Editions in languages
 
-A set of documentation may be in one (natural) language. The [IETF language tag](http://en.wikipedia.org/wiki/IETF_language_tag) with at least one subtag and additional prefix dot(`.`) shall be placed in the end of identifier of the resource before the dot and the extension name (if any). Otherwise the documentation shall be in multiple language, and no language code shall be in the identifier of the resource.
+A set of documentation may be in one (natural) language. The [IETF language tag](http://en.wikipedia.org/wiki/IETF_language_tag) with at least one subtag and additional prefix dot(`.`) shall be placed in the end of identifier of the resource before the dot and the extension name (if any). Otherwise the documentation shall be in multiple languages or without text contents (e.g. containing only ideographic images), and no language code shall be in the identifier of the resource.
 
-When the additional dot and tag is removed, all different resource with same names shall refer the same set of contents only in different languages, or at least one of them shall be *incomplete* which means to be *complete* as in former case. The resource is one *edition* in specific language of the documentation.
+When the additional dot and tag is removed, all different resource with same names shall refer to the same set of contents only in different languages, or at least one of them shall be *incomplete* which means to be *completed* as in former case. The resource is one *edition* in the specific language of the documentation.
 
 Unless explicitly specified, when the meaning is in conflict for multiple editions in different languages, the complete one shall be valid over others. If there are no only one complete edition, the validity is specified in following order:
 
@@ -47,7 +47,7 @@ Unless explicitly specified, when the meaning is in conflict for multiple editio
 
 If no one edition in above languages is complete, the documentation is defective.
 
-[Hyperlinks](https://en.wikipedia.org/wiki/Hyperlink) in pages should preferrably link to localized contents corresponding to the language or one of the major languages used in the page (if any) when suitable. If contents of the linked target is in other languages, at least one language tag for majority of the contents should be noted subsequent to the hyperlink.
+[Hyperlinks](https://en.wikipedia.org/wiki/Hyperlink) in pages should preferrably link to localized contents corresponding to the language or one of the major languages used in the page (if any) when suitable. If contents of the linked target is in other languages (esp. when there are more than one semantically identical editions in multiple languages), at least one language tag for majority of the contents should be noted subsequent to the hyperlink; otherwise, the tag should be omitted.
 
 # Format specific rules
 
@@ -71,11 +71,11 @@ To keep the semantics rules clear, use [horizontal tab character(U+0009)](http:/
 
 ## [Markdown](http://en.wikipedia.org/wiki/Markdown)
 
-Names of markdown files should be with .md extension.
+Names of markdown files should be with `.md` extension.
 
 ### Dialects
 
-Unless explicitly specified elsewhere, only common dialects are to be used. Currently this should be [GFM](https://help.github.com/articles/github-flavored-markdown). And if the content may be presented on [BitBucket](https://bitbucket.org) wiki, more strict rules applies, notably [there is currently no inline HTML support](https://bitbucket.org/site/master/issue/6930/support-some-or-all-html-in-markdown-bb).
+Unless explicitly specified elsewhere, only common dialects are to be used. Currently this should be [GFM](https://help.github.com/articles/github-flavored-markdown). And if the content may be presented on [Bitbucket](https://bitbucket.org) wiki, more strict rules applies, notably [there is currently no inline HTML support](https://bitbucket.org/site/master/issue/6930/support-some-or-all-html-in-markdown-bb).
 
 ### Syntactic restrictions
 
