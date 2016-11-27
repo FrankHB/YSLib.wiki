@@ -8,7 +8,7 @@
 
 不修改任何其它文件。
 
-版本号通过补丁内的信息计算。使用规则参见开发者文档文档 Documentation::ProjectRules 。
+版本号通过补丁内的信息计算。使用规则参见 YSLib 项目文档 `doc/ProjectRules.txt` 。
 
 仅测试了 `hg diff` 导出的补丁文件。
 

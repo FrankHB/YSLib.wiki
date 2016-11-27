@@ -67,7 +67,9 @@ SHBuild_Env_Arch=i686 Tools/install-sysroot.sh
 
 参见[脚本](Tools/Scripts.zh-CN.md)的对应章节。
 
-[YSTest](ProjectDependencies.zh-CN.md) 支持使用脚本 `YSTest/SHBuild-YSTest.sh` 构建（需要指定 `PATH` ），可作为例子参考。
+[YSTest](ProjectDependencies.zh-CN.md) 支持使用脚本 `/YSTest/SHBuild-YSTest.sh` 构建（需要指定 `PATH` ），可作为例子参考。
+
+脚本依赖已构建的 stage 2 基础环境（构建脚本和库文件等），但和其它 stage 2 应用不同，当前默认情况下使用 `build` 目录下的平台目录存放生成的文件（中间文件和生成的可执行程序示例）。
 
 ## 部署
 

@@ -11,14 +11,16 @@
 * 了解[项目依赖性](ProjectDependencies.zh-CN.md)
 * 了解[术语概要](Terminology.zh-CN.md)的体例以备参考
 
-维护者参考的细节和一般规则详见 YSLib 项目中的 `doc/ProjectRules.txt` ；术语的完整定义详见 YSLib 项目中的 `doc/CommonRules.txt` 。
+YSLib 项目文档位于 YSLib 项目而不是本 wiki 项目中。
+
+维护者参考的细节和一般规则详见 YSLib 项目文档 `doc/ProjectRules.txt` ；术语的完整定义详见 YSLib 项目文档 `doc/CommonRules.txt` 。
 
 # 项目过程
 
-基本规则参见 YSLib 项目中的 `doc/ProjectRules.txt` 。
+基本规则参见 YSLib 项目文档 `doc/ProjectRules.txt` 。
 本 wiki 项目作为用户手册和开发者补充文档的形式作为实现及之后阶段输出。
 实现的附加输出为库和工具。
-之前阶段（如设计）为前期过程，其文档和适用于维护过程的项目规则位于 YSLib 项目中的 `doc/` 。
+之前阶段（如设计）为前期过程，其文档和适用于维护过程的项目规则位于 YSLib 项目文档（位于 `doc/` ）。
 其中整体过程由 `doc/Designation.txt` 指定。当前内联设计以外的过程，因此不存在设计外前期过程的单独文档。
 
 # 开发
@@ -38,7 +40,7 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 
 ## 语言使用和实现要求
 
-本节适用于本项目，不直接限制依赖项和用户程序。项目中特定部分的规则及适用性详见 YSLib 项目中的 `doc/ProjectRules.txt` 。
+本节适用于本项目，不直接限制依赖项和用户程序。项目中特定部分的规则及适用性详见 YSLib 项目文档 `doc/ProjectRules.txt` 。
 
 使用 ISO C++ 作为主要开发语言。
 
@@ -62,6 +64,7 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 依赖 ISO C++ 独立实现或宿主实现，附加以下要求：
 
 * 标准库要求等同于 ISO C++11 定义的宿主实现；
+* 满足 ISO C++11 [implimits] 建议的最小实现要求；
 * 需以下整数类型（ ISO C++11 中为可选支持）：
 	* 定宽整数 `std::intN_t` 和 `std::uintN_t` （其中 N 为 8 、 16 、 32 或 64 ）；
 	* 类型 `std::uintptr_t` 。
@@ -75,11 +78,11 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 		* 命名空间作用域中的 lambda 表达式，或所在函数体在其它实体，包括函数模板、类模板的成员函数以及类模板的成员函数模板。这是[未被提交和解决的 ISO C++ 缺陷](http://stackoverflow.com/questions/34717823/can-using-a-lambda-in-header-files-violate-the-odr/34721371#34721371)。此处的假定作为用于避免这个问题。
 	* 基于 [Itanium ABI](https://mentorembedded.github.io/cxx-abi/abi.html#closure-types) 的实现符合这个条件。
 * 假定特定类型的默认构造函数无异常抛出（但不依赖异常规范的行为），当前包括：
-	* `std::string` （ [WG21/N4002](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4002.pdf) 引入了显式指定 `noexcept` ，仅从标准草案 [WG21/N4296](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4296.pdf) 起有效）。
+	* `std::string` （ [WG21 N4002](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4002.pdf) 引入了显式指定 `noexcept` ，仅从标准草案 [WG21 N4296](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4296.pdf) 起有效）。
 * 假定提供撤销标准库未定义行为的保证：
 	* 撤销 [res.on.functions]/2.5 对特定不完整类型作为模板实际参数引起未定义行为的限制，当前包括：
 		* 使用默认分配器（ `std::allocator` 的实例）的关联容器的 `value_type` 类型。
-			* 对 `std::vector` 、 `std::list` 和 `std::forward_list` ， [WG21/N4510](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4510.html) 引入了不完整类型的支持。这**不在**此处要求。关联容器的要求预期在未来被添加。
+			* 对 `std::vector` 、 `std::list` 和 `std::forward_list` ， [WG21 N4510](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4510.html) 引入了不完整类型的支持。这**不在**此处要求。关联容器的要求预期在未来被添加。
 			* 已知 libstdc++ 的实现符合这个条件。
 
 ### 可选实现支持
@@ -95,7 +98,7 @@ YSLib 项目中，除了 YBase.LibDefect 是对标准库实现的修正外，并
 * `<ydef.h>` 提供宏包装特定实现的标识符。
 * 除标准预定义的（如 `__cplusplus` ）和用于特性检查的标识符（以 `__cpp` 或 `__has` 起始），以及上述被包装时的宏定义，不在注解（作为宏 `YB_ATTR` 和 `YB_ATTR_STD` 的参数）外直接使用保留标识符。
 
-`<ydef.h>` 和其它一些 YSLib 项目头文件保留特定的不被标准保留的标识符，详见 YSLib 项目中的 `doc/Definitions.txt` 。
+`<ydef.h>` 和其它一些 YSLib 项目头文件保留特定的不被标准保留的标识符，详见 YSLib 项目文档 `doc/Definitions.txt` 。
 
 # 库概述
 
@@ -110,7 +113,7 @@ YSLib 的组件有些是依赖于特定平台的，但更多是**平台中立**�
 
 YSLib 项目中，**平台模拟(platform emulation)**主要指直接以运行时环境适配层嵌入宿主平台运行时，在具体程序中提供类似被模拟的目标平台的具体特性和接口。
 
-完整的定义详见 YSLib 项目中的 `doc/CommonRules.txt` 。
+完整的定义详见 YSLib 项目文档 `doc/CommonRules.txt` 。
 
 ## 外部依赖项
 
@@ -135,7 +138,7 @@ YFramework 默认依赖经过修改的 FreeType2 和 FreeImage 。其中前者�
 
 构建 YFramework 时需包含 `3rdparty/include` 目录的头文件。 [Sysroot](Sysroot.zh-CN.md) 安装脚本 [Tools/install-sysroot.sh](Tools/Scripts.zh-CN.md) 会复制包括上面的头文件在内的文件。
 
-当前已经使用的详细外部依赖项详见 YSLib 项目中的 `doc/Dependencies.txt` 。
+当前已经使用的详细外部依赖项详见 YSLib 项目文档 `doc/Dependencies.txt` 。
 
 **注意** 版本库历史中包括静态库(`.a`) 文件，但为减少版本库大小，不再更新且可能移除，使用外部源或自行构建的方式替代。参见[归档](Archives.zh-CN.md)获取单独配置或和源码目录集成的已编译的外部依赖项。版本库历史的静态库位于以下位置：
 
@@ -162,7 +165,7 @@ C 和 C++ 源码的一个模块由以下三种形式之一构成：
 
 按 ISO C 和 ISO C++ 规定， C 或 C++ 模块中存在的非头文件的源文件和包含的头文件构成一个 C 或 C++ （预处理）翻译单元，简称**单元**。注意这里包含的头文件不仅限于模块中的头文件。
 
-关于模块的进一步说明以及模块路径的形式文法和头文件依赖的基本规则，参见 YSLib 项目中的 `doc/ProjectRules.txt` 。
+关于模块的进一步说明以及模块路径的形式文法和头文件依赖的基本规则，参见 YSLib 项目文档 `doc/ProjectRules.txt` 。
 
 ## 文件系统布局
 
@@ -255,10 +258,10 @@ YSLib 项目维护的代码规范符合 YSLib 项目中的文档约定的规则�
 
 # 参考
 
-* YSLib 项目中的 `doc/Dependencies.txt` 了解组织结构、开发规则、默认使用的外部依赖项（包括语言实现）和相关约定
+* YSLib 项目文档 `doc/Dependencies.txt` 了解组织结构、开发规则、默认使用的外部依赖项（包括语言实现）和相关约定
 * [结构和特性](Features.zh-CN.md) 中的树形结构
-* YSLib 项目中的 `doc/ProjectRules.txt` 了解组织结构、开发规则和相关约定
-* YSLib 项目中的 `doc/YBase.txt` 了解顶级子项目 YBase
-* YSLib 项目中的 `doc/YFramework.txt` 了解顶级子项目 YFramework
-* YSLib 项目中的 `doc/YSLib.txt` 了解 YFramework 的次级子项目 YSLib
+* YSLib 项目文档 `doc/ProjectRules.txt` 了解组织结构、开发规则和相关约定
+* YSLib 项目文档 `doc/YBase.txt` 了解顶级子项目 YBase
+* YSLib 项目文档 `doc/YFramework.txt` 了解顶级子项目 YFramework
+* YSLib 项目文档 `doc/YSLib.txt` 了解 YFramework 的次级子项目 YSLib
 

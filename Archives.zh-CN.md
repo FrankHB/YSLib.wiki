@@ -50,7 +50,7 @@ V0.6 起不单独提供头文件，可使用源代码包或 Sysroot 包代替。
 
 [Beta 阶段](Releases.zh-CN.md)前，二进制文件不用于对所有被支持的平台提供完整可用的环境。
 
-除以下另行指定， V0.6(build 600) 起，仅第一类支持（支持等级详见 YSLib 项目中的 `doc/ProjectRules.txt` ）且具有 Sysroot 的平台配置提供完整的二进制文件，包括库和示例项目等。
+除以下另行指定， V0.6(build 600) 起，仅第一类支持（支持等级详见 YSLib 项目文档 `doc/ProjectRules.txt` ）且具有 Sysroot 的平台配置提供完整的二进制文件，包括库和示例项目等。
 
 ## External
 

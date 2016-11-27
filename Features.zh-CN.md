@@ -1,4 +1,4 @@
-﻿# 根目录结构和文件说明
+﻿# 版本库结构和文件说明
 
 以下只包括一级目录和少数特定的二级目录说明。
 
@@ -7,17 +7,17 @@
 * `/3rdparty` 第三方依赖项
 * `/Data` 最终用户环境中部署的数据目录
 * `/Tools` 开发使用的（辅助）工具
-* `/Tools/SHBuild` SHBuild 构建工具
-* `/Tools/Scripts` 用于构建和建立 SHBuild 环境的工具脚本
+	* `/Tools/SHBuild` SHBuild 构建工具
+	* `/Tools/Scripts` 用于构建和建立 SHBuild 环境的工具脚本
 * `/YBase` 顶级子项目 YBase
 * `/YFramework` 顶级子项目 YFramework
 * `/YSTest` 测试用示例项目目录（项目名为 YSTest ，以实际内容命名的项目名为 YReader ）
-* `/YSTest/Android` 示例项目 YReader 的 Android 平台项目（未完成正式支持）
-* `/YSTest/DS_ARM7` 示例项目 YReader 的 ARM7 项目（仅用于 DS 平台，用于生成 ARM7 ELF 二进制映像）
-* `/YSTest/DS_ARM9` 示例项目 YReader 的 ARM9 项目（包括 DS 平台 ARM9 部分，于生成 ARM9 ELF 二进制映像；源代码和其它平台共享）
-* `/YSTest/DS` 示例项目 YReader 的 DS 平台可执行文件项目（仅用于 DS 平台，用于生成 NDS 文件）
-* `/YSTest/MinGW32` 示例项目 YReader 的 MinGW32 平台可执行文件项目（仅用于 MinGW32 平台，用于生成 EXE 文件）
-* `/build` 默认生成文件目录
+	* `/YSTest/Android` 示例项目 YReader 的 Android 平台项目（未完成正式支持）
+	* `/YSTest/DS_ARM7` 示例项目 YReader 的 ARM7 项目（仅用于 DS 平台，用于生成 ARM7 ELF 二进制映像）
+	* `/YSTest/DS_ARM9` 示例项目 YReader 的 ARM9 项目（包括 DS 平台 ARM9 部分，于生成 ARM9 ELF 二进制映像；源代码和其它平台共享）
+	* `/YSTest/DS` 示例项目 YReader 的 DS 平台可执行文件项目（仅用于 DS 平台，用于生成 NDS 文件）
+	* `/YSTest/MinGW32` 示例项目 YReader 的 MinGW32 平台可执行文件项目（仅用于 MinGW32 平台，用于生成 EXE 文件）
+* `/build` 默认构建目录
 * `/doc` 开发文档
 * `/doc/vsd` 架构示意 Visio 文档
 * `/test` 测试项目目录
@@ -35,9 +35,19 @@
 * `/YSTest.sln` Visual Studio 解决方案文件
 * `/YSTest.workspace` Code::Blocks 工作空间文件
 
+以下目录会被默认支持的构建配置生成：
+
+* `/YDE/` 下以 `.` 起始的特定宿主平台为子目录名的构建目录是 [stage 2 环境](Sysroot.zh-CN.md)下的 [YDE 项目](YDE.zh-CN.md)的生成文件目录
+* `/build/` 下以特定的宿主平台为子目录名的默认构建目录，默认配置构建时会创建不同的平台目录，其中的子目录可包括：
+	* `.stage1` [stage 1 环境](Tools/SHBuild.zh-CN.md) 构建和生成目录
+	* `.test` [测试项目](Test.zh-CN.md)构建和生成文件目录
+	* 以 `.` 起始的其它 Sysroot(Sysroot.zh-CN.md) 构建目录，用于创建 [stage 2 环境](Sysroot.zh-CN.md)的 YSLib 库以及基于 stage 2 环境的 Sysroot 方式的 YSTest 的构建
+	* 其它非 Sysroot 的 YSLib 和 YSTest 项目生成文件目录
+* `/sysroot` 使用[脚本](Tools/Scripts.zh-CN.md)构建的默认 [Sysroot （含 stage 2 环境）](Sysroot.zh-CN.md) 生成目录
+
 # 结构和特性
 
-以模块为单位组织。关于模块的概念及其表示形式，详见 YSLib 项目中的 `doc/ProjectRules.txt` 。
+以模块为单位组织。关于模块的概念及其表示形式，详见 YSLib 项目文档 `doc/ProjectRules.txt` 。
 
 ## YBase ：YFramework 基础库
 
@@ -170,7 +180,7 @@
 
 目前除 YBase::LibDefect 和具体实现兼容外，不保证 ABI 稳定。
 
-具体策略详见 YSLib 项目中的 `doc/` 下各个库的文档。
+具体策略详见 YSLib 项目文档 `doc/` 下各个库的文档。
 
 # API
 
@@ -196,7 +206,7 @@ YSLib 对 C++ 标准库[具有明确的要求](Prerequisitions.zh-CN.md)，且�
 
 和 [LLVM 编码标准对 C++ 标准库的使用(en-US)](http://llvm.org/docs/CodingStandards.html#c-standard-library)类似， YSLib 强调尽可能依赖标准库的公开接口。仅在具有充足理由时不依赖标准库而提供和使用自定义 API （基本上总是因为设计和实现的质量不足够满足需求和以上要求的原因）。
 
-对标准库特性使用的具体限制见[开发说明](Development.zh-CN.md)及 YSLib 项目中的 `doc/LanguageConvention.txt` 等规则。
+对标准库特性使用的具体限制见[开发说明](Development.zh-CN.md)及 YSLib 项目文档 `doc/LanguageConvention.txt` 等规则。
 
 相关的其它原理另见下节。
 
@@ -235,7 +245,9 @@ YSLib 对 C++ 标准库[具有明确的要求](Prerequisitions.zh-CN.md)，且�
 		* 提供 `unchecked_*` 成员和 `unchecked_any_cast` 模板扩展，要求参数非空，因为省略检查比对应的检查空值的接口（ `unchecked_any_cast` 对应 `unsafe_any_cast` ）更高效。
 	* Rational
 		* 类模板 `fixed_point` 和提案 [P0037R1](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2016/p0037r1.html) 中的有相似之处，但模板参数类型更明确，且提出较早。
-	* 标准库替代接口，减少了标准库对应的限制，提升了易用性。
+	* 一些标准库替代接口
+		* 减少了标准库对应的限制，提升了易用性。
+		* 不一定和标准库的对应功能的 API 同名。
 		* `lref` 部分取代 [`std::reference_wrapper`](http://www.eel.is/c++draft/refwrap) （涉及 `std::bind` 的使用无法取代）。
 			* 和 `std::reference_wrapper` 不同而和 [`boost::reference_wrapper`](http://www.boost.org/doc/libs/1_60_0/libs/core/doc/html/boost/reference_wrapper.html) 类似，
 	不[提供 weak result type](http://www.eel.is/c++draft/refwrap#3) ，不[要求模板参数为完整类型](http://www.eel.is/c++draft/requirements#res.on.functions-2)。
@@ -245,13 +257,17 @@ YSLib 对 C++ 标准库[具有明确的要求](Prerequisitions.zh-CN.md)，且�
 			* 不要求键类型保持 `const` 。这意味着（和 C++98/03 类似）只要不影响比较操作的等价关系，元素可以使用无 `mutable` 修饰的成员而保持 `const` 类型检查。
 			* 使用 ADL `set_value_move` 优化插入等操作，允许转移值。
 			* 在 C++11 下即支持[泛型查询](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2013/n3657.htm)接口。
-	* 一些通常典型地用于标准库内部实现，但实际上也适于被用户代码使用的接口。
+	* 一些通常典型地用于标准库内部实现的接口
+		* 实际上也适于被用户代码使用。
 		* `has_mem_value` 、 `has_nested_allocator` 和 `enable_if_transparent_t` 等检查类型要求的元编程设施。
 		* `search_map` 提供关联容器查找，适合实现 `map` 等的 `operator[]` 和 [`try_emplace`](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4279.html) 等设施。
 			* 支持迭代器提示参数。使用比当前(2016-03) 最新开发版本的 libstdc++ 更紧凑的实现（而 [libc++ 对 `map::try_emplace`，用 `lower_bound` 近似](http://stackoverflow.com/questions/34382073/re-implementing-stdmaptry-emplace-from-c17-in-c11)，也包括对用户代码提供提示参数的情况（直接忽略提示），后者尽管满足复杂度要求但特定情况下容易更低效。
 	* 其它可在 C++11 下使用的标准库扩展
 		* ISO/IEC TS 19568:2015 C++ Extensions for Library Fundamentals （最终草案 [N4480](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4480.html)） 以及 ISO/IEC DTS 19568 C++ Extensions for Library Fundamentals, Version 2 （草案 [N4564](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4564.pdf)）的一些接口在 C++11 下的实现和 YStandardEx 扩展。
-			* 提供元函数 `and_` 、 `or_` 和 `not_` ，是早于提案 [P0013R0](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/p0013r0.html) 的实现，比原始提案及 libstdc++ 中使用的实现更简单；以别名模板的形式支持 [P0013R1](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/p0013r1.html) 。
+			* 提供元函数 `and_` 、 `or_` 和 `not_` 。
+				* 是早于提案 [P0013R0](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/p0013r0.html) 的实现。
+				* 比原始提案及 libstdc++ 中使用的实现更简单。
+				* 以别名模板的形式支持 [P0013R1](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/p0013r1.html) 。
 			* 函数模板 `apply` 利用更加强大（投影到不同参数位置进行调用）的 `call_projection` 实现，而非直接基于 `integer_sequence` 。
 			* 类模板 `optional` 。
 			* 类 `any` 大体兼容这里的接口规范。
@@ -261,8 +277,9 @@ YSLib 对 C++ 标准库[具有明确的要求](Prerequisitions.zh-CN.md)，且�
 		* 函数模板 `destroy` 是早于提案 [P0040R0](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/p0040r0.html) 的实现。
 			* 使用不同的参数形式被重命名为 `destruct` 等模板。
 			* 实现和 [P0040R2](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/p0040r0.html) 兼容的相关接口。
+		* 类型特征 `unwrap_reference` 早于提案 [P0318R0](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2016/p0318r0.pdf) 提供，功能近似。
 * YFramework
-	* 一些接口存在第三方的高效实现，但不足以同时在性能和功能上取代现有接口和实现。（以下性能测试因为实际环境基准问题当前未公开。）
+	* 一些接口存在第三方的高效实现，但不足以同时在性能和功能上取代现有接口和实现。（以下性能测试因为实际环境基准问题当前仅用于内部测试，未正式支持。）
 	* CHRLib
 		* 提供的 UTF-8 解码实现之一在主要支持平台（即 MinGW32 ）上实测为当前已知最快的实现。
 			* 第二快的是 [RapidJSON](https://github.com/miloyip/rapidjson) 。虽然同样使用状态转移查找表，它使用刻意避免分支判断的实现机制，使用的表较大而对缓存可能不友好，导致在典型的实现中反而不一定更快。此外实测表明，使用 GCC 的 `__attribute__((flatten))` 即能明显影响这里的性能，程度和算法优化相比无法忽视。

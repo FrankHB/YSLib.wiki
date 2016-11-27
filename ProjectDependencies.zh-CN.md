@@ -11,9 +11,9 @@ MinGW 使用 Code::Block 或 [Sysroot](Sysroot.zh-CN.md) 构建。
 
 ## 生成路径
 
-**注意** 本节不适用于 [Sysroot](Sysroot.zh-CN.md) 。
-
 默认构建的根目录位于版本库下的 `build` 目录。
+
+**注意** 本节以下内容不适用于 [Sysroot](Sysroot.zh-CN.md) 。
 
 设 $(Platform) 是平台名称， $(Configuration) 是生成配置名称，则各个项目生成的文件和中间文件都在项目的 `build/$(Platform)/$(Configuration)` 子目录下。 修改 `Makefile` 的配置可以分离生成文件和中间文件的输出路径。
 

@@ -90,7 +90,7 @@ make -r BUILD=$Configuration clean
 
 YSLib 依赖于 YCLib ；
 
-YSTest/DS_ARM9 依赖于 YSLib ；
+YSTest/DS_ARM9 依赖 YSLib ；
 
-YSTest 依赖于 YSTest/DS_ARM7 和 YSTest/DS_ARM9 。
+YSTest 依赖 YSTest/DS_ARM7 和 YSTest/DS_ARM9 。
  

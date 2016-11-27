@@ -181,7 +181,7 @@ YFramework
 
 ## DS
 
-若 `$NDSEmulator` 为模拟器 [DeSmuME](DeSmuME.en-US.md) 可执行文件的绝对路径， `$TargetPath` 为 .nds 文件的路径，运行命令行类似
+若 `$NDSEmulator` 为模拟器 [DeSmuME](DeSmuME.en-US.md) 可执行文件的绝对路径， `$TargetPath` 为 ROM 映像文件（ `.nds` 文件）的路径，运行命令行类似
 ```
 $NDSEmulator $TargetPath --cflash-path="H:\NDS\efsroot"
 ```
