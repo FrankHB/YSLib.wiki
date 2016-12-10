@@ -8,6 +8,8 @@
 
 使用 Doxywizard(Doxygen GUI) 打开目录下的 Doxygen 文件，选择 Run 选项卡，点击 Run doxygen 按钮等待完成即可。
 
+构建文档的内容主要来自源文件中的注释。
+
 默认的输出路径在 `doc/html` 。打开其中的 `index.html` 进入主页。
 
 # 注意事项

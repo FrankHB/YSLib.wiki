@@ -21,6 +21,20 @@
 
 项目中的组成部分之间的依赖称为**内部依赖**，其它依赖为**外部依赖**。
 
+## 源代码(source code)
+
+源代码用于生成指定目标代码(target code) 。
+
+通常源代码以文件形式保存，即源代码文件(source code file) ，简称源文件(source file) 。
+
+## 版本库(repository)
+
+本项目使用的版本控制(version controll) 的存储实体。
+
+当前使用的主要版本控制系统为 [Mercurial](https://www.mercurial-scm.org/) 。因为是分布式版本控制，也用于直接分发源代码。
+
+每个文件系统上存储的版本库实例中， `.hg` 目录存储版本库元数据。
+
 # 设计和模型
 
 ## 环境(environment)

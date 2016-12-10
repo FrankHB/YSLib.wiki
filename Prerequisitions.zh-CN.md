@@ -42,7 +42,7 @@ YSLib 整体不依赖多线程执行环境。特定的依赖多线程执行的�
 
 * 使用 ISO C++ 线程环境（首先要求实现满足[整体要求](Development.zh-CN.md)）：
 	* 运行时环境需要部署的线程支持库，参见以下章节对各个平台的说明。
-	* 特定的依赖线程环境语义的接口，参见具体组件的开发文档（如 `doc/YSLib.txt` ）及源码中的 API 注释或以此[构建 API 文档](BuildDocumentation.zh-CN.md)。
+	* 特定的依赖线程环境语义的接口，参见具体组件的开发文档（如 `doc/YSLib.txt` ）及源代码中的 API 注释或以此[构建 API 文档](BuildDocumentation.zh-CN.md)。
 * 特定的平台实现使用非 ISO C++ 线程模型或实现（不保证[平台中立](Terminology.zh-CN.md)）：
 	* 不会作为对所有平台必要的公开接口。
 	* YCLib 提供 POSIX API 封装。
@@ -250,7 +250,7 @@ Microsoft Visual C++ 提供 [`/SUBSYSTEM` 链接器选项](http://msdn.microsoft
 
 在 MinGW 工具链的命令行中，选项 `-mconsole` 和 `-mwindows` 对应以上选项。若没有指定，一般默认为前者。通常 `-mwindows` 隐式使用一些附加的库，如 `-lgdi32 -lcomdlg32` 。和 VC++ 不同，当前使用的 MinGW 实现一般可以支持统一使用 `main` 作为入口，不需要特别修改。
 
-对 `gcc` 或 `g++` ，使用 `-dumpspecs` 查看内建支持的 specs 。 Clang/Clang++ 不适用 specs ，需要查看文档和源码。
+对 `gcc` 或 `g++` ，使用 `-dumpspecs` 查看内建支持的 specs 。 Clang/Clang++ 不适用 specs ，需要查看文档和源代码。
 
 ## PC/Android
 

@@ -28,7 +28,7 @@ Sysroot 使用的文件系统路径满足[运行](Run.zh-CN.md)环境对外部�
 
 # 安装脚本
 
-YSLib 项目提供打包 sysroot 的脚本，位于 `Tools/Scripts/install-sysroot.sh` 。默认输出的位置为源码库根目录下的 `sysroot` 目录。
+YSLib 项目提供打包 sysroot 的脚本，位于 `Tools/Scripts/install-sysroot.sh` 。默认输出的位置为版本库根目录下的 `sysroot` 目录。
 
 关于脚本的其它行为，参见[脚本](Tools/Scripts.zh-CN.md)的有关说明。
 
@@ -56,9 +56,9 @@ SHBuild_Env_Arch=i686 Tools/install-sysroot.sh
 除引导 [stage 1 SHBuild](Tools/SHBuild.zh-CN.md) 最后的链接器警告外，因为升级或更换编译器和/或选项，导致预编译头文件（ `.gch` 文件）不能被识别的警告也可被安全忽略。
 
 * 此时编译器应能自动忽略这些文件
-* 若需要预编译头文件在后续重复构建时的性能提升，可以手动搜索构建目录中所有 .gch 文件并删除后再运行构建脚本；默认包括以下位置：
+* 若需要预编译头文件在后续重复构建时的性能提升，可以清理这些文件，一般在对应项目生成的相同目录；可手动搜索构建目录中所有 `.gch` 文件并删除后再运行构建脚本，默认包括以下位置：
 	* 项目中的 `/Tools/SHBuild` 用于 stage 1 SHBuild 构建
-	* 项目中的 `/Tools/SHBuild` 用于 stage 1 SHBuild 构建
+	* 项目中的 `/build` 构建目录
 	* 安装 stage 1 SHBuild 后默认在部署的 `/sysroot/.shbuild` 继续构建目录
 * 若不需要使用预编译头文件，可参考[脚本](Tools/Scripts.zh-CN.md)说明设置变量
 * 若仅需避免产生警告，确保编译器命令行使用恰当选项，如添加 `-Wno-invalid-pch`

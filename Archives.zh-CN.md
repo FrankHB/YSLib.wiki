@@ -56,7 +56,7 @@ V0.6 起不单独提供头文件，可使用源代码包或 Sysroot 包代替。
 
 单独[构建](Build.zh-CN.md)的[外部依赖项](Development.zh-CN.md)，一般是二进制库文件。对所有支持的平台提供。
 
-V0.6(build 600) 起[版本库中不再保持二进制文件](Development.zh-CN.md)。源码包 `src-*.7z` 中包括已经编译的外部依赖项。此外，各个平台目录下的 `External-*.7z` 单独对依赖项打包，可参照前文中的位置自行放置。
+V0.6(build 600) 起[版本库中不再保持二进制文件](Development.zh-CN.md)。源代码包 `src-*.7z` 中包括已经编译的外部依赖项。此外，各个平台目录下的 `External-*.7z` 单独对依赖项打包，可参照前文中的位置自行放置。
 
 ## [Sysroot](Sysroot.zh-CN.md)
 
@@ -66,7 +66,7 @@ b600 起提供在 release 配置下构建部署的 MinGW Sysroot ，包名为 `S
 
 ## YSTest
 
-源码树中默认构建的[测试用示例项目](Features.zh-CN.md)，按内容命名为 YReader 。
+源代码中默认构建的[测试用示例项目](Features.zh-CN.md)，按内容命名为 YReader 。
 
 ## [YDE](YDE.zh-CN.md)
 

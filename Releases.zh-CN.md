@@ -78,7 +78,7 @@ Beta 阶段开始提供面向非开发者的部署方案。
 
 # 里程碑和路线图
 
-本节略述发布版本的目标。关于发布版本的发布注记(release note) ，参见源码中的 `Readme.zh-CN.txt` ；关于提交版本的详细变更记录(change log) ，参见项目文档 `doc/ChangeLog.*.txt` 。
+本节略述发布版本的目标。关于发布版本的发布注记(release note) ，参见源代码中的 `Readme.zh-CN.txt` ；关于提交版本的详细变更记录(change log) ，参见项目文档 `doc/ChangeLog.*.txt` 。
 
 ## 已实现的重要特性
 

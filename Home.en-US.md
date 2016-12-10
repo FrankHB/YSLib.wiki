@@ -32,13 +32,13 @@ See [here(zh-CN)](Releases.zh-CN.md) for releases and plans.
 
 ### Documentation in the YSLib project
 
-Documentation of the code can be generated using Doxygen, see [building documentation(zh-CN)](BuildDocumentation.zh-CN.md).
+Documentation in the YSLib project consist of several parts:
 
-Currently the Doxygen commands in the source code are mainly coded in simplified Chinese. It is planned to utilize Doxygen's `~[LanguageId]` command to generate multilingual documents in future. All other comments, however, should be in English by default.
-
-The document in `/doc/vsd` can be viewed by Microsoft Office Visio or Microsoft Visual Studio 2013.
-
-Other non-generated documents are text files in the source repository, like `Readme.zh-CN.txt` & files in `/doc`, are intended to be used by the project maintainers.
+* The development documentation which is intended for the project maintainers, see [development(zh-CN)](Development.zh-CN.md).
+	* The document in `/doc/vsd` can be viewed by Microsoft Office Visio or Microsoft Visual Studio 2013.
+* Souce code documentation, which can be generated using Doxygen, see [building documentation(zh-CN)](BuildDocumentation.zh-CN.md).
+	* Currently the Doxygen commands in the source code are mainly coded in simplified Chinese. It is planned to utilize Doxygen's `~[LanguageId]` command to generate multilingual documents in future. All other comments, however, should be in English by default.
+* Other non-generated documents are text files in the repository, like `Readme.zh-CN.txt`.
 
 ### About this wiki
 
