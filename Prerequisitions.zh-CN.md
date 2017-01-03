@@ -153,7 +153,7 @@ MSYS2 自身也存在不同的体系结构而成为目标平台。和 MinGW32 �
 
 （某些步骤和原理也可参考[官方 Wiki](https://sourceforge.net/p/msys2/wiki/MSYS2%20installation/) 。）
 
-* 进入[官方发布站点](http://sourceforge.net/projects/msys2/files)/[北京理工大学镜像](http://mirror.bit.edu.cn/msys2/Base/)/[清华大学 TUNA 镜像](https://mirrors.tuna.tsinghua.edu.cn/msys2/distrib/)/[中国科学技术大学开源软件镜像](http://mirrors.ustc.edu.cn/msys2/Base/)的其中一个子目录下载 MSYS2 基础环境
+* 进入[官方发布站点](https://sourceforge.net/projects/msys2/files/Base/)/[北京理工大学镜像](http://mirror.bit.edu.cn/msys2/Base/)/[清华大学 TUNA 镜像](https://mirrors.tuna.tsinghua.edu.cn/msys2/distrib/)/[中国科学技术大学开源软件镜像](http://mirrors.ustc.edu.cn/msys2/distrib/)的其中一个子目录下载 MSYS2 基础环境
 	* 目录 `i686` 和 `x86_64` 针对 MSYS2 而非 MinGW32 目标
 	* 一般尽量选择较新的 `x86_64` 版本
 	* 如果有能解压缩 `.xz` 的软件，可以直接下载压缩包，否则选择 `.exe` 文件；对应版本内容一致
@@ -190,7 +190,7 @@ Server = http://mirror.bit.edu.cn/msys2/REPOS/MINGW/i686
 ## 清华大学 TUNA 镜像（ 2016-09-23 已变更，注意大小写）
 Server = http://mirrors.tuna.tsinghua.edu.cn/msys2/mingw/i686
 ## 中国科学技术大学开源软件镜像（之前曾停止更新，最后更新 2015-06-18 ； 2015-11-01 已恢复）
-Server = http://mirrors.ustc.edu.cn/msys2/REPOS/MINGW/i686
+Server = http://mirrors.ustc.edu.cn/msys2/mingw/i686
 ```
 
 因为包 mingw-w64-x86_64-freetype 的 FreeType2 可二进制兼容， x86_64 平台只需要编译修改版本的 FreeImage 。
