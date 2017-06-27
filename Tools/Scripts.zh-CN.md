@@ -1,12 +1,24 @@
 ﻿# 概述
 
 YSLib 项目提供一系列工具脚本。这些脚本主要集中位于 `Tools` 和 `Tools/Scripts` 。其余特定局部用途的脚本可能位于其它目录。
- 
+
 # 解释环境
 
 **脚本总是使用以下约定的扩展名。**
 
 除了 Windows 命令解释器使用的 `.cmd` 文件，所有脚本使用 [Shebang](http://zh.wikipedia.org/wiki/Shebang) 明确需要使用的解释环境。
+
+# 构建脚本
+
+一些脚本被用于构建。构建脚本的一般形式提供配置和生成阶段的自动化功能。
+
+配置阶段设置交互环境（典型地，环境变量）。
+
+生成阶段调用合适的工具完成构建。
+
+配置阶段的接口可能对外隐藏，此时使用默认配置进行构建。
+
+## Shell 脚本
 
 扩展名 `.sh` 的脚本是 shell 脚本，但其中大多数脚本需要使用 GNU bash 运行，如：
 ```
@@ -28,20 +40,44 @@ YSLib 项目提供一系列工具脚本。这些脚本主要集中位于 `Tools`
 ```
 代替。
 
+为简化脚本代码，用户需要保证调用 shell 脚本时，环境应满足以下条件，否则行为未指定：
+
+* 变量 `IFS` 未设置或设置为默认值。
+* 同 `bash` 的 `-p` 选项启用时效果相同。
+	* 用户应保证不设置 `CDPATH` 等 `-p` 忽略的环境变量及 `$BASH_ENV` 等启动文件以避免未预期的不同行为。
+* 脚本文件不是目标在不同目录中的符号链接。
+	* 允许使用 `BASH_SOURCE[0]` 可靠地判断脚本文件的路径。
+	* 部分脚本可能有更进一步的使用限制，可能直接使用 `"$0"` 判断路径。
+
+脚本实现中的调用不受以上限制。
+
 若脚本可以确保兼容 POSIX shell ，使用后者而不是前者。
 
 如果对应解释器位于其它目录，可以符号链接到上面指定的路径。
 
+除非另行指定，本文档约定使用的路径字符串的分隔符为 `/` ，不连续出现在路径中，且不在结尾出现。例外：
+
+* 平台相关的绝对路径转义可出现 `//` 。
+* 构成路径的路径前缀可能以分隔符结尾，直接表示上层目录。
+
 **注意** 在一些环境中可能因为可执行权限问题导致无法立即执行脚本，参见[这里的说明](../GettingSources.zh-CN.md) 。
 
-# Shell 语言使用规约
+## Shell 语言使用规约
 
 非生成的代码中不使用包含 `__` 的名称。
 
 公开函数的函数名不以 `_` 结尾，否则以一个 `_` 结尾。
 
 对 SHBuild 相关工具使用的函数，使用前缀 `SHBuild` 。
- 
+
+## NPLA1 脚本
+
+[NPL](Features/NPL.zh-CN.md) 脚本可被 [stage 1 SHBuild](SHBuild.zh-CN.md) 调用。
+
+针对 [Sysroot](../Sysroot.zh-CN.md) 构建的需求，当前支持 NPLA1 限于特定实现初始化例程支持。
+
+在 shell 脚本中， NPL 代码以字符串的形式存储。
+
 # Tools
 
 未归类的工具目录。这个目录的脚本可以用于整个项目或项目的一部分。
@@ -80,11 +116,13 @@ SHBuild_BuildOpt=-xj,2 Tools/install-sysroot.sh
 
 当变量 `SHBuild_NoDev` 非空时跳过可选的开发工具构建和安装。
 
+当变量 `SHBuild_Rebuild_S1` 非空时跳过文件存在性检查，总是重新构建 stage 1 SHBuild 。
+
 脚本使用 `Tools/Scripts/SHBuild-common-toolchain.sh` 指定默认工具链，使用 `Tools/Scripts/SHBuild-common-options.sh` 指定对应选项。可以在此设置变量以覆盖，如：
 ```
 CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 ```
- 
+
 其它具体默认设置和注意事项见对应脚本的文档。
 
 当变量 `SHBuild_NoDev` 非空时跳过 stage 2 SHBuild 后的开发工具构建和安装。
@@ -163,7 +201,7 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 **配置** 是特定用途的一组程序输出的集合。常见软件配置可以区分目标平台，是否为调试配置等。
 
-脚本通过设置特定的环境变量并调用 [`SHBuild`](SHBuild.zh-CN.md) 递归扫描指定目录完成构建。
+脚本通过设置特定的环境变量并调用 [`SHBuild`](SHBuild.zh-CN.md) 递归扫描指定目录完成构建。其中调用命令由变量 `SHBuild` 指定，默认值为 `SHBuild` 。
 
 脚本支持区分 debug 和非 debug 配置以及静态和 DLL 配置。详见以下说明。
 
@@ -493,11 +531,11 @@ C++ 编译器使用的命令行选项。
 
 库前缀。在 Windows 下默认不设置，否则默认值为 `lib` 。
 
-### 变量 DSOPFX
+### 变量 DSOSFX
 
 动态库文件名后缀。在 Windows 下默认为 `.dll` ，否则默认值为 `.so` 。
 
-### 变量 EXEPFX
+### 变量 EXESFX
 
 可执行文件名后缀。在 Windows 下默认为 `.exe` ，否则默认不设置。
 
@@ -527,19 +565,15 @@ C++ 编译器使用的命令行选项。
  
 使用 SHBuild 编译并动态链接构建 SHBuild 。依赖 `/usr/lib` 中存在的 YFramework.dll 和 YBase.dll 。
 
-## Tools/Scripts/SHBuild-YSLib.sh
+## Tools/Scripts/SHBuild-YSLib*.sh
 
-使用 SHBuild 构建 release 配置的 YBase 和 YFramework 库，被 `Tools/install-sysroot.sh` 以 stage 1 SHBuild 调用。
+构建 YSLib 用的脚本，包含以下文件：
 
-**使用预编译头选项和缺陷同 Tools/Scripts/SHBuild-build.sh。**
+* Tools/Scripts/SHBuild-YSLib-common.txt ：被 `Tools/Scripts/SHBuild-YSLib-build.txt` 加载的 NPLA1 脚本。
+* Tools/Scripts/SHBuild-YSLib-build.txt ：使用 SHBuild 构建 debug 或 release 配置的 YBase 和 YFramework 库的 NPLA1 脚本，被 `Tools/install-sysroot.sh` 调用，其中 SHBuild 默认为 stage 1 SHBuild 。
+* Tools/Scripts/SHBuild-YSLib.sh ：当前被保留。
 
-## Tools/Scripts/SHBuild-YSLib-common.sh
+**注意** 不支持 `Tools/Scripts/SHBuild-common-options.sh` 配置变量。
 
-被 `Tools/Scripts/SHBuild-YSLib.sh` 和 `Tools/Scripts/SHBuild-YSLib-debug.sh` 包含的公共脚本。
-
-## Tools/Scripts/SHBuild-YSLib.sh
-
-使用 SHBuild 构建 debug 配置的 YBase 和 YFramework 库，被 `Tools/install-sysroot.sh` 以 stage 1 SHBuild 在变量 `SHBuild_UseDebug` 非空时调用。
-
-**使用预编译头选项和缺陷同 Tools/Scripts/SHBuild-build.sh。**
+**使用预编译头选项和缺陷同 `Tools/Scripts/SHBuild-build.sh` 。**
 
