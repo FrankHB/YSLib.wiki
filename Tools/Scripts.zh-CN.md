@@ -72,7 +72,7 @@ YSLib 项目提供一系列工具脚本。这些脚本主要集中位于 `Tools`
 
 ## NPLA1 脚本
 
-[NPL](Features/NPL.zh-CN.md) 脚本可被 [stage 1 SHBuild](SHBuild.zh-CN.md) 调用。
+[NPL](../Features/NPL.zh-CN.md) 脚本可被 [stage 1 SHBuild](SHBuild.zh-CN.md) 调用。
 
 针对 [Sysroot](../Sysroot.zh-CN.md) 构建的需求，当前支持 NPLA1 限于特定实现初始化例程支持。
 
@@ -572,6 +572,8 @@ C++ 编译器使用的命令行选项。
 * Tools/Scripts/SHBuild-YSLib-common.txt ：被 `Tools/Scripts/SHBuild-YSLib-build.txt` 加载的 NPLA1 脚本。
 * Tools/Scripts/SHBuild-YSLib-build.txt ：使用 SHBuild 构建 debug 或 release 配置的 YBase 和 YFramework 库的 NPLA1 脚本，被 `Tools/install-sysroot.sh` 调用，其中 SHBuild 默认为 stage 1 SHBuild 。
 * Tools/Scripts/SHBuild-YSLib.sh ：当前被保留。
+
+调用方式详见 [stage 1 SHBuild 中关于 NPL 支持的说明](SHBuild.zh-CN.md)。
 
 **注意** 不支持 `Tools/Scripts/SHBuild-common-options.sh` 配置变量。
 

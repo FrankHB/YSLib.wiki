@@ -30,6 +30,12 @@ NPL 提供了一些通用的概念但不构成语义规则。语义规则由派�
 
 这些实现基于模块 YSLib::Core::ValueNode 提供的数据结构，可以方便地修改和组合语法和语义节点的内容。
 
+## 当前实现
+
+当前派生实现的 NPLA1 由 YFramework 提供 API 。其中包括 REPL (read-eval-print loop) 的解释实现。外部文件的形式的 NPLA1 脚本可被基于这些 API 实现的 [stage 1 SHBuild](SHBuild.zh-CN.md) 调用并用于 YFramework 的构建。
+
+**由 YFramework 对外部编码的假设， NPLA1 实现加载的文件流的剩余内容的编码视为 UTF-8 ；同时支持 CR+LF 或 LF 为换行符。
+
 # 进一步阅读
 
 关于 NPL 语言及当前使用的实现的规格，参照 YSLib 项目文档 `doc/NPL.txt` 。

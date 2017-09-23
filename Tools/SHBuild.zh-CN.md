@@ -16,7 +16,7 @@
 
 除非另行约定，其它章节也适用于本节内构建的非最终阶段 SHBuild 。本章仅补充仅适用于这些 SHBuild 的特点和功能。
 
-关于使用 `bash` 构建库、 SHBuild 、测试项目和基于 SHBuild 上的用户程序，参见[关于 **MinGW sysroot** 的说明](../Sysroot.zh-CN.md)。
+关于使用 `bash` 构建库、 SHBuild 、测试项目和基于 SHBuild 上的用户程序，参见[关于 **MinGW Sysroot** 的说明](../Sysroot.zh-CN.md)。
 
 当前只支持[本机构建](Terminology.zh-CN.md)。
 
@@ -100,4 +100,18 @@ SHBuild 一直使用简单的源代码结构，设计初期即支持自举，现
 **已知限制** 若系统时间不正确，可能导致冗余的重复构建或无法构建。若文件时间戳无法被正确更新（如编译器或者文件系统实现问题导致无法在命令执行后正确地更新被修改的文件时间，或者不恰当的缓存配置导致修改时间没有立即更新），可能导致冗余的重复构建。
 
 当前不支持上述以外的其它平台。
+
+## NPL 支持
+
+SHBuild 运行 `-xcmd,RunNPL` 和 `-xcmd,RunNPLFile` 命令支持解释 [NPLA1](../Features/NPL.zh-CN.md) 翻译单元。
+
+调用方式详见帮助文本。
+
+后者的翻译单元为文本文件。当前支持文件头可选的 UTF BOM 。**若找到 BOM ，直接跳过继续读取文件内容。在 SHBuild 中不假设文件编码，直接以窄字符流透明地处理。后续编码内容格式按[ YFramework 提供的当前实现](../Features/NPL.zh-CN.md)的方式支持。
+
+因此，一般应使用 UTF-8 + BOM ，或不带 BOM 的 UTF-8 作为编码。
+
+### 应用
+
+当前 stage 1 SHBuild 构建 YSLib 库使用[脚本](Scripts.zh-CN.md)已以此方式实现。 Shell 脚本调用 stage 1 SHBuild 解释这些脚本，其中进一步调用 stage 1 SHBuild 执行其它构建命令。
 
