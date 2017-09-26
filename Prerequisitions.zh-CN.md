@@ -8,6 +8,8 @@
 
 关于运行环境，另见[运行时平台环境的说明](Run.zh-CN.md)。
 
+详细提交测试的环境参见开发文档 `doc/Test.txt` 。
+
 ## 公共构建环境
 
 除非另行约定，构建环境的命令兼容 POSIX shell 。
@@ -30,7 +32,7 @@ POSIX shell 实现可使用[和工具脚本兼容的脚本解释环境](Tools/Sc
 
 ### 线程执行环境
 
-除非另行约定，线程执行环境使用 ISO C++ 的定义，参见 [ISO C++ 1.10](http://www.eel.is/c++draft/intro.multithread) 。
+除非另行约定，线程执行环境使用 ISO C++ 的定义，参见 [ISO C++ [intro.multithread]](http://www.eel.is/c++draft/intro.multithread) 。
 
 库或接口的集合对多线程环境的依赖性满足以下要求：
 
@@ -92,17 +94,21 @@ devkitPro 在 Windows 下提供 MSYS ，在 devkitPro 安装目录下 `msys/bin`
 支持的构建环境：
 
 * 目标 32 位(i686) MinGW GCC 工具链
-	* 支持 MinGW-W64 （目标三元组 i686-w64-mingw32 ）和 MinGW.org （目标平台三元组 i686-pc-mingw32 ），但一般提交时仅测试前者
+	* 支持不同的 MinGW 运行时
+		* [MinGW-W64](https://sourceforge.net/projects/mingw-w64/) （目标三元组 i686-w64-mingw32 ）
+		* [MinGW.org](http://mingw.org/) （目标平台三元组 i686-pc-mingw32 ）
 	* 要求标准库多线程支持，否则只支持构建 YBase ，不支持构建 YFramework
-		* 当前 libstdc++ 只提供线程模型 POSIX 的支持，不支持 Win32 线程模型
+		* 当前 [GCC 官方](https://gcc.gnu.org)的 libstdc++ 只提供 POSIX 线程模型的支持，不支持 Win32 线程模型
+		* 可考虑使用 [mcfgthread](https://github.com/lhmouse/mcfgthread)
 	* 仅测试 Windows 上的本机构建（构建平台三元组同目标平台三元组）
+		* 一般提交时仅测试 MinGW-W64 的发行版
 
 非正式支持的构建环境：
 
 * 目标 64 位(x86_64) MinGW GCC 工具链（目标平台三元组 x86_64-w64-mingw32 或 x86_64-pc-mingw32 ）
 * 以上工具链中使用 LLVM-Clang++ 代替 GCC
 
-对 i686 平台， YSLib 版本库中 `/YFramework/MinGW32/lib-i686` 目录附带外部依赖项 FreeType2 和修改版 FreeImage 的二进制文件。
+对 i686 平台， YSLib 版本库中 `/YFramework/MinGW32/lib-i686` 目录用于保存外部依赖项 FreeType2 和修改版 FreeImage 的二进制文件。
 
 对 x86_64 平台，需要自行编译依赖项。若构建环境存在可二进制兼容的 FreeType2 ，只需要编译修改版本的 FreeImage 。
 
@@ -119,7 +125,7 @@ devkitPro 在 Windows 下提供 MSYS ，在 devkitPro 安装目录下 `msys/bin`
 
 若缺少 DLL ，也可在 MinGW32 GCC 发行版中的 `bin` 目录下找到。
 
-**特别注意** 应使用对应的正确的线程模型（使用 POSIX 而不是 Win32 ，后者没有实现标准库的线程支持）以及异常模型（对 i686 为 Dwarf2 和 SjLj 之一，特定构建版本相关）。运行时 DLL 不匹配会导致错误。
+**特别注意** 应使用对应的正确的线程模型（使用 POSIX 或 MCF 而不是 Win32 ，后者没有实现标准库的线程支持）以及异常模型（ i686 为 Dwarf2 和 SjLj 之一，特定构建版本相关）。运行时 DLL 不匹配会导致错误。
 
 ### MSYS2
 
@@ -135,7 +141,7 @@ MSYS2 自身也存在不同的体系结构而成为目标平台。和 MinGW32 �
 
 不论是 i686 还是 x86_64 的 MSYS2 基础环境，都可以选择安装 i686 或 x86_64 的 MinGW32 目标的包，但因为使用不同的 MSYS2 程序，两者并非可完全替换。
 
-**注意** 因为基础环境中 `uname` 是位于 `/usr/bin` 的 MSYS2 程序，基础环境的体系结构会影响 `uname` 的结果而导致目标体系结构的自动判断结果不同，当前可能会影响后续需要的命令，详见 [MinGW sysroot 开发指令](Sysroot.zh-CN.md)。
+**注意** 因为基础环境中 `uname` 是位于 `/usr/bin` 的 MSYS2 程序，基础环境的体系结构会影响 `uname` 的结果而导致目标体系结构的自动判断结果不同，当前可能会影响后续需要的命令，详见 [MinGW Sysroot 开发指令](Sysroot.zh-CN.md)。
 
 **注意** MSYS2 程序和不同体系结构的（本机或其它 MSYS2 ）程序混用可能出现问题。参见下文关于 MSYS2 程序运行问题的说明。
 
@@ -146,6 +152,10 @@ MSYS2 自身也存在不同的体系结构而成为目标平台。和 MinGW32 �
 * 明确路径前缀，即使用 `/mingw32/bin/gcc` 代替 `gcc`
 
 某些工具可能在附加路径前缀 `/mingw32` 指定此类程序的安装位置。但当前 YSLib 不提供工具控制这些部署方式，默认只使用第一种方式：手动配置 `PATH` 。
+
+MSYS2 MinGW 工具链使用 POSIX 线程模型。
+
+MSYS2 MinGW i686 工具链使用 Dwarf2 异常模型。
 
 当前 YSLib 不支持 MSYS 目标。
 
@@ -182,15 +192,17 @@ MSYS2 自身也存在不同的体系结构而成为目标平台。和 MinGW32 �
 
 #### 配置安装源
 
+官方镜像配置参见 [pacman-mirrors](https://github.com/Alexpux/MSYS2-packages/tree/master/pacman-mirrors) 。
+
 若 `pacman` 下载过慢，可用文本编辑器打开 MSYS 根目录下的 `/etc/pacman.d` 中的配置文件，编辑对应的镜像地址。如对于 32 位的 MinGW 包，在 `mirrorlist.mingw32` 的其它非注释行之前插入：
 
 ```
-## 北京理工大学镜像
-Server = http://mirror.bit.edu.cn/msys2/REPOS/MINGW/i686
 ## 清华大学 TUNA 镜像（ 2016-09-23 已变更，注意大小写）
 Server = http://mirrors.tuna.tsinghua.edu.cn/msys2/mingw/i686
 ## 中国科学技术大学开源软件镜像（之前曾停止更新，最后更新 2015-06-18 ； 2015-11-01 已恢复）
 Server = http://mirrors.ustc.edu.cn/msys2/mingw/i686
+## 北京理工大学镜像（最后更新早于 2017-02-09）
+Server = http://mirror.bit.edu.cn/msys2/REPOS/MINGW/i686
 ```
 
 因为包 mingw-w64-x86_64-freetype 的 FreeType2 可二进制兼容， x86_64 平台只需要编译修改版本的 FreeImage 。
@@ -222,17 +234,31 @@ export make=/path-to-another-msys2-root/mingw32/make
 
 **注意** `%SystemRoot%\System32\cmd.exe` 在 x64 Windows 下是 x64 程序，对应的 x86 版本是 `%SystemRoot%\SysWOW64\cmd.exe` 。
 
+### GCC with the MCF thread model
+
+也可使用 [MCF 线程模型构建的 GCC](https://gcc-mcf.lhmouse.com/) ，基于 MinGW-W64 和 mcfgthread ，使用 MCF 线程模型。
+
+这个发行版没有 `make` 。
+
+需自行编译依赖项。
+
+未在提交中测试。
+
 ### MinGW-Builds
 
-除了 MSYS2 ，也可使用 [MinGW-W64](http://mingw-w64.sourceforge.net/) 发行版，如 [mingw-builds](http://sourceforge.net/projects/mingw-w64/files/latest/download) ，并自行获得和配置脚本 `Tools/msys2-pacman-update.sh` 中被安装的工具。
+也可使用 MSYS2 ，也可使用 [MinGW-W64](http://mingw-w64.sourceforge.net/) 发行版，如 [mingw-builds](http://sourceforge.net/projects/mingw-w64/files/latest/download) ，并自行获得和配置脚本 `Tools/msys2-pacman-update.sh` 中被安装的工具。
 
-只支持 POSIX 线程模型，否则只可用 YBase 。
+需使用基于 POSIX 线程模型的版本，否则只可用 YBase 。
+
+需自行编译依赖项。
 
 当前未测试。
 
 ### Nuwen.net
 
-对 x86_64 平台可以使用 [newen.net](http://nuwen.net/mingw.html) 提供的 MinGW 发行版。需要自行编译依赖项。
+对 x86_64 平台可使用 [newen.net](http://nuwen.net/mingw.html) 提供的 MinGW 发行版，包含比较多的第三方库。
+
+仍需自行编译依赖项以支持 YFramework （当前不支持）。
 
 因为未支持 POSIX 线程模型，不支持生成 YFramework ，只支持生成 YBase 。
 
