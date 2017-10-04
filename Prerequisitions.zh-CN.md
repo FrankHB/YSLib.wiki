@@ -260,7 +260,7 @@ export make=/path-to-another-msys2-root/mingw32/make
 
 仍需自行编译依赖项以支持 YFramework （当前不支持）。
 
-因为未支持 POSIX 线程模型，不支持生成 YFramework ，只支持生成 YBase 。
+因为 15.2 之前的版本仅支持 Win32 线程模型，不支持 `std::thread` 等标准库线程 API ，不支持生成 YFramework ，只支持生成 YBase 。
 
 当前未测试。
 
