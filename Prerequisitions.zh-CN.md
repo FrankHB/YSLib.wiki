@@ -295,6 +295,19 @@ Microsoft Visual C++ 提供 [`/SUBSYSTEM` 链接器选项](http://msdn.microsoft
 * Android 模拟器，运行操作系统 Android 2.3 （对应 API level 9 ），或更高版本（未测试，可能有兼容性问题）
 * 真实机器，操作系统要求同上（未正式测试，可能有兼容性问题）
 
+# PC/Linux
+
+当前仅用于可移植性测试。要点：
+
+* 当前仅测试 x86-64 （提供 FreeImage 二进制文件）
+* 可用被支持版本的 G++ 或 Clang++ 
+* 因为不提供 freetype2 的二进制库，需要保证 freetype2 库文件可用，可以通过 `pkg-source` 找到或位于 `/usr/lib` 路径中
+* 使用 XCB 作为系统库，但功能不全
+
+Windows 10 可使用 [WSL(Windows Subsystem for Linux)](https://zh.wikipedia.org/wiki/Windows_Subsystem_for_Linux) 。
+
+注意 Windows 10 秋季创意者更新（版本 1710 ）的 WSL 存在[已知可导致并行构建失败的缺陷](https://github.com/Microsoft/WSL/issues/2606) ，以及可能有的[其它问题](https://github.com/Microsoft/BashOnWindows/issues/2534) ，本项目不针对这些问题单独提供变通。
+
 # 其它构建环境
 
 集成开发环境是可选的，参见[构建](Build.zh-CN.md)。
