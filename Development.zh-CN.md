@@ -70,15 +70,16 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 	* 类型 `std::uintptr_t` 。
 * 满足以下实现定义行为的要求：
 	* 至少支持 `std::placeholders::_7` （按 ISO C++11 Annex B [implimits] ，符合标准的下限为 10 ）。
-* 假定被包含在具有外部链接实体的函数体或声明命名空间作用域中外部链接名称的被 ODR 使用([odr-used]([http://eel.is/c++draft/basic.def.odr#3])) 的 lambda 表达式相同。
+* 假定被包含在具有外部链接实体的函数体或声明命名空间作用域中外部链接名称的被 ODR 使用([odr-used](http://eel.is/c++draft/basic.def.odr#3)) 的 lambda 表达式相同。
 	* 否则会引起被包含的代码中的 lambda 在多个翻译单元 ODR 使用时[违反 ODR 引发未定义行为](http://eel.is/c++draft/basic.def.odr#6) 。此类未定义行为包括以下情形：
 		* 所在函数体在 `extern inline` 函数。这被 [CWG 765](http://wg21.cmeerw.net/cwg/issue765) 解决并存在于 ISO C++11 和[之后的标准文本](http://eel.is/c++draft/dcl.fct.spec#4)中。
 			* 对符合 ISO C++11 及之后版本标准的实现，[这个变通](https://www.reddit.com/r/cpp/comments/40saz8/a_workaround_for_dangerous_lambda_odr_violations/) 对其中的示例代码因此是不必要的；其它情况也有代码膨胀的缺陷，不应使用。
 			* 已知当前所有版本的 Microsoft VC++ 编译器都[没有实现这个特性且会在内联代码后引起未预期的行为，计划在下一版本修复](https://www.reddit.com/r/cpp/comments/40lm8o/lambdas_are_dangerous/)。
 		* 命名空间作用域中的 lambda 表达式，或所在函数体在其它实体，包括函数模板、类模板的成员函数以及类模板的成员函数模板。这是[未被提交和解决的 ISO C++ 缺陷](http://stackoverflow.com/questions/34717823/can-using-a-lambda-in-header-files-violate-the-odr/34721371#34721371)。此处的假定作为用于避免这个问题。
 	* 基于 [Itanium ABI](https://mentorembedded.github.io/cxx-abi/abi.html#closure-types) 的实现符合这个条件。
-* 假定特定类型的默认构造函数无异常抛出（但不依赖异常规范的行为），当前包括：
-	* `std::string` （ [WG21 N4002](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4002.pdf) 引入了显式指定 `noexcept` ，仅从标准草案 [WG21 N4296](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4296.pdf) 起有效）。
+* 假定特定类型的特定操作无异常抛出（但不依赖异常规范的行为），当前包括：
+	* `std::string` 的默认构造函数（ [WG21 N4002](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4002.pdf) 引入了显式指定 `noexcept` ，仅从标准草案 [WG21 N4296](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4296.pdf) 起有效）。
+	* `std::function::swap` （ [LWG 2062](http://wg21.cmeerw.net/lwg/issue2062) 起有效）。
 * 假定提供撤销标准库未定义行为的保证：
 	* 撤销 [res.on.functions]/2.5 对特定不完整类型作为模板实际参数引起未定义行为的限制，当前包括：
 		* 使用默认分配器（ `std::allocator` 的实例）的关联容器的 `value_type` 类型。
@@ -88,6 +89,12 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 ### 可选实现支持
 
 允许使用 ISO C++11 以后兼容最新标准草案的正式标准中的特性（可通过 `__cplusplus` 宏和 [SG10 建议的特性检查](https://isocpp.org/std/standing-documents/sd-6-sg10-feature-test-recommendations)判断）。
+
+### 其它
+
+不依赖实现的方言扩展，但在确保实现能支持时，在特定的代码中可通过条件包含等方式选用。
+
+若实现默认具有不符合标准的特性，在本项目的代码中不依赖这些特性，即便外部依赖项可能对此进行配置（如 MinGW G++ 为了和 Microsoft VC++ 兼容启用的 `-mms-bitfields` ，而 MSYS2 安装的 freetype2 的 `pkg-config` 的 CFLAGS 隐含此参数）。
 
 ## 保留名称
 
@@ -218,7 +225,7 @@ YSLib 项目维护的代码规范符合 YSLib 项目中的文档约定的规则�
 	* 配置选项的文档参见[这里](http://clang.llvm.org/docs/ClangFormatStyleOptions.html)
 	* 通过命令行 `-style=` 指定使用选项文件 `Tools/YSLib.clang-format`
 	* **注意** 至少以下格式需要手动调整
-		* [只支持 `template <` 而不支持 `template<`](http://stackoverflow.com/questions/34423615/cpp-template-spacing-using-clang-format-3-6-not-working-as-expected)
+		* 在 [r278121](http://lists.llvm.org/pipermail/cfe-commits/Week-of-Mon-20160808/167367.html) 添加 [SpaceAfterTemplate 支持](https://reviews.llvm.org/D23317) 前 [只支持 `template <` 而不支持 `template<`](http://stackoverflow.com/questions/34423615/cpp-template-spacing-using-clang-format-3-6-not-working-as-expected)
 		* 行末的 `\` 前可能附加多个空格
 		* `{}` 会被拆分
 		* 部分宏会被作为块的起始叠加缩进
