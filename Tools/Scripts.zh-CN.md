@@ -46,7 +46,7 @@ YSLib 项目提供一系列工具脚本。这些脚本主要集中位于 `Tools`
 * 同 `bash` 的 `-p` 选项启用时效果相同。
 	* 用户应保证不设置 `CDPATH` 等 `-p` 忽略的环境变量及 `$BASH_ENV` 等启动文件以避免未预期的不同行为。
 * 脚本文件不是目标在不同目录中的符号链接。
-	* 允许使用 `BASH_SOURCE[0]` 可靠地判断脚本文件的路径。
+	* 允许使用 `BASH_SOURCE[0]` 或 `${BASH_SOURCE%/*}` 等形式较可靠地判断脚本文件的路径。
 	* 部分脚本可能有更进一步的使用限制，可能直接使用 `"$0"` 判断路径。
 
 脚本实现中的调用不受以上限制。
@@ -66,7 +66,7 @@ YSLib 项目提供一系列工具脚本。这些脚本主要集中位于 `Tools`
 
 非生成的代码中不使用包含 `__` 的名称。
 
-公开函数的函数名不以 `_` 结尾，否则以一个 `_` 结尾。
+公开函数的函数名及公开的变量名不以 `_` 结尾，否则以一个 `_` 结尾。
 
 对 SHBuild 相关工具使用的函数，使用前缀 `SHBuild` 。
 
@@ -122,6 +122,8 @@ SHBuild_BuildOpt=-xj,2 Tools/install-sysroot.sh
 ```
 CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 ```
+
+脚本也导出一些不以 `SHBuild_` 起始的 `INCLUDES` 等变量用于传递参数，包括一些 `SHBuild` 预期的变量；这些变量作为公开接口，但**其具体含义和使用不保证在不同版本间稳定**。
 
 其它具体默认设置和注意事项见对应脚本的文档。
 
@@ -194,6 +196,8 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 应用程序构建脚本。可利用此工具脚本构建特定_配置_ 下使用 YSLib 库和基础环境开发的应用程序。此脚本位于 `Tools/Scripts` 目录内，会被部署到基础环境的 `usr/bin` 目录下。
 
 当前只支持构建，不支持部署。
+
+构建时调用的工具链命令行使用 `Tools/Scripts/SHBuild-common-options.sh` 和 `Tools/Scripts/SHBuild-common-toolchain.sh` 中的选项，详见以下相关章节。
 
 **这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到 `usr/bin` 目录下。
 
@@ -421,7 +425,9 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 
 变量 `CXX` 指定 C++ 编译器。
 
-注意 G++ 和 Clang++ 不完全兼容。以下部分变量通过预先检查 `CXX` 程序名称判断 G++ 和 Clang ，并自动使用不同的选项默认值。因此直接通过符号链接等方式伪装会失效而导致错误。
+**注意** G++ 和 Clang++ 不完全兼容。以下部分变量通过预先检查 `CXX` 程序名称判断 G++ 和 Clang ，并自动使用不同的选项默认值。因此直接通过符号链接等方式伪装会失效而导致错误。
+
+通过判断 `uname` 是否包括 `MINGW` 或 `MSYS` 指定是否为 Win32 平台。
 
 以下所有变量仅在空（包括未设置）时提供默认值，按顺序被指定。可在外部设置为非空值以避免被本脚本中的值覆盖。以下仅列出部分相对不容易变动的默认值，其它默认值参见脚本源代码。若不需要默认值，可以提前设置非空值或在 `.` 指令后直接设置其它（可能为空的）值。
 
@@ -441,7 +447,15 @@ C/C++ 编译器 GC 选项，默认值为 `-fdata-sections -ffunction-sections` �
 
 ### 变量 C_CXXFLAGS_ARCH
 
-C 和 C++ 编译器共用的体系结构相关选项。当前没有默认值，不限制具体形式，和具体实现相关（例如，对 G++ 等可以是 `-march=native` ）。
+C 和 C++ 编译器共用的体系结构相关选项，默认值为空。
+
+不限制具体形式，使用 G++ 时可以是 `-march=native` 。
+
+### 变量 C_CXXFLAGS_PIC
+
+C 和 C++ 编译器共用的 PIC （ Position Independent Code ，位置无关代码）生成选项，默认值在 Win32 上为空，其它平台上为 `-fPIC` 。
+
+用于保证生成的对象文件可被用于生成动态库。
 
 ### 变量 C_CXXFLAGS_COMMON
 
@@ -453,23 +467,45 @@ C 和 C++ 编译器优化等级选项，默认值为 `-O3` 。
 
 ### 变量 C_CXXFLAGS_WARNING
 
-C 和 C++ 编译器共用的警告命令行选项。
+C 和 C++ 编译器共用的警告命令行选项，默认值包括以下列表中的内容：
+
+* `-Wall`
+* `-Wcast-align`
+* `-Wdeprecated`
+* `-Wdeprecated-declarations`
+* `-Wextra`
+* `-Wfloat-equal`
+* `-Wformat=2`
+* `-Winvalid-pch`
+* `-Wmissing-declarations`
+* `-Wmissing-include-dirs`
+* `-Wmultichar`
+* `-Wno-format-nonliteral`
+* `-Wredundant-decls`
+* `-Wshadow`
+* `-Wsign-conversion`
+
+使用符合项目要求支持的 Clang++ 和 G++ 应支持这些选项。
 
 ### 变量 C_CXXFLAGS_IMPL_WARNING
 
-和特定实现相关的 C 和 C++ 编译器共用的警告命令行选项。
+和特定实现相关的 C 和 C++ 编译器共用的警告命令行选项，默认值包括若干特定实现的选项。
 
 ### 变量 CXXFLAGS_IMPL_WARNING
 
-和特定实现相关的 C++ 编译器警告命令行选项。
+和特定实现相关的 C++ 编译器警告命令行选项，默认值包括若干特定实现的选项。
 
 ### 变量 CXXFLAGS_IMPL_COMMON
 
-和特定实现相关的 C++ 编译器一般命令行选项。
+和特定实现相关的 C++ 编译器一般命令行选项，默认值包括若干特定实现的选项。
+
+默认值指定线程参数：通过 `-dumpspecs` 的内容检查是否支持 `-mthreads` ，若失败则检查 `uname` 结果，并在 Linux 或 Darwin 系统上补充 `-pthread` 选项。
+
+当前暂不支持判断其它环境。
 
 ### 变量 CXXFLAGS_IMPL_OPT
 
-和特定工具相关的 C++ 编译器优化命令行选项。
+和特定工具相关的 C++ 编译器优化命令行选项，默认值包括若干特定实现的选项。
 
 ### 变量 CFLAGS_STD
 
@@ -477,71 +513,89 @@ C 和 C++ 编译器共用的警告命令行选项。
 
 ### 变量 CFLAGS_WARNING
 
-C 编译器警告命令行选项。
+C 编译器警告命令行选项，默认值为 `$C_CXXFLAGS_WARNING $C_CXXFLAGS_IMPL_WARNING` 。
+
+### 变量 CFLAGS_COMMON
+
+C 编译器一般命令行选项，默认值为 `$C_CXXFLAGS_COMMON $CFLAGS_STD $CFLAGS_WARNING` 。
 
 ### 变量 CXXFLAGS_STD
 
 指定 C++ 标准的编译器命令行选项，默认值为 `-std=c++11` 。
 
+### 变量 CFLAGS_WARNING
+
+C++ 编译器警告命令行选项，默认值包含以下列表中的内容：
+
+* 变量 `CFLAGS_WARNING` 的内容
+* `-Wctor-dtor-privacy`
+* `-Wnon-virtual-dtor`
+* `-Woverloaded-virtual`
+* `-Wsign-promo`
+* 变量 `CXXFLAGS_IMPL_WARNING` 的内容
+
 ### 变量 CXXFLAGS_COMMON
 
-C++ 编译器一般命令行选项。
-
-默认值指定线程参数：通过 `-dumpspecs` 的内容检查是否支持 `-mthreads` ，若失败则检查 `uname` 结果，并在 Linux 或 Darwin 系统上补充 `-pthread` 选项。
-
-当前暂不支持判断其它环境。
+C++ 编译器一般命令行选项，默认值为 `$CXXFLAGS_STD $C_CXXFLAGS_COMMON $CXXFLAGS_WARNING $CXXFLAGS_IMPL_COMMON` 。
 
 ### 变量 CXXFLAGS_OPT_DBG
 
-C++ 编译器优化和调试相关的命令行选项。
+C++ 编译器优化和调试相关的命令行选项，默认值包含以下列表中的内容：
 
-当变量 `CXXFLAGS_OPT_UseAssert` 没有被设置非空值时包括 `-NDEBUG` 。
+* 变量 `C_CXXFLAGS_OPT_LV` 的内容
+* 变量 `CXXFLAGS_OPT_UseAssert` 没有被设置非空值时包含 `-NDEBUG`
+* 变量 `CXXFLAGS_IMPL_OPT` 的内容
+* `-fomit-frame-pointer`
+
+### 变量 CFLAGS
+
+C 编译器使用的命令行选项，默认值为 `$C_CXXFLAGS_PIC $CFLAGS_COMMON $C_CXXFLAGS_COMMON_IMPL_ $CXXFLAGS_OPT_DBG` 。
+
+**注意** 当前和 C++ 编译器选项共用 `CXXFLAGS_OPT_DBG` 。
 
 ### 变量 CXXFLAGS
 
-C++ 编译器使用的命令行选项。
+C++ 编译器使用的命令行选项，默认值为 `$C_CXXFLAGS_PIC $CXXFLAGS_COMMON $C_CXXFLAGS_COMMON_IMPL_ $CXXFLAGS_OPT_DBG` 。
 
 ### 变量 LDFLAGS_OPT_DBG
 
-链接器优化和调试相关的命令行选项。
+链接器优化和调试相关的命令行选项，默认值为 `$LDFLAGS_IMPL_OPT $LDFLAGS_GC` 。
 
 ### 变量 LDFLAGS_DYN_BASE
 
-指定动态库基础链接选项。
-
-默认值通过判断 `uname` 是否包括 `MINGW` 或 `MSYS` 指定，若为 Windows 环境则使用 `-shared -Wl,--dll` 否则为 `-shared` 。
+指定动态库基础链接选项，默认值和平台相关：若为 Win32 环境则使用 `-shared -Wl,--dll` 否则为 `-shared` 。
 
 ### 变量 LDFLAGS_DYN_EXTRA
 
-指定动态库附加链接选项。
-
-默认值等价于 `-Wl,--no-undefined,--dynamic-list-data,--dynamic-list-cpp-new,--dynamic-list-cpp-typeinfo` 。
+指定动态库附加链接选项，默认值等价于 `-Wl,--no-undefined,--dynamic-list-data,--dynamic-list-cpp-new,--dynamic-list-cpp-typeinfo` 。
 
 ### 变量 LDFLAGS_DYN
 
-指定动态库链接选项。不直接在本脚本内使用，需要用户指定。
-
-默认值为 `$LDFLAGS_DYN_EXTRA` 和 $LDFLAGS_DYN` 的总和。
+指定动态库链接选项，默认值为 `$LDFLAGS_DYN_EXTRA $LDFLAGS_DYN` 。
 
 ### 变量 LIBS_RPATH
 
-用于指定在运行时 ELF 映像需要的动态库的路径的链接器选项。 Win32 上不设置，其它平台默认值为 `-Wl,-rpath,'\$ORIGIN:\$ORIGIN/../lib'` 。
+用于指定在运行时 ELF 映像需要的动态库的路径的链接器选项。在 Win32 默认不设置，其它平台默认值为 `-Wl,-rpath,'\$ORIGIN:\$ORIGIN/../lib'` 。
 
 ### 变量 LIBPFX
 
-库前缀。在 Windows 下默认不设置，否则默认值为 `lib` 。
+库前缀。在 Win32 默认不设置，其它平台默认值为 `lib` 。
 
 ### 变量 DSOSFX
 
-动态库文件名后缀。在 Windows 下默认为 `.dll` ，否则默认值为 `.so` 。
+动态库文件名后缀。在 Win32 默认为 `.dll` ，其它平台默认值为 `.so` 。
 
 ### 变量 EXESFX
 
-可执行文件名后缀。在 Windows 下默认为 `.exe` ，否则默认不设置。
+可执行文件名后缀。在 Win32 默认为 `.exe` ，其它平台默认不设置。
 
 ### 变量 LDFLAGS
 
-链接器使用的命令行选项。
+链接器使用的命令行选项，默认值包含以下内容：
+
+* 变量 `C_CXXFLAGS_PIC` 的内容
+* 和变量 `CXXFLAGS_IMPL_COMMON` 中等价的线程命令行选项
+* 变量 `LDFLAGS_OPT_DBG` 的内容
 
 默认使用 `-Wl,` 传递链接器特定的命令行。
 
@@ -549,7 +603,7 @@ C++ 编译器使用的命令行选项。
 
 被应用程序构建脚本包含的基础功能，提供默认的编译器和链接器等工具的名称。
 
-默认使用 gcc/g++/ar 作为 C 编译器/ C++ 编译器和归档器，并使用 C++ 编译器命令作为链接器。
+默认使用 `gcc`/`g++`/`ar` 作为 C 编译器/ C++ 编译器和归档器，并使用 C++ 编译器命令作为链接器。
 
 **这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到 `usr/bin` 目录下。
 
@@ -572,6 +626,8 @@ C++ 编译器使用的命令行选项。
 * Tools/Scripts/SHBuild-YSLib-common.txt ：被 `Tools/Scripts/SHBuild-YSLib-build.txt` 加载的 NPLA1 脚本。
 * Tools/Scripts/SHBuild-YSLib-build.txt ：使用 SHBuild 构建 debug 或 release 配置的 YBase 和 YFramework 库的 NPLA1 脚本，被 `Tools/install-sysroot.sh` 调用，其中 SHBuild 默认为 stage 1 SHBuild 。
 * Tools/Scripts/SHBuild-YSLib.sh ：当前被保留。
+
+其中， `Tools/Scripts/SHBuild-YSLib-common.txt` 支持 `Tools/Scripts/SHBuild-common-options.sh` 和 `Tools/Scripts/SHBuild-common-toolchain.sh` 的选项以环境变量的方式配置，但 C 编译器相关的选项除外（不使用而被忽略）。
 
 调用方式详见 [stage 1 SHBuild 中关于 NPL 支持的说明](SHBuild.zh-CN.md)。
 
