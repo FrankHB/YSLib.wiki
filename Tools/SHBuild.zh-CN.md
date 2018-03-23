@@ -26,7 +26,7 @@
 
 SHBuild 支持引导，即在受支持的构建环境中直接构建 SHBuild ，不依赖预先构建的 SHBuild 二进制映像。
 
-运行脚本 `Tools/SHBuild-build.sh` 生成 SHBuild 可执行文件。
+运行脚本 `Tools/Scripts/SHBuild-build.sh` 生成 SHBuild 可执行文件。
 
 脚本直接选取 YSLib 中的源文件作为依赖进行构建。因为直接调用编译器驱动链接，不支持显式指定并行编译，相对比较慢。编译的结果是静态链接的，二进制映像较大。
 
