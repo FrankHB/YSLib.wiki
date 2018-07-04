@@ -6,7 +6,7 @@ YSLib 项目提供一系列工具脚本。这些脚本主要集中位于 `Tools`
 
 **脚本总是使用以下约定的扩展名。**
 
-除了 Windows 命令解释器使用的 `.cmd` 文件，所有脚本使用 [Shebang](http://zh.wikipedia.org/wiki/Shebang) 明确需要使用的解释环境。
+除了 Windows 命令解释器使用的 `.cmd` 文件，所有脚本使用 [Shebang](http://zh.wikipedia.org/zh-cn/Shebang) 明确需要使用的解释环境。
 
 # 构建脚本
 

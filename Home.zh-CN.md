@@ -17,7 +17,7 @@ YSLib 项目是一个提供多个开源库组成的平台中立框架的项目�
 
 ## 当前支持平台
 
-* ([Nintendo](https://zh.wikipedia.org/wiki/%E4%BB%BB%E5%A4%A9%E5%A0%82)/[iQue](https://zh.wikipedia.org/wiki/%E7%A5%9E%E6%B8%B8%E7%A7%91%E6%8A%80)) [DS](https://zh.wikipedia.org/wiki/%E4%BB%BB%E5%A4%A9%E5%A0%82DS%E5%AE%B6%E6%97%8F#.E4.BB.BB.E5.A4.A9.E5.A0.82DS.E5.AE.B6.E6.97.8F) (arm-none-eabi)
+* ([Nintendo](https://zh.wikipedia.org/zh-cn/%E4%BB%BB%E5%A4%A9%E5%A0%82)/[iQue](https://zh.wikipedia.org/zh-cn/%E7%A5%9E%E6%B8%B8%E7%A7%91%E6%8A%80)) [DS](https://zh.wikipedia.org/zh-cn/%E4%BB%BB%E5%A4%A9%E5%A0%82DS%E5%AE%B6%E6%97%8F#.E4.BB.BB.E5.A4.A9.E5.A0.82DS.E5.AE.B6.E6.97.8F) (arm-none-eabi)
 	* 在 PC 上使用[DeSmuME(en-US)](DeSmuME.en-US.md) 运行
 * MinGW32 (i686-w64-mingw32, compatible with i686-pc-mingw32)
 
@@ -62,7 +62,7 @@ YSLib 项目中的文档主要包括以下几个部分：
 
 下列指导原则一般地适用于所有项目。
 
-* **不[重复发明轮子](https://zh.wikipedia.org/wiki/%E9%87%8D%E9%80%A0%E8%BD%AE%E5%AD%90)。**这里的项目只接受比别处更好的模块化组件。此处“更好”定义为“在至少一个方面比现有解决方案更有效地满足一致同意的已知需求”。
+* **不[重复发明轮子](https://zh.wikipedia.org/zh-cn/%E9%87%8D%E9%80%A0%E8%BD%AE%E5%AD%90)。**这里的项目只接受比别处更好的模块化组件。此处“更好”定义为“在至少一个方面比现有解决方案更有效地满足一致同意的已知需求”。
 	* 参见[特性](Features.zh-CN.md)注记的轮子列表和原理。
 
 * **拒绝不成熟的优化。**然而，何谓“不成熟”由需求决定，这很可能变化。

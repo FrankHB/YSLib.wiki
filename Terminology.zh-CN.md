@@ -6,7 +6,7 @@
 
 ## 依赖(dependency) 管理
 
-项目管理的客体被分解为特定关联的**依赖项**。任意两个依赖项之间存在[反对称](https://zh.wikipedia.org/wiki/反对称关系)和[传递](https://zh.wikipedia.org/wiki/传递关系)的[二元关系](https://zh.wikipedia.org/wiki/二元关系)称为**依赖关系**。**严格依赖关系**是反自反的依赖关系。
+项目管理的客体被分解为特定关联的**依赖项**。任意两个依赖项之间存在[反对称](https://zh.wikipedia.org/zh-cn/反对称关系)和[传递](https://zh.wikipedia.org/zh-cn/传递关系)的[二元关系](https://zh.wikipedia.org/zh-cn/二元关系)称为**依赖关系**。**严格依赖关系**是反自反的依赖关系。
 
 依赖项和依赖项之间的严格依赖关系统称为**依赖**。
 
@@ -47,17 +47,17 @@
 
 ## 平台(platform) 环境
 
-环境中决定程序适用环境的被依赖的特定资源集合称为**平台环境**，简称**平台**；例如运行时支持的[硬件的体系结构](https://zh.wikipedia.org/zh-cn/%E6%8C%87%E4%BB%A4%E9%9B%86%E6%9E%B6%E6%A7%8B)、操作系统和 [ABI](https://zh.wikipedia.org/wiki/%E5%BA%94%E7%94%A8%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%8E%A5%E5%8F%A3) 等。
+环境中决定程序适用环境的被依赖的特定资源集合称为**平台环境**，简称**平台**；例如运行时支持的[硬件的体系结构](https://zh.wikipedia.org/zh-cn/%E6%8C%87%E4%BB%A4%E9%9B%86%E6%9E%B6%E6%A7%8B)、操作系统和 [ABI](https://zh.wikipedia.org/zh-cn/%E5%BA%94%E7%94%A8%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%8E%A5%E5%8F%A3) 等。
 
 ### 兼容性(compatibility) 和可移植性(portability)
 
-若一个依赖项对应的平台可以替换，则此依赖项和此平台**兼容(compatible)** 。兼容性不是一种[等价关系](https://zh.wikipedia.org/wiki/等价关系)，因为不保证传递。
+若一个依赖项对应的平台可以替换，则此依赖项和此平台**兼容(compatible)** 。兼容性不是一种[等价关系](https://zh.wikipedia.org/zh-cn/等价关系)，因为不保证传递。
 
 替换平台的过程称为**移植(porting)** 。移植的可行性称为**可移植性**。
 
 兼容任意平台的依赖项被称为是**平台中立(platform-neutral)** 的。
 
-当平台中立的依赖项的依赖能被自动满足而不需要考虑时，是**平台无关(platform-independent)** 的。平台中立[实质蕴含](https://zh.wikipedia.org/wiki/%E5%AE%9E%E8%B4%A8%E6%9D%A1%E4%BB%B6)平台无关。
+当平台中立的依赖项的依赖能被自动满足而不需要考虑时，是**平台无关(platform-independent)** 的。平台中立[实质蕴含](https://zh.wikipedia.org/zh-cn/%E5%AE%9E%E8%B4%A8%E6%9D%A1%E4%BB%B6)平台无关。
 
 ### 依赖和外延
 
@@ -84,7 +84,7 @@
 
 ### 平台配置
 
-实际的平台实现可能复用部分实现，配置之间可存在某种构成依赖关系的[偏序关系](https://zh.wikipedia.org/wiki/偏序关系)（如继承关系）。这些在项目中所有被配置的平台称为**公共平台(common platform)** ，其中能对应生成输出的称为**具体平台(concrete platform)** ，否则为**抽象平台(abstract platform)** 。
+实际的平台实现可能复用部分实现，配置之间可存在某种构成依赖关系的[偏序关系](https://zh.wikipedia.org/zh-cn/偏序关系)（如继承关系）。这些在项目中所有被配置的平台称为**公共平台(common platform)** ，其中能对应生成输出的称为**具体平台(concrete platform)** ，否则为**抽象平台(abstract platform)** 。
 
 ### 标识
 
