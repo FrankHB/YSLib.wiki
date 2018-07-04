@@ -47,7 +47,7 @@ Unless explicitly specified, when the meaning is in conflict for multiple editio
 
 If no one edition in above languages is complete, the documentation is defective.
 
-A language tag mey be used to annotate one or more words in text. An annotation of such use is a tag combined with one pair of enclosing parentheses (namely, `(` and `)`). The annotation should come after the annotated words immediately without any other characters (esp. [whitespace characters](https://en.wikipedia.org/wiki/Whitespace_character)).
+A language tag mey be used to annotate one or more words in text. An annotation of such use is a *language tag annotation*, which consists of a tag combined with one pair of enclosing parentheses (namely, `(` and `)`).
 
 [Hyperlinks](https://en.wikipedia.org/wiki/Hyperlink) in pages should preferrably link to localized contents corresponding to the language or one of the major languages used in the page (if any) when suitable. If contents of the linked target is in other languages (esp. when there are more than one semantically identical editions in multiple languages), at least one language tag for majority of the contents should be noted subsequent to the hyperlink; otherwise, the tag should be omitted. For compatibility of client programs, each link of [URI](https://en.wikipedia.org/wiki/URI) should be encoded in form of normalized [Percent-Encoding in RFC 3986](https://tools.ietf.org/html/rfc3986#section-2.1).
 
@@ -87,9 +87,13 @@ Unless explicitly specified elsewhere, only common dialects are to be used. Curr
 
 As text files, markdown files shall obey the same rules above. The indentation rule is necessary to avoid some compatibility issues, e.g. [this](https://bitbucket.org/site/master/issue/7748/markdown-nested-lists-not-working-bb-8925).
 
-The parentheses(`()`) in hyperlinks shall be encoded to make it more fault-tolerent for some editors.
+As specified, reserved characters defined by RFC 3986 should be percentage-encoded. Notably, the parentheses(`()`) in hyperlinks shall be encoded to make it more fault-tolerent for some editors.
 
 Headers should be prefixed by `#`s.
+
+For sake of compact annotation representation, there should be no redundant characters allowed between the annotated words and annotation (esp. [whitespace characters](https://en.wikipedia.org/wiki/Whitespace_character)), even there are whitespaces in the words. The annotation in this rule includes any language tag annotation defined in previous subclause.
+
+The whitespace rules in the language annotation is also
 
 # Cross references
 
