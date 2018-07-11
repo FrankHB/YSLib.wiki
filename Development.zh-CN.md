@@ -80,11 +80,18 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 * 假定特定类型的特定操作无异常抛出（但不依赖异常规范的行为），当前包括：
 	* `std::string` 的默认构造函数（ [WG21 N4002](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4002.pdf) 引入了显式指定 `noexcept` ，仅从标准草案 [WG21 N4296](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4296.pdf) 起有效）。
 	* `std::function::swap` （ [LWG 2062](http://wg21.cmeerw.net/lwg/issue2062) 起有效）。
+
+### 历史实现要求
+
+以下要求已被修改或取消。
+
 * 假定提供撤销标准库未定义行为的保证：
 	* 撤销 [res.on.functions]/2.5 对特定不完整类型作为模板实际参数引起未定义行为的限制，当前包括：
-		* 使用默认分配器（ `std::allocator` 的实例）的关联容器的 `value_type` 类型。
+		* 使用默认分配器（ `std::allocator` 的实例）的关联容器（即 `std::map` 和 `std::set` ）的 `value_type` 类型。
 			* 对 `std::vector` 、 `std::list` 和 `std::forward_list` ， [WG21 N4510](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4510.html) 引入了不完整类型的支持。这**不在**此处要求。关联容器的要求预期在未来被添加。
 			* 已知 libstdc++ 的实现符合这个条件。
+	        * 在 YSLib 中仅被 `YSLib::ValueNode` 通过在 `std::map` 使用递归的键类型的实现依赖。
+	        * 因为使用 `ystdex::map` 替代 `std::map` ，从 b830[2017-08-11] 起取消这个要求，不再依赖标准库实现提供的扩展特性。
 
 ### 可选实现支持
 
@@ -225,13 +232,14 @@ YSLib 项目维护的代码规范符合 YSLib 项目中的文档约定的规则�
 	* 配置选项的文档参见[这里](http://clang.llvm.org/docs/ClangFormatStyleOptions.html)
 	* 通过命令行 `-style=` 指定使用选项文件 `Tools/YSLib.clang-format`
 	* **注意** 至少以下格式需要手动调整
-		* 在 [r278121](http://lists.llvm.org/pipermail/cfe-commits/Week-of-Mon-20160808/167367.html) 添加 [SpaceAfterTemplate 支持](https://reviews.llvm.org/D23317) 前 [只支持 `template <` 而不支持 `template<`](http://stackoverflow.com/questions/34423615/cpp-template-spacing-using-clang-format-3-6-not-working-as-expected)
+		* 在 [r278121](http://lists.llvm.org/pipermail/cfe-commits/Week-of-Mon-20160808/167367.html) 添加 [SpaceAfterTemplateKeyword 支持](https://reviews.llvm.org/D23317) 前 [只支持 `template <` 而不支持 `template<`](http://stackoverflow.com/questions/34423615/cpp-template-spacing-using-clang-format-3-6-not-working-as-expected)
 		* 行末的 `\` 前可能附加多个空格
 		* `{}` 会被拆分
 		* 部分宏会被作为块的起始叠加缩进
 		* 选项 `AlwaysBreakAfterReturnType` 未被支持，部分函数和函数模板声明的返回类型后缺少换行
 	* 通过命令行 `-i` 直接编辑文件而不是打印结果到标准输出
 	* 命令行示例： `find YBase YFramework YSTest -name "*.h" -o -name "*.hpp" -o -name "*. cpp" | xargs clang-format -i -style=file`
+	* 命令行示例： `find YBase YFramework YSTest -name "*.h" -o -name "*.hpp" -o -name "*. cpp" | xargs -i sh -c "clang-format -i -style=file {}"`
 	* 命令行示例（同时替换 `template <` ）： `find YBase YFramework YSTest -name "*.h" -o -name "*.hpp" -o -name "*. cpp" | xargs -i sh -c "clang-format -i -style=file {} && sed -bi 's/template </template</g' {}"`
 
 * `astyle`
