@@ -688,6 +688,7 @@ Beyond C++11 core and library features used **conditionally**:
 * [N3671](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2013/n3671.html): Making non-modifying sequence operations more robust: Revision 2 (since b627[2015-08-30])
 * [N4169](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4169.html): A proposal to add `invoke` function template (Revision 1) (since b617[2015-07-23])
 * [N4389](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4389.html): Wording for `bool_constant`, revision 1 (since b617[2015-07-23])
+* [P0188R1](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2016/p0188r1.pdf): Wording for `[[fallthrough]]` attribute. (since b793[2017-06-06])
 
 Following Feature Testing study group documents after [EWG 22](http://wg21.cmeerw.net/ewg/issue22) are reviewed, with some of them applied or updated:
 
@@ -774,10 +775,12 @@ These post-C++03 resolutions are **not** depended on **currently** (revised b830
 * [LWG 1402](http://wg21.cmeerw.net/lwg/issue1402): `nullptr` constructors for smart pointers should be `constexpr`
 * [LWG 2005](http://wg21.cmeerw.net/lwg/issue2005): `unordered_map::insert(T&&)` protection should apply to `map` too
 	* with [LWG 2571](http://wg21.cmeerw.net/lwg/issue2571): §[map.modifiers]/2 imposes nonsensical requirement on `insert(InputIterator, InputIterator)`
+* [LWG 2059](https://wg21.cmeerw.net/lwg/issue2059): C++0x ambiguity problem with `map::erase`
 * [LWG 2104](http://wg21.cmeerw.net/lwg/issue2104): `unique_lock` move-assignment should not be `noexcept`
 * [LWG 2112](http://wg21.cmeerw.net/lwg/issue2112): User-defined classes that cannot be derived from (i.e. `is_final`)
 * [LWG 2135](http://wg21.cmeerw.net/lwg/issue2135): Unclear requirement for exceptions thrown in `condition_variable::wait()`
 * [LWG 2247](http://wg21.cmeerw.net/lwg/issue2247): Type traits and `std::nullptr_t` (i.e. `is_null_pointer`)
+* [LWG 2354](https://wg21.cmeerw.net/lwg/issue2354): Unnecessary copying when inserting into maps with braced-init syntax
 * [LWG 2442](http://wg21.cmeerw.net/lwg/issue2442): `call_once()` shouldn't `DECAY_COPY()`
 * [LWG 2466](http://wg21.cmeerw.net/lwg/issue2466): `allocator_traits::max_size()` default behavior is incorrect
 * [LWG 2577](http://wg21.cmeerw.net/lwg/issue2577): `{shared,unique}_lock` should use `std::addressof`
@@ -830,6 +833,8 @@ There are several YBase features which can **currently** (revised b831[2018-07-1
 	* [N4258](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4258.pdf)
 	* [N4279](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4279.html)
 	* [P0083R3](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2016/p0083r3.pdf)
+	* [LWG 2059](https://wg21.cmeerw.net/lwg/issue2059)
+	* [LWG 2354](https://wg21.cmeerw.net/lwg/issue2354)
 	* incomplete key type support which is not supported by C++17 yet (so it is not in `namespace ystdex::cpp2017`; although lisbstdc++ can support it)
 
 These already adopted (by the standard or the working paper) post-C++11 resolutions (which may need no modification on a previous conforming C++ implementation) are **not** depended on **currently** (revised b803[2017-09-08]) but confirmed still being compatible, and also **would not be relied on in future** based on the fact of reducing expresiveness in the language and lacking of portable extensions to prevent underming of code quality based on current status:
