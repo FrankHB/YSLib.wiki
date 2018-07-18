@@ -41,7 +41,7 @@
 * `/build/` 下以特定的宿主平台为子目录名的默认构建目录，默认配置构建时会创建不同的平台目录，其中的子目录可包括：
 	* `.stage1` [stage 1 环境](Tools/SHBuild.zh-CN.md) 构建和生成目录
 	* `.test` [测试项目](Test.zh-CN.md)构建和生成文件目录
-	* 以 `.` 起始的其它 Sysroot(Sysroot.zh-CN.md) 构建目录，用于创建 [stage 2 环境](Sysroot.zh-CN.md)的 YSLib 库以及基于 stage 2 环境的 Sysroot 方式的 YSTest 的构建
+	* 以 `.` 起始的其它 [Sysroot](Sysroot.zh-CN.md) 构建目录，用于创建 [stage 2 环境](Sysroot.zh-CN.md)的 YSLib 库以及基于 stage 2 环境的 Sysroot 方式的 YSTest 的构建
 	* 其它非 Sysroot 的 YSLib 和 YSTest 项目生成文件目录
 * `/sysroot` 使用[脚本](Tools/Scripts.zh-CN.md)构建的默认 [Sysroot （含 stage 2 环境）](Sysroot.zh-CN.md) 生成目录
 
@@ -243,9 +243,16 @@ YSLib 对 C++ 标准库[具有明确的要求](Prerequisitions.zh-CN.md)，且�
 			* **libstdc++ 的 `std::experimental::any` 也使用了类似的实现，但[比此处的实现晚 1 年以上](https://gcc.gnu.org/ml/libstdc++/2014-06/msg00093.html)**。早期 libstdc++ 实现还存在[遗漏考虑对齐](https://gcc.gnu.org/ml/libstdc++/2015-05/msg00052.html)和[自赋值](https://gcc.gnu.org/ml/libstdc++/2015-07/msg00091.html)的缺陷，这些问题在此处从不存在。
 		* 提供 `emplace` 相关扩展，可避免构造 `any` 对象或赋值时冗余初始化目标类型的值。
 		* 提供 `unchecked_*` 成员和 `unchecked_any_cast` 模板扩展，要求参数非空，因为省略检查比对应的检查空值的接口（ `unchecked_any_cast` 对应 `unsafe_any_cast` ）更高效。
+	* Optional
+		* ISO C++17 的 `<optional>` 在 ISO C++11 下的移植和扩展。
+		* 支持几乎所有特性，除 `operator->` 因为核心语言特性限制不总是支持结果是常量表达式。
+		* 支持少量扩展接口： `make_optional_inplace` 和 `ref_opt` 。
+	* Map
+		* ISO C++17 的 `<map>` 在 ISO C++11 下的移植和扩展。
+		* 支持不完整键类型，不依赖特定扩展（如 libstdc++ 的 `std::map`）。
 	* Rational
 		* 类模板 `fixed_point` 和提案 [P0037R1](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2016/p0037r1.html) 中的有相似之处，但模板参数类型更明确，且提出较早。
-	* 一些标准库替代接口
+	* 一些非直接的（以同名接口一一替代的）标准库替代接口
 		* 减少了标准库对应的限制，提升了易用性。
 		* 不一定和标准库的对应功能的 API 同名。
 		* `lref` 部分取代 [`std::reference_wrapper`](http://www.eel.is/c++draft/refwrap) （涉及 `std::bind` 的使用无法取代）。
@@ -253,10 +260,11 @@ YSLib 对 C++ 标准库[具有明确的要求](Prerequisitions.zh-CN.md)，且�
 	不[提供 weak result type](http://www.eel.is/c++draft/refwrap#3) ，不[要求模板参数为完整类型](http://www.eel.is/c++draft/requirements#res.on.functions-2)。
 			* 保证满足 [WG21 N4277](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4277.html) 提出的 TrivialCopyable 要求。
 			* 提供配套的 `ref` 和 `cref` 外还有和 [Boost 接口](http://www.boost.org/doc/libs/1_60_0/libs/core/doc/html/core/ref.html)一致但支持 `lref` 的 `is_reference_wrapper` 和 `unwrap_reference` 元函数。
-		* `mapped_set` 用 `std::map` 模拟 `std::set` 。
+		* `mapped_set` 用 `ystdex::map` 模拟 `std::set` 。
 			* 不要求键类型保持 `const` 。这意味着（和 C++98/03 类似）只要不影响比较操作的等价关系，元素可以使用无 `mutable` 修饰的成员而保持 `const` 类型检查。
 			* 使用 ADL `set_value_move` 优化插入等操作，允许转移值。
 			* 在 C++11 下即支持[泛型查询](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2013/n3657.htm)接口。
+			* 因为使用 `ystdex::map`  ，支持不完整键类型。
 	* 一些通常典型地用于标准库内部实现的接口
 		* 实际上也适于被用户代码使用。
 		* `has_mem_value` 、 `has_nested_allocator` 和 `enable_if_transparent_t` 等检查类型要求的元编程设施。
