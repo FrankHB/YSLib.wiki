@@ -70,6 +70,7 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 	* 类型 `std::uintptr_t` 。
 * 满足以下实现定义行为的要求：
 	* 至少支持 `std::placeholders::_7` （按 ISO C++11 Annex B [implimits] ，符合标准的下限为 10 ）。
+* 实现已解决[标准使用（英文）](StandardUsing.en-US.md) 中的 Workarounds 列出的 Defect Report 问题。
 * 假定被包含在具有外部链接实体的函数体或声明命名空间作用域中外部链接名称的被 ODR 使用([odr-used](http://eel.is/c++draft/basic.def.odr#3)) 的 lambda 表达式相同。
 	* 否则会引起被包含的代码中的 lambda 在多个翻译单元 ODR 使用时[违反 ODR 引发未定义行为](http://eel.is/c++draft/basic.def.odr#6) 。此类未定义行为包括以下情形：
 		* 所在函数体在 `extern inline` 函数。这被 [CWG 765](http://wg21.cmeerw.net/cwg/issue765) 解决并存在于 ISO C++11 和[之后的标准文本](http://eel.is/c++draft/dcl.fct.spec#4)中。
@@ -78,7 +79,6 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 		* 命名空间作用域中的 lambda 表达式，或所在函数体在其它实体，包括函数模板、类模板的成员函数以及类模板的成员函数模板。这是[未被提交和解决的 ISO C++ 缺陷](http://stackoverflow.com/questions/34717823/can-using-a-lambda-in-header-files-violate-the-odr/34721371#34721371)。此处的假定作为用于避免这个问题。
 	* 基于 [Itanium ABI](https://mentorembedded.github.io/cxx-abi/abi.html#closure-types) 的实现符合这个条件。
 * 假定特定类型的特定操作无异常抛出（但不依赖异常规范的行为），当前包括：
-	* `std::string` 的默认构造函数（ [WG21 N4002](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4002.pdf) 引入了显式指定 `noexcept` ，仅从标准草案 [WG21 N4296](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4296.pdf) 起有效）。
 	* `std::function::swap` （ [LWG 2062](http://wg21.cmeerw.net/lwg/issue2062) 起有效）。
 
 ### 历史实现要求
@@ -92,6 +92,8 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 			* 已知 libstdc++ 的实现符合这个条件。
 	        * 在 YSLib 中仅被 `YSLib::ValueNode` 通过在 `std::map` 使用递归的键类型的实现依赖。
 	        * 因为使用 `ystdex::map` 替代 `std::map` ，从 b830[2017-08-11] 起取消这个要求，不再依赖标准库实现提供的扩展特性。
+* 假定特定类型的特定操作无异常抛出（但不依赖异常规范的行为），包括：
+	* `std::function::swap` （ [LWG 2062](http://wg21.cmeerw.net/lwg/issue2062) 起有效）。
 
 ### 可选实现支持
 
