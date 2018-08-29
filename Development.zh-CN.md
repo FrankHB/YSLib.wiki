@@ -63,14 +63,16 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 
 依赖 ISO C++ 独立实现或宿主实现，附加以下要求：
 
-* 标准库要求等同于 ISO C++11 定义的宿主实现；
-* 满足 ISO C++11 [implimits] 建议的最小实现要求；
+* 标准库要求等同于 ISO C++11 定义的宿主实现。
+* 满足 ISO C++11 [implimits] 建议的最小实现要求。
 * 需以下整数类型（ ISO C++11 中为可选支持）：
 	* 定宽整数 `std::intN_t` 和 `std::uintN_t` （其中 N 为 8 、 16 、 32 或 64 ）；
 	* 类型 `std::uintptr_t` 。
 * 满足以下实现定义行为的要求：
 	* 至少支持 `std::placeholders::_7` （按 ISO C++11 Annex B [implimits] ，符合标准的下限为 10 ）。
-* 实现已解决[标准使用（英文）](StandardUsing.en-US.md) 中的 Workarounds 列出的 Defect Report 问题。
+* 假定用于迭代器 `difference_type` （含 `std::ptrdiff_t` ）或坐标计算的有符号整数作为显式转换的目标类型且结果不能在范围内表示时，不引起副作用且结果的值不是能在此范围内表示的任意值（即为小于 `0` 的值）。
+	* 当前标准中结果由实现定义。 [WG21 P0907](http://wg21.link/p0907) 已提议修改使用补码表示，符合此要求。
+* 实现已解决[标准使用(en-US)](StandardUsing.en-US.md) 中的 Workarounds 列出的 Defect Report 问题。
 * 假定被包含在具有外部链接实体的函数体或声明命名空间作用域中外部链接名称的被 ODR 使用([odr-used](http://eel.is/c++draft/basic.def.odr#3)) 的 lambda 表达式相同。
 	* 否则会引起被包含的代码中的 lambda 在多个翻译单元 ODR 使用时[违反 ODR 引发未定义行为](http://eel.is/c++draft/basic.def.odr#6) 。此类未定义行为包括以下情形：
 		* 所在函数体在 `extern inline` 函数。这被 [CWG 765](http://wg21.cmeerw.net/cwg/issue765) 解决并存在于 ISO C++11 和[之后的标准文本](http://eel.is/c++draft/dcl.fct.spec#4)中。
@@ -80,6 +82,9 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 	* 基于 [Itanium ABI](https://mentorembedded.github.io/cxx-abi/abi.html#closure-types) 的实现符合这个条件。
 * 假定特定类型的特定操作无异常抛出（但不依赖异常规范的行为），当前包括：
 	* `std::function::swap` （ [LWG 2062](http://wg21.cmeerw.net/lwg/issue2062) 起有效）。
+* 对宿主环境中程序外部的状态的并发修改不引起未定义行为。
+	* 现有操作系统和文件系统提供的接口和实现普遍不能保证避免 [TOCTTOU 访问(en-US)](https://en.wikipedia.org/wiki/Time_of_check_to_time_of_use) 导致的问题。具体修改的结果未指定，但应不直接引起无法预测的程序行为。
+	* 除非另行指定，本项目的实现不保证检查外部程序的修改。
 
 ### 历史实现要求
 
