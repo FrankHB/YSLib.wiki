@@ -187,14 +187,46 @@ YFramework
 
 ## DS
 
-若 `$NDSEmulator` 为模拟器 [DeSmuME](DeSmuME.en-US.md) 可执行文件的绝对路径， `$TargetPath` 为 ROM 映像文件（ `.nds` 文件）的路径，运行命令行类似
+以下说明中， `$NDSEmulator` 为模拟器 [DeSmuME](DeSmuME.en-US.md) 可执行文件的绝对路径， `$TargetPath` 为 ROM 映像文件（ `.nds` 文件）的路径， $FAT_Path为 FAT 目录路径（见以下说明）。
+
+之前经测试的最小版本为 0.9.6 。建议使用最新版本。
+
+运行时，需在运行模拟器的宿主机中准备一个目录作为映射到设备中的虚拟 FAT 目录。宿主的目录在运行中不会被 DeSmuME 修改；宿主目录的文件系统不要求为 FAT 。运行时会加载虚拟目录的内容。
+
+**注意** 官方版的 DeSmuME 不支持包含非 ASCII 字符的宿主路径而忽略这些文件。部分修改版可能没有这个限制。
+
+**注意** 因为 DS 模拟器和烧录卡需要加载 ROM 映像到 RAM 后才能运行，映像大小会影响可用运行内存，使用 debug 配置构建的 YSTest 示例版本不一定在 DS 上支持所有功能。相关支持限制及变更详见 YSLib 项目文档 `doc/Test.txt` 。
+
+可通过以下方式之一指定 FAT 目录。
+
+### Slot 1 映射
+
+Slot 1 （即 NDS ROM 卡槽，硬件介质可以是 NDS 卡带，或烧录卡和存储卡的组合）的模拟从 DeSmuME 0.9.8 版本起支持。
+
+运行命令行示例：
+
 ```
-$NDSEmulator $TargetPath --cflash-path="H:\NDS\efsroot"
+"$NDSEmulator" "$TargetPath" --preload-rom --slot1-fat-dir="$FAT_Path"
 ```
 
-这里 `H:\NDS\efsroot` 是模拟的文件系统根目录，可以自行定义，运行时会加载其中的内容。
+其中 `--preload-rom` 对 0.9.10 和 0.9.11 版本是必须的（以支持自动 [DLDI(en-US)](https://wiki.gbatemp.net/wiki/DLDI) 补丁），否则加载失败。这个选项可以在模拟器（Windows 版本）的 GUI 菜单中 `Config` → `ROM Loading` 中选择。最新版本的源码会对自制 ROM 自动启用 ROM 预先加载的选项而不用另行配置，可以省略这个选项。
 
-**注意：DeSmuME svn4030 及之后版本会在载入 MPCF 映像时错误地忽略 `--cflash-path` 选项，以 仿真 → GBA 插槽 菜单中的设置指定正确的路径。**
+
+### Slot 2 映射
+
+Slot 1 （即 GBA ROM 卡槽，硬件介质可以是 GBA 卡带或其它扩展）的模拟需要配置为使用 `GBA Movie Player (Compact Flash)` 。
+
+运行命令行示例：
+
+```
+"$NDSEmulator" "$TargetPath" --cflash-path="$FAT_Path"
+```
+
+对 0.9.10 和 0.9.11 版本，需同 Slot 1 映射添加 `--preload-rom` 或使用菜单设置加载选项，否则同样无法加载（尽管源码中表示 `--preload-rom` 是适用 Slot 1 而不是 Slot 2 的选项）。
+
+这个选项也可以通过 GUI 配置。在 0.9.9 版本前，使用菜单 `Emulation` → `GBA Slot` 。自 0.9.9 版本起，使用菜单 `Config` → `Slot 2 (GBA Slot)` 。
+
+**注意** DeSmuME svn4030 及之后的一些版本（至少包括 0.9.8 ）会在载入 MPCF 映像时错误地忽略 `--cflash-path` 选项，以 仿真(Emulation) → GBA 插槽(GBA Slot) 菜单中的设置或对应配置文件 `desmume.ini` 中指定正确的路径。
 
 在 `desmume.ini` 中有效的最小配置：
 ```
@@ -205,7 +237,9 @@ fileMode=0
 path=H:\NDS\efsroot\
 ```
 
-**注意** 因为 DS 模拟器和烧录卡需要加载 ROM 映像到 RAM 后才能运行，映像大小会影响可用运行内存，使用 debug 配置构建的 YSTest 示例版本不一定在 DS 上支持所有功能。相关支持限制及变更详见 YSLib 项目文档 `doc/Test.txt` 。
+这里 `H:\NDS\efsroot` 是 `$FAT_Path` 的一个示例。
+
+**注意** 自 Slot1 0.9.10 起，当 Slot 1 设置为 R4 时会覆盖 Slot 2 设置加载 R4 路径（ Dev+ 版本显示自动 DLDI 补丁在 Slot 1 设置为 R4 从 `GBA Movie Player (Compact Flash)` 改为 `R4(DS) - Revolution for DS` ），因此需确保**Slot 1 设置不为 R4 ，或正确设置了 Slot 1 R4 的路径**（而改用 Slot 1 映射）。
 
 ## Android
 
