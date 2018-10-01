@@ -6,7 +6,15 @@ YSLib 项目提供一系列工具脚本。这些脚本主要集中位于 `Tools`
 
 **脚本总是使用以下约定的扩展名。**
 
-除了 Windows 命令解释器使用的 `.cmd` 文件，所有脚本使用 [Shebang](http://zh.wikipedia.org/zh-cn/Shebang) 明确需要使用的解释环境。
+除了 Windows 命令解释器使用的 `.cmd` 文件以及 NPLA1 脚本使用的 `.txt` 文件，所有脚本使用 [Shebang](http://zh.wikipedia.org/zh-cn/Shebang) 明确需要使用的解释环境（详见 Shell 脚本的说明）。
+
+Windows 命令解释器脚本因为实现限制使用本机 ANSI 代码页的编码，约定为兼容 ASCII 。
+
+NPLA1 脚本约定使用带有 BOM 的 UTF-8 编码（去除 BOM 的脚本可能兼容 ASCII ）。详见 [stage 1 SHBuild 中关于 NPL 支持的说明](SHBuild.zh-CN.md)。
+
+# 接口约定
+
+脚本变量可能被读取和加载。除非另行指定，非导出的变量和名称以 `_` 结尾的变量，都不是公开接口。
 
 # 构建脚本
 
@@ -92,7 +100,7 @@ YSLib 项目提供一系列工具脚本。这些脚本主要集中位于 `Tools`
 
 部署时使用 stage 1 SHBuild 更新文件和目录，在必要时创建符号链接或硬链接，若失败则改为普通复制。仅当被部署的文件为中间目标启用硬链接，以免后续操作意外覆盖源文件。注意在 Windows 上创建符号链接可能因为权限不足失败，取决于用户和组策略。建议使用系统管理权限运行以避免可能的权限问题。
 
-### 选项
+### 基本使用方式
 
 脚本中使用以下配置传递至 `SHBuild` ：
 ```
@@ -106,28 +114,7 @@ SHBuild_BuildOpt=-xj,2 Tools/install-sysroot.sh
 ```
 使用 2 个并行线程构建。
 
-当变量 `SHBuild_UseDebug` 非空时同时构建和安装 debug 配置的库，否则只构建和安装 release 配置的库。
-
-当变量 `SHBuild_NoStatic` 非空时跳过静态库构建。
-
-当变量 `SHBuild_NoDynamic` 非空时跳过动态库构建。
-
-当变量 `SHBuild_No3rd` 非空时跳过第三方库安装。
-
-当变量 `SHBuild_NoDev` 非空时跳过可选的开发工具构建和安装。
-
-当变量 `SHBuild_Rebuild_S1` 非空时跳过文件存在性检查，总是重新构建 stage 1 SHBuild 。
-
-脚本使用 `Tools/Scripts/SHBuild-common-toolchain.sh` 指定默认工具链，使用 `Tools/Scripts/SHBuild-common-options.sh` 指定对应选项。可以在此设置变量以覆盖，如：
-```
-CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
-```
-
-脚本也导出一些不以 `SHBuild_` 起始的 `INCLUDES` 等变量用于传递参数，包括一些 `SHBuild` 预期的变量；这些变量作为公开接口，但**其具体含义和使用不保证在不同版本间稳定**。
-
-其它具体默认设置和注意事项见对应脚本的文档。
-
-当变量 `SHBuild_NoDev` 非空时跳过 stage 2 SHBuild 后的开发工具构建和安装。
+在 stage 1 SHBuild 构建调用 NPLA1 脚本 `Tools/Scripts/SHBuild-YSLib*.txt` ，调用方式和接受的配置（构建目标等）、具体默认设置和注意事项见对应脚本的文档相关章节。
 
 # Tools/Scripts
 
@@ -433,17 +420,25 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 
 ### 变量 C_CXXFLAGS_GC
 
-C/C++ 编译器 GC 选项，默认值为 `-fdata-sections -ffunction-sections` 。
+C/C++ 编译器生成二进制节 GC 选项，默认值为 `-fdata-sections -ffunction-sections` 。
 
 设置后会被检查是否支持，参见下文。
 
 ### 变量 LDFLAGS_GC
 
-链接器 GC 选项，默认值为 `-Wl,--gc-sections` 。
+链接器生成二进制节 GC 选项，默认值为 `-Wl,--gc-sections` 。
 
 设置后会和 `C_CXXFLAGS_GC` 通过 `$CXX` 作为编译器编译链接简单程序测试是否支持。若不支持，此变量和 `C_CXXFLAGS_GC` 都会被置空。
 
-**已知限制** [Windows 上的工具链可能缺乏 `/dev/null` 的必要支持](http://sourceforge.net/p/msys2/discussion/general/thread/2d6adff2/?limit=25)，因此不进行此项检查。
+**已知限制** [Windows 上的工具链可能缺乏 `/dev/null` 的必要支持](http://sourceforge.net/p/msys2/discussion/general/thread/2d6adff2/?limit=25)，因此此项检查使用的输出路径指定为 `/tmp/null` 。
+
+### 变量 C_CXXFLAGS_STRIP
+
+C/C++ 编译器剥离符号选项，默认值为 `-s` 。
+
+### 变量 LDFLAGS_STRIP
+
+链接器剥离符号选项，默认值为 `-s` 。
 
 ### 变量 C_CXXFLAGS_ARCH
 
@@ -459,7 +454,7 @@ C 和 C++ 编译器共用的 PIC （ Position Independent Code ，位置无关�
 
 ### 变量 C_CXXFLAGS_COMMON
 
-C 和 C++ 编译器共用的公共选项，默认值为 `-pipe $C_CXXFLAGS_GC $C_CXXFLAGS_ARCH -pedantic-errors` 。
+C 和 C++ 编译器共用的公共选项，默认值为 `-pipe $C_CXXFLAGS_GC $C_CXXFLAGS_STRIP $C_CXXFLAGS_ARCH -pedantic-errors` 。
 
 ### 变量 C_CXXFLAGS_OPT_LV
 
@@ -559,7 +554,7 @@ C++ 编译器使用的命令行选项，默认值为 `$C_CXXFLAGS_PIC $CXXFLAGS_
 
 ### 变量 LDFLAGS_OPT_DBG
 
-链接器优化和调试相关的命令行选项，默认值为 `$LDFLAGS_IMPL_OPT $LDFLAGS_GC` 。
+链接器优化和调试相关的命令行选项，默认值为 `$LDFLAGS_STRIP $LDFLAGS_IMPL_OPT $LDFLAGS_GC` 。
 
 ### 变量 LDFLAGS_DYN_BASE
 
@@ -619,19 +614,63 @@ C++ 编译器使用的命令行选项，默认值为 `$C_CXXFLAGS_PIC $CXXFLAGS_
  
 使用 SHBuild 编译并动态链接构建 SHBuild 。依赖 `/usr/lib` 中存在的 YFramework.dll 和 YBase.dll 。
 
-## Tools/Scripts/SHBuild-YSLib*.sh
+## Tools/Scripts/SHBuild-YSLib*.txt
 
-构建 YSLib 用的脚本，包含以下文件：
+构建 YSLib 用的 NPLA1 脚本，包含以下文件：
 
 * Tools/Scripts/SHBuild-YSLib-common.txt ：被 `Tools/Scripts/SHBuild-YSLib-build.txt` 加载的 NPLA1 脚本。
 * Tools/Scripts/SHBuild-YSLib-build.txt ：使用 SHBuild 构建 debug 或 release 配置的 YBase 和 YFramework 库的 NPLA1 脚本，被 `Tools/install-sysroot.sh` 调用，其中 SHBuild 默认为 stage 1 SHBuild 。
 * Tools/Scripts/SHBuild-YSLib.sh ：当前被保留。
 
-其中， `Tools/Scripts/SHBuild-YSLib-common.txt` 支持 `Tools/Scripts/SHBuild-common-options.sh` 和 `Tools/Scripts/SHBuild-common-toolchain.sh` 的选项以环境变量的方式配置，但 C 编译器相关的选项除外（不使用而被忽略）。
-
 调用方式详见 [stage 1 SHBuild 中关于 NPL 支持的说明](SHBuild.zh-CN.md)。
 
-**注意** 不支持 `Tools/Scripts/SHBuild-common-options.sh` 配置变量。
+可通过外部环境变量配置脚本行为。
+
+### Tools/Scripts/SHBuild-YSLib-common.txt
+
+`Tools/Scripts/SHBuild-YSLib-common.txt` 包含一些公共的库，包括支持 `Tools/Scripts/SHBuild-common-options.sh` 和 `Tools/Scripts/SHBuild-common-toolchain.sh` 的选项以环境变量的方式配置，但 C 编译器相关的选项除外（不使用而被忽略）。
+
+这个脚本被 `Tools/Scripts/SHBuild-YSLib-build.txt` 加载，并被 `Tools/install-sysroot.sh` 间接调用。
+
+可以在外部调用这个脚本的命令行设置变量以覆盖直接指定需要的选项，如：
+
+```
+CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
+```
 
 **使用预编译头选项和缺陷同 `Tools/Scripts/SHBuild-build.sh` 。**
+
+### Tools/Scripts/SHBuild-YSLib-build.txt
+
+这个脚本当前包括和安装相关的流程，实现 `Tools/install-sysroot.sh` 在 stage 1 SHBuild 构建后的主要逻辑。
+
+脚本支持 `SHBuild_` 为前缀的环境变量指定构建和部署目标：
+
+* `SHBuild_UseDebug` 非空时同时构建和安装 debug 配置的库，否则只构建和安装 release 配置的库。
+* `SHBuild_NoStatic` 非空时跳过静态库构建。
+* `SHBuild_NoDynamic` 非空时跳过动态库构建。
+* `SHBuild_No3rd` 非空时跳过第三方库安装。
+* `SHBuild_NoDev` 非空时跳过可选的开发工具构建和安装。
+* `SHBuild_Rebuild_S1` 非空时跳过文件存在性检查，总是重新构建 stage 1 SHBuild 。
+* `SHBuild_NoDev` 非空时跳过 stage 2 SHBuild 后的开发工具构建和安装。
+
+以下配置行为的环境变量（其中 `SS` 表示 SHBuild Settings ）被支持：
+
+* `SS_DebugEnv` 值非空时启用脚本执行时系统环境相关的调试输出，当前包括：
+	* 对环境变量修改时输出修改的变量名和对应的值。
+* `SS_Verbose` 值非空时启用详细消息输出，当前包括：
+	* 在 `LDFLAGS` 变量中附加 `-mwindows` 时提示。
+
+`Tools/Scripts/SHBuild-YSLib-build.txt` 也可能使用其它变量用于传递参数给被调用的命令，包括一些 `SHBuild` 预期的变量；后者作为公开接口，但**其具体含义和使用不保证在不同版本间稳定**。
+
+在 stage 1 构建时，接受以下环境变量：
+
+* `INCLUDES_freetype` 指定覆盖包含路径的编译器命令行选项，默认值以 `-I` 起始，使用版本库目录下的 `3rdparty/freetype/include` 目录带有适当引号的完整路径。
+
+在 stage 2 构建时接受以下外部环境变量（部分被 SHBuild 直接以环境变量的方式接受）：
+
+* `INCLUDES` 包含路径，和非 SHBuild 中的 `Makefile` 惯用法含义类似。
+* `LDFLAGS` 链接命令行选项。
+* `LIBS` 作为命令行选项的链接时使用的库路径。
+* `LIBS_RPATH` 非 Windows 平台使用的 `rpath` 路径。
 
