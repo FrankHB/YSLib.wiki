@@ -4,7 +4,7 @@ The YSLib Project is a project of platform-neutral framework consists of several
 
 See LICENSE.TXT in the source directory for licensing affairs.
 
-The main part(except libraries not being maintained in this project) of the libraries is coded in C++, which is strictly conforming to ISO/IEC 14882. (For features being used, see [here](StandardUsing.en-US.md).)
+The main part (except libraries not being maintained in this project) of the libraries is coded in C++, which is strictly conforming to ISO/IEC 14882. (For features being used, see [here](StandardUsing.en-US.md). For some issues concerned with this project, see [here](ReportedIssues.en-US.md).)
 
 The project is currently in [Alpha state(zh-CN)](Releases.zh-CN.md) with following interface compatibility strategies:
 
