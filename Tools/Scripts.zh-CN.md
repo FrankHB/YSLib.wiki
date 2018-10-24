@@ -432,10 +432,6 @@ C/C++ 编译器生成二进制节 GC 选项，默认值为 `-fdata-sections -ffu
 
 **已知限制** [Windows 上的工具链可能缺乏 `/dev/null` 的必要支持](http://sourceforge.net/p/msys2/discussion/general/thread/2d6adff2/?limit=25)，因此此项检查使用的输出路径指定为 `/tmp/null` 。
 
-### 变量 C_CXXFLAGS_STRIP
-
-C/C++ 编译器剥离符号选项，默认值为 `-s` 。
-
 ### 变量 LDFLAGS_STRIP
 
 链接器剥离符号选项，默认值为 `-s` 。
@@ -454,7 +450,7 @@ C 和 C++ 编译器共用的 PIC （ Position Independent Code ，位置无关�
 
 ### 变量 C_CXXFLAGS_COMMON
 
-C 和 C++ 编译器共用的公共选项，默认值为 `-pipe $C_CXXFLAGS_GC $C_CXXFLAGS_STRIP $C_CXXFLAGS_ARCH -pedantic-errors` 。
+C 和 C++ 编译器共用的公共选项，默认值为 `-pipe $C_CXXFLAGS_GC $C_CXXFLAGS_ARCH -pedantic-errors` 。
 
 ### 变量 C_CXXFLAGS_OPT_LV
 
