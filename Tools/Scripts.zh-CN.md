@@ -582,11 +582,15 @@ C++ 编译器使用的命令行选项，默认值为 `$C_CXXFLAGS_PIC $CXXFLAGS_
 
 ### 变量 LDFLAGS
 
-链接器使用的命令行选项，默认值包含以下内容：
+链接器使用的命令行选项，默认值依次包含以下内容：
 
-* 变量 `C_CXXFLAGS_PIC` 的内容
-* 和变量 `CXXFLAGS_IMPL_COMMON` 中等价的线程命令行选项
-* 变量 `LDFLAGS_OPT_DBG` 的内容
+* 变量 `C_CXXFLAGS_PIC` 的内容。
+* 和变量 `CXXFLAGS_IMPL_COMMON` 中等价的线程命令行选项。
+* 变量 `LDFLAGS_OPT_DBG` 的内容。
+* 生成可执行程序时且要求按需调整链接器参数时，附加的值：
+	* 当需要生成 Win32 子系统程序时，附加 `-mwindows` 。
+* 动态可执行程序时，变量 `LIBS_RPATH` 的内容。
+* 动态链接库时，变量 `LDFLAGS_DYN` 的内容。
 
 默认使用 `-Wl,` 传递链接器特定的命令行。
 
