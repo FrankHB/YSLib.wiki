@@ -1,6 +1,6 @@
 ﻿# 概要
 
-归档文件目前存放于[百度云网盘](http://pan.baidu.com)中。进入 [YSLib 主仓库](http://pan.baidu.com/s/1mgjxaY0#path=%2FShared%2FYSLib)查看所有发布的文件，可转存或直接下载。
+归档文件目前存放于[百度云网盘](http://pan.baidu.com)中。进入 [YSLib 主仓库](http://pan.baidu.com/s/1mgjxaY0#list/path=%2FShared%2FYSLib)查看所有发布的文件，可转存或直接下载。
 
 因为分享限制，地址可能需要更新。
 
@@ -76,7 +76,7 @@ b600 起提供 release 配置下在 Sysroot 上构建的 YDE 合集，包名为 
 
 # 构建环境
 
-[这里](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared)提供了 YSLib 历史和当前版本使用的构建环境相关的归档，其中 YSLib 目录即上述发布仓库。
+[这里](https://pan.baidu.com/s/18CcFi4qGRwDMKkIt553tTQ#list/path=%2FShared)提供了 YSLib 历史和当前版本使用的构建环境相关的归档，其中 YSLib 目录即上述发布仓库。
 
 ## 基本环境和工具链
 
@@ -84,33 +84,33 @@ b600 起提供 release 配置下在 Sysroot 上构建的 YDE 合集，包名为 
 
 ### MinGW32 目标和宿主环境
 
-* [mingw-builds](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Fsf.net%2Fmingwbuilds)
-* [合并到 mingw-w64 发布的 mingw-builds](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Fsf.net%2Fmingw-w64%2Fmingw-builds)
-* [MSYS2](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Fsf.net%2FMSYS2%2FBase)
-* [MSYS2 MinGW 包](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Fsf.net%2FMSYS2%2FREPOS%2FMINGW)
+* [mingw-builds](https://pan.baidu.com/s/18CcFi4qGRwDMKkIt553tTQ#list/path=%2FShared%2Fsf.net%2Fmingwbuilds)
+* [合并到 mingw-w64 发布的 mingw-builds](https://pan.baidu.com/s/18CcFi4qGRwDMKkIt553tTQ#list/path=%2FShared%2Fsf.net%2Fmingw-w64%2Fmingw-builds)
+* [MSYS2](https://pan.baidu.com/s/18CcFi4qGRwDMKkIt553tTQ#list/path=%2FShared%2Fsf.net%2FMSYS2%2FBase)
+* [MSYS2 MinGW 包](https://pan.baidu.com/s/18CcFi4qGRwDMKkIt553tTQ#list/path=%2FShared%2Fsf.net%2FMSYS2%2FREPOS%2FMINGW)
 
 ### DS
 
-* [devkitPro](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Fsf.net%2FdevkitPro)
+* [devkitPro](https://pan.baidu.com/s/18CcFi4qGRwDMKkIt553tTQ#list/path=%2FShared%2Fsf.net%2FdevkitPro)
 
 ### Android
 
-* [Android 独立工具链和 SDK 工具](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2FProgram%2FAndroid%2Fwindows-x86_64)
+* [Android 独立工具链和 SDK 工具](https://pan.baidu.com/s/18CcFi4qGRwDMKkIt553tTQ#list/path=%2FShared%2FProgram%2FAndroid%2Fwindows-x86_64)
 
 ### Linux
 
-* [ArchLinux 包](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Farchlinux.org)
+* [ArchLinux 包](https://pan.baidu.com/s/18CcFi4qGRwDMKkIt553tTQ#list/path=%2FShared%2Farchlinux.org)
  
 ## 文档工具
 
-* [Doxygen](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Fdoxygen.nl)
-	* [GraphViz](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Fgraphviz.org)
+* [Doxygen](https://pan.baidu.com/s/18CcFi4qGRwDMKkIt553tTQ#list/path=%2FShared%2Fdoxygen.nl)
+	* [GraphViz](https://pan.baidu.com/s/18CcFi4qGRwDMKkIt553tTQ#list/path=%2FShared%2Fgraphviz.org)
 
 ## 外部依赖项的源代码
 
-* [FreeType2](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Fsf.net%2Ffreetype)
-* [FreeImage](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Fsf.net%2Ffreeimage%2FSource%20Distribution)
-	* [LibJPEG-Turbo](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Fsf.net%2Flibjpeg-turbo)
-	* [LibPNG](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Fsf.net%2Flibpng)
-		* [ZLib](http://pan.baidu.com/s/1mg9M1BU#path=%2FShared%2Fsf.net%2Flibpng%2Fzlib)
+* [FreeType2](https://pan.baidu.com/s/18CcFi4qGRwDMKkIt553tTQ#list/path=%2FShared%2Fsf.net%2Ffreetype)
+* [FreeImage](https://pan.baidu.com/s/18CcFi4qGRwDMKkIt553tTQ#list/path=%2FShared%2Fsf.net%2Ffreeimage%2FSource%20Distribution)
+	* [LibJPEG-Turbo](https://pan.baidu.com/s/18CcFi4qGRwDMKkIt553tTQ#list/path=%2FShared%2Fsf.net%2Flibjpeg-turbo)
+	* [LibPNG](https://pan.baidu.com/s/18CcFi4qGRwDMKkIt553tTQ#list/path=%2FShared%2Fsf.net%2Flibpng)
+		* [ZLib](https://pan.baidu.com/s/18CcFi4qGRwDMKkIt553tTQ#list/path=%2FShared%2Fsf.net%2Flibpng%2Fzlib)
 
