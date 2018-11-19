@@ -114,6 +114,22 @@ SHBuild_BuildOpt=-xj,2 Tools/install-sysroot.sh
 ```
 使用 2 个并行线程构建。
 
+脚本也支持变量配置构建使用的路径：
+
+```
+: ${SHBuild_SysRoot="$YSLib_BaseDir/sysroot"}
+: ${SHBuild_BuildDir:="$YSLib_BaseDir/build/$SHBuild_Host_Platform"}
+```
+
+其中：
+
+* 变量 `SHBuild_SysRoot` 指定输出的 SysRoot 根路径。
+	* 默认值为 `$YSLib_BaseDir` 下的 `sysroot` 。
+* 变量 `SHBuild_BuildDir` 指定构建使用的中间输出文件路径。
+	* 默认值为 `$YSLib_BaseDir` 下的 `build` 目录下的 `$SHBuild_Host_Platform` 子目录。
+* 变量 `YSLib_BaseDir` 是 YSLib 目录，由脚本根据版本库所在目录确定。
+* 变量 `SHBuild_Host_Platform` 是宿主平台前缀，通过调用脚本 `Tools/Scripts/SHBuild-common.sh` 中的函数 `SHBuild_CheckHostPlatform` 确定。
+
 在 stage 1 SHBuild 构建调用 NPLA1 脚本 `Tools/Scripts/SHBuild-YSLib*.txt` ，调用方式和接受的配置（构建目标等）、具体默认设置和注意事项见对应脚本的文档相关章节。
 
 # Tools/Scripts
