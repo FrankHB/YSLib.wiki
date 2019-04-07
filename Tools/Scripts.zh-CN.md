@@ -314,6 +314,8 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 * `unknown` ： 不支持的体系结构
 * 其它值：当前支持的体系结构 `uname -m` 的结果，主要包括 i686 和 x86_64
 
+若同时指定环境变量 `SHBuild_Env_Arch` 和 `SHBuild_Env_OS` ，不进行[自动环境检测](Prerequisitions.zh-CN.md)，不依赖 `uname` 。
+
 ### 函数 SHBuild_2u
 
 接受 1 个表示路径的参数。

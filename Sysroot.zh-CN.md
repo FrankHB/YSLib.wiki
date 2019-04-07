@@ -41,15 +41,19 @@ YSLib 项目提供打包 sysroot 的脚本，位于 `Tools/Scripts/install-sysro
 **建议阅读以下关于选项以及[脚本](Tools/Scripts.zh-CN.md)说明后再运行命令。**
 
 可进入 `bash` 运行以下 GNU bash 脚本：
+
 ```
 Tools/install-sysroot.sh
 ```
 直接构建和部署基础环境。
 
-**注意** 当前构建脚本使用 `uname` 判断目标的体系结构。对于 MSYS2 等环境，结果为基本系统的体系结构而不一定和目标系统相同。若使用 64 位基本系统构建 32 位目标，使用以下命令代替：
+**注意** 当前构建脚本默认使用 `uname` 判断目标的体系结构。对于 MSYS2 等环境，结果为基本系统的体系结构而不一定和目标系统相同。若使用 64 位基本系统构建 32 位目标，使用以下命令代替：
+
 ```
 SHBuild_Env_Arch=i686 Tools/install-sysroot.sh
 ```
+
+此处[自动环境检测](Prerequisitions.zh-CN.md)的机制同 shell 脚本 `Tools/Scripts/SHBuild-common.sh` 中的函数 `SHBuild_CheckUName` ，详见[脚本](Tools/Scripts.zh-CN.md)的说明。
 
 构建过程包括 `SHBuild` 可用的[多阶段构建](Tools/SHBuild.zh-CN.md)。
 
