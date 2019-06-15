@@ -13,6 +13,8 @@ The project is currently in [Alpha state(zh-CN)](Releases.zh-CN.md) with followi
 * [API](https://en.wikipedia.org/wiki/Application_programming_interface) of libraries may be modified locally and there is no guarantee for compatibility between releases.
 * [UI](https://en.wikipedia.org/wiki/User_interface) of tools (see [contents(zh-CN)](Contents.zh-CN.md) for the list) may be modified progressively across builds; unless specified elsewhere, added features are kept being [backward compatible](https://en.wikipedia.org/wiki/Backward_compatibility) within at least one next releases.
 
+See [here(zh-CN)](GettingStarted.zh-CN.md) for basic steps to use YSLib in development.
+
 See [here(zh-CN)](Releases.zh-CN.md) for releases and plans.
 
 ## Currently supported platforms

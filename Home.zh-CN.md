@@ -13,6 +13,8 @@ YSLib 项目是一个提供多个开源库组成的平台中立框架的项目�
 * 库的 [API](https://en.wikipedia.org/wiki/Application_programming_interface) 设计在局部调整而不保证在发布版本之间兼容。
 * 工具（列表参见[目录](Contents.zh-CN.md)）的 [UI](https://en.wikipedia.org/wiki/User_interface) 可能会在构建中渐进修改；除非另行约定，添加的特性在之后的至少一个发布版本中保持[向后兼容](https://en.wikipedia.org/wiki/Backward_compatibility)。
 
+关于使用 YSLib 开发的基本步骤，参见[入门](GettingStarted.zh-CN.md)。
+
 目前已发布版本、进展和计划看[这里](Releases.zh-CN.md)。
 
 ## 当前支持平台
