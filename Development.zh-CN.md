@@ -81,7 +81,12 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 		* 命名空间作用域中的 lambda 表达式，或所在函数体在其它实体，包括函数模板、类模板的成员函数以及类模板的成员函数模板。这是[未被提交和解决的 ISO C++ 缺陷](http://stackoverflow.com/questions/34717823/can-using-a-lambda-in-header-files-violate-the-odr/34721371#34721371)。此处的假定作为用于避免这个问题。
 	* 基于 [Itanium ABI](https://mentorembedded.github.io/cxx-abi/abi.html#closure-types) 的实现符合这个条件。
 * 假定特定类型的特定操作无异常抛出（但不依赖异常规范的行为），当前包括：
-	* `std::function::swap` （ [LWG 2062](http://wg21.cmeerw.net/lwg/issue2062) 起有效）。
+	* `std::string` 的默认构造函数（ [WG21 N4002](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4002.pdf) 引入了显式指定 `noexcept` ，仅从标准草案 [WG21 N4296](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4296.pdf) 起有效）。
+* 假定提供撤销标准库未定义行为的保证：
+	* 撤销 [res.on.functions]/2.5 对特定不完整类型作为模板实际参数引起未定义行为的限制，当前包括：
+		* 使用默认分配器（ `std::allocator` 的实例）的 `std::vector` 的 `value_type` 类型。
+			* 这被包含在 [WG21 N4510](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4510.html) 。
+			* `ystdex::pmr::pool_resource` 的实现从 b843[2018-11-10] 起依赖这项特性。
 * 对宿主环境中程序外部的状态的并发修改不引起未定义行为。
 	* 现有操作系统和文件系统提供的接口和实现普遍不能保证避免 [TOCTTOU 访问(en-US)](https://en.wikipedia.org/wiki/Time_of_check_to_time_of_use) 导致的问题。具体修改的结果未指定，但应不直接引起无法预测的程序行为。
 	* 除非另行指定，本项目的实现不保证检查外部程序的修改。
@@ -95,10 +100,11 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 		* 使用默认分配器（ `std::allocator` 的实例）的关联容器（即 `std::map` 和 `std::set` ）的 `value_type` 类型。
 			* 对 `std::vector` 、 `std::list` 和 `std::forward_list` ， [WG21 N4510](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4510.html) 引入了不完整类型的支持。这**不在**此处要求。关联容器的要求预期在未来被添加。
 			* 已知 libstdc++ 的实现符合这个条件。
-	        * 在 YSLib 中仅被 `YSLib::ValueNode` 通过在 `std::map` 使用递归的键类型的实现依赖。
+	        * 在 YSLib 中仅被 `YSLib::ValueNode` 通过在 `std::map` 使用递归的键类型的实现从 b338[2012-09-13] 起依赖。
 	        * 因为使用 `ystdex::map` 替代 `std::map` ，从 b830[2017-08-11] 起取消这个要求，不再依赖标准库实现提供的扩展特性。
 * 假定特定类型的特定操作无异常抛出（但不依赖异常规范的行为），包括：
 	* `std::function::swap` （ [LWG 2062](http://wg21.cmeerw.net/lwg/issue2062) 起有效）。
+		*  因为使用 `ystdex::function` 替代 `std::function` ，从 b848[2018-12-24] 起取消这个要求。
 
 ### 可选实现支持
 
@@ -130,7 +136,7 @@ YSLib 的组件有些是依赖于特定平台的，但更多是**平台中立**�
 
 ## 平台模拟
 
-除非另行约定，文档中的狭义的“模拟”概念指程序模拟。
+除非另行指定，文档中的狭义的“模拟”概念指程序模拟。
 
 YSLib 项目中，**平台模拟(platform emulation)**主要指直接以运行时环境适配层嵌入宿主平台运行时，在具体程序中提供类似被模拟的目标平台的具体特性和接口。
 
