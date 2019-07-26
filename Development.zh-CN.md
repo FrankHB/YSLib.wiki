@@ -82,11 +82,6 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 	* 基于 [Itanium ABI](https://mentorembedded.github.io/cxx-abi/abi.html#closure-types) 的实现符合这个条件。
 * 假定特定类型的特定操作无异常抛出（但不依赖异常规范的行为），当前包括：
 	* `std::string` 的默认构造函数（ [WG21 N4002](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4002.pdf) 引入了显式指定 `noexcept` ，仅从标准草案 [WG21 N4296](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4296.pdf) 起有效）。
-* 假定提供撤销标准库未定义行为的保证：
-	* 撤销 [res.on.functions]/2.5 对特定不完整类型作为模板实际参数引起未定义行为的限制，当前包括：
-		* 使用默认分配器（ `std::allocator` 的实例）的 `std::vector` 的 `value_type` 类型。
-			* 这被包含在 [WG21 N4510](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4510.html) 。
-			* `ystdex::pmr::pool_resource` 的实现从 b843[2018-11-10] 起依赖这项特性。
 * 对宿主环境中程序外部的状态的并发修改不引起未定义行为。
 	* 现有操作系统和文件系统提供的接口和实现普遍不能保证避免 [TOCTTOU 访问(en-US)](https://en.wikipedia.org/wiki/Time_of_check_to_time_of_use) 导致的问题。具体修改的结果未指定，但应不直接引起无法预测的程序行为。
 	* 除非另行指定，本项目的实现不保证检查外部程序的修改。
@@ -96,7 +91,11 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 以下要求已被修改或取消。
 
 * 假定提供撤销标准库未定义行为的保证：
-	* 撤销 [res.on.functions]/2.5 对特定不完整类型作为模板实际参数引起未定义行为的限制，当前包括：
+	* 撤销 [res.on.functions]/2.5 对特定不完整类型作为模板实际参数引起未定义行为的限制，包括：
+		* 使用默认分配器（ `std::allocator` 的实例）的 `std::vector` 的 `value_type` 类型。
+			* 这被包含在 [WG21 N4510](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4510.html) 。
+			* `ystdex::pmr::pool_resource` 的实现从 b843[2018-11-10] 起依赖这项特性。
+			* 从 b863[2019-07-26] 起不使用不完整类型的元素而不再依赖这项特性。
 		* 使用默认分配器（ `std::allocator` 的实例）的关联容器（即 `std::map` 和 `std::set` ）的 `value_type` 类型。
 			* 对 `std::vector` 、 `std::list` 和 `std::forward_list` ， [WG21 N4510](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4510.html) 引入了不完整类型的支持。这**不在**此处要求。关联容器的要求预期在未来被添加。
 			* 已知 libstdc++ 的实现符合这个条件。
