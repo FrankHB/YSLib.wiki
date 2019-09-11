@@ -37,10 +37,21 @@ build 600 起用于发布和测试的二进制文件使用此方式构建。
 
 当前包含了平台中立项目（便于源代码管理，不实际生成）、 DS 项目 、 MinGW32 项目和 Android 项目，但仅支持生成使用 make 的平台（ DS 和 Android ，需要对应的工具链支持）。因为正确支持的语言特性不足， Visual Studio 使用的编译器不能正常生成 Win32 项目。
 
-使用 Microsoft Visual Studio 打开文件，需以下环境变量以保证路径 DS 项目解析正确（以下路径仅为示例）：
+使用 Microsoft Visual Studio 打开文件，需特定的环境变量以保证使用 makefile 的项目可构建。以下（使用 兼容 `bash` 的）路径仅为示例：
+
+DS 项目：
+
 ```
-DKP_HOME = F:\devkitPro
+DEVKITPRO=/opt/devkitpro
 ```
+
+Android 项目：
+
+```
+ANDROID_SDK = /d/Android/sdk
+PATH = /d/clang-android/bin:/c/Program\ Files/Java/jdk1.8.0_211/bin:$PATH
+```
+
 **注意** Visual Studio 项目使用的 makefile 命令行依赖 `bash` 以及时检测到错误停止生成，可参见[先决条件](Prerequisitions.zh-CN.md)配置宿主环境。
 
 支持生成的 Visual Studio 项目包含依赖性，不需要另行设置；也支持清理命令。
