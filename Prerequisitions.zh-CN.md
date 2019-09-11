@@ -301,18 +301,18 @@ Microsoft Visual C++ 提供 [`/SUBSYSTEM` 链接器选项](http://msdn.microsoft
 
 支持的构建环境：
 
-* Android 开发环境（仅测试了 Windows x64 宿主环境），包括
-	* 使用 `make` 的公共构建环境
-	* JDK（仅测试 JDK8 ）
-	* Android SDK
-	* Android SDK Build-tools
-	* 使用 Android NDK 打包的用于交叉编译的独立工具链（构建脚本参见 `Tools/make-clang-android.sh` ，之后不需使用 NDK ）
-	* 用于打包 APK 的私钥（用 Tools/create-android-debug-keystore.sh 可生成默认私钥）
+* Android 开发环境（仅测试 Windows x64 宿主环境），包括：
+	* 使用 `make` 的公共构建环境。
+	* JDK（仅测试 Oracle JDK 1.8 ；注意 Android 仅支持部分 Java 8 特性）。
+	* Android SDK 。
+	* Android SDK Build-tools 。
+	* Android NDK （仅使用独立工具链）。
+	* 用于打包 APK 的私钥（用 Tools/create-android-debug-keystore.sh 可生成默认私钥）。
 
 支持的运行环境：
 
-* Android 模拟器，运行操作系统 Android 2.3 （对应 API level 9 ），或更高版本（未测试，可能有兼容性问题）
-* 真实机器，操作系统要求同上（未正式测试，可能有兼容性问题）
+* Android 模拟器，运行操作系统 Android 5 （对应 API level 21 ），或更高版本（未测试，可能有兼容性问题）。
+* 物理设备，操作系统要求同上（未正式测试，可能有兼容性问题）。
 
 # PC/Linux
 
