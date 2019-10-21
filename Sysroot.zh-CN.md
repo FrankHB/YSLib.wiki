@@ -28,11 +28,11 @@ Sysroot 使用的文件系统路径满足[运行](Run.zh-CN.md)环境对外部�
 
 # 安装脚本
 
-YSLib 项目提供打包 sysroot 的脚本，位于 `Tools/Scripts/install-sysroot.sh` 。默认输出的位置为版本库根目录下的 `sysroot` 目录。
+YSLib 项目提供打包 Sysroot 的脚本，位于 `Tools/Scripts/install-sysroot.sh` 。默认输出的位置为版本库根目录下的 `sysroot` 目录。
 
 关于脚本的其它行为，参见[脚本](Tools/Scripts.zh-CN.md)的有关说明。
 
-# MinGW sysroot 开发指令
+# MinGW Sysroot 开发指令
 
 ## 基础环境
 
@@ -66,6 +66,8 @@ SHBuild_Env_Arch=i686 Tools/install-sysroot.sh
 	* 安装 stage 1 SHBuild 后默认在部署的 `/sysroot/.shbuild` 继续构建目录
 * 若不需要使用预编译头文件，可参考[脚本](Tools/Scripts.zh-CN.md)说明设置变量
 * 若仅需避免产生警告，确保编译器命令行使用恰当选项，如添加 `-Wno-invalid-pch`
+
+但注意，**预编译头文件不保证对不同的 Windows 系统版本兼容**，参见[先决条件](Prerequisitions.zh-CN.md)中 PC(Win32) 平台关于操作系统版本的说明。
 
 ## 应用程序构建脚本
 

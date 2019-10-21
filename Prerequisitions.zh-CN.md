@@ -12,6 +12,8 @@
 
 若不使用特定的特性或构建平台，构建环境的部分要求是可选的。
 
+以下各节的环境配置以“宿主平台/目标平台(目标平台名)”为标题指定，其中目标平台名是正式的配置名称（也在其它项目文档中作为配置名称使用），若和平台一致则被省略；其它平台的标识当前仅为明确开发流程，在用户文档中使用。对宿主平台和目标平台两者一致的情形，只标识一个平台。关于“平台”的一般含义，参见[术语](Terminology.zh-CN.md)。
+
 ## 公共构建环境
 
 构建环境提供工具链（语言实现）和构建需要的工具。某些工具被不同的构建环境共享（但可能仍需针对不同构建平台使用不同二进制程序）。
@@ -105,6 +107,40 @@ export DEVKITARM=/C/devkitPro/devkitARM
 devkitPro 在 Windows 下提供 MSYS ，在 devkitPro 安装目录下 `msys/bin` 包含 `bash` 等程序。可把此路径添加到环境变量 `PATH` 。也可使用 MSYS2 替代。
  
 发布和一般提交时仅测试 devkitPro 最新版本，目标平台三元组 arm-none-eabi。
+
+## PC(Win32)
+
+Windows 平台使用 Microsoft VC++ 构建。因为一些已知的问题，暂不正式支持。参见以下 MinGW32 平台的构建条件以获取 Windows 可执行文件。
+
+但以下的部分信息和 MinGW 通用。
+
+### Windows 子系统(subsystem)
+
+[Windows NT 内核以上支持不同的称为*子系统* 的用户模式运行时环境](http://zh.wikipedia.org/zh-cn/Windows_NT%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84) ，主要包括 Win32 子系统、 OS/2 子系统和 POSIX 子系统。
+
+因为标准库实现以及 YFramework 的部分组件依赖 Win32 API ， YSLib 在 Windows 上的实现依赖 Win32 子系统。
+
+Microsoft Visual C++ 提供 [`/SUBSYSTEM` 链接器选项](http://msdn.microsoft.com/zh-cn/library/fcc1zstk.aspx)来指定不同的子系统。在此 `CONSOLE` 指定控制台程序，而 `WINDOWS` 指定非控制台的通常使用 GUI 的程序，它们都使用 Win32 子系统实现。
+
+控制台程序和 GUI 程序的入口不同，也有一些行为上的不同。例如，启动控制台程序默认会显示命令行窗口； GUI 程序忽略命令行的交互式输入。
+
+### 操作系统版本
+
+Windows 操作系统版本一般对（非交叉编译的）构建没有直接影响，但有以下例外：
+
+GCC 的**预编译头文件不保证对系统兼容**：升级系统后可能出现错误，例如升级 Windows 10 1803 以后的系统，使用旧的预编译头文件（而不更改编译器二进制文件），可能出现以下内部错误：
+
+```
+internal error in mingw32_gt_pch_use_address, at config/i386/host-mingw32.c:184: MapViewOfFileEx: 试图访问无效的地址。
+```
+
+此时删除所有预编译头文件，或不使用预编译头文件重新构建即可。类似的问题在其它的项目中[也是已知的问题](https://jira.reactos.org/browse/CORE-8053)，使用类似的方式解决。
+
+另外，[部分 Windows 版本可能存在不明原因的内核缺陷导致类似的问题](https://github.com/msys2/MINGW-packages/issues/5067)。不仅限于构建，这些问题可能对运行也有影响。
+
+### 预编译头文件
+
+部分构建使用可选的预编译头文件。
 
 ## PC(MinGW32)
 
@@ -285,15 +321,9 @@ export make=/path-to-another-msys2-root/mingw32/make
 
 ### Windows 子系统(subsystem)
 
-[Windows NT 内核以上支持不同的称为*子系统* 的用户模式运行时环境](http://zh.wikipedia.org/zh-cn/Windows_NT%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84) ，主要包括 Win32 子系统、 OS/2 子系统和 POSIX 子系统。
+基本内容参见以上 PC(Win32) 平台关于 Windows 子系统(subsystem) 的介绍。
 
-因为标准库实现以及 YFramework 的部分组件依赖 Win32 API ， YSLib 在 Windows 上的实现依赖 Win32 子系统。
-
-Microsoft Visual C++ 提供 [`/SUBSYSTEM` 链接器选项](http://msdn.microsoft.com/zh-cn/library/fcc1zstk.aspx)来指定不同的子系统。在此 `CONSOLE` 指定控制台程序，而 `WINDOWS` 指定非控制台的通常使用 GUI 的程序，它们都使用 Win32 子系统实现。
-
-控制台程序和 GUI 程序的入口不同，也有一些行为上的不同。例如，启动控制台程序默认会显示命令行窗口； GUI 程序忽略命令行的交互式输入。
-
-在 MinGW 工具链的命令行中，选项 `-mconsole` 和 `-mwindows` 对应以上选项。若没有指定，一般默认为前者。通常 `-mwindows` 隐式使用一些附加的库，如 `-lgdi32 -lcomdlg32` 。和 VC++ 不同，当前使用的 MinGW 实现一般可以支持统一使用 `main` 作为入口，不需要特别修改。
+在 MinGW 工具链的命令行中，选项 `-mconsole` 和 `-mwindows` 对应 Microsoft VC++ 工具链的子系统选项。若没有指定，一般默认为前者。通常 `-mwindows` 隐式使用一些附加的库，如 `-lgdi32 -lcomdlg32` 。和 VC++ 不同，当前使用的 MinGW 实现一般可以支持统一使用 `main` 作为入口，不需要特别修改。
 
 对 `gcc` 或 `g++` ，使用 `-dumpspecs` 查看内建支持的 specs 。 Clang/Clang++ 不适用 specs ，需要查看文档和源代码。
 
