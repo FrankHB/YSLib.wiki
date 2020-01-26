@@ -534,7 +534,7 @@ C 编译器一般命令行选项，默认值为 `$C_CXXFLAGS_COMMON $CFLAGS_STD 
 
 ### 变量 CFLAGS_WARNING
 
-C++ 编译器警告命令行选项，默认值包含以下列表中的内容：
+C 编译器警告命令行选项，默认值包含以下列表中的内容：
 
 * 变量 `CFLAGS_WARNING` 的内容
 * `-Wctor-dtor-privacy`
@@ -656,7 +656,7 @@ C++ 编译器使用的命令行选项，默认值为 `$C_CXXFLAGS_PIC $CXXFLAGS_
 CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 ```
 
-**使用预编译头选项和缺陷同 `Tools/Scripts/SHBuild-build.sh` 。**
+**使用预编译头选项和缺陷同 `Tools/Scripts/SHBuild-build.sh` 。其中的特性未指定使用 shell 实现，和后者可能存在 shell 环境中可见的差异。**
 
 ### Tools/Scripts/SHBuild-YSLib-build.txt
 
