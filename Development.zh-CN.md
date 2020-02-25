@@ -69,9 +69,9 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 	* 定宽整数 `std::intN_t` 和 `std::uintN_t` （其中 N 为 8 、 16 、 32 或 64 ）；
 	* 类型 `std::uintptr_t` 。
 * 满足以下实现定义行为的要求：
-	* 至少支持 `std::placeholders::_7` （按 ISO C++11 Annex B [implimits] ，符合标准的下限为 10 ）。
-* 假定用于迭代器 `difference_type` （含 `std::ptrdiff_t` ）或坐标计算的有符号整数作为显式转换的目标类型且结果不能在范围内表示时，不引起副作用且结果的值不是能在此范围内表示的任意值（即为小于 `0` 的值）。
-	* 当前标准中结果由实现定义。 [WG21 P0907](http://wg21.link/p0907) 已提议修改使用补码表示，符合此要求。
+	* 至少支持 `std::placeholders::_7`（按 ISO C++11 Annex B [implimits] ，符合标准的下限为 10 ）。
+* 假定用于迭代器 `difference_type`（含 `std::ptrdiff_t` ）或坐标计算的有符号整数作为显式转换的目标类型且结果不能在范围内表示时，不引起副作用且结果的值不是能在此范围内表示的任意值（即为小于 `0` 的值）。
+	* 当前标准中结果由实现定义。[WG21 P0907](http://wg21.link/p0907) 已提议修改使用补码表示，符合此要求。
 * 实现已解决[标准使用(en-US)](StandardUsing.en-US.md) 中的 Workarounds 列出的 Defect Report 问题。
 * 假定被包含在具有外部链接实体的函数体或声明命名空间作用域中外部链接名称的被 ODR 使用([odr-used](http://eel.is/c++draft/basic.def.odr#3)) 的 lambda 表达式相同。
 	* 否则会引起被包含的代码中的 lambda 在多个翻译单元 ODR 使用时[违反 ODR 引发未定义行为](http://eel.is/c++draft/basic.def.odr#6) 。此类未定义行为包括以下情形：
@@ -82,6 +82,18 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 	* 基于 [Itanium ABI](https://mentorembedded.github.io/cxx-abi/abi.html#closure-types) 的实现符合这个条件。
 * 假定特定类型的特定操作无异常抛出（但不依赖异常规范的行为），当前包括：
 	* `std::string` 的默认构造函数（ [WG21 N4002](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4002.pdf) 引入了显式指定 `noexcept` ，仅从标准草案 [WG21 N4296](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4296.pdf) 起有效）。
+* 假定用户代码中的异常和标准库 RTTI 对象满足 ODR ，即使是在使用动态库的宿主实现中，但影响用户代码生成的实现的二进制约定（如 [ARM64](llvm.org/rL205139) ）除外。
+	* 这要求用户代码不依赖影响相关符号可见性而导致 ODR 失效的特性。
+		* 例如，这不允许如 `dlopen` 使用 `RTLD_LOCAL` 加载具有相关符号的库。
+	* 这允许 `std::type_info` 的比较操作的散列操作的高效实现。
+		* 使用 libstdc++ 时，需要定义宏 `__GXX_MERGED_TYPEINFO_NAMES` 为 `1` 。
+			* 这对应默认选项的[修改](https://gcc.gnu.org/viewcvs/gcc?view=revision&revision=149964) 。
+			* 一般不调整 `__GXX_TYPEINFO_EQUALITY_INLINE` ，使用默认选项。
+		* 其它实现暂不使用选项支持，以避免和二进制约定冲突。
+			* libc++ 不支持另行调整，由实现根据平台环境指定 `_LIBCPP_HAS_NONUNIQUE_TYPEINFO` 。
+	* 链接时除实现的二进制约定，假定 `std::type_info` 相关的符号被共享。
+		* 这不允许在实现生成以外显式地[隐藏相关的符号](https://stackoverflow.com/questions/19496643/using-clang-fvisibility-hidden-and-typeinfo-and-type-erasure)（如通过 `#pragma` 预处理指令或 `-fvisibility=hidden` 编译器命令行选项）。
+		* 这一般要求在兼容 GNU ld 的链接器在[命令行选项](https://sourceware.org/binutils/docs/ld/Options.html#Options)中使用 `--dynamic-list-cpp-typeinfo` 等方式导出相关符号（也允许但不要求使用 `-rdynamic` 或 `-export-dynamic` ）。
 * 对宿主环境中程序外部的状态的并发修改不引起未定义行为。
 	* 现有操作系统和文件系统提供的接口和实现普遍不能保证避免 [TOCTTOU 访问(en-US)](https://en.wikipedia.org/wiki/Time_of_check_to_time_of_use) 导致的问题。具体修改的结果未指定，但应不直接引起无法预测的程序行为。
 	* 除非另行指定，本项目的实现不保证检查外部程序的修改。
@@ -99,8 +111,8 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 		* 使用默认分配器（ `std::allocator` 的实例）的关联容器（即 `std::map` 和 `std::set` ）的 `value_type` 类型。
 			* 对 `std::vector` 、 `std::list` 和 `std::forward_list` ， [WG21 N4510](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4510.html) 引入了不完整类型的支持。这**不在**此处要求。关联容器的要求预期在未来被添加。
 			* 已知 libstdc++ 的实现符合这个条件。
-	        * 在 YSLib 中仅被 `YSLib::ValueNode` 通过在 `std::map` 使用递归的键类型的实现从 b338[2012-09-13] 起依赖。
-	        * 因为使用 `ystdex::map` 替代 `std::map` ，从 b830[2017-08-11] 起取消这个要求，不再依赖标准库实现提供的扩展特性。
+			* 在 YSLib 中仅被 `YSLib::ValueNode` 通过在 `std::map` 使用递归的键类型的实现从 b338[2012-09-13] 起依赖。
+			* 因为使用 `ystdex::map` 替代 `std::map` ，从 b830[2017-08-11] 起取消这个要求，不再依赖标准库实现提供的扩展特性。
 * 假定特定类型的特定操作无异常抛出（但不依赖异常规范的行为），包括：
 	* `std::function::swap` （ [LWG 2062](http://wg21.cmeerw.net/lwg/issue2062) 起有效）。
 		*  因为使用 `ystdex::function` 替代 `std::function` ，从 b848[2018-12-24] 起取消这个要求。
