@@ -4,6 +4,12 @@ YSLib 项目提供一系列工具脚本。这些脚本主要集中位于 `Tools`
 
 # 解释环境
 
+脚本解释器要求宿主环境（符合 YSLib 源码 `YF_Hosted` 定义支持的平台，指具有操作系统的环境）。
+
+除非另行指定，脚本以文件的形式部署。
+
+## 脚本文件
+
 **脚本总是使用以下约定的扩展名。**
 
 除了 Windows 命令解释器使用的 `.cmd` 文件以及 NPLA1 脚本使用的 `.txt` 文件，所有脚本使用 [Shebang](http://zh.wikipedia.org/zh-cn/Shebang) 明确需要使用的解释环境（详见 Shell 脚本的说明）。
@@ -11,6 +17,12 @@ YSLib 项目提供一系列工具脚本。这些脚本主要集中位于 `Tools`
 Windows 命令解释器脚本因为实现限制使用本机 ANSI 代码页的编码，约定为兼容 ASCII 。
 
 NPLA1 脚本约定使用带有 BOM 的 UTF-8 编码（去除 BOM 的脚本可能兼容 ASCII ）。详见 [stage 1 SHBuild 中关于 NPL 支持的说明](SHBuild.zh-CN.md)。
+
+## 外部环境
+
+项目中提供的脚本在版本库中具有固定的相对路径。除解释环境适用的公共的约定（如提供一般类 UNIX 系统使用的文件系统布局的 [FHS（文件系统层次结构标准）](https://zh.wikipedia.org/zh-cn/%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E5%B1%82%E6%AC%A1%E7%BB%93%E6%9E%84%E6%A0%87%E5%87%86)），脚本不预设绝对路径的假定。
+
+**警告** 小心处理路径。当前脚本直接或间接使用的所有涉及文件系统递归操作均不假设检查遍历的目标之间是否重复，若使用不恰当的目录链接，可能造成未预期的行为（如复制指向父目录的目录链接时可引起无限递归）。部署时应提前确保不存在这样的链接。
 
 # 接口约定
 
@@ -20,7 +32,7 @@ NPLA1 脚本约定使用带有 BOM 的 UTF-8 编码（去除 BOM 的脚本可能
 
 一些脚本被用于构建。构建脚本的一般形式提供配置和生成阶段的自动化功能。
 
-配置阶段设置交互环境（典型地，环境变量）。
+配置阶段设置交互环境（典型地，通过执行命令前设置的环境变量）。
 
 生成阶段调用合适的工具完成构建。
 
@@ -50,12 +62,13 @@ NPLA1 脚本约定使用带有 BOM 的 UTF-8 编码（去除 BOM 的脚本可能
 
 为简化脚本代码，用户需要保证调用 shell 脚本时，环境应满足以下条件，否则行为未指定：
 
-* 变量 `IFS` 未设置或设置为默认值。
+* 变量 `IFS` 未设置或设置为默认值 `:` 。
 * 同 `bash` 的 `-p` 选项启用时效果相同。
 	* 用户应保证不设置 `CDPATH` 等 `-p` 忽略的环境变量及 `$BASH_ENV` 等启动文件以避免未预期的不同行为。
 * 脚本文件不是目标在不同目录中的符号链接。
 	* 允许使用 `BASH_SOURCE[0]` 或 `${BASH_SOURCE%/*}` 等形式较可靠地判断脚本文件的路径。
 	* 部分脚本可能有更进一步的使用限制，可能直接使用 `"$0"` 判断路径。
+* 不使用和脚本中函数名冲突的别名。（在 bash 中，这默认不需要关注，需使用 `shopt -s expand_aliases` 显式启用引起冲突的功能。）
 
 脚本实现中的调用不受以上限制。
 
@@ -72,6 +85,10 @@ NPLA1 脚本约定使用带有 BOM 的 UTF-8 编码（去除 BOM 的脚本可能
 
 ## Shell 语言使用规约
 
+除非另行指定，已定义的 shell 函数假定不被其它变量覆盖。（这允许实现省略 `readonly -f` 或 `declare -g -r -f` 声明，且允许使用相同的定义覆盖以简化调试。）
+
+除非另行指定，返回非数值的 shell 函数使用 `echo` 输出返回的值。
+
 非生成的代码中不使用包含 `__` 的名称。
 
 公开函数的函数名及公开的变量名不以 `_` 结尾，否则以一个 `_` 结尾。
@@ -84,7 +101,13 @@ NPLA1 脚本约定使用带有 BOM 的 UTF-8 编码（去除 BOM 的脚本可能
 
 针对 [Sysroot](../Sysroot.zh-CN.md) 构建的需求，当前支持 NPLA1 限于特定实现初始化例程支持。
 
-在 shell 脚本中， NPL 代码以字符串的形式存储。
+在 shell 脚本中，NPL 代码以字符串的形式存储。
+
+NPLA1 脚本可提供部分 shell 脚本中的同名函数。除非另行指定，这些函数的调用接口以及功能和 shell 脚本中的同名函数一致，但实现和以下行为不保证相同：
+
+* 缓存的变量及相关的输出提示信息；
+* 性能；
+* 影响的非公开环境变量等其它外部环境状态。
 
 # Tools
 
@@ -128,21 +151,19 @@ SHBuild_BuildOpt=-xj,2 Tools/install-sysroot.sh
 * 变量 `SHBuild_BuildDir` 指定构建使用的中间输出文件路径。
 	* 默认值为 `$YSLib_BaseDir` 下的 `build` 目录下的 `$SHBuild_Host_Platform` 子目录。
 * 变量 `YSLib_BaseDir` 是 YSLib 目录，由脚本根据版本库所在目录确定。
-* 变量 `SHBuild_Host_Platform` 是宿主平台前缀，通过调用脚本 `Tools/Scripts/SHBuild-common.sh` 中的函数 `SHBuild_CheckHostPlatform` 确定。
+* 变量 `SHBuild_Host_Platform` 是宿主平台前缀，由脚本 `Tools/Scripts/SHBuild-common.sh` 中的函数 `SHBuild_Platform_Detect` 确定。
 
-在 stage 1 SHBuild 构建调用 NPLA1 脚本 `Tools/Scripts/SHBuild-YSLib*.txt` ，调用方式和接受的配置（构建目标等）、具体默认设置和注意事项见对应脚本的文档相关章节。
+在 stage 1 SHBuild 构建调用 NPLA1 脚本 `Tools/Scripts/SHBuild-YSLib*.txt` ，调用方式和接受的配置（构建目标等）、具体默认设置和注意事项见对应 shell 脚本的文档相关章节。
 
 # Tools/Scripts
 
 这个目录的脚本可用于整个项目或项目核心部分的构建工具使用。
 
-当前有以下脚本忽略重复的 `.` 或 `source` ：
+当前有以下脚本忽略重复的 `.` 或 `source` 命令：
 
 * SHBuild-common.sh
 
 以前缀 `SHBuild_` 起始的名称保留使用。其中前缀 `SHBuild_Env_` 总是表示环境配置的只读变量名。
-
-**警告** 小心处理路径。当前脚本直接或间接使用的所有涉及文件系统递归操作均不假设检查遍历的目标之间是否重复，若使用不恰当的目录链接，可能造成未预期的行为（如复制指向父目录的目录链接时可引起无限递归）。部署时应提前确保不存在这样的链接。
 
 ## Tools/Scripts/GenerateProjects.sh
 
@@ -402,13 +423,31 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 
 接受第一个参数指定的路径的头文件安装到第二个参数指定的路径下并使用第三个参数指定的命令行构建 GNU 预编译头。
 
+### 函数 SHBuild_Platform_Detect
+
+通过参数指定的操作系统和体系结构名，并结合环境变量，确定平台名称，检查非空并返回。
+
+当前支持的结果包括：
+
+* MinGW64
+* MinGW32
+* 第一个参数指定的操作系统名
+
+当前 `Win32` 系统外的结果和 `SHBuild_CheckUName` 结果一致。否则，处理如下：
+
+* 若环境变量 `MSYSTEM` 设置为 `MINGW64` 或 `MINGW32` ，结果对应为 `MinGW64` 或 `MinGW32` 。
+* 否则，若操作系统名为 `Win32` ：
+	* 若体系结构为 `x86_64` ，则结果为 `MinGW64` 。
+	* 否则，结果为 `MinGW32` 。
+* 否则，结果为操作系统名。
+
 ### 函数 SHBuild_CheckHostPlatform
 
-调用 `SHBuild_CheckUName` ，初始化非空只读变量 `SHBuild_Host_Platform` 的值。
+调用 `SHBuild_CheckUName` ，初始化变量 `SHBuild_Host_Platform` 的值。
 
 初始化的值为宿主平台的名称，用于初始化构成路径等。
 
-当前 `Win32` 系统的结果为 `MinGW32` ，其它和 `SHBuild_CheckUName` 结果一致。
+当前 `Win32` 系统外的结果和 `SHBuild_CheckUName` 结果一致。
 
 ### 函数 SHBuild_CheckPCH
 
