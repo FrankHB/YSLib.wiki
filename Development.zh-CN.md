@@ -165,27 +165,34 @@ YSLib 项目严格使用 ISO C++ 的子集和特定实现的可选的扩展。�
 
 YBase 只直接依赖 ISO C++ 标准库。
 
-YFramework 默认依赖经过修改的 FreeType2 和 FreeImage 。其中前者当前仅修改头文件，经过特别处理和官方发布的直接构建的版本二进制兼容，可以被系统库替换。不同平台对应的静态库(`.a`)文件查找的目录如下：
+YFramework 默认依赖经过修改的 FreeType2 和 FreeImage 。其中前者当前仅修改头文件，经过特别处理和官方发布的直接构建的版本二进制兼容，可以被系统库替换。
+
+当前版本中，不同宿主平台对应的静态库文件（后缀名为 `.a` ）查找的目录如下：
 
 * /YFramework/DS/lib
-* /YFramework/MinGW32/lib-i686
-* /YFramework/MinGW32/lib-x86_64
+* /YFramework/MinGW32/lib
+* /YFramework/MinGW64/lib
 * /YFramework/Android/lib
-* /YFramework/Linux/lib-i686
-* /YFramework/Linux/lib-x86_64
+* /YFramework/Linux/lib
+
+（当前 Android 和 Linux 仅支持单一本机体系结构，实际仅测试 Android ARMv7 和 Linux x86_64 。）
 
 构建 YFramework 时需包含 `3rdparty/include` 目录的头文件。 [Sysroot](Sysroot.zh-CN.md) 安装脚本 [Tools/install-sysroot.sh](Tools/Scripts.zh-CN.md) 会复制包括上面的头文件在内的文件。
 
 当前已经使用的详细外部依赖项详见 YSLib 项目文档 `doc/Dependencies.txt` 。
 
-**注意** 版本库历史中包括静态库(`.a`) 文件，但为减少版本库大小，不再更新且可能移除，使用外部源或自行构建的方式替代。参见[归档](Archives.zh-CN.md)获取单独配置或和源代码目录集成的已编译的外部依赖项。版本库历史的静态库位于以下位置：
+**注意** 版本库历史中包括静态库(`.a`) 文件，但为减少版本库大小，不再更新且可能移除，使用外部源或自行构建的方式替代。参见[归档](Archives.zh-CN.md)获取单独配置或和源代码目录集成的已编译的外部依赖项。
+
+在 build 885 之前，版本库历史的对应的宿主平台中的静态库位于以下位置：
 
 * /YFramework/DS/lib
 * /YFramework/MinGW32/lib-i686
 * /YFramework/Android/lib
 * /YFramework/Linux/lib-x86_64
 
-其中 Android 平台只包括 FreeType2 ， Linux 平台只包括 FreeImage 。其它平台包括 FreeType2 和 FreeImage 库文件。
+其中 Android 平台只包括 FreeType2 ，Linux 平台只包括 FreeImage 。其它平台包括 FreeType2 和 FreeImage 库文件。
+
+其它平台中，只有随其它文件的发布版本包含完整更新，否则压缩包中可能只有其中一个库文件。
 
 关于自行构建外部依赖项的方法，参见[构建说明](Build.zh-CN.md)。
 
