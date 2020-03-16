@@ -152,6 +152,7 @@ SHBuild_BuildOpt=-xj,2 Tools/install-sysroot.sh
 	* 默认值为 `$YSLib_BaseDir` 下的 `build` 目录下的 `$SHBuild_Host_Platform` 子目录。
 * 变量 `YSLib_BaseDir` 是 YSLib 目录，由脚本根据版本库所在目录确定。
 * 变量 `SHBuild_Host_Platform` 是宿主平台前缀，由脚本 `Tools/Scripts/SHBuild-common.sh` 中的函数 `SHBuild_Platform_Detect` 确定。
+* 变量 `SHBuild_SystemPrefix` 是系统前缀，在 SysRoot 根路径下决定安装路径，由脚本 `Tools/Scripts/SHBuild-common.sh` 中的函数 `SHBuild_GetSystemPrefix` 确定。
 
 在 stage 1 SHBuild 构建调用 NPLA1 脚本 `Tools/Scripts/SHBuild-YSLib*.txt` ，调用方式和接受的配置（构建目标等）、具体默认设置和注意事项见对应 shell 脚本的文档相关章节。
 
@@ -217,13 +218,13 @@ SHBuild_BuildOpt=-xj,2 Tools/install-sysroot.sh
 
 ## Tools/Scripts/SHBuild-BuildApp.sh
 
-应用程序构建脚本。可利用此工具脚本构建特定_配置_ 下使用 YSLib 库和基础环境开发的应用程序。此脚本位于 `Tools/Scripts` 目录内，会被部署到基础环境的 `usr/bin` 目录下。
+应用程序构建脚本。可利用此工具脚本构建特定_配置_ 下使用 YSLib 库和基础环境开发的应用程序。
 
 当前只支持构建，不支持部署。
 
 构建时调用的工具链命令行使用 `Tools/Scripts/SHBuild-common-options.sh` 和 `Tools/Scripts/SHBuild-common-toolchain.sh` 中的选项，详见以下相关章节。
 
-**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到 `usr/bin` 目录下。
+**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到安装路径下的 `bin` 目录下。
 
 ### 基本原理
 
@@ -289,7 +290,7 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 
 被应用程序构建脚本包含的脚本，提供公共基础功能。
 
-**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到 `usr/bin` 目录下。
+**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到安装路径下的 `bin` 目录下。
 
 ### 函数 SHBuild_Put
 
@@ -441,6 +442,20 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 	* 否则，结果为 `MinGW32` 。
 * 否则，结果为操作系统名。
 
+### 函数 SHBuild_GetSystemPrefix
+
+按参数指定的平台名称字符串返回系统前缀字符串。
+
+系统前缀用于在文件系统中安装部署。
+
+当前支持的结果包括：
+
+* 参数为 `MinGW64` 时，结果为 `/mingw64` ；
+* 参数为 `MinGW32` 时，结果为 `/mingw32` ；
+* 否则，结果为 `/usr` 。
+
+另见 [Sysroot](../Sysroot.zh-CN.md) 。
+
 ### 函数 SHBuild_CheckHostPlatform
 
 调用 `SHBuild_CheckUName` ，初始化变量 `SHBuild_Host_Platform` 的值。
@@ -461,7 +476,7 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 
 若某个变量提供默认值且执行脚本时没有非空值，则设置为脚本提供的默认值。
 
-**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到 `usr/bin` 目录下。
+**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到安装路径下的 `bin` 目录下。
 
 支持 GCC/G++ 和 Clang/Clang++ 。
 
@@ -657,7 +672,7 @@ C++ 编译器使用的命令行选项，默认值为 `$C_CXXFLAGS_PIC $CXXFLAGS_
 
 默认使用 `gcc`/`g++`/`ar` 作为 C 编译器/ C++ 编译器和归档器，并使用 C++ 编译器命令作为链接器。
 
-**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到 `usr/bin` 目录下。
+**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到安装路径下的 `bin` 目录下。
 
 ## Tools/Scripts/SHBuild-self-host.sh
 
