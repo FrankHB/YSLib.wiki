@@ -34,11 +34,11 @@ English wording documentation is intended to be conforming to [the ISO/IEC direc
 
 ### Editions in languages
 
-A set of documentation may be in one (natural) language. The [IETF language tag](http://en.wikipedia.org/wiki/IETF_language_tag) with at least one subtag and additional prefix dot(`.`) shall be placed in the end of identifier of the resource before the dot and the extension name (if any). Otherwise the documentation shall be in multiple languages or without text contents (e.g. containing only ideographic images), and no language code shall be in the identifier of the resource.
+A set of documentation may be in one (natural) language. The [IETF language tag](http://en.wikipedia.org/wiki/IETF_language_tag) with at least one subtag and an additional prefix dot(`.`) shall be placed in the end of identifier of the resource before the dot and the extension name (if any). Otherwise the documentation shall be in multiple languages or without text contents (e.g. containing only ideographic images), and no language code shall be in the identifier of the resource.
 
 When the additional dot and tag is removed, all different resource with same names shall refer to the same set of contents only in different languages, or at least one of them shall be *incomplete* which means to be *completed* as in former case. The resource is one *edition* in the specific language of the documentation.
 
-Unless explicitly specified, when the meaning is in conflict for multiple editions in different languages, the complete one shall be valid over others. If there are no only one complete edition, the validity is specified in following order:
+Unless explicitly specified, when the meaning is in conflict for multiple editions in different languages, the complete one shall be valid over others. If there is not only one complete edition, the validity is specified in following order:
 
 * `en-US`
 * `en`
@@ -49,18 +49,41 @@ If no one edition in above languages is complete, the documentation is defective
 
 A language tag may be used to annotate one or more words in text. An annotation of such use is a *language tag annotation*, which consists of a tag combined with one pair of enclosing parentheses (namely, `(` and `)`).
 
-[Hyperlinks](https://en.wikipedia.org/wiki/Hyperlink) in pages should preferrably link to localized contents corresponding to the language or one of the major languages used in the page (if any) when suitable. If contents of the linked target is in other languages (esp. when there are more than one semantically identical editions in multiple languages), at least one language tag for majority of the contents should be noted subsequent to the hyperlink; otherwise, the tag should be omitted. For compatibility of client programs, each link of [URI](https://en.wikipedia.org/wiki/URI) should be encoded in form of normalized [Percent-Encoding in RFC 3986](https://tools.ietf.org/html/rfc3986#section-2.1).
+[Hyperlinks](https://en.wikipedia.org/wiki/Hyperlink) in pages should preferrably link to localized contents corresponding to the language or one of the major languages used in the page (if any) when suitable. If contents of the linked target is in other languages (esp. when there are more than one semantically identical editions in multiple languages), at least one language tag for majority of the contents should be noted subsequent to the hyperlink; otherwise, the tag should be omitted.
 
-Additionally, several hyperlinks are normalized with same form for specific language. Currently the rule consists of following cases:
+For compatibility of client programs, each link of [URI](https://en.wikipedia.org/wiki/URI) should be encoded in form of normalized [Percent-Encoding in RFC 3986](https://tools.ietf.org/html/rfc3986#section-2.1).
 
-* For [Chinese Wikipedia(zh-CN)](https://zh.wikipedia.org/zh-cn), the link shall following the rule in [the language conversion help page(zh-CN)], with small letter "cn" in the link.
+Additionally, several hyperlinks are normalized with the same form for a specific language. Currently the rule consists of following cases:
+
+* For [Chinese Wikipedia(zh-CN)](https://zh.wikipedia.org/zh-cn), the link shall following the rule in [the section in the language conversion help page(zh-CN)](https://zh.wikipedia.org/zh-cn/Help:%E4%B8%AD%E6%96%87%E7%BB%B4%E5%9F%BA%E7%99%BE%E7%A7%91%E7%9A%84%E7%B9%81%E7%AE%80%E3%80%81%E5%9C%B0%E5%8C%BA%E8%AF%8D%E5%A4%84%E7%90%86), with small letter "cn" in the link.
 
 ### Grammartical notes
 
 The following grammartical forms of English (with `en` or `en-US` tags) are considered idiomatic and application of such forms may be preferred:
 
+* [answer ellipsis](https://en.wikipedia.org/wiki/Answer_ellipsis) to elide the subject in the summary of commit messages where a question for the topic of the log message is assumed
 * [bare passive clause](http://en.wikipedia.org/wiki/English_passive_voice#Additional_passive_constructions) omitting the auxiliary verb for short descriptive notes (e.g. commit messages in repositories and assertions messages in programs)
+* [null subject](https://en.wikipedia.org/wiki/Null-subject_language#The_imperative_form) and [pronoun dropping](https://en.wikipedia.org/wiki/Pro-drop_language#English) in imperative forms
 * [zero article](https://en.wikipedia.org/wiki/Zero-marking_in_English#Zero_article) for singular form of a countable noun denoting a specialized term being referenced, usually used in a terse-style title or in a list term (like this line)
+
+**Informative notes:** The tense and mood used in the logs in version control systems are [opinion-based](https://stackoverflow.com/questions/3580013/should-i-use-past-or-present-tense-in-git-commit-messages). However, the implied rules are choosed here to avoid imperative forms by default, because:
+
+* First, it should be respected same in all information processing system: to make sure who are the messages in the logs serve to.
+	* Version control systems are capable for reading and writing operations on the version history, with asymmetric operational frequency in general.
+		* For most stakeholders to a repository in most cases, read-only accesses of the version history are more frequent compared to changing opertions.
+		* This is also consistent with the idiom pattern used in programming: do not abuse imperative updates with side effects.
+	* For most users, commit logs are [entries of journal](https://stackoverflow.com/a/8059167/2307646) of the version history.
+		* They do not and should not care about imperative changes in the logical perspective.
+* Unconstrained changes in the version history as effectful operations can make messes easily.
+	* They are usually only well-behaved enough within some local context (e.g. in a single branch of a reliable instance of the version history).
+	* They often make troubles in other cases (e.g. when stripped as patches possibly reordered).
+* Messages in the logs may be cooperated with other instances of version history.
+	* No imperative mood can essentially assume the changes described will always be applied in the exactly same way.
+	* As mentioned above, out-of-order changes make messes. If the messages are precise, they also make messes like other changed contents.
+* In general, messages in the logs work for distributed repositories.
+	* There is simply no standpoint for the global view of the universe of the version history by default.
+	* Messages should be ready to be audited by random accesses, besides being applied subsequently in some replays.
+	* These facts further undermines the necessity of imperative changes.
 
 # Format-specific rules
 
@@ -74,7 +97,7 @@ BOM should be omitted for text files dedicated to tools without capability of pr
 
 Unless definitely intended and explictly specified in documentation, newlines shall be consistent. Default use of newline is [CR+LF](http://en.wikipedia.org/wiki/CRLF).
 
-Two subsequent newlines indicates an [EOF](http://en.wikipedia.org/wiki/End-of-file) logically. Subsequent newlines out of verbatim quoted text (including source code) should only be used at EOF.
+Two subsequent newlines indicate an [EOF](http://en.wikipedia.org/wiki/End-of-file) logically. Subsequent newlines out of verbatim quoted text (including source code) should only be used at EOF.
 
 Except at the first of line, each word which consists of [alphanumeric](http://en.wikipedia.org/wiki/Alphanumeric) characters should be seperated by a single space character(U+0020) with other words.
 
@@ -110,5 +133,5 @@ This document is used by the YSLib project. It may be also referenced by other r
 
 Known refereced by:
 
-* [Programing Language Documentations](https://github.com/FrankHB/pl-docs) by FrankHB
+* [Programming Language Documentations](https://github.com/FrankHB/pl-docs) by FrankHB
 
