@@ -355,7 +355,7 @@ export make=/path-to-another-msys2-root/mingw32/make
 
 Windows 10 可使用 [WSL(Windows Subsystem for Linux)](https://zh.wikipedia.org/zh-cn/Windows_Subsystem_for_Linux) 。
 
-注意 Windows 10 秋季创意者更新（版本 1710 ）的 WSL 存在[已知可导致并行构建失败的缺陷](https://github.com/Microsoft/WSL/issues/2606) ，以及可能有的[其它问题](https://github.com/Microsoft/BashOnWindows/issues/2534) ，本项目不针对这些问题单独提供变通。
+注意 Windows 10 秋季创意者更新（版本 1709 ）的 WSL 存在[已知可导致并行构建失败的缺陷](https://github.com/Microsoft/WSL/issues/2606) ，以及可能有的[其它问题](https://github.com/Microsoft/BashOnWindows/issues/2534) ，本项目不针对这些问题单独提供变通。
 
 # 其它构建环境
 
