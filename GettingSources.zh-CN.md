@@ -1,12 +1,12 @@
 ﻿# 获取源代码
 
-建议通过 [Mercurial](http://mercurial.selenic.com/) 或 [Git](http://git-scm.com/) 获取仓库中的最新代码。
+建议通过 [Mercurial](https://www.mercurial-scm.org/) 或 [Git](http://git-scm.com/) 获取仓库中的最新代码。
 
 ## 通过 Mercurial
 
 安装 Mercurial ，使用命令行
 ```
-hg clone https://bitbucket.org/FrankHB/yslib YSLib
+hg clone https://hg.osdn.net/view/yslib/YSLib YSLib
 ```
 得到源代码的本地副本。
 
@@ -16,16 +16,17 @@ hg pull -u
 ```
 同步更新到最新版本。
 
-或者安装客户端（如 [TortoiseHg](http://tortoisehg.bitbucket.org/) ）进行以上操作。具体使用参考软件附带的手册。
+或者安装 GUI 客户端（如 [TortoiseHg](http://tortoisehg.bitbucket.org/) ）进行以上操作。具体使用参考软件附带的手册。
 
 ## 通过 Git
 
 安装 Git ，使用以下命令行之一得到源代码的本地副本：
+
 ```
 git clone https://github.com/FrankHB/YSLib.git YSLib
 ```
 ```
-git clone http://git.oschina.net/FrankHB/yslib.git YSLib
+git clone https://gitee.com/FrankHB/YSLib.git YSLib
 ```
 
 若已有本地副本，可使用
@@ -34,7 +35,9 @@ git pull
 ```
 同步更新到最新版本。
 
-或者安装客户端（如 [TortoiseGit](http://tortoisegit.net/) ）进行以上操作。具体使用参考软件附带的手册。
+或者安装 GUI 客户端（如 [TortoiseGit](http://tortoisegit.net/) ）进行以上操作。具体使用参考软件附带的手册。
+
+**注意** Git 版本库是 Mercurial 版本库的镜像。不同版本库可具有不同的传输性能；使用合适的镜像可能大幅改善同步的体验。上述版本库都是官方维护的，大多数时候不需要担心同步时效性，但镜像版本库的更新仍可能比主版本库稍晚数分钟到数小时。
 
 ## 下载已发布版本
 
@@ -58,8 +61,13 @@ find -type f -name *.sh -exec chmod +x {} \;
 
 ## 历史资源
 
-因为代码托管站点不再提供服务，以下曾可用的资源当前无法使用。
+因为代码托管站点不再提供服务，以下资源已过时：
 
-* [Googe Code](https://code.google.com/) `hg clone https://yslib.googlecode.com/hg/ YSLib`
-* [GitCafe](http://gitcafe.com) `git clone https://gitcafe.com/FrankHB/YSLib.git YSLib`
+* 曾经可用，当前服务已经停止：
+	* [Google Code](https://code.google.com/); `hg clone https://yslib.googlecode.com/hg/ YSLib`
+	* [GitCafe](http://gitcafe.com): `git clone https://gitcafe.com/FrankHB/YSLib.git YSLib`
+* 已经无法同步：
+	* [Bitbucket](https://bitbucket.org): `hg clone https://bitbucket.org/FrankHB/yslib YSLib`
+* 被取代：
+	* [OSChina](http://git.oschina.net): `git clone http://git.oschina.net/FrankHB/yslib.git YSLib`（使用 Gitee 代替）
 
