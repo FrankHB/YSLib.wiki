@@ -38,5 +38,5 @@ SHBuild_NoAdjustSubsystem=true
 
 因为包含了 `SHBuild-BuildApp.sh` ，也接受 `-c` 参数，但不会调用 `SHBuild` 。此处的参数指定的配置用于控制构建时命令行选项。
 
-和构建 YBase/YFramework 库的工具脚本类似，测试脚本支持预编译头文件。但因为默认直接使用 `TestDir` 作为输出路径，修改配置后可能需要手动清理  `gch` 文件以免预编译头文件失效。
+和构建 YBase 和 YFramework 库的工具脚本类似，测试脚本支持预编译头文件。但因为默认直接使用 `TestDir` 作为输出路径，修改配置后可能需要手动清理 `gch` 文件以免预编译头文件失效。
 

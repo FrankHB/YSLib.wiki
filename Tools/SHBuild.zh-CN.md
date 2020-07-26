@@ -14,7 +14,7 @@
 
 本节说明 SHBuild 的构建。关于使用 SHBuild 构建用户程序，参见前述概要和之后的章节。
 
-除非另行约定，其它章节也适用于本节内构建的非最终阶段 SHBuild 。本章仅补充仅适用于这些 SHBuild 的特点和功能。
+除非另行指定，其它章节也适用于本节内构建的非最终阶段 SHBuild 。本章仅补充仅适用于这些 SHBuild 的特点和功能。
 
 关于使用 `bash` 构建库、 SHBuild 、测试项目和基于 SHBuild 上的用户程序，参见[关于 **MinGW Sysroot** 的说明](../Sysroot.zh-CN.md)。
 
@@ -54,7 +54,7 @@ SHBuild 一直使用简单的源代码结构，设计初期即支持自举，现
 
 * 第一阶段(stage 1) ：引导。
 	* 调用脚本 `Tools/Scripts/SHBuild-build.sh` 构建 stage 1 SHBuild 。只依赖编译器进行编译链接。
-	* 主要用于下一阶段使用。不建议直接使用。
+	* 主要用于下一阶段使用。不保证具有所有 SHBuild 的功能特性。一般不建议直接使用。
 * 第二阶段(stage 2) ：自举。
 	* 在脚本 `Tools/install-sysroot.sh` 内直接调用成功引导的 `SHBuild` ，构建时链接到之前构建的 `YFramework.dll` 和 `YBase.dll` 。
 	* 自举结果为 stage 2 SHBuild ，这是当前最终生成的 SHBuild ，链接和运行依赖 YFramework.dll 和 YBase.dll 。

@@ -45,36 +45,23 @@
 	* 其它非 Sysroot 的 YSLib 和 YSTest 项目生成文件目录
 * `/sysroot` 使用[脚本](Tools/Scripts.zh-CN.md)构建的默认 [Sysroot （含 stage 2 环境）](Sysroot.zh-CN.md) 生成目录
 
-# 结构和特性
+# 项目结构和特性
 
-以模块为单位组织。关于模块的概念及其表示形式，详见 YSLib 项目文档 `doc/ProjectRules.txt` 。
+项目内容以模块为单位组织。关于模块的概念及其表示形式，详见 YSLib 项目文档 `doc/ProjectRules.txt` 。因为特性众多，在此只列出较上层的基本结构，不总是精确到具体模块。
 
 ## YBase ：YFramework 基础库
 
+详见 `doc/YBase.txt` 。
+
+替代标准库的特性另见 [StandardUsing(en-US)](StandardUsing.en-US.md) 。
+
 * YStandardEx ： YFramework 标准扩展库
-	* TypeOperation： C++ 类型操作
-	* Variadic ： C++ 变长参数相关操作
-	* Cast ： C++ 转换模板
-	* Examiner ： C++ 类型操作检测
-	* Memory ： 存储和智能指针特性
-	* Utilities ：实用设施
-	* Operators ：重载操作符
-	* Functional ：函数和可调用对象
-	* Algorithms ：泛型算法
-	* Iterator ：通用迭代器
-	* Containers ：通用容器操作
-	* Any ：动态泛型类型
-	* AnyIterator ：动态泛型迭代器
-	* String ：ISO C++ 标准字符串扩展
-	* Path ：抽象路径模板
-	* Rational ：有理数运算
-	* CAssert ： ISO C 断言/调试跟踪扩展
-	* CStandardIO ： ISO C 标准输入/输出扩展
-	* CString ： ISO C 标准字符串扩展
 * LibDefect ：标准库修正
 * YTest ：YFramework 基础测试库
 
 ## YFramework ： YFramework 框架库
+
+详见 `doc/YFramework.txt` 。
 
 * CHRLib ：字符编码处理库
 	* 编码标识
@@ -95,67 +82,10 @@
 		* Font ：字体管理（基于 FreeType 2 实现）
 		* Image ：平台中立的图像输入和输出（基于 FreeImage 实现）
 	* Core ： YSLib 核心
-		* YException ：异常类型
-		* 值对象和节点
-		* YEvent ：事件类型和事件回调（类 C# 的调用风格）
-		* YString ：字符串处理
-		* YGDIBase ：基础图形支持
-			* 屏幕几何对象类型
-			* 二维图形接口上下文
-		* YMessage ：消息类型和消息队列
-		* YDevice ：基本设备抽象
-		* YShell ：程序框架抽象
-		* YApplication ：应用程序抽象
 	* Service ：YSLib 服务
-		* YTimer ：计时器
-		* YFile ：文件抽象
-		* YFile\_(Text) ：文本文件抽象
-		* YGDI ：图形设备接口（基于 YSLib 核心->基础图形支持）
-		* YDraw ：矩形填充、直线和圆的光栅化
-		* YBlit ：块操作
-		* TextBase ：文本逻辑对象
-		* CharRenderer ：字符光栅化
-		* TextRenderer 二维文本光栅化
-		* TextManager ：文本资源管理
 	* UI ： YSLib 用户界面
-		* YComponent ：公用组件
-		* YRenderer ：部件渲染器
-			* 基本部件渲染器（直接绘制）
-			* 缓冲部件渲染器
-		* YWidgetEvent ：部件事件
-			* 事件参数类型
-			* 事件标识
-				* 按键事件
-				* 指针设备事件
-			* 部件逻辑事件
-			* 部件控制器
-		* YFocus ：部件焦点实现
-		* YGUI ：GUI 状态
-			* 用户输入事件生成
-			* 图形用户公共界面状态
-		* YWidget ：部件
-		* YControl ：控件
-		* YPanel ：面板
-		* YWindow ：窗口
-		* WidgetIterator ：部件容器访问
-		* Label ：标签
-		* Selector ：单选框等
-		* Scroll ：滚动条等
-		* ComboList ：列表框等
-		* ProgressBar ：进度条
-		* Loader ：动态部件加载
-		* Console ：控制台（仅简单包装平台接口）
 	* [NPL](Features/NPL.zh-CN.md)
-		* Lexical ：词法解析
-		* SContext ：上下文、值对象和节点序列化
-		* Configuration ：配置读取和保存支持
-	* Helper ：助手库
-		* Initialization ：初始化（呈现为无用户输入的命令行，基于用户界面->控制台 ）
-		* GUIShell ： GUI Shell 抽象
-		* GUIApplication ： GUI 程序框架抽象
-		* Host ：宿主支持
-		* HostedUI ：宿主用户界面支持
-		* DSMain ：DS 界面支持
+	* Helper ：助手库：初始化、宿主支持等
 
 ## YReader ：示例
 
@@ -170,7 +100,7 @@
 
 # 构建
 
-支持使用多种途径进行[构建](Build.zh-CN.md)。支持[多平台构建](Terminology.zh-CN.md)。另见 [Sysroot](Sysroot.zh-CN.md) 。
+支持使用多种途径进行[构建](Build.zh-CN.md)。支持[多平台构建](Terminology.zh-CN.md)。另见 [Sysroot](Sysroot.zh-CN.md) 和以下的“轮子列表”章节。
 
 [依赖](Terminology.zh-CN.md)以模块为单位组织。接口（如公开 API 头文件）不出现循环依赖。
 
@@ -202,7 +132,7 @@
 
 ## 标准库使用
 
-YSLib 对 C++ 标准库[具有明确的要求](Prerequisitions.zh-CN.md)，且仅使用[合适的标准库特性](StandardUsing.en-US.md)。
+YSLib 对 C++ 标准库[具有明确的要求](Prerequisitions.zh-CN.md)，且仅使用[明确的标准库特性](StandardUsing.en-US.md)。
 
 和 [LLVM 编码标准对 C++ 标准库的使用(en-US)](http://llvm.org/docs/CodingStandards.html#c-standard-library)类似， YSLib 强调尽可能依赖标准库的公开接口。仅在具有充足理由时不依赖标准库而提供和使用自定义 API （基本上总是因为设计和实现的质量不足够满足需求和以上要求的原因）。
 
@@ -212,15 +142,19 @@ YSLib 对 C++ 标准库[具有明确的要求](Prerequisitions.zh-CN.md)，且�
 
 ## 轮子列表
 
-本项目发明了一些轮子。为了符合[不重复发明轮子的项目内容规则](Home.zh-CN.md)，在发现更好的替代时，其中一些会被逐渐移除。但是，其余一些轮子，因为特定的原因，不视为对此规则的违反而得以保留。主要包括以下内容：
+本项目发明了一些轮子。为了符合[不重复发明轮子的项目内容规则](Home.zh-CN.md)，在发现更好的替代时，其中一些会被逐渐移除。
+
+但是，其余一些轮子，因为特定的原因，不视为对此规则的违反而得以保留，包括一些在当前实现中使用的和较新版本语言规范中提供的兼容的特性。
+
+主要包括以下内容：
 
 * YBase.YStandardEx
 	* 为了兼容性需要，一些标准库接口的实现会被保留。但当合适的版本可用时，通过条件包含选择别名声明，优先使用标准库提供的版本。
+	* Meta 、 TypeTraits 以及其它元编程设施
+		* 其它元编程设施因为没有被标准化、风格和可用性问题，提供了 C++14 兼容的元函数和类似 [Range-v3](https://github.com/ericniebler/range-v3) 及 [Boost.Hana](http://boostorg.github.io/hana/) 的实现使用的接口。
 	* IntegerSequence
 		* 主要接口兼容 C++14 的 `std::integer_sequence` ，但早于提案 [N3493](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2013/n3493.html) 。
 		* 提供了更丰富的底层接口如 `make_peano_sequence` 。
-	* 其它元编程设施
-		* 因为没有被标准化、风格和可用性问题，提供了 C++14 兼容的元函数和类似 [Range-v3](https://github.com/ericniebler/range-v3) 及 [Boost.Hana](http://boostorg.github.io/hana/) 的实现使用的接口。
 	* Operators
 		* 接口类似 [Boost.Operators](http://www.boost.org/doc/libs/1_60_0/libs/utility/operators.htm) ，但有以下不同：
 			* 要求 C++11 支持。
@@ -250,6 +184,12 @@ YSLib 对 C++ 标准库[具有明确的要求](Prerequisitions.zh-CN.md)，且�
 	* Map
 		* ISO C++17 的 `<map>` 在 ISO C++11 下的移植和扩展。
 		* 支持不完整键类型，不依赖特定扩展（如 libstdc++ 的 `std::map`）。
+	* Invoke
+		* 提供 `std::invoke` 的替代。 
+	* Apply
+		* 提供 `std::apply` 的替代。
+	* Function
+		* 提供 `std::function` 的替代。 
 	* Rational
 		* 类模板 `fixed_point` 和提案 [P0037R1](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2016/p0037r1.html) 中的有相似之处，但模板参数类型更明确，且提出较早。
 	* 一些非直接的（以同名接口一一替代的）标准库替代接口

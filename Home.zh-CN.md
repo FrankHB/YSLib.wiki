@@ -11,7 +11,7 @@ YSLib 项目是一个提供多个开源库组成的平台中立框架的项目�
 * 任意版本不保证依赖特定平台、工具链或构建配置的 [ABI](https://en.wikipedia.org/wiki/Application_binary_interface) 兼容性。
 * 同一平台、工具链和构建配置的发布版本之间的 ABI 可能不兼容。
 * 库的 [API](https://en.wikipedia.org/wiki/Application_programming_interface) 设计在局部调整而不保证在发布版本之间兼容。
-* 工具（列表参见[目录](Contents.zh-CN.md)）的 [UI](https://en.wikipedia.org/wiki/User_interface) 可能会在构建中渐进修改；除非另行约定，添加的特性在之后的至少一个发布版本中保持[向后兼容](https://en.wikipedia.org/wiki/Backward_compatibility)。
+* 工具（列表参见[目录](Contents.zh-CN.md)）的 [UI](https://en.wikipedia.org/wiki/User_interface) 可能会在构建中渐进修改；除非另行指定，添加的特性在之后的至少一个发布版本中保持[向后兼容](https://en.wikipedia.org/wiki/Backward_compatibility)。
 
 关于使用 YSLib 开发的基本步骤，参见[入门](GettingStarted.zh-CN.md)。
 
@@ -46,7 +46,7 @@ YSLib 项目中的文档主要包括以下几个部分：
 
 本 wiki 是和 YSLib 项目关联的项目。本 wiki 和 YSLib 项目组成了同一个项目组当前仅有的两个成员，每个项目都有单独的版本库。项目组的公共文档、 YSLib 的一般用户文档和重要特性列表主要由本 wiki 提供。 YSLib 项目中的文档主要面向项目的维护者。两者的文档构成双向引用，即 YSLib 项目可能引用本 wiki 的内容，反之亦然。
 
-除非另行约定，本 wiki 的内容适合当前最新的主分支版本（即版本库 `master` 分支标识为 `tip` 的版本）。
+除非另行指定，本 wiki 的内容适合当前最新的主分支版本（即版本库 `master` 分支标识为 `tip` 的版本）。
 
 编辑本 wiki 的规则参见[这里(en-US)](WikiRules.en-US.md) 。
 

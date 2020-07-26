@@ -18,7 +18,7 @@ NPL 只要求小括号作为列表表达式的边界。其它替代的括号由�
 
 NPL 对标识符的限制较为宽松。 ISO C 和 ISO C++ 的所有标识符都是 NPL 标识符。但派生实现可加以限制。
 
-NPL 不提供注释。以特定形式的项（如表示字符串的字面量）替代注释是预期的惯用法(idiom) 。这不妨碍派生语言可能添加预处理器扩展特性。
+NPL 不提供专用的注释语法。以特定形式的项（如表示字符串的字面量）替代注释是预期的惯用法(idiom) 。这不妨碍派生语言可能添加预处理器扩展特性。
 
 # 语义
 
@@ -61,7 +61,7 @@ NPLA 提供了比大多数现有的程序设计语言更强大的一般抽象。
 	* 和 Kernel 类似，鼓励使用直接求值风格而不是引用(quote) 。
 	* 不过 NPLA 也提供了 `$quote` 的派生而非如 Kernel 一样完全避免。
 * 和 Kernel 不同， NPL 明确支持资源抽象，**不保证支持**循环引用，而 NPLA 明确**不支持**循环引用。
-* NPLA 明确支持基于 C++ 实现的对象模型和互操作，且明确**不要求**支持全局 [GC](https://zh.wikipedia.org/wiki/%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6_%28%E8%A8%88%E7%AE%97%E6%A9%9F%E7%A7%91%E5%AD%B8%29) 。
+* NPLA 明确支持基于 C++ 实现的对象模型和互操作，且明确**不要求**支持全局 [GC](https://zh.wikipedia.org/zh-cn/%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6_%28%E8%A8%88%E7%AE%97%E6%A9%9F%E7%A7%91%E5%AD%B8%29) 。
 	* 从在互操作的目的出发，和 C++ 具有相似性和相容性。
 		* 支持基于 C++ 抽象机语义的更一般的副作用（除原生 `volatile` 外）和一等状态(first-class states)  。
 		* 和 ISO C++ 类似，在语言规格中保留特定的未定义行为，而不要求实现避免。
@@ -79,9 +79,11 @@ NPLA 提供了比大多数现有的程序设计语言更强大的一般抽象。
 
 当前派生实现的 NPLA1 由 YFramework 提供 API 。其中包括 REPL (read-eval-print loop) 的解释实现。外部文件的形式的 NPLA1 脚本可被基于这些 API 实现的 [stage 1 SHBuild](SHBuild.zh-CN.md) 调用并用于 YFramework 的构建。
 
-**由 YFramework 对外部编码的假设， NPLA1 实现加载的文件流的剩余内容的编码视为 UTF-8 ；同时支持 CR+LF 或 LF 为换行符。
+由 YFramework 对外部编码的假设，NPLA1 实现加载的文件流的剩余内容的编码视为 UTF-8 ；同时支持 CR+LF 或 LF 为换行符。
 
 # 进一步阅读
+
+语言特性设计的需求参见[这里(en-US)](https://github.com/FrankHB/pl-docs/blob/master/en-US/calling-for-language-features.md) 。
 
 关于 NPL 语言及当前使用的实现的规格，参照 YSLib 项目文档 `doc/NPL.txt` 。
 
@@ -96,8 +98,6 @@ NPL 文法是 S-expression 语法和 Kernel 兼容语义的简化，某些 NPLA1
 * 一等续延(first-class continuation)
 	* [基于一些显著的理论和实现可用性的理由](http://okmij.org/ftp/continuations/against-callcc.html)，需要考察有界续延(delimited continuation) （如 `shift`/`reset` ）而不是传统的 `call/cc` 的支持。
 	* 和 Klisp 的异步实现方式类似但不同， NPLA1 核心已使用一种同 [CESK-style 的抽象机](http://www.ccs.neu.edu/home/dvanhorn/pubs/vanhorn-might-icfp10.pdf) 的异步风格独立重新实现（[原理参考](http://www.brics.dk/RS/05/16/BRICS-RS-05-16.pdf)），并兼容混合原有实现。并且状态支持已提供基本操作，但仍待更多测试。
-* [封装类型](http://klisp.org/docs/Encapsulations.html#Encapsulations)
-	* 需要调查互操作相关的特性和持久化支持。
 * [Promises](http://klisp.org/docs/Promises.html#Promises)
 	* 虽然 NPLA1 之前有部分原生实现，但计划改用基于封装类型派生。
 * [Keyed Variables](http://klisp.org/docs/Keyed-Variables.html#Keyed-Variables)
@@ -107,6 +107,11 @@ NPL 文法是 S-expression 语法和 Kernel 兼容语义的简化，某些 NPLA1
 	* 需要调查内存映射文件和其它系统支持。
 * [Libraries](http://klisp.org/docs/Libraries.html#Libraries)
 	* 可能需要提供多种不同的接口。
+
+已提供但未直接使用，考虑可能优化实现的特性：
+
+* [封装类型](http://klisp.org/docs/Encapsulations.html#Encapsulations)
+	* 需要调查互操作相关的特性和持久化支持。
 
 计划考虑提供其它设计替代选项的 Klisp 特性：
 

@@ -72,6 +72,7 @@ b599 (2015-05-21) 起支持通过[脚本 GenerateProjects.sh](Tools/Scripts.zh-C
 
 build 600 前用于发布和测试的二进制文件使用此方式构建。因为编译时使用的文件路径不同等原因，构建的二进制文件和 SHBuild 不完全等价。
 
+## make 命令行
 和 Visual Studio 类似，Code::Blocks 项目文件仅用于查看项目文件，当前不作为首要的构建途径被支持。
 
 虽然 Code::Blocks 具有模块化设计，但仍有一些欠缺可配置性及文档的逻辑被集成在核心（使用 C++ 实现，且不容易改动）而造成问题，如：
@@ -87,7 +88,7 @@ build 600 前用于发布和测试的二进制文件使用此方式构建。因�
 
 由于这些自身的局限性，Code::Blocks 不适合作为现代的集成开发环境，没有在现状以外其它的改进支持的计划。
 
-## make 命令行（适用于 DS 等使用 Makefile 的平台）
+使用 `make` 构建适用于使用 Makefile 的平台，当前包括 DS 和 Android 。
 
 设 $Configuration 是生成配置名称，则
 
@@ -111,11 +112,8 @@ make -r BUILD=$Configuration clean
 
 **注意** 因为不同子项目的 makefile 之间不追溯依赖关系，直接运行 makefie 需明确依赖顺序，参见[项目依赖性](ProjectDependencies.zh-CN.md)。
 
-对于 DS 项目，注意附加的项目依赖性以确定生成顺序：
+和其它构建方式类似，YFramework 依赖于 YBase 。对 DS 项目，注意附加的项目依赖性以确定生成顺序：
 
-YSLib 依赖于 YCLib ；
-
-YSTest/DS_ARM9 依赖 YSLib ；
-
-YSTest 依赖 YSTest/DS_ARM7 和 YSTest/DS_ARM9 。
+* YSTest/DS_ARM9 依赖 YFramework 。
+* YSTest 依赖 YSTest/DS_ARM7 和 YSTest/DS_ARM9 。
  
