@@ -48,33 +48,64 @@ Some issues are related to the to implementations of language or enviornment spe
 * [PR 65748](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=65748): [C++11][C++14]Invalid copy elision on operand of *throw-exception* (RESOLVED DUPLICATE of [bug 57533](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=57533))
 	* [PR 57533](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=57533): When throwing local variable, it's being move-constructed even if not going out of scope. (NEW)
 	* This misfeature is carefully avoided in YSLib source.
-* [PR 65890](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=65890): [C++03]sizeof(qualified-id) accepted when the operand denotes a non-static member (RESOLVED INVALID)
+* [PR 65890](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=65890): [C++03]`sizeof(qualified-id)` accepted when the operand denotes a non-static member (RESOLVED INVALID)
 	* This does not effect YSLib since C++11 is the baseline.
 * [PR 67238](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=67238): [C++11][C++14]cc1plus crash for nested `decltype` expression in parameter pack in trailing return type when '-g' enabled (RESOLVED FIXED 6.0)
 	* This was worked arounded in YSLib source, before 6.0 is actually depended on.
 * [PR 67795](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=67795): Wrong code generated for conditional expression with cast (NEW)
-	* This still block some code.
-* [PR 70480](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=70480): Reduce RTTI code bloat for specified types (UNCONFIRMED)
+	* This still blocks some code.
+* [PR 70480](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=70480): Reduce RTTI code bloat for specified types (NEW)
 	* For DS platform, YSLib uses `ystdex::type_id` instead `typeid` to worked around.
-* [PR 71444](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=71444): Error constants for MinGW-w64 (RESOLVED FIXED 5.5, 6.4 and 7.1)
-	* This was worked around in YSLib source.
-* [PR 86734](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=86734): [DR 2188] `reverse_iterator::operator->` does not support overloaded `operator&` (UNCONFIRMED)
+* [YSLib issue 30](https://bitbucket.org/FrankHB/yslib/issues/30/b699-mingw32-some-error-constants) 
+	* [PR 71444](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=71444): Error constants for MinGW-w64 (RESOLVED FIXED 5.5, 6.4 and 7.1)
+	* This was worked around in YSLib source and fixed since G++ 7.1.
+* [PR 86734](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=86734): [DR 2188] `reverse_iterator::operator->` does not support overloaded `operator&` (RESOLVED FIXED 7.4 8.3)
 	* See upstream [LWG 2188](https://wg21.cmeerw.net/lwg/issue2188).
 	* This is conditionally avoided by replacement `ystdex::reverse_iterator`.
+* [PR 90966](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=90966): [9/10 Regression] ICE in tsubst_copy, at cp/pt.c:16155 (RESOLVED FIXED 9.3 and 10)
+* [PR 91127](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=91127): Incorrect checking of nonnull attribute with argument to a constructor of class with a virtual base (NEW)
+* [PR 91480](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=91480): Nonconforming definitions of standard library feature-test macros (NEW)
+* [PR 91531](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=91531): `_Rb_tree`'s copy assignment should respect to POCCA regardless of `is_always_equal` (NEW)
+* [PR 91541](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=91541): [C++17] Exception specification of `operator=` of node-based containers may be broken (RESOLVED WONTFIX)
+* [PR 91620](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=91620): `std::[forward_]list::remove_if/unique` should respect to [DR 526](https://wg21.cmeerw.net/lwg/issue526) (ASSIGNED)
+* [PR 93470](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=93470): [C++2a] [9 Regression] [C++2a] `std::reference_wrapper` to function type is broken with Clang (RESOLVED FIXED 9.3)
+* [PR 94602](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=94602): wrong semantic check to prvalue as decltype operand (UNCONFIRMED)
 
 ### LLVM/Clang ([Bugzilla](https://llvm.org/bugs/))
 
 * [PR 25306](https://llvm.org/bugs/show_bug.cgi?id=25306): `__attribute__((returns_nonnull))` does not work for `std::add_pointer_t<T>` (NEW)
 * [PR 27504](https://llvm.org/bugs/show_bug.cgi?id=27504): Inherited constructor with dependent base class introduced by a *typedef-name* may not work (NEW)
 * [PR 27443](https://llvm.org/bugs/show_bug.cgi?id=27443): [CWG 734] Nonconforming aliasing of block scope objects (RESOLVED DUPLICATE of [bug 18538](https://llvm.org/bugs/show_bug.cgi?id=18538))
-	* [PR 18538](https://llvm.org/bugs/show_bug.cgi?id=18538): non-conforming optimization -fmerge-all-constants is enabled by default
+	* [PR 18538](https://llvm.org/bugs/show_bug.cgi?id=18538): non-conforming optimization `-fmerge-all-constants` is enabled by default
+	* Note they are not identical. PR 27443 is for ISO C++ and PR 18538 is for ISO C.
+* [PR 43275](https://bugs.llvm.org/show_bug.cgi?id=43275): Pure attribute and C++ exceptions (NEW)
+* [PR 45542](https://bugs.llvm.org/show_bug.cgi?id=45542): wrong semantic check to prvalue as decltype operand (NEW)
 
-### Microsoft Visual C++ ([Microsoft Connect](https://connect.microsoft.com/))
+### Microsoft Visual C++
 
-* [issue 1641428](https://connect.microsoft.com/VisualStudio/feedback/details/1641428): Wrong Win32 error to `errno` mapping (ACTIVE)
+New issues are now reported to [Microsoft Visual Studio Developer Community](https://developercommunity.visualstudio.com/).
+
+As [Microsoft Connect]([Microsoft Connect](https://connect.microsoft.com/)) is down now, any status would not be updated. Note some posts have been inaccessible even before the service stopped.
+
+* [Microsoft Connect issue 1641428](https://connect.microsoft.com/VisualStudio/feedback/details/1641428): Wrong Win32 error to `errno` mapping (ACTIVE)
 	* YSLib code does not rely on Universal source, instead implements the functionality spearatedly, so it has no effect.
-* [YSLib issue 33](https://bitbucket.org/FrankHB/yslib/issues/33/win32-microsoft-vc-2015-parsing-bug) -> [issue 2913382](https://connect.microsoft.com/VisualStudio/feedback/details/2913382): Parameter parsing bug (ACTIVE)
-* [YSLib issue 34](https://bitbucket.org/FrankHB/yslib/issues/34/win32-std-unique_ptr-operator-not) -> [issue 2918170](https://connect.microsoft.com/VisualStudio/feedback/details/2918170): `std::unique_ptr::operator->` not conforming (FIXED accroding to [here](https://blogs.msdn.microsoft.com/vcblog/2016/10/11/c1417-features-and-stl-fixes-in-vs-15-preview-5/))
+	* This seems to be fixed before Microsoft Connect closed.
+* [YSLib issue 33](https://bitbucket.org/FrankHB/yslib/issues/33)
+	* [Microsoft Connect issue 2913382](https://connect.microsoft.com/VisualStudio/feedback/details/2913382): Parameter parsing bug (ACTIVE)
+	* [problem 431539](https://developercommunity.visualstudio.com/content/problem/431539/vc-cannot-parse-function-pointer-parameter-with-de.html): VC++ cannot parse function pointer parameter with default argument '{}' (Under Consideration)
+* [YSLib issue 34](https://bitbucket.org/FrankHB/yslib/issues/34): [Win32] std::unique_ptr::operator-> not conforming in Microsoft VC++ 2015
+	* [Microsoft Connect issue 2918170](https://connect.microsoft.com/VisualStudio/feedback/details/2918170): `std::unique_ptr::operator->` not conforming (FIXED accroding to [here](https://blogs.msdn.microsoft.com/vcblog/2016/10/11/c1417-features-and-stl-fixes-in-vs-15-preview-5/))
+* [problem 417142](https://developercommunity.visualstudio.com/content/problem/417142/lwg-2070p0674r1-stdallocate-shared-is-not-conformi.html): [LWG 2070][P0674R1] `std::allocate_shared` is not conforming (Under Investigation)
+* [YSLib issue 35](https://bitbucket.org/FrankHB/yslib/issues/35): [Win32] Microsoft VC++ 2017 failed to evaluate the dependent noexcept expression inside noexcept-specifier
+	* [problem 431598](https://developercommunity.visualstudio.com/content/problem/431598/vc-fails-to-compile-the-noexcept-expression-inside.html): VC++ fails to compile the noexcept expression inside noexcept-specifier with a template-parameter instantiated from an explicit destruct call (Closed - Fixed)(Fixed In: Visual Studio 2019 version 16.1)(Fixed In: Visual Studio 2019 version 16.1 Preview 1)
+* [YSLib issue 36](https://bitbucket.org/FrankHB/yslib/issues/36): [Win32] Microsoft VC++ 2017 failed to initialize with string arrays with a constexpr u8 string literal
+	* [problem 431628](https://developercommunity.visualstudio.com/content/problem/431628/vc-fails-to-initialize-with-string-arrays-with-a-c.html): VC++ fails to initialize with string arrays with a constexpr u8 string literal (Closed - Fixed)(Fixed In: Visual Studio 2019 version 16.0)(Fixed In: Visual Studio 2019 version 16.0 Preview 5)
+* [YSLib issue 37](https://bitbucket.org/FrankHB/yslib/issues/37): [Win32] Microsoft VC++ 2017 internal compiler error when building SHBuild
+	* [problem 431665](https://developercommunity.visualstudio.com/content/problem/431665/vc-2017-internal-error-for-overloaded-qualified-fu.html): VC++ 2017 internal error for overloaded qualified function template function call in the function default argument (Closed - Fixed)(Fixed In: Visual Studio 2019 version 16.1)(Fixed In: Visual Studio 2019 version 16.0)
+* [YSLib issue 38](https://bitbucket.org/FrankHB/yslib/issues/38): [Win32] Microsoft VC++ 2017 failed to select expected std::swap specialization
+	* [problem 431904](https://developercommunity.visualstudio.com/content/problem/431904/vc-2017-stdswap-is-not-conforming.html) (Closed - Fixed)(Fixed In: Visual Studio 2019 version 16.1)(Fixed In: Visual Studio 2019 version 16.1 Preview 2)(Fixed In: Visual Studio 2019 version 16.1 Preview 1)
+* [YSLib issue 39](https://bitbucket.org/FrankHB/yslib/issues/39): [Win32] Microsoft VC++ 2017 rejects dependent noexcept-specifier in template partial specializations 
+	* [problem 441268](https://developercommunity.visualstudio.com/content/problem/441268/vc-2017-rejects-dependent-noexcept-specifier-in-te.html) (Under Consideration)
 
 ## Other projects
 
@@ -102,7 +133,7 @@ As complement, some issues are related to other tools used by the project or ref
 * [issue 3](https://github.com/devkitPro/libnds/issues/3): Compiler warnings (Closed)
 * [issue 4](https://github.com/devkitPro/libnds/issues/4): About `std::chrono` clocks (Closed)
 * [pull request 30](https://github.com/devkitPro/libnds/pull/30): Removed redundant code. (Merged)
-* [pull request 33](https://github.com/devkitPro/libnds/pull/33): Fixed redundant qualifier (Open)
+* [pull request 33](https://github.com/devkitPro/libnds/pull/33): Fixed redundant qualifier (Merged)
 
 #### newlib
 
