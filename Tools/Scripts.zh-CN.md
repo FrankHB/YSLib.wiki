@@ -40,7 +40,7 @@ NPLA1 脚本约定使用带有 BOM 的 UTF-8 编码（去除 BOM 的脚本可能
 
 ## Shell 脚本
 
-扩展名 `.sh` 的脚本是 shell 脚本，但其中大多数脚本需要使用 GNU bash 运行，如：
+扩展名 `.sh` 的脚本是 shell 脚本，但其中大多数脚本需要使用 [GNU bash](https://www.gnu.org/software/bash/) 运行，如：
 ```
 #!/usr/bin/bash
 ```
@@ -62,14 +62,22 @@ NPLA1 脚本约定使用带有 BOM 的 UTF-8 编码（去除 BOM 的脚本可能
 
 为简化脚本代码，用户需要保证调用 shell 脚本时，环境应满足以下条件，否则行为未指定：
 
+* 使用满足要求的 Shell 语言实现：
+	* 对 bash 脚本：
+		* 满足版本要求：**当前 Bash 最低版本为 4.0 。**
+		* 不使用 POSIX 兼容模式。
+		* 保证能使用 `mapfile` 等 `bash` 内建命令。
+	* 对其它 POSIX shell 脚本：
+		* 使用符合 POSIX 的 shell ，或使用以上要求相同的 `bash` 运行 shell 脚本。
 * 变量 `IFS` 未设置或设置为默认值 `:` 。
 * 同 `bash` 的 `-p` 选项启用时效果相同。
 	* 用户应保证不设置 `CDPATH` 等 `-p` 忽略的环境变量及 `$BASH_ENV` 等启动文件以避免未预期的不同行为。
 * 脚本文件不是目标在不同目录中的符号链接。
-	* 允许使用 `BASH_SOURCE[0]` 或 `${BASH_SOURCE%/*}` 等形式较可靠地判断脚本文件的路径。
+	* 对 bash 脚本，允许使用 `BASH_SOURCE[0]` 或 `${BASH_SOURCE%/*}` 等形式较可靠地判断脚本文件的路径。
 	* 部分脚本可能有更进一步的使用限制，可能直接使用 `"$0"` 判断路径。
-* 不使用和脚本中函数名冲突的别名。（在 bash 中，这默认不需要关注，需使用 `shopt -s expand_aliases` 显式启用引起冲突的功能。）
-
+* 不使用和脚本中函数名冲突的别名。
+	* 在 bash 中，这默认不需要关注，需使用 `shopt -s expand_aliases` 显式启用引起冲突的功能。
+	
 脚本实现中的调用不受以上限制。
 
 若脚本可以确保兼容 POSIX shell ，使用后者而不是前者。
@@ -81,7 +89,9 @@ NPLA1 脚本约定使用带有 BOM 的 UTF-8 编码（去除 BOM 的脚本可能
 * 平台相关的绝对路径转义可出现 `//` 。
 * 构成路径的路径前缀可能以分隔符结尾，直接表示上层目录。
 
-**注意** 在一些环境中可能因为可执行权限问题导致无法立即执行脚本，参见[这里的说明](../GettingSources.zh-CN.md) 。
+**注意** 当前版本库中的文件不保证跟踪权限。在一些环境中可能因为可执行权限问题导致无法立即执行脚本，参见[这里的说明](../GettingSources.zh-CN.md) 。
+
+[正式支持的发布版本](../Releases.zh-CN.md)中的公开 Shell 脚本应保证用 [ShellCheck](https://github.com/koalaman/shellcheck) 0.7 或以上版本（任选）检查没有诊断消息。检查的命令行为 `shellcheck -x -P SCRIPTDIR` 跟随文件名。
 
 ## Shell 语言使用规约
 
@@ -95,6 +105,8 @@ NPLA1 脚本约定使用带有 BOM 的 UTF-8 编码（去除 BOM 的脚本可能
 
 对 SHBuild 相关工具使用的函数，使用前缀 `SHBuild` 。
 
+函数出错且无法恢复时退出脚本。
+
 ## NPLA1 脚本
 
 [NPL](../Features/NPL.zh-CN.md) 脚本可被 [stage 1 SHBuild](SHBuild.zh-CN.md) 调用。
@@ -105,9 +117,12 @@ NPLA1 脚本约定使用带有 BOM 的 UTF-8 编码（去除 BOM 的脚本可能
 
 NPLA1 脚本可提供部分 shell 脚本中的同名函数。除非另行指定，这些函数的调用接口以及功能和 shell 脚本中的同名函数一致，但实现和以下行为不保证相同：
 
+* 出错时的诊断方式；
 * 缓存的变量及相关的输出提示信息；
 * 性能；
 * 影响的非公开环境变量等其它外部环境状态。
+
+作为公开接口的 NPLA1 函数另见 `doc/NPL.txt` 中的描述。
 
 # Tools
 
@@ -164,7 +179,15 @@ SHBuild_BuildOpt=-xj,2 Tools/install-sysroot.sh
 
 * SHBuild-common.sh
 
-以前缀 `SHBuild_` 起始的名称保留使用。其中前缀 `SHBuild_Env_` 总是表示环境配置的只读变量名。
+以前缀 `SHBuild_` 起始的名称保留使用。
+
+其中，前缀 `SHBuild_Env_` 总是表示环境配置的只读变量名。这些变量若未被指定，可在第一次访问时（具体时机未指定）初始化为：
+
+* `SHBuild_Env_Arch` ：参见函数 `SHBuild_CheckUName` 。
+* `SHBuild_Env_OS` ：参见函数 `SHBuild_CheckUName` 。
+* `SHBuild_Env_TempDir` ：缓存函数 `SHBuild_GetTempDir` 的输出。 
+* `SHBuild_Env_uname` ：缓存命令 `uname` 的输出。
+* `SHBuild_Env_uname_m` ：缓存命令 `uname -m` 的输出。 
 
 ## Tools/Scripts/GenerateProjects.sh
 
@@ -324,19 +347,27 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 
 调用 `SHBuild_CheckedCall` 初始化只读变量 `SHBuild_Env_OS` 和 `SHBuild_Env_Arch` 的值。
 
-变量 `SHBuild_Env_OS` 的值标识操作系统：
+变量 `SHBuild_Env_OS` 的值通过分类系统的值（一般即 `SHBuild_Env_uname` 的值）标识操作系统：
 
-* `unkonwn` ： 不支持的系统
-* `OS_X` ： `uname` 结果匹配 \*Darwin\* ，用于标识 OS X 系统
-* `Win32` ： `uname` 结果匹配 \*MIGW\* 或 \*MSYS\* ，用于标识 Windows （桌面）系统
-* `Linux` ： `uname` 结果匹配 \*Linux\* ，用于标识 Linux 系统
+* `OS_X` ：输入匹配 \*Darwin\* ，用于标识 OS X 系统
+* `Win32` ：输入匹配 \*MIGW\* 或 \*MSYS\* ，用于标识 Windows （桌面）系统
+* `Linux` ：输入匹配 \*Linux\* ，用于标识 Linux 系统。
+* `unknown` ： 不支持的系统。
 
-变量 `SHBuild_Env_Arch` 的值标识体系结构：
+变量 `SHBuild_Env_Arch` 的值通过分类输入的处理器体系结构的值（一般即 `SHBuild_Env_uname_m` 的值）标识体系结构：
 
-* `unknown` ： 不支持的体系结构
-* 其它值：当前支持的体系结构 `uname -m` 的结果，主要包括 i686 和 x86_64
+* `x86_64` ：输入匹配 x86_64 或 i*86-64 。
+* `i*86` ：输入匹配 i*86 ，使用原值。
+* `aarch64` ：输入是 aarch64 。
+* `unknown` ：不支持的体系结构。
 
 若同时指定环境变量 `SHBuild_Env_Arch` 和 `SHBuild_Env_OS` ，不进行[自动环境检测](Prerequisitions.zh-CN.md)，不依赖 `uname` 。
+
+### 函数 SHBuild_2m
+
+接受 1 个表示路径的参数，调用 `cygpath` 转换路径到 Windows 混合风格路径。
+
+当 `cygpath` 不存在时返回原路径。
 
 ### 函数 SHBuild_2u
 
@@ -420,9 +451,35 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 
 右侧求值时会替换参数中的 `.` 为 `_` 。
 
-### 函数 SHBuild_BuildGCH
+### 函数 SHBuild_GetTempDir
 
-接受第一个参数指定的路径的头文件安装到第二个参数指定的路径下并使用第三个参数指定的命令行构建 GNU 预编译头。
+取临时目录的路径。
+
+依次检查以下环境变量的值，若非空则作为结果。
+
+* `TMPDIR`
+* `TEMP`
+* `TMP`
+
+若这些环境变量没有非空值则使用经过 `SHBuild_2m` 转换的 `/tmp` 作为结果。
+
+这是自适应环境的基本接口，因此不对环境变量的值的合法性进行判断。若结果不表示一个可访问的目录，则可能引发其它错误。
+
+### 函数 SHBuild_GetSystemPrefix
+
+按参数指定的平台名称字符串返回系统前缀字符串。
+
+系统前缀用于在文件系统中安装部署。
+
+通常系统前缀因为之前仍有非空的其它前缀（如 `SHBuild_SysRoot` 指定的值）而不是绝对路径的前缀。因此，系统前缀以 `/` 起始而不需要考虑所在的环境是否符合 FHS 的问题。
+
+当前支持的结果包括：
+
+* 参数为 `MinGW64` 时，结果为 `/mingw64` ；
+* 参数为 `MinGW32` 时，结果为 `/mingw32` ；
+* 否则，结果为 `/usr` 。
+
+另见 [Sysroot](../Sysroot.zh-CN.md) 。
 
 ### 函数 SHBuild_Platform_Detect
 
@@ -442,20 +499,6 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 	* 否则，结果为 `MinGW32` 。
 * 否则，结果为操作系统名。
 
-### 函数 SHBuild_GetSystemPrefix
-
-按参数指定的平台名称字符串返回系统前缀字符串。
-
-系统前缀用于在文件系统中安装部署。
-
-当前支持的结果包括：
-
-* 参数为 `MinGW64` 时，结果为 `/mingw64` ；
-* 参数为 `MinGW32` 时，结果为 `/mingw32` ；
-* 否则，结果为 `/usr` 。
-
-另见 [Sysroot](../Sysroot.zh-CN.md) 。
-
 ### 函数 SHBuild_CheckHostPlatform
 
 调用 `SHBuild_CheckUName` ，初始化变量 `SHBuild_Host_Platform` 的值。
@@ -463,6 +506,10 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 初始化的值为宿主平台的名称，用于初始化构成路径等。
 
 当前 `Win32` 系统外的结果和 `SHBuild_CheckUName` 结果一致。
+
+### 函数 SHBuild_BuildGCH
+
+接受第一个参数指定的路径的头文件安装到第二个参数指定的路径下并使用第三个参数指定的命令行构建 GNU 预编译头。
 
 ### 函数 SHBuild_CheckPCH
 
@@ -673,6 +720,22 @@ C++ 编译器使用的命令行选项，默认值为 `$C_CXXFLAGS_PIC $CXXFLAGS_
 默认使用 `gcc`/`g++`/`ar` 作为 C 编译器/ C++ 编译器和归档器，并使用 C++ 编译器命令作为链接器。
 
 **这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到安装路径下的 `bin` 目录下。
+
+### 函数 SHBuild_CheckCC
+
+尝试调用参数指定的编译器以检查 C 编译器风格。结果是以下之一：
+
+* `Clang`
+* `GCC`
+* 空值（不支持的编译器）
+
+### 函数 SHBuild_CheckCXX
+
+尝试调用参数指定的编译器以检查 C++ 编译器风格。结果是以下之一：
+
+* `Clang++`
+* `G++`
+* 空值（不支持的编译器）
 
 ## Tools/Scripts/SHBuild-self-host.sh
 
