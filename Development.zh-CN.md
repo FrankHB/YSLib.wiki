@@ -63,15 +63,17 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 
 依赖 ISO C++ 独立实现或宿主实现，附加以下要求：
 
-* 标准库要求等同于 ISO C++11 定义的宿主实现。
 * 满足 ISO C++11 [implimits] 建议的最小实现要求。
-* 需以下整数类型（ ISO C++11 中为可选支持）：
-	* 定宽整数 `std::intN_t` 和 `std::uintN_t` （其中 N 为 8 、 16 、 32 或 64 ）；
-	* 类型 `std::uintptr_t` 。
-* 满足以下实现定义行为的要求：
-	* 至少支持 `std::placeholders::_7`（按 ISO C++11 Annex B [implimits] ，符合标准的下限为 10 ）。
-* 假定用于迭代器 `difference_type`（含 `std::ptrdiff_t` ）或坐标计算的有符号整数作为显式转换的目标类型且结果不能在范围内表示时，不引起副作用且结果的值不是能在此范围内表示的任意值（即为小于 `0` 的值）。
-	* 当前标准中结果由实现定义。[WG21 P0907](http://wg21.link/p0907) 已提议修改使用补码表示，符合此要求。
+* 标准库要求基于 ISO C++11 定义的宿主实现。
+	* 需以下整数类型（ ISO C++11 中为可选支持）：
+		* 定宽整数 `std::intN_t` 和 `std::uintN_t` （其中 N 为 8 、 16 、 32 或 64 ）；
+		* 类型 `std::uintptr_t` 。
+	* 满足以下实现定义行为的要求：
+		* 至少支持 `std::placeholders::_7`（按 ISO C++11 Annex B [implimits] ，符合标准的下限为 10 ）。
+	* 假定用于迭代器 `difference_type`（含 `std::ptrdiff_t` ）或坐标计算的有符号整数作为显式转换的目标类型且结果不能在范围内表示时，不引起副作用且结果的值不是能在此范围内表示的任意值（即为小于 `0` 的值）。
+		* 当前标准中结果由实现定义。[WG21 P0907](http://wg21.link/p0907) 已提议修改使用补码表示，符合此要求。
+	* 假定特定类型的特定操作无异常抛出（但不依赖异常规范的行为），当前包括：
+		* `std::string` 的默认构造函数（ [WG21 N4002](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4002.pdf) 引入了显式指定 `noexcept` ，仅从标准草案 [WG21 N4296](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4296.pdf) 起有效）。
 * 实现已解决[标准使用(en-US)](StandardUsing.en-US.md) 中的 Workarounds 列出的 Defect Report 问题。
 * 假定被包含在具有外部链接实体的函数体或声明命名空间作用域中外部链接名称的被 ODR 使用([odr-used](http://eel.is/c++draft/basic.def.odr#3)) 的 lambda 表达式相同。
 	* 否则会引起被包含的代码中的 lambda 在多个翻译单元 ODR 使用时[违反 ODR 引发未定义行为](http://eel.is/c++draft/basic.def.odr#6) 。此类未定义行为包括以下情形：
@@ -80,9 +82,13 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 			* 已知当前所有版本的 Microsoft VC++ 编译器都[没有实现这个特性且会在内联代码后引起未预期的行为，计划在下一版本修复](https://www.reddit.com/r/cpp/comments/40lm8o/lambdas_are_dangerous/)。
 		* 命名空间作用域中的 lambda 表达式，或所在函数体在其它实体，包括函数模板、类模板的成员函数以及类模板的成员函数模板。这是[未被提交和解决的 ISO C++ 缺陷](http://stackoverflow.com/questions/34717823/can-using-a-lambda-in-header-files-violate-the-odr/34721371#34721371)。此处的假定作为用于避免这个问题。
 	* 基于 [Itanium ABI](https://mentorembedded.github.io/cxx-abi/abi.html#closure-types) 的实现符合这个条件。
-* 假定特定类型的特定操作无异常抛出（但不依赖异常规范的行为），当前包括：
-	* `std::string` 的默认构造函数（ [WG21 N4002](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4002.pdf) 引入了显式指定 `noexcept` ，仅从标准草案 [WG21 N4296](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4296.pdf) 起有效）。
-* 假定用户代码中的异常和标准库 RTTI 对象满足 ODR ，即使是在使用动态库的宿主实现中，但影响用户代码生成的实现的二进制约定（如 [ARM64](llvm.org/rL205139) ）除外。
+* 对宿主环境中程序外部的状态的并发修改不引起未定义行为。
+	* 现有操作系统和文件系统提供的接口和实现普遍不能保证避免 [TOCTTOU 访问(en-US)](https://en.wikipedia.org/wiki/Time_of_check_to_time_of_use) 导致的问题。具体修改的结果未指定，但应不直接引起无法预测的程序行为。
+	* 除非另行指定，本项目的实现不保证检查外部程序的修改。
+
+假定 YSLib 实现和用户程序的代码满足以下要求：
+
+* 假定异常和标准库 RTTI 对象满足 ODR ，即使是在使用动态库的宿主实现中，但影响用户代码生成的实现的二进制约定（如 [ARM64](https://reviews.llvm.org/rL205139) ）除外。
 	* 这要求用户代码不依赖影响相关符号可见性而导致 ODR 失效的特性。
 		* 例如，这不允许如 `dlopen` 使用 `RTLD_LOCAL` 加载具有相关符号的库。
 	* 这允许 `std::type_info` 的比较操作的散列操作的高效实现。
@@ -94,9 +100,9 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 	* 链接时除实现的二进制约定，假定 `std::type_info` 相关的符号被共享。
 		* 这不允许在实现生成以外显式地[隐藏相关的符号](https://stackoverflow.com/questions/19496643/using-clang-fvisibility-hidden-and-typeinfo-and-type-erasure)（如通过 `#pragma` 预处理指令或 `-fvisibility=hidden` 编译器命令行选项）。
 		* 这一般要求在兼容 GNU ld 的链接器在[命令行选项](https://sourceware.org/binutils/docs/ld/Options.html#Options)中使用 `--dynamic-list-cpp-typeinfo` 等方式导出相关符号（也允许但不要求使用 `-rdynamic` 或 `-export-dynamic` ）。
-* 对宿主环境中程序外部的状态的并发修改不引起未定义行为。
-	* 现有操作系统和文件系统提供的接口和实现普遍不能保证避免 [TOCTTOU 访问(en-US)](https://en.wikipedia.org/wiki/Time_of_check_to_time_of_use) 导致的问题。具体修改的结果未指定，但应不直接引起无法预测的程序行为。
-	* 除非另行指定，本项目的实现不保证检查外部程序的修改。
+* 假定在标准库宏 `NDEBUG` 被定义的翻译单元中的代码不违反异常规范。
+	* 这允许改进代码生成，如使用 [G++ 的 `-fno-enforce-eh-specs` 选项](https://gcc.gnu.org/onlinedocs/gcc/C_002b_002b-Dialect-Options.html)。
+	* 程序应不依赖违反异常规范时调用标准库的函数的行为。否则，程序行为未定义。
 
 ### 历史实现要求
 
