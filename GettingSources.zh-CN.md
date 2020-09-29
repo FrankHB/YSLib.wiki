@@ -2,6 +2,8 @@
 
 建议通过 [Mercurial](https://www.mercurial-scm.org/) 或 [Git](http://git-scm.com/) 获取仓库中的最新代码。
 
+**注意** 构建过程可依赖源代码中不直接提供的二进制文件。详见[构建](Build.zh-CN.md)中的说明。
+
 ## 通过 Mercurial
 
 安装 Mercurial ，使用命令行
@@ -41,7 +43,7 @@ git pull
 
 ## 下载已发布版本
 
-[已经发布的版本](Releases.zh-CN.md)列出了可以直接下载的测试发布版本，一般比直接复制源代码旧。
+[已经发布的版本](Releases.zh-CN.md)列出了可以直接下载的测试发布版本。
 
 可以在以下[归档](Archives.zh-CN.md)中获得特定发布版本的源代码和部分二进制文件。
 
@@ -64,7 +66,7 @@ find -type f -name *.sh -exec chmod +x {} \;
 因为代码托管站点不再提供服务，以下资源已过时：
 
 * 曾经可用，当前服务已经停止：
-	* [Google Code](https://code.google.com/); `hg clone https://yslib.googlecode.com/hg/ YSLib`
+	* [Google Code](https://code.google.com/): `hg clone https://yslib.googlecode.com/hg/ YSLib`
 	* [GitCafe](http://gitcafe.com): `git clone https://gitcafe.com/FrankHB/YSLib.git YSLib`
 * 已经无法同步：
 	* [Bitbucket](https://bitbucket.org): `hg clone https://bitbucket.org/FrankHB/yslib YSLib`
