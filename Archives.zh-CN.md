@@ -1,8 +1,10 @@
 ﻿# 概要
 
-　　归档文件目前存放于[百度云网盘](http://pan.baidu.com)中。进入 [YSLib 主仓库](http://pan.baidu.com/s/1mgjxaY0#list/path=%2FShared%2FYSLib)查看所有发布的文件，可转存或直接下载。
+　　归档文件目前存放于以下位置：
 
-　　因为分享限制，地址可能需要更新。
+* [百度云网盘](http://pan.baidu.com)：进入 [YSLib 主仓库](http://pan.baidu.com/s/1mgjxaY0#list/path=%2FShared%2FYSLib)查看所有发布的文件，可转存或直接下载。
+	* 因为分享限制，地址可能需要更新。
+* [OSDN](https://osdn.net)：进入 [YSLib 项目下载页](https://osdn.net/projects/yslib/releases/)查看发布的文件。
 
 **注意** 作为归档的压缩包文件一般统一使用 7z ，但不同的归档使用不同的压缩算法和选项，对系统资源要求不尽相同。作为极端情况， V0.6 后的 `doc` 下的压缩包使用具有 1.5GiB 字典的 PPMd 达到约 5% 的压缩比，这一般也要求解压缩时需**预留 20 倍压缩包大小的空余空间，以及 1.5GiB 空余（物理）内存**。
 
