@@ -1,4 +1,4 @@
-# General
+﻿# General
 
 ## Scope
 
@@ -6,7 +6,17 @@ This document describes a set of rules for creating and maintaining documentatio
 
 ## Notation
 
-Terms are emphasized at first appearence in *italic*.
+Specific formats may be used. The visual output may depend on the method of rendering.
+
+Texts intended to be handled differently (for example, portions of program source code) may be in `some specific format`. Other texts are considered normal.
+
+[Hyperlinks](https://en.wikipedia.org/wiki/Hyperlink) may be used in normal texts pointing to external references, local pages, or anchors in specific documents.
+
+Normal text empasized in general are in **the specific format**, usually (visually) bold.
+
+Local terms in the normal text are emphasized at first appearence in *the specific format*, usually (visually) italic.
+
+For terms used globally in this document and any other derivations, see below.
 
 ## Terms and definitions
 
@@ -30,7 +40,11 @@ A resource may be denoted with not necessarily the unique identifier or path. Ho
 
 ## Languages
 
-English wording documentation is intended to be conforming to [the ISO/IEC directive, part 3](http://std.dkuug.dk/jtc1/sc22/wg9/isodir3.pdf). Note the use of modal verbs is distinct with [RFC 2119](http://www.ietf.org/rfc/rfc2119.txt). For RFC documents, RFC 2119 is preferred, but not necessary with the case clarification (i.e. [RFC 8174](https://tools.ietf.org/html/rfc8174)) for documents published earlier than RFC 8174 due to compatibility issues.
+Rules of natural languages are specified in this subclause. They have effects on normal texts.
+
+Normal text of noun phrases may have embedded translations for different natural languages or more detailed descriptions following its first occurence, in parentheses (`(` and `)`).
+
+Different [letter cases](https://en.wikipedia.org/wiki/Letter_case) (if appropriate) may be used for sentences, acronyms and words in the titles of clauses.
 
 ### Editions in languages
 
@@ -49,7 +63,7 @@ If no one edition in above languages is complete, the documentation is defective
 
 A language tag may be used to annotate one or more words in text. An annotation of such use is a *language tag annotation*, which consists of a tag combined with one pair of enclosing parentheses (namely, `(` and `)`).
 
-[Hyperlinks](https://en.wikipedia.org/wiki/Hyperlink) in pages should preferrably link to localized contents corresponding to the language or one of the major languages used in the page (if any) when suitable. If contents of the linked target is in other languages (esp. when there are more than one semantically identical editions in multiple languages), at least one language tag for majority of the contents should be noted subsequent to the hyperlink; otherwise, the tag should be omitted.
+Hyperlinks in pages should preferrably link to localized contents corresponding to the language or one of the major languages used in the page (if any) when suitable. If contents of the linked target is in other languages (esp. when there are more than one semantically identical editions in multiple languages), at least one language tag for majority of the contents should be noted subsequent to the hyperlink; otherwise, the tag should be omitted.
 
 For compatibility of client programs, each link of [URI](https://en.wikipedia.org/wiki/URI) should be encoded in form of normalized [Percent-Encoding in RFC 3986](https://tools.ietf.org/html/rfc3986#section-2.1).
 
@@ -57,7 +71,20 @@ Additionally, several hyperlinks are normalized with the same form for a specifi
 
 * For [Chinese Wikipedia(zh-CN)](https://zh.wikipedia.org/zh-cn), the link shall following the rule in [the section in the language conversion help page(zh-CN)](https://zh.wikipedia.org/zh-cn/Help:%E4%B8%AD%E6%96%87%E7%BB%B4%E5%9F%BA%E7%99%BE%E7%A7%91%E7%9A%84%E7%B9%81%E7%AE%80%E3%80%81%E5%9C%B0%E5%8C%BA%E8%AF%8D%E5%A4%84%E7%90%86), with small letter "cn" in the link.
 
-### Grammartical notes
+### In English
+
+Stylistic usage of letter cases shall be respected in the following precedence:
+
+1. All uppercase should not be used normally.
+2. Acronyms and other proper noun (pharses) shall be in the appropriate styles.
+3. The title case style shall be used for page or document titles.
+4. Either the title case or the sentence case shall be used in the titles in a page. This shall be consistent within a document.
+5. Either the title case or the sentence case shall be used in the detailed descriptions for acronyms in parentheses. This may vary in the same page.
+6. Detailed descriptions for acronyms in parentheses may use title case or sentence case.
+7. All lowercase style shall be used for words in the embedded translations or detailed descriptions in parentheses in other cases.
+8. Sentence case should be used otherwise.
+
+English wording documentation is intended to be conforming to [the ISO/IEC directive, part 3](http://std.dkuug.dk/jtc1/sc22/wg9/isodir3.pdf). Note the use of modal verbs is distinct with [RFC 2119](http://www.ietf.org/rfc/rfc2119.txt). For RFC documents, RFC 2119 is preferred, but not necessary with the case clarification (i.e. [RFC 8174](https://tools.ietf.org/html/rfc8174)) for documents published earlier than RFC 8174 due to compatibility issues.
 
 The following grammartical forms of English (with `en` or `en-US` tags) are considered idiomatic and application of such forms may be preferred:
 
