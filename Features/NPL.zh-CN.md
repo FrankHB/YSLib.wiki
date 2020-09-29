@@ -1,44 +1,44 @@
 ﻿# 概述
 
-NPL 是 YSLib 提供的语言集合，它在语言规范层次上被设计为可扩展的。
+　　NPL 是 YSLib 提供的语言集合，它在语言规范层次上被设计为可扩展的。
 
-通过派生(derive) 现有的语言（ **NPL 方言**），避免完全重新设计新的语言，来满足需要一些新语言的场合下的需求。被派生的语言是 NPL 的**抽象语言实现**。翻译或执行 NPL 或 NPL 抽象语言实现的程序是 NPL （方言）的**具体语言实现**。具有具体语言实现的方言仍可以派生新的语言作为[领域特定语言](https://en.wikipedia.org/wiki/Domain-specific_language)。
+　　通过派生(derive) 现有的语言（ **NPL 方言**），避免完全重新设计新的语言，来满足需要一些新语言的场合下的需求。被派生的语言是 NPL 的**抽象语言实现**。翻译或执行 NPL 或 NPL 抽象语言实现的程序是 NPL （方言）的**具体语言实现**。具有具体语言实现的方言仍可以派生新的语言作为[领域特定语言](https://en.wikipedia.org/wiki/Domain-specific_language)。
 
-派生领域特定语言的一个其它的例子是 [XML](https://en.wikipedia.org/wiki/XML) 。
+　　派生领域特定语言的一个其它的例子是 [XML](https://en.wikipedia.org/wiki/XML) 。
 
 # 语法
 
-NPL 的语法基于形式文法上可递归构造的**表达式**，其中的子表达式在此称为**项**。
+　　NPL 的语法基于形式文法上可递归构造的**表达式**，其中的子表达式在此称为**项**。
 
-非正式地， NPL 使用类似 [S 表达式](https://en.wikipedia.org/wiki/S-expression)的基本语法，但不使用二元有序对（和终止符号）而直接支持列表；即表达式直接以是否为括号作为边界，分为**列表表达式**和**非列表表达式**。
+　　非正式地， NPL 使用类似 [S 表达式](https://en.wikipedia.org/wiki/S-expression)的基本语法，但不使用二元有序对（和终止符号）而直接支持列表；即表达式直接以是否为括号作为边界，分为**列表表达式**和**非列表表达式**。
 
-正式语法中，项可以是列表或非列表项的**混合表达式**(`composite-expression`) 规约列表项中的一部分代替有序对的地位，以要求任意项可被无歧义地进行从左到右的语法分析。
+　　正式语法中，项可以是列表或非列表项的**混合表达式**(`composite-expression`) 规约列表项中的一部分代替有序对的地位，以要求任意项可被无歧义地进行从左到右的语法分析。
 
-NPL 只要求小括号作为列表表达式的边界。其它替代的括号由派生实现约定。对于适用于多个 NPL 实现的可移植代码，避免使用其它语言中习惯作为代替括号边界的字符表示替代的括号以外的含义，特别地， ISO C++ 文法 `balanced-token` 中的边界字符 `()[]{}` 。
+　　NPL 只要求小括号作为列表表达式的边界。其它替代的括号由派生实现约定。对于适用于多个 NPL 实现的可移植代码，避免使用其它语言中习惯作为代替括号边界的字符表示替代的括号以外的含义，特别地， ISO C++ 文法 `balanced-token` 中的边界字符 `()[]{}` 。
 
-NPL 对标识符的限制较为宽松。 ISO C 和 ISO C++ 的所有标识符都是 NPL 标识符。但派生实现可加以限制。
+　　NPL 对标识符的限制较为宽松。 ISO C 和 ISO C++ 的所有标识符都是 NPL 标识符。但派生实现可加以限制。
 
-NPL 不提供专用的注释语法。以特定形式的项（如表示字符串的字面量）替代注释是预期的惯用法(idiom) 。这不妨碍派生语言可能添加预处理器扩展特性。
+　　NPL 不提供专用的注释语法。以特定形式的项（如表示字符串的字面量）替代注释是预期的惯用法(idiom) 。这不妨碍派生语言可能添加预处理器扩展特性。
 
 # 语义
 
-NPL 提供了一些通用的概念但不构成语义规则。语义规则由派生实现约定。
+　　NPL 提供了一些通用的概念但不构成语义规则。语义规则由派生实现约定。
 
 # 实现
 
-在 YFramework/NPL 提供一些参考具体实现。当前 YFramework 主要使用抽象实现 NPLA 的具体*派生(derived)* 的实现 NPLA1 ，在这个基础上用于不同的目的，如[程序配置](../Tutorial/Configuration.zh-CN.md)、[动态加载的 GUI](../Tutorial/GUI.zh-CN.md) 等。
+　　在 YFramework/NPL 提供一些参考具体实现。当前 YFramework 主要使用抽象实现 NPLA 的具体*派生(derived)* 的实现 NPLA1 ，在这个基础上用于不同的目的，如[程序配置](../Tutorial/Configuration.zh-CN.md)、[动态加载的 GUI](../Tutorial/GUI.zh-CN.md) 等。
 
-这些实现基于模块 YSLib::Core::ValueNode 提供的数据结构，可以方便地修改和组合语法和语义节点的内容。
+　　这些实现基于模块 YSLib::Core::ValueNode 提供的数据结构，可以方便地修改和组合语法和语义节点的内容。
 
-NPLA 提供了比大多数现有的程序设计语言更强大的一般抽象。这集中体现在：
+　　NPLA 提供了比大多数现有的程序设计语言更强大的一般抽象。这集中体现在：
 
 * 和 NPL 的原始设计一致，不提供也不要求区分实现的阶段(phase) 。
 * 支持一等环境(first-class environment) 不修改现有语言的求值算法即可实现共享类似语法的新语言。
 * 允许以一般手段表达求值和未求值表达式的差异。
 
-这意味着 NPLA 是本质上动态的语言，但和一般语言不同，用户可以很大程度上动态地替换现有语言实现，包括在运行时替换一个解释实现为一个或多个优化编译器。这也意味着语言设计上既不需要区分解释实现和编译实现（本质上不对立），也不需要区分动态和静态（因为随时能从基础语言上构造出静态子集）。
+　　这意味着 NPLA 是本质上动态的语言，但和一般语言不同，用户可以很大程度上动态地替换现有语言实现，包括在运行时替换一个解释实现为一个或多个优化编译器。这也意味着语言设计上既不需要区分解释实现和编译实现（本质上不对立），也不需要区分动态和静态（因为随时能从基础语言上构造出静态子集）。
 
-这样的特性设计在绝大多数语言中不存在并且几乎无法支持。作者已知唯一的例外是 [Kernel](http://web.cs.wpi.edu/~jshutt/kernel.html) ，在这些特性上有极大的相似，尽管实际上基本特性是**独立设计的**，并且在基本设计哲学上有极大不同（ NPL 和 [RnRK](ftp://ftp.cs.wpi.edu/pub/techreports/pdf/05-07.pdf) 中明确的 guidelines有很大不同且基本不兼容）。不过，考察设计的完整性， NPL 的派生语言也从中借鉴了一些重要的附加特性：
+　　这样的特性设计在绝大多数语言中不存在并且几乎无法支持。作者已知唯一的例外是 [Kernel](http://web.cs.wpi.edu/~jshutt/kernel.html) ，在这些特性上有极大的相似，尽管实际上基本特性是**独立设计的**，并且在基本设计哲学上有极大不同（ NPL 和 [RnRK](ftp://ftp.cs.wpi.edu/pub/techreports/pdf/05-07.pdf) 中明确的 guidelines有很大不同且基本不兼容）。不过，考察设计的完整性， NPL 的派生语言也从中借鉴了一些重要的附加特性：
 
 * [`$vau`](http://lambda-the-ultimate.org/node/4093) 、 *合并子(combiner)* /*应用子(applicative)* /*操作子(operative)* 等术语。
 * 在绑定构造中支持模式匹配的形式参数树(parameter tree) 。
@@ -48,7 +48,7 @@ NPLA 提供了比大多数现有的程序设计语言更强大的一般抽象。
 	* 相似操作的实现不尽相同，但其中不通过宿主语言的直接的实现（称为*派生(derivation)* ）有一部分几乎完全相同。
 	* 使用 `$` 作为一些标识符（如 `$lambda` ）的前缀是独立设计的巧合；现在含义已和 Kernel 一致，表示 *special form* 。
 
-一些值得注意的和类似语言的主要设计差异（原理详见开发文档）：
+　　一些值得注意的和类似语言的主要设计差异（原理详见开发文档）：
 
 * NPL 和 Kernel 类似，强调一等对象(first-class object) ，但含义有所不同。此处的“对象”和 ISO C 及 ISO C++ 中的定义类似，具有比 Kernel 更严格的含义。
 	* 和 Kernel 合并子及 Scheme 过程类似， NPLA 默认使用按值调用(call by value) ；但与之不同，不隐式对实际参数别名(aliasing) ，不共享对象。
@@ -77,23 +77,23 @@ NPLA 提供了比大多数现有的程序设计语言更强大的一般抽象。
 
 ## 当前实现
 
-当前派生实现的 NPLA1 由 YFramework 提供 API 。其中包括 REPL (read-eval-print loop) 的解释实现。外部文件的形式的 NPLA1 脚本可被基于这些 API 实现的 [stage 1 SHBuild](SHBuild.zh-CN.md) 调用并用于 YFramework 的构建。
+　　当前派生实现的 NPLA1 由 YFramework 提供 API 。其中包括 REPL (read-eval-print loop) 的解释实现。外部文件的形式的 NPLA1 脚本可被基于这些 API 实现的 [stage 1 SHBuild](SHBuild.zh-CN.md) 调用并用于 YFramework 的构建。
 
-由 YFramework 对外部编码的假设，NPLA1 实现加载的文件流的剩余内容的编码视为 UTF-8 ；同时支持 CR+LF 或 LF 为换行符。
+　　由 YFramework 对外部编码的假设，NPLA1 实现加载的文件流的剩余内容的编码视为 UTF-8 ；同时支持 CR+LF 或 LF 为换行符。
 
 # 进一步阅读
 
-语言特性设计的需求参见[这里(en-US)](https://github.com/FrankHB/pl-docs/blob/master/en-US/calling-for-language-features.md) 。
+　　语言特性设计的需求参见[这里(en-US)](https://github.com/FrankHB/pl-docs/blob/master/en-US/calling-for-language-features.md) 。
 
-关于 NPL 语言及当前使用的实现的规格，参照 YSLib 项目文档 `doc/NPL.txt` 。
+　　关于 NPL 语言及当前使用的实现的规格，参照 YSLib 项目文档 `doc/NPL.txt` 。
 
 ## Kernel 实现
 
-NPL 文法是 S-expression 语法和 Kernel 兼容语义的简化，某些 NPLA1 程序可以原封不动地作为 Kernel 程序运行。因为参考文献可用性以及相似性几乎独一无二，建议深入使用前参照 Kernel 相关的文档并实际使用，以和 NPL 进行比较（当前 NPL 开发文档也引用包括 RnRK 在内的一些规格说明）。现有较完整可用的一个 Kernel 实现是 [Klisp](http://klisp.org/) 。
+　　NPL 文法是 S-expression 语法和 Kernel 兼容语义的简化，某些 NPLA1 程序可以原封不动地作为 Kernel 程序运行。因为参考文献可用性以及相似性几乎独一无二，建议深入使用前参照 Kernel 相关的文档并实际使用，以和 NPL 进行比较（当前 NPL 开发文档也引用包括 RnRK 在内的一些规格说明）。现有较完整可用的一个 Kernel 实现是 [Klisp](http://klisp.org/) 。
 
 ## 计划支持特性
 
-在 Kernel 中已存在但当前 NPLA1 未支持，而计划在未来添加的特性：
+　　在 Kernel 中已存在但当前 NPLA1 未支持，而计划在未来添加的特性：
 
 * 一等续延(first-class continuation)
 	* [基于一些显著的理论和实现可用性的理由](http://okmij.org/ftp/continuations/against-callcc.html)，需要考察有界续延(delimited continuation) （如 `shift`/`reset` ）而不是传统的 `call/cc` 的支持。
@@ -108,19 +108,19 @@ NPL 文法是 S-expression 语法和 Kernel 兼容语义的简化，某些 NPLA1
 * [Libraries](http://klisp.org/docs/Libraries.html#Libraries)
 	* 可能需要提供多种不同的接口。
 
-已提供但未直接使用，考虑可能优化实现的特性：
+　　已提供但考虑可能优化实现的特性：
 
 * [封装类型](http://klisp.org/docs/Encapsulations.html#Encapsulations)
 	* 需要调查互操作相关的特性和持久化支持。
 
-计划考虑提供其它设计替代选项的 Klisp 特性：
+　　计划考虑提供其它设计替代选项的 Klisp 特性：
 
 * [Characters](http://klisp.org/docs/Characters.html#Characters)
 	* 满足互操作要求的前提下，使用设计更合理的类型替代。
 * [Vectors](http://klisp.org/docs/Vectors.html#Vectors)
 	* 使用更完善的用户自定义派生类型替代。
 
-其它 NPL 计划实现特性：
+　　其它 NPL 计划实现特性：
 
 * 模块化框架
 * 支持类型系统的子语言

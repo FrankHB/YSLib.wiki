@@ -1,8 +1,8 @@
 ﻿# 开发说明
 
-关于环境配置，详见[运行](Run.zh-CN.md)。当前没有其它的面向最终用户的说明。
+　　关于环境配置，详见[运行](Run.zh-CN.md)。当前没有其它的面向最终用户的说明。
 
-以下为面向开发者的说明。
+　　以下为面向开发者的说明。
 
 # 准备
 
@@ -11,17 +11,21 @@
 * 了解[项目依赖性](ProjectDependencies.zh-CN.md)
 * 了解[术语概要](Terminology.zh-CN.md)的体例以备参考
 
-YSLib 项目文档位于 YSLib 项目而不是本 wiki 项目中。
+　　YSLib 项目文档位于 YSLib 项目而不是本 wiki 项目中。
 
-维护者参考的细节和一般规则详见 YSLib 项目文档 `doc/ProjectRules.txt` ；术语的完整定义详见 YSLib 项目文档 `doc/CommonRules.txt` 。
+　　维护者参考的细节和一般规则详见 YSLib 项目文档 `doc/ProjectRules.txt` ；术语的完整定义详见 YSLib 项目文档 `doc/CommonRules.txt` 。
 
 # 项目过程
 
-基本规则参见 YSLib 项目文档 `doc/ProjectRules.txt` 。
-本 wiki 项目作为用户手册和开发者补充文档的形式作为实现及之后阶段输出。
-实现的附加输出为库和工具。
-之前阶段（如设计）为前期过程，其文档和适用于维护过程的项目规则位于 YSLib 项目文档（位于 `doc/` ）。
-其中整体过程由 `doc/Designation.txt` 指定。当前内联设计以外的过程，因此不存在设计外前期过程的单独文档。
+　　基本规则参见 YSLib 项目文档 `doc/ProjectRules.txt` 。
+
+　　本 wiki 项目作为用户手册和开发者补充文档的形式作为实现及之后阶段输出。
+
+　　实现的附加输出为库和工具。
+
+　　之前阶段（如设计）为前期过程，其文档和适用于维护过程的项目规则位于 YSLib 项目文档（位于 `doc/` ）。
+
+　　其中整体过程由 `doc/Designation.txt` 指定。当前内联设计以外的过程，因此不存在设计外前期过程的单独文档。
 
 # 开发
 
@@ -32,36 +36,36 @@ YSLib 项目文档位于 YSLib 项目而不是本 wiki 项目中。
 
 # 平台
 
-关于**外部依赖**、**平台**、**目标平台**和**宿主平台**等概念的一般定义参见[术语概要](Terminology.zh-CN.md)。
+　　关于**外部依赖**、**平台**、**目标平台**和**宿主平台**等概念的一般定义参见[术语概要](Terminology.zh-CN.md)。
 
-YSLib 项目约定一个体系结构和使用的外部依赖是一个平台。
+　　YSLib 项目约定一个体系结构和使用的外部依赖是一个平台。
 
-YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestanding implementation) 和宿主实现(hosted implementation) ，平台分为两类：**独立实现平台**和**宿主实现平台**。后者存在操作系统的支持而前者没有。
+　　YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestanding implementation) 和宿主实现(hosted implementation) ，平台分为两类：**独立实现平台**和**宿主实现平台**。后者存在操作系统的支持而前者没有。
 
 ## 语言使用和实现要求
 
-本节适用于本项目，不直接限制依赖项和用户程序。项目中特定部分的规则及适用性详见 YSLib 项目文档 `doc/ProjectRules.txt` 。
+　　本节适用于本项目，不直接限制依赖项和用户程序。项目中特定部分的规则及适用性详见 YSLib 项目文档 `doc/ProjectRules.txt` 。
 
-使用 ISO C++ 作为主要开发语言。
+　　使用 ISO C++ 作为主要开发语言。
 
-不使用和 ISO C++03 以后被接受的特性不兼容的特性，包括但不限于：
+　　不使用和 ISO C++03 以后被接受的特性不兼容的特性，包括但不限于：
 
 * 被取消的特性，如 `export` 关键字；
 * 在 ISO C++03 中标记为 deprecated 而在之后版本去除的特性，如 const char 数组类型左值到 char* 右值的转换，
 * 在 ISO C++03 中标记为 deprecated 但在之后版本重新取消 deprecated 的特性，如修饰命名空间作用域声明的 `static` ；
 * 实现的 Defect Report ，如 [CWG 615](http://wg21.cmeerw.net/cwg/issue615) 。
 
-注意即使使用特定模式，一些实现也可能引入之后的 Defect Report 而不保证兼容，如 [GCC PR65890](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=65890) 。
+　　注意即使使用特定模式，一些实现也可能引入之后的 Defect Report 而不保证兼容，如 [GCC PR65890](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=65890) 。
 
-关于精确的特性使用规则、具体使用及备选的特性的清单等，详见[标准使用（英文）](StandardUsing.en-US.md) 。
+　　关于精确的特性使用规则、具体使用及备选的特性的清单等，详见[标准使用（英文）](StandardUsing.en-US.md) 。
 
-以下对语言实现的要求和支持情况适用整个项目。具体内容可能会在未来变动。
+　　以下对语言实现的要求和支持情况适用整个项目。具体内容可能会在未来变动。
 
 ### 基准实现要求
 
-默认基于 ISO C++11 环境，但并不要求实现完整支持所有特性。
+　　默认基于 ISO C++11 环境，但并不要求实现完整支持所有特性。
 
-依赖 ISO C++ 独立实现或宿主实现，附加以下要求：
+　　依赖 ISO C++ 独立实现或宿主实现，附加以下要求：
 
 * 满足 ISO C++11 [implimits] 建议的最小实现要求。
 * 标准库要求基于 ISO C++11 定义的宿主实现。
@@ -86,7 +90,7 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 	* 现有操作系统和文件系统提供的接口和实现普遍不能保证避免 [TOCTTOU 访问(en-US)](https://en.wikipedia.org/wiki/Time_of_check_to_time_of_use) 导致的问题。具体修改的结果未指定，但应不直接引起无法预测的程序行为。
 	* 除非另行指定，本项目的实现不保证检查外部程序的修改。
 
-假定 YSLib 实现和用户程序的代码满足以下要求：
+　　假定 YSLib 实现和用户程序的代码满足以下要求：
 
 * 假定异常和标准库 RTTI 对象满足 ODR ，即使是在使用动态库的宿主实现中，但影响用户代码生成的实现的二进制约定（如 [ARM64](https://reviews.llvm.org/rL205139) ）除外。
 	* 这要求用户代码不依赖影响相关符号可见性而导致 ODR 失效的特性。
@@ -106,7 +110,7 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 
 ### 历史实现要求
 
-以下要求已被修改或取消。
+　　以下要求已被修改或取消。
 
 * 假定提供撤销标准库未定义行为的保证：
 	* 撤销 [res.on.functions]/2.5 对特定不完整类型作为模板实际参数引起未定义行为的限制，包括：
@@ -125,55 +129,54 @@ YSLib 支持不同的目标平台。类似 ISO C/C++ 的独立实现(freestandin
 
 ### 可选实现支持
 
-允许使用 ISO C++11 以后兼容最新标准草案的正式标准中的特性（可通过 `__cplusplus` 宏和 [SG10 建议的特性检查](https://isocpp.org/std/standing-documents/sd-6-sg10-feature-test-recommendations)判断）。
+　　允许使用 ISO C++11 以后兼容最新标准草案的正式标准中的特性（可通过 `__cplusplus` 宏和 [SG10 建议的特性检查](https://isocpp.org/std/standing-documents/sd-6-sg10-feature-test-recommendations)判断）。
 
 ### 其它
 
-不依赖实现的方言扩展，但在确保实现能支持时，在特定的代码中可通过条件包含等方式选用。
+　　不依赖实现的方言扩展，但在确保实现能支持时，在特定的代码中可通过条件包含等方式选用。
 
-若实现默认具有不符合标准的特性，在本项目的代码中不依赖这些特性，即便外部依赖项可能对此进行配置（如 MinGW G++ 为了和 Microsoft VC++ 兼容启用的 `-mms-bitfields` ，而 MSYS2 安装的 freetype2 的 `pkg-config` 的 CFLAGS 隐含此参数）。
+　　若实现默认具有不符合标准的特性，在本项目的代码中不依赖这些特性，即便外部依赖项可能对此进行配置（如 MinGW G++ 为了和 Microsoft VC++ 兼容启用的 `-mms-bitfields` ，而 MSYS2 安装的 freetype2 的 `pkg-config` 的 CFLAGS 隐含此参数）。
 
 ## 保留名称
 
-YSLib 项目中，除了 YBase.LibDefect 是对标准库实现的修正外，并不是语言的实现，因此公开接口遵循 ISO C++ 对保留名称的使用，如不引入以 `__` 起始的标识符。
+　　YSLib 项目中，除了 YBase.LibDefect 是对标准库实现的修正外，并不是语言的实现，因此公开接口遵循 ISO C++ 对保留名称的使用，如不引入以 `__` 起始的标识符。
 
-对实现环境已经以保留标识符提供的接口，适用以下规则：
+　　对实现环境已经以保留标识符提供的接口，适用以下规则：
 
 * `<ydef.h>` 提供宏包装特定实现的标识符。
 * 除标准预定义的（如 `__cplusplus` ）和用于特性检查的标识符（以 `__cpp` 或 `__has` 起始），以及上述被包装时的宏定义，不在注解（作为宏 `YB_ATTR` 和 `YB_ATTR_STD` 的参数）外直接使用保留标识符。
 
-`<ydef.h>` 和其它一些 YSLib 项目头文件保留特定的不被标准保留的标识符，详见 YSLib 项目文档 `doc/Definitions.txt` 。
+　　`<ydef.h>` 和其它一些 YSLib 项目头文件保留特定的不被标准保留的标识符，详见 YSLib 项目文档 `doc/Definitions.txt` 。
 
 # 库概述
 
-YSLib 项目由多个子项目组成。其中主要的有顶级子项目： YBase 和 YFramework 。它们是开发 YSLib 应用的必备的库。每个库被构建为单独的映像（静态库或动态库）。
+　　YSLib 项目由多个子项目组成。其中主要的有顶级子项目： YBase 和 YFramework 。它们是开发 YSLib 应用的必备的库。每个库被构建为单独的映像（静态库或动态库）。
 
-
-YSLib 的组件有些是依赖于特定平台的，但更多是**平台中立**的。关于库的组件在此的不同，详见下文的解释。
+　　YSLib 的组件有些是依赖于特定平台的，但更多是**平台中立**的。关于库的组件在此的不同，详见下文的解释。
 
 ## 平台模拟
 
-除非另行指定，文档中的狭义的“模拟”概念指程序模拟。
+　　除非另行指定，文档中的狭义的“模拟”概念指程序模拟。
 
-YSLib 项目中，**平台模拟(platform emulation)**主要指直接以运行时环境适配层嵌入宿主平台运行时，在具体程序中提供类似被模拟的目标平台的具体特性和接口。
+　　YSLib 项目中，**平台模拟(platform emulation)** 主要指直接以运行时环境适配层嵌入宿主平台运行时，在具体程序中提供类似被模拟的目标平台的具体特性和接口。
 
-完整的定义详见 YSLib 项目文档 `doc/CommonRules.txt` 。
+　　完整的定义详见 YSLib 项目文档 `doc/CommonRules.txt` 。
 
 ## 外部依赖项
 
 **外部依赖项**是不由本项目维护和单独发布的依赖项。
 
-YSLib 项目严格使用 ISO C++ 的子集和特定实现的可选的扩展。关于依赖的语言特性，参见[这里(en-US)](StandardUsing.en-US.md) 。
+　　YSLib 项目严格使用 ISO C++ 的子集和特定实现的可选的扩展。关于依赖的语言特性，参见[这里(en-US)](StandardUsing.en-US.md) 。
 
-在所有目标平台上，除了**系统库**外，外部依赖项是相同的，但可能使用不同的版本，也不一定按相同的配置构建。系统库的概念和 [GNU GPLv3](http://www.gnu.org/licenses/gpl.html) 的 [system library exception](http://www.gnu.org/licenses/gpl-faq.html#SystemLibraryException) 中的 system library 定义类似，在此指特定平台或操作系统提供运行时支持的、由特定第三方环境提供开发支持的外部依赖，例如提供特定平台的 ISO C++ 标准库部分实现的 libstdc++ 和提供 Windows API 实现的 GDI32 等。
+　　在所有目标平台上，除了**系统库**外，外部依赖项是相同的，但可能使用不同的版本，也不一定按相同的配置构建。系统库的概念和 [GNU GPLv3](http://www.gnu.org/licenses/gpl.html) 的 [system library exception](http://www.gnu.org/licenses/gpl-faq.html#SystemLibraryException) 中的 system library 定义类似，在此指特定平台或操作系统提供运行时支持的、由特定第三方环境提供开发支持的外部依赖，例如提供特定平台的 ISO C++ 标准库部分实现的 libstdc++ 和提供 Windows API 实现的 GDI32 等。
 
-除了系统库外，一部分外部依赖项可选或必须使用自行构建的（可能被修改的）版本。这些外部依赖项的修改和构建脚本位于版本库的 `3rdparty` 目录，默认按原始许可证发行。
+　　除了系统库外，一部分外部依赖项可选或必须使用自行构建的（可能被修改的）版本。这些外部依赖项的修改和构建脚本位于版本库的 `3rdparty` 目录，默认按原始许可证发行。
 
-YBase 只直接依赖 ISO C++ 标准库。
+　　YBase 只直接依赖 ISO C++ 标准库。
 
-YFramework 默认依赖经过修改的 FreeType2 和 FreeImage 。其中前者当前仅修改头文件，经过特别处理和官方发布的直接构建的版本二进制兼容，可以被系统库替换。
+　　YFramework 默认依赖经过修改的 FreeType2 和 FreeImage 。其中前者当前仅修改头文件，经过特别处理和官方发布的直接构建的版本二进制兼容，可以被系统库替换。
 
-当前版本中，不同宿主平台对应的静态库文件（后缀名为 `.a` ）查找的目录如下：
+　　当前版本中，不同宿主平台对应的静态库文件（后缀名为 `.a` ）查找的目录如下：
 
 * /YFramework/DS/lib
 * /YFramework/MinGW32/lib
@@ -181,78 +184,78 @@ YFramework 默认依赖经过修改的 FreeType2 和 FreeImage 。其中前者�
 * /YFramework/Android/lib
 * /YFramework/Linux/lib
 
-（当前 Android 和 Linux 仅支持单一本机体系结构，实际仅测试 Android ARMv7 和 Linux x86_64 。）
+　　（当前 Android 和 Linux 仅支持单一本机体系结构，实际仅测试 Android ARMv7 和 Linux x86_64 。）
 
-构建 YFramework 时需包含 `3rdparty/include` 目录的头文件。 [Sysroot](Sysroot.zh-CN.md) 安装脚本 [Tools/install-sysroot.sh](Tools/Scripts.zh-CN.md) 会复制包括上面的头文件在内的文件。
+　　构建 YFramework 时需包含 `3rdparty/include` 目录的头文件。 [Sysroot](Sysroot.zh-CN.md) 安装脚本 [Tools/install-sysroot.sh](Tools/Scripts.zh-CN.md) 会复制包括上面的头文件在内的文件。
 
-当前已经使用的详细外部依赖项详见 YSLib 项目文档 `doc/Dependencies.txt` 。
+　　当前已经使用的详细外部依赖项详见 YSLib 项目文档 `doc/Dependencies.txt` 。
 
 **注意** 版本库历史中包括静态库(`.a`) 文件，但为减少版本库大小，不再更新且可能移除，使用外部源或自行构建的方式替代。参见[归档](Archives.zh-CN.md)获取单独配置或和源代码目录集成的已编译的外部依赖项。
 
-在 build 885 之前，版本库历史的对应的宿主平台中的静态库位于以下位置：
+　　在 build 885 之前，版本库历史的对应的宿主平台中的静态库位于以下位置：
 
 * /YFramework/DS/lib
 * /YFramework/MinGW32/lib-i686
 * /YFramework/Android/lib
 * /YFramework/Linux/lib-x86_64
 
-其中 Android 平台只包括 FreeType2 ，Linux 平台只包括 FreeImage 。其它平台包括 FreeType2 和 FreeImage 库文件。
+　　其中 Android 平台只包括 FreeType2 ，Linux 平台只包括 FreeImage 。其它平台包括 FreeType2 和 FreeImage 库文件。
 
-其它平台中，只有随其它文件的发布版本包含完整更新，否则压缩包中可能只有其中一个库文件。
+　　其它平台中，只有随其它文件的发布版本包含完整更新，否则压缩包中可能只有其中一个库文件。
 
-关于自行构建外部依赖项的方法，参见[构建说明](Build.zh-CN.md)。
+　　关于自行构建外部依赖项的方法，参见[构建说明](Build.zh-CN.md)。
 
 ## 模块
 
-YSLib 项目组织为一个逻辑上的树形结构，其叶节点称为**模块**。类似文件系统，非叶节点称为**模块目录**。在源代码中使用**模块路径**来标识不同的模块，其分隔符为 `::` 。在 YSLib 项目下直接划分的**顶级子项目**的名称仅在必要时出现在模块路径中，完整模块路径一般从**次级子项目**的名称起始。
+　　YSLib 项目组织为一个逻辑上的树形结构，其叶节点称为**模块**。类似文件系统，非叶节点称为**模块目录**。在源代码中使用**模块路径**来标识不同的模块，其分隔符为 `::` 。在 YSLib 项目下直接划分的**顶级子项目**的名称仅在必要时出现在模块路径中，完整模块路径一般从**次级子项目**的名称起始。
 
-C 和 C++ 源代码的一个模块由以下三种形式之一构成：
+　　C 和 C++ 源代码的一个模块由以下三种形式之一构成：
 
 * 一个头文件
 * 一个非头文件的源文件
 * 一个头文件和对应的源文件
 
-作为公开接口的模块是公开模块。公开模块的头文件在单独的目录中以便部署。
+　　作为公开接口的模块是公开模块。公开模块的头文件在单独的目录中以便部署。
 
-按 ISO C 和 ISO C++ 规定， C 或 C++ 模块中存在的非头文件的源文件和包含的头文件构成一个 C 或 C++ （预处理）翻译单元，简称**单元**。注意这里包含的头文件不仅限于模块中的头文件。
+　　按 ISO C 和 ISO C++ 规定， C 或 C++ 模块中存在的非头文件的源文件和包含的头文件构成一个 C 或 C++ （预处理）翻译单元，简称**单元**。注意这里包含的头文件不仅限于模块中的头文件。
 
-关于模块的进一步说明以及模块路径的形式文法和头文件依赖的基本规则，参见 YSLib 项目文档 `doc/ProjectRules.txt` 。
+　　关于模块的进一步说明以及模块路径的形式文法和头文件依赖的基本规则，参见 YSLib 项目文档 `doc/ProjectRules.txt` 。
 
 ## 文件系统布局
 
-作为 C++ 项目， YSLib 把每个顶级子项目的源文件和公开模块头文件分别保存在不同的目录中，即 `include` 和 `source` 。非公开模块若有头文件，也位于 `source` 。
+　　作为 C++ 项目， YSLib 把每个顶级子项目的源文件和公开模块头文件分别保存在不同的目录中，即 `include` 和 `source` 。非公开模块若有头文件，也位于 `source` 。
 
-特定于目标平台配置的代码会直接位于 `平台名` 目录下，称为**平台扩展**。对应的两个目录为 `平台名/include` 和 `平台名/source` 。
+　　特定于目标平台配置的代码会直接位于 `平台名` 目录下，称为**平台扩展**。对应的两个目录为 `平台名/include` 和 `平台名/source` 。
 
-除了平台扩展的内容，文件系统目录和模块目录的每一级对应。平台扩展的模块目录名是对应平台中立部分加上后缀 `_(平台名)` 。
+　　除了平台扩展的内容，文件系统目录和模块目录的每一级对应。平台扩展的模块目录名是对应平台中立部分加上后缀 `_(平台名)` 。
 
-举例：顶级子项目 YFramework 下的次级子项目 Helper 的非平台扩展的源代码在目录 `YFramework/include/Helper` 和 `YFramework/source/Helper` 中，它的 DS 平台扩展的源代码位于 `YFramework/DS/include/Helper` 和 `YFramework/DS/source/Helper` 中。
+　　举例：顶级子项目 YFramework 下的次级子项目 Helper 的非平台扩展的源代码在目录 `YFramework/include/Helper` 和 `YFramework/source/Helper` 中，它的 DS 平台扩展的源代码位于 `YFramework/DS/include/Helper` 和 `YFramework/DS/source/Helper` 中。
 
-提供平台扩展的次级子项目只有 YCLib 和 Helper 。
+　　提供平台扩展的次级子项目只有 YCLib 和 Helper 。
 
-编译项目时包含的头文件是合并的，如编译器命令行 `-IYFramework/DS/include -IYFramework/include` 在一次编译中同时使用平台中立和特定于平台 DS 的模块的 YFramework 头文件。
+　　编译项目时包含的头文件是合并的，如编译器命令行 `-IYFramework/DS/include -IYFramework/include` 在一次编译中同时使用平台中立和特定于平台 DS 的模块的 YFramework 头文件。
 
 ## YSLib 及其本体
 
-在 YBase 和 YFramework 分离之前， YSLib 是一整个库。原 YSLib 大部分仍然在 YFramework 中，仍然可称为 YSLib ，是一个 YFramework 下的次级子项目。注意和整个项目名的不同，以下称为 **YSLib 库**，以示区分。
+　　在 YBase 和 YFramework 分离之前， YSLib 是一整个库。原 YSLib 大部分仍然在 YFramework 中，仍然可称为 YSLib ，是一个 YFramework 下的次级子项目。注意和整个项目名的不同，以下称为 **YSLib 库**，以示区分。
 
-YSLib 库中， Adaptor 用于适配特定于具体外部依赖的接口。可以通过修改其中的代码替换外部依赖，包括部分标准库兼容接口。
+　　YSLib 库中， Adaptor 用于适配特定于具体外部依赖的接口。可以通过修改其中的代码替换外部依赖，包括部分标准库兼容接口。
 
-其它部分的接口和实现都是严格平台中立且不依赖外部特定接口而变化的，称为**本体**。本体中提供了 YSLib 的主要功能。
+　　其它部分的接口和实现都是严格平台中立且不依赖外部特定接口而变化的，称为**本体**。本体中提供了 YSLib 的主要功能。
 
 ## Helper
 
-如果需要开发依赖平台特定的应用，本体接口可能不足，而需要使用平台扩展。此外，可能需要一些便利功能。
+　　若需要开发依赖平台特定的应用，本体接口可能不足，而需要使用平台扩展。此外，可能需要一些便利功能。
 
-在 YSLib 库之上，Helper 对此类需求提供了一致而灵活的接口。
+　　在 YSLib 库之上，Helper 对此类需求提供了一致而灵活的接口。
 
-若需要更接近特定平台实现的接口，可以使用 YCLib 及其平台扩展。
+　　若需要更接近特定平台实现的接口，可以使用 YCLib 及其平台扩展。
 
-YCLib 和 Helper 在宿主实现上都提供了更加丰富的功能。
+　　YCLib 和 Helper 在宿主实现上都提供了更加丰富的功能。
 
 # 代码规范
 
-YSLib 项目维护的代码规范符合 YSLib 项目中的文档约定的规则，包括：
+　　YSLib 项目维护的代码规范符合 YSLib 项目中的文档约定的规则，包括：
 
 * `doc/CommonRules.txt` 一般规范
 * `doc/ProjectRules.txt` 项目规范
@@ -260,9 +263,9 @@ YSLib 项目维护的代码规范符合 YSLib 项目中的文档约定的规则�
 
 ## 代码格式化
 
-`doc/CommonRules.txt` 中规定了命名风格和参考的代码格式。由于格式化代码涉及语义分析，并不保证可以完全自动化进行，需要在编码时注意调整。
+　　`doc/CommonRules.txt` 中规定了命名风格和参考的代码格式。由于格式化代码涉及语义分析，并不保证可以完全自动化进行，需要在编码时注意调整。
 
-以下工具配置可以把其中的主要工作自动化进行：
+　　以下工具配置可以把其中的主要工作自动化进行：
 
 * `clang-format`
 	* 可通过 MSYS2 包 `mingw-w64-i686-clang` 或 `mingw-w64-x86_64-clang` 安装，以下配置以这里的 3.7 版本为基准测试
@@ -278,7 +281,6 @@ YSLib 项目维护的代码规范符合 YSLib 项目中的文档约定的规则�
 	* 命令行示例： `find YBase YFramework YSTest -name "*.h" -o -name "*.hpp" -o -name "*. cpp" | xargs clang-format -i -style=file`
 	* 命令行示例： `find YBase YFramework YSTest -name "*.h" -o -name "*.hpp" -o -name "*. cpp" | xargs -i sh -c "clang-format -i -style=file {}"`
 	* 命令行示例（同时替换 `template <` ）： `find YBase YFramework YSTest -name "*.h" -o -name "*.hpp" -o -name "*. cpp" | xargs -i sh -c "clang-format -i -style=file {} && sed -bi 's/template </template</g' {}"`
-
 * `astyle`
 	* 可通过 MSYS2 包 `mingw-w64-i686-astyle` 或 `mingw-w64-x86_64-astyle` 安装，以下命令行以这里的 2.05.1 版本为基准测试
 	* （版本 2.05 ）命令行选项的文档参见[这里](http://astyle.sourceforge.net/astyle.html)

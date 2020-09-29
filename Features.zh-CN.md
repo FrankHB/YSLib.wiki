@@ -1,6 +1,6 @@
 ﻿# 版本库结构和文件说明
 
-以下只包括一级目录和少数特定的二级目录说明。
+　　以下只包括一级目录和少数特定的二级目录说明。
 
 * `/.git` Git 目录（可通过 hg-git 同步）
 * `/.hg` Mercurial 目录
@@ -35,7 +35,7 @@
 * `/YSTest.sln` Visual Studio 解决方案文件
 * `/YSTest.workspace` Code::Blocks 工作空间文件
 
-以下目录会被默认支持的构建配置生成：
+　　以下目录会被默认支持的构建配置生成：
 
 * `/YDE/` 下以 `.` 起始的特定宿主平台为子目录名的构建目录是 [stage 2 环境](Sysroot.zh-CN.md)下的 [YDE 项目](YDE.zh-CN.md)的生成文件目录
 * `/build/` 下以特定的宿主平台为子目录名的默认构建目录，默认配置构建时会创建不同的平台目录，其中的子目录可包括：
@@ -47,13 +47,13 @@
 
 # 项目结构和特性
 
-项目内容以模块为单位组织。关于模块的概念及其表示形式，详见 YSLib 项目文档 `doc/ProjectRules.txt` 。因为特性众多，在此只列出较上层的基本结构，不总是精确到具体模块。
+　　项目内容以模块为单位组织。关于模块的概念及其表示形式，详见 YSLib 项目文档 `doc/ProjectRules.txt` 。因为特性众多，在此只列出较上层的基本结构，不总是精确到具体模块。
 
 ## YBase ：YFramework 基础库
 
-详见 `doc/YBase.txt` 。
+　　详见 `doc/YBase.txt` 。
 
-替代标准库的特性另见 [StandardUsing(en-US)](StandardUsing.en-US.md) 。
+　　替代标准库的特性另见 [StandardUsing(en-US)](StandardUsing.en-US.md) 。
 
 * YStandardEx ： YFramework 标准扩展库
 * LibDefect ：标准库修正
@@ -61,7 +61,7 @@
 
 ## YFramework ： YFramework 框架库
 
-详见 `doc/YFramework.txt` 。
+　　详见 `doc/YFramework.txt` 。
 
 * CHRLib ：字符编码处理库
 	* 编码标识
@@ -100,21 +100,21 @@
 
 # 构建
 
-支持使用多种途径进行[构建](Build.zh-CN.md)。支持[多平台构建](Terminology.zh-CN.md)。另见 [Sysroot](Sysroot.zh-CN.md) 和以下的“轮子列表”章节。
+　　支持使用多种途径进行[构建](Build.zh-CN.md)。支持[多平台构建](Terminology.zh-CN.md)。另见 [Sysroot](Sysroot.zh-CN.md) 和以下的“轮子列表”章节。
 
-[依赖](Terminology.zh-CN.md)以模块为单位组织。接口（如公开 API 头文件）不出现循环依赖。
+　　[依赖](Terminology.zh-CN.md)以模块为单位组织。接口（如公开 API 头文件）不出现循环依赖。
 
-可通过修改代码以裁剪、定制库实现内部的模块构建（如为了减小编译后的二进制映像体积），但应注意在 YSLib 项目文档中列出的显式依赖规则。未来可能会支持构建时的定制配置工具。
+　　可通过修改代码以裁剪、定制库实现内部的模块构建（如为了减小编译后的二进制映像体积），但应注意在 YSLib 项目文档中列出的显式依赖规则。未来可能会支持构建时的定制配置工具。
 
 # ABI
 
-目前除 YBase::LibDefect 和具体实现兼容外，不保证 ABI 稳定。
+　　目前除 YBase::LibDefect 和具体实现兼容外，不保证 ABI 稳定。
 
-具体策略详见 YSLib 项目文档 `doc/` 下各个库的文档。
+　　具体策略详见 YSLib 项目文档 `doc/` 下各个库的文档。
 
 # API
 
-对各 API 的说明和注意事项详见 YSLib 项目中的源代码，可[构建文档](BuildDocumentation.zh-CN.md)。
+　　对各 API 的说明和注意事项详见 YSLib 项目中的源代码，可[构建文档](BuildDocumentation.zh-CN.md)。
 
 ## 平台相关 API 注意事项
 
@@ -132,21 +132,21 @@
 
 ## 标准库使用
 
-YSLib 对 C++ 标准库[具有明确的要求](Prerequisitions.zh-CN.md)，且仅使用[明确的标准库特性](StandardUsing.en-US.md)。
+　　YSLib 对 C++ 标准库[具有明确的要求](Prerequisitions.zh-CN.md)，且仅使用[明确的标准库特性](StandardUsing.en-US.md)。
 
-和 [LLVM 编码标准对 C++ 标准库的使用(en-US)](http://llvm.org/docs/CodingStandards.html#c-standard-library)类似， YSLib 强调尽可能依赖标准库的公开接口。仅在具有充足理由时不依赖标准库而提供和使用自定义 API （基本上总是因为设计和实现的质量不足够满足需求和以上要求的原因）。
+　　和 [LLVM 编码标准对 C++ 标准库的使用(en-US)](http://llvm.org/docs/CodingStandards.html#c-standard-library)类似， YSLib 强调尽可能依赖标准库的公开接口。仅在具有充足理由时不依赖标准库而提供和使用自定义 API （基本上总是因为设计和实现的质量不足够满足需求和以上要求的原因）。
 
-对标准库特性使用的具体限制见[开发说明](Development.zh-CN.md)及 YSLib 项目文档 `doc/LanguageConvention.txt` 等规则。
+　　对标准库特性使用的具体限制见[开发说明](Development.zh-CN.md)及 YSLib 项目文档 `doc/LanguageConvention.txt` 等规则。
 
-相关的其它原理另见下节。
+　　相关的其它原理另见下节。
 
 ## 轮子列表
 
-本项目发明了一些轮子。为了符合[不重复发明轮子的项目内容规则](Home.zh-CN.md)，在发现更好的替代时，其中一些会被逐渐移除。
+　　本项目发明了一些轮子。为了符合[不重复发明轮子的项目内容规则](Home.zh-CN.md)，在发现更好的替代时，其中一些会被逐渐移除。
 
-但是，其余一些轮子，因为特定的原因，不视为对此规则的违反而得以保留，包括一些在当前实现中使用的和较新版本语言规范中提供的兼容的特性。
+　　但是，其余一些轮子，因为特定的原因，不视为对此规则的违反而得以保留，包括一些在当前实现中使用的和较新版本语言规范中提供的兼容的特性。
 
-主要包括以下内容：
+　　主要包括以下内容：
 
 * YBase.YStandardEx
 	* 为了兼容性需要，一些标准库接口的实现会被保留。但当合适的版本可用时，通过条件包含选择别名声明，优先使用标准库提供的版本。
