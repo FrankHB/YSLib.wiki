@@ -150,9 +150,11 @@
 
 # 库概述
 
-　　YSLib 项目由多个子项目组成。其中主要的有顶级子项目： YBase 和 YFramework 。它们是开发 YSLib 应用的必备的库。每个库被构建为单独的映像（静态库或动态库）。
+　　YSLib 项目由多个子项目组成。其中主要的有顶级子项目：YBase 和 YFramework 。它们是开发 YSLib 应用的必备的库。每个库被构建为单独的映像（静态库或动态库）。
 
 　　YSLib 的组件有些是依赖于特定平台的，但更多是**平台中立**的。关于库的组件在此的不同，详见下文的解释。
+
+　　静态库、动态库或其它可能被库构建时依赖的输入以及构建使用的工具是库构建的**依赖项**。关于依赖项的一般说明，详见[术语](Terminology.zh-CN.md)中关于依赖管理的说明。
 
 ## 平台模拟
 
@@ -164,7 +166,7 @@
 
 ## 外部依赖项
 
-**外部依赖项**是不由本项目维护和单独发布的依赖项。
+　　**外部依赖项**在构建项目的上下文中，指构建时可能使用的外部依赖，是不由本项目维护和单独发布的依赖项。
 
 　　YSLib 项目严格使用 ISO C++ 的子集和特定实现的可选的扩展。关于依赖的语言特性，参见[这里(en-US)](StandardUsing.en-US.md) 。
 
@@ -183,6 +185,8 @@
 * /YFramework/MinGW64/lib
 * /YFramework/Android/lib
 * /YFramework/Linux/lib
+
+　　其中，使用的 FreeImage 静态库对应 YFramework 的 `debug` 和非 `debug` 配置，文件名分别为 `libFreeImaged.a` 和 `libFreeImage.a` 。这可在同一个目录树中共存。
 
 　　（当前 Android 和 Linux 仅支持单一本机体系结构，实际仅测试 Android ARMv7 和 Linux x86_64 。）
 
