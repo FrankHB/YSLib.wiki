@@ -169,13 +169,13 @@ SHBuild_BuildOpt=-xj,2 Tools/install-sysroot.sh
 
 　　其中：
 
-* 变量 `SHBuild_SysRoot` 指定输出的 SysRoot 根路径。
+* 变量 `SHBuild_SysRoot` 指定输出的 Sysroot 根路径。
 	* 默认值为 `$YSLib_BaseDir` 下的 `sysroot` 。
 * 变量 `SHBuild_BuildDir` 指定构建使用的中间输出文件路径。
 	* 默认值为 `$YSLib_BaseDir` 下的 `build` 目录下的 `$SHBuild_Host_Platform` 子目录。
 * 变量 `YSLib_BaseDir` 是 YSLib 目录，由脚本根据版本库所在目录确定。
 * 变量 `SHBuild_Host_Platform` 是宿主平台前缀，由脚本 `Tools/Scripts/SHBuild-common.sh` 中的函数 `SHBuild_Platform_Detect` 确定。
-* 变量 `SHBuild_SystemPrefix` 是系统前缀，在 SysRoot 根路径下决定安装路径，由脚本 `Tools/Scripts/SHBuild-common.sh` 中的函数 `SHBuild_GetSystemPrefix` 确定。
+* 变量 `SHBuild_SystemPrefix` 是系统前缀，在 Sysroot 根路径下决定安装路径，由脚本 `Tools/Scripts/SHBuild-common.sh` 中的函数 `SHBuild_GetSystemPrefix` 确定。
 
 　　在 stage 1 SHBuild 构建调用 NPLA1 脚本 `Tools/Scripts/SHBuild-YSLib*.txt` ，调用方式和接受的配置（构建目标等）、具体默认设置和注意事项见对应 shell 脚本的文档相关章节。
 
@@ -318,6 +318,19 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 　　脚本已经导出了用于链接器的包含 YSLib 库命令行参数的变量 `LIBS` 。若有必要，可以重新赋值。
 
 　　脚本导出变量 `SHBuild_CFLAGS` 和 `SHBuild_CXXFLAGS` 传递给 SHBuild 。
+
+## Tools/Scripts/SHBuild-BuildPkg.sh
+
+　　包构建脚本。当前只支持构建应用程序。
+
+　　当前支持的功能及使用方式和 `Tools/Scripts/SHBuild-BuildApp.sh` 类似，区别为：
+
+* 依赖 Sysroot 的安装路径下的目录和文件布局。
+* 执行脚本直接一次性配置后构建，不分离配置和构建过程。
+* 不支持 `--help` 选项，无参数时显示帮助。
+* 直接使用第一参数指定配置名称（无 `-c` 前缀），不支持省略。
+
+　　**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到安装路径下的 `bin` 目录下。
 
 ## Tools/Scripts/SHBuild-common.sh
 
@@ -785,16 +798,20 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 　　**使用预编译头选项和缺陷同 `Tools/Scripts/SHBuild-build.sh` 。其中的特性未指定使用 shell 实现，和后者可能存在 shell 环境中可见的差异。**
 
+　　**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到安装路径下的 `var/NPLA1` 目录下。
+
 ### Tools/Scripts/SHBuild-YSLib-build.txt
 
 　　这个脚本当前包括和安装相关的流程，实现 `Tools/install-sysroot.sh` 在 stage 1 SHBuild 构建后的主要逻辑。
 
 　　脚本支持 `SHBuild_` 为前缀的环境变量指定构建和部署目标：
 
-* `SHBuild_UseDebug` 非空时同时构建和安装 debug 配置的库，否则只构建和安装 release 配置的库。
+* `SHBuild_UseDebug` 非空时启用构建和安装 debug 配置的库。
+* `SHBuild_UseRelease` 非空时启用构建和安装 release 配置的库。
 * `SHBuild_NoStatic` 非空时跳过静态库构建。
 * `SHBuild_NoDynamic` 非空时跳过动态库构建。
 * `SHBuild_No3rd` 非空时跳过第三方库安装。
+	* 对[外部依赖项](../Development.zh-CN.md)中的库，只安装启用的配置决定的必要的外部依赖。启用的配置由 `SHBuild_UseDebug` 和 `SHBuild_UseRelease` 指定。
 * `SHBuild_NoDev` 非空时跳过可选的开发工具构建和安装。
 * `SHBuild_Rebuild_S1` 非空时跳过文件存在性检查，总是重新构建 stage 1 SHBuild 。
 * `SHBuild_NoDev` 非空时跳过 stage 2 SHBuild 后的开发工具构建和安装。
@@ -805,6 +822,14 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 	* 对环境变量修改时输出修改的变量名和对应的值。
 * `SS_Verbose` 值非空时启用详细消息输出，当前包括：
 	* 在 `LDFLAGS` 变量中附加 `-mwindows` 时提示。
+
+　　以下构建时的中间变量可被外部配置，当外部没有配置或为空值时使用默认值：
+
+* `SHBuild_YF_Libs_freetype` ：freetype 库链接参数。
+	* 默认值为 `-lfreetype` 或 `pkg-config --libs freetype2` 的输出结果。
+		* 其中存在 Sysroot `libfreetype.a` 时默认值为前者。
+* `SHBuild_YF_Libs_FreeImage` ：FreeImage 库链接参数。
+	* 默认值为 `-lFreeImaged` 或 `-lFreeImage` ，对应 debug 和非 debug 配置。
 
 　　`Tools/Scripts/SHBuild-YSLib-build.txt` 也可能使用其它变量用于传递参数给被调用的命令，包括一些 `SHBuild` 预期的变量；后者作为公开接口，但**其具体含义和使用不保证在不同版本间稳定**。
 
@@ -818,4 +843,10 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 * `LDFLAGS` 链接命令行选项。
 * `LIBS` 作为命令行选项的链接时使用的库路径。
 * `LIBS_RPATH` 非 Windows 平台使用的 `rpath` 路径。
+
+## Tools/Scripts/SHBuild-BuildApp.txt
+
+　　功能和 `Tools/Scripts/SHBuild-BuildApp.sh` 类似的 NPLA1 脚本，但执行脚本直接一次性配置后构建。被 `Tools/Scripts/SHBuild-BuildPkg.sh` 调用。
+
+　　**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到安装路径下的 `var/NPLA1` 目录下。
 
