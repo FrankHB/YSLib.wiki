@@ -11,18 +11,20 @@
 
 　　Sysroot 使用的文件系统路径满足[运行](Run.zh-CN.md)环境对外部文件的路径的约定。
 
-　　当前 Sysroot 仅支持 MinGW 环境。
+　　当前 Sysroot 仅支持 MinGW 和 Linux 环境。
 
 # 布局
 
 　　在满足前述要求的前提下， Sysroot 部署实例使用的文件系统布局原则上和[一般类 UNIX 系统使用的布局](https://zh.wikipedia.org/zh-cn/%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E5%B1%82%E6%AC%A1%E7%BB%93%E6%9E%84%E6%A0%87%E5%87%86)同构，具体子目录布局如下：
 
 * `.shbuild` ：使用 [SHBuild](Tools/SHBuild.zh-CN.md) 构建时的临时目录（可以在部署后手动删除）。
-* `usr` 或其它[系统前缀字符串](Tools/Scripts.zh-CN.md)中去除 `/` 指定的目录名称：被部署的用户空间目录，其中的内容使用 [Linux](http://www.tldp.org/LDP/Linux-Filesystem-Hierarchy/html/usr.html) 等现代 UNIX 变体类似的约定
-	* bin 二进制文件
-	* include 头文件
-	* lib 库文件
-	* share 共享的数据文件
+* `usr` 或其它[系统前缀字符串](Tools/Scripts.zh-CN.md)中去除 `/` 指定的目录名称：被部署的用户空间目录，其中的内容使用 [Linux](http://www.tldp.org/LDP/Linux-Filesystem-Hierarchy/html/usr.html) 等现代 UNIX 变体类似的约定：
+	* `bin` ：（通常只读的）二进制文件。
+	* `include` ：头文件。
+	* `lib` ：库文件。
+	* `share` ：共享的数据文件。
+	* `var` ：程序运行时可修改的数据。
+		* `var/NPLA1` ：NPLA1 脚本部署位置。
 
 　　其中，对 MinGW32 和 MinGW64 平台，系统前缀字符串指定的路径和 MSYS2 构建系统的 `/etc/msystem` 脚本指定的 `MSYSTEM_PREFIX` 的值一致，对应 [MSYS2 支持的两个 `mingw` 子系统路径](https://github.com/msys2/msys2/wiki/MSYS2-introduction#file-system)。
 
@@ -82,7 +84,7 @@ SHBuild_Env_Arch=i686 Tools/install-sysroot.sh
 
 ## 部署
 
-　　当前不提供直接部署程序。
+　　除安装脚本外，当前不提供直接部署程序。
 
 　　参照[运行](Run.zh-CN.md)确定二进制依赖项位置和调整运行时的配置。
 
