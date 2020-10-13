@@ -18,15 +18,17 @@
 　　在满足前述要求的前提下， Sysroot 部署实例使用的文件系统布局原则上和[一般类 UNIX 系统使用的布局](https://zh.wikipedia.org/zh-cn/%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E5%B1%82%E6%AC%A1%E7%BB%93%E6%9E%84%E6%A0%87%E5%87%86)同构，具体子目录布局如下：
 
 * `.shbuild` ：使用 [SHBuild](Tools/SHBuild.zh-CN.md) 构建时的临时目录（可以在部署后手动删除）。
-* `usr` 或其它[系统前缀字符串](Tools/Scripts.zh-CN.md)中去除 `/` 指定的目录名称：被部署的用户空间目录，其中的内容使用 [Linux](http://www.tldp.org/LDP/Linux-Filesystem-Hierarchy/html/usr.html) 等现代 UNIX 变体类似的约定：
-	* `bin` ：（通常只读的）二进制文件。
+* [系统前缀字符串](Tools/Scripts.zh-CN.md)指定的作为[安装路径前缀](Tools/Scripts.zh-CN.md)的最后一个路径组件的目录文件名（如 `usr` ）：被部署的用户空间目录，其中的内容使用 [Linux](http://www.tldp.org/LDP/Linux-Filesystem-Hierarchy/html/usr.html) 等现代 UNIX 变体类似的约定：
+	* `bin` ：二进制文件。
 	* `include` ：头文件。
 	* `lib` ：库文件。
 	* `share` ：共享的数据文件。
 	* `var` ：程序运行时可修改的数据。
 		* `var/NPLA1` ：NPLA1 脚本部署位置。
 
-　　其中，对 MinGW32 和 MinGW64 平台，系统前缀字符串指定的路径和 MSYS2 构建系统的 `/etc/msystem` 脚本指定的 `MSYSTEM_PREFIX` 的值一致，对应 [MSYS2 支持的两个 `mingw` 子系统路径](https://github.com/msys2/msys2/wiki/MSYS2-introduction#file-system)。
+　　其中，除 `var` 外，这些目录中的内容在安装或维护部署情形外通常应保持只读。
+
+　　对 MinGW32 和 MinGW64 平台，系统前缀字符串指定的路径和 MSYS2 构建系统的 `/etc/msystem` 脚本指定的 `MSYSTEM_PREFIX` 的值一致，对应 [MSYS2 支持的两个 `mingw` 子系统路径](https://github.com/msys2/msys2/wiki/MSYS2-introduction#file-system)。
 
 　　上述 `bin` 目录可以加入环境变量 `PATH` 中以便其中的程序被命令行执行。当前若使用 [YDE](YDE.zh-CN.md) 构建脚本，这是必要的。
 
@@ -34,9 +36,16 @@
 
 　　YSLib 项目提供打包 Sysroot 的脚本，位于 `Tools/Scripts/install-sysroot.sh` 。默认输出的位置为版本库根目录下的 `sysroot` 目录。
 
-　　关于脚本的其它行为，参见[脚本](Tools/Scripts.zh-CN.md)的有关说明。
+　　关于本章讨论以外的脚本的其它行为，参见[脚本](Tools/Scripts.zh-CN.md)的有关说明。
 
-# MinGW Sysroot 开发指令
+## NPLA1 脚本部署
+
+　　安装脚本在 [stage 2 SHBuild](Tools/SHBuild.zh-CN.md) 构建和安装后，安装（复制）版本库中的以下脚本到安装路径下的 `var/NPLA1` ：
+
+* `Tools/Script/SHBuild-BuildApp.txt`
+* `Tools/Script/SHBuild-YSLib-common.txt`
+
+# Sysroot 开发指令
 
 ## 基础环境
 
