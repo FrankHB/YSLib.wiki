@@ -23,8 +23,8 @@
 	* `include` ：头文件。
 	* `lib` ：库文件。
 	* `share` ：共享的数据文件。
+		* `share/NPLA1` ：NPLA1 脚本部署位置。
 	* `var` ：程序运行时可修改的数据。
-		* `var/NPLA1` ：NPLA1 脚本部署位置。
 
 　　其中，除 `var` 外，这些目录中的内容在安装或维护部署情形外通常应保持只读。
 
@@ -40,7 +40,7 @@
 
 ## NPLA1 脚本部署
 
-　　安装脚本在 [stage 2 SHBuild](Tools/SHBuild.zh-CN.md) 构建和安装后，安装（复制）版本库中的以下脚本到安装路径下的 `var/NPLA1` ：
+　　安装脚本在 [stage 2 SHBuild](Tools/SHBuild.zh-CN.md) 构建和安装后，安装（复制）版本库中的以下位置的脚本文件（无视路径前缀）到安装路径下的 `share/NPLA1` ：
 
 * `Tools/Script/SHBuild-BuildApp.txt`
 * `Tools/Script/SHBuild-YSLib-common.txt`
