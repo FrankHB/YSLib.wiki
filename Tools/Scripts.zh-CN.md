@@ -152,7 +152,7 @@
 
 　　构建时会调用 `Tools/Scripts` 目录下的脚本，按需构建 [stage 1 SHBuild](SHBuild.zh-CN.md) 后间接调用 `SHBuild` 构建 `YBase` 和 `YFramework` 的静态库和动态库，再构建依赖于动态库的 `SHBuild` 。
 
-　　当前所有部署都指定到 YSLib 版本库根目录下的 `build/$SHBuild_Host_Platform` 目录，其中 $SHBuild_Host_Platform 是宿主平台目录名，调用 `SHBuild-common.sh` 中的函数 `SHBuild_CheckHostPlatform` 后。 
+　　当前所有部署都指定到 YSLib 版本库根目录下的 `build/$SHBuild_Host_Platform` 目录，其中 `$SHBuild_Host_Platform` 是宿主平台目录名，调用 `SHBuild-common.sh` 中的函数 `SHBuild_CheckHostPlatform` 后确保非空。 
 
 　　构建脚本同时可安装文件，完成 Sysroot 所需文件的部署。安装的起始目标位置由称为**安装路径**的目录路径指定，其字符串形式去除结尾分隔符的目录文件名为**安装路径前缀**。安装过程在必要时可创建 Sysroot 根目录、安装路径指定的目录及其子目录。安装路径的确定方式详见以下的使用方式。
 
@@ -293,7 +293,7 @@ SHBuild_BuildOpt=-xj,2 Tools/install-sysroot.sh
 
 　　一般步骤：
 
-* 新建一个 GNU bash 脚本（以下称为_用户构建脚本_ ），通过 `source` 或 `.` 包含此脚本（若无法在 `PATH` 找到，需要使用完整路径）
+* 新建一个 GNU bash 脚本（以下称为_用户构建脚本_ ），通过 `.` 或 `source` 包含此脚本（若无法在 `PATH` 找到，需要使用完整路径）
 * 以源代码所在目录的路径作为参数，执行通过此脚本包含的 `SHBuild_BuildApp` 函数，等待构建完成
 * 直接包含后的脚本仍可使用 `--help` 作为第一个参数调用用户构建脚本查看选项和说明
 
@@ -530,7 +530,7 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 * MinGW32
 * 第一个参数指定的操作系统名
 
-　　当前 `Win32` 系统外的结果和 `SHBuild_CheckUName` 结果一致。否则，处理如下：
+　　当前 `Win32` 系统外的结果和 `SHBuild_CheckUName` 初始化 `SHBuild_Env_OS` 的结果一致。否则，处理如下：
 
 * 若环境变量 `MSYSTEM` 设置为 `MINGW64` 或 `MINGW32` ，结果对应为 `MinGW64` 或 `MinGW32` 。
 * 否则，若操作系统名为 `Win32` ：
@@ -540,11 +540,9 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 
 ### 函数 SHBuild_CheckHostPlatform
 
-　　调用 `SHBuild_CheckUName` ，初始化变量 `SHBuild_Host_Platform` 的值。
+　　调用 `SHBuild_CheckUName` ，且当变量 `SHBuild_Host_Platform` 非空时初始化它的值。
 
-　　初始化的值为宿主平台的名称，用于初始化构成路径等。
-
-　　当前 `Win32` 系统外的结果和 `SHBuild_CheckUName` 结果一致。
+　　变量 `SHBuild_Host_Platform` 的值表示宿主平台目录名，用于初始化路径等。初始化的值为以变量 `SHBuild_Env_OS` 和 `SHBuild_Env_Arch` 的值作为参数调用函数 `SHBuild_Platform_Detect` 的结果。
 
 ### 函数 SHBuild_BuildGCH
 
@@ -564,15 +562,9 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 
 　　**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到安装路径下的 `bin` 目录下。
 
-　　支持 GCC/G++ 和 Clang/Clang++ 。
+　　包含 `Tools/Scripts/SHBuild-common-toolchain.sh` 确定工具链。
 
-　　支持 ar 及与其兼容的工具。
-
-　　变量 `CXX` 指定 C++ 编译器。
-
-**注意** G++ 和 Clang++ 不完全兼容。以下部分变量通过预先检查 `CXX` 程序名称判断 G++ 和 Clang ，并自动使用不同的选项默认值。因此直接通过符号链接等方式伪装会失效而导致错误。
-
-　　通过判断 `uname` 是否包括 `MINGW` 或 `MSYS` 指定是否为 Win32 平台。
+**注意** G++ 和 Clang++ 不完全兼容。以下部分变量通过 `Tools/Scripts/SHBuild-common-toolchain.sh` 中的例程判断 G++ 和 Clang ，并自动使用不同的选项默认值。因此直接通过名称和符号链接等方式伪装会失效而可能导致错误。
 
 　　以下所有变量仅在空（包括未设置）时提供默认值，按顺序被指定。可在外部设置为非空值以避免被本脚本中的值覆盖。以下仅列出部分相对不容易变动的默认值，其它默认值参见脚本源代码。若不需要默认值，可以提前设置非空值或在 `.` 指令后直接设置其它（可能为空的）值。
 
@@ -756,7 +748,22 @@ SHBuild_AppBaseDir="`dirname "$0"`/../build"`
 
 　　被应用程序构建脚本包含的基础功能，提供默认的编译器和链接器等工具的名称。
 
-　　默认使用 `gcc`/`g++`/`ar` 作为 C 编译器/ C++ 编译器和归档器，并使用 C++ 编译器命令作为链接器。
+　　支持 GCC/G++ 和 Clang/Clang++ 。
+
+　　支持 `ar` 及与其兼容的工具 `gcc-ar`/`llvm-ar` 的自动检测。对 Clang++ 和 G++ ，分别使用 `llvm-ar` 和 `gcc-ar` 。
+
+　　以下可在环境外部配置，在值确定后被导出：
+
+* `CC`
+	* 默认值为 `gcc` 。
+* `CXX`
+	* 默认值为 `g++` 。
+* `AR`
+	* 默认值为变量 `CXX` 指定的 C++ 编译器确定的自动检测结果；若非 Clang++ 和 G++ ，则使用 `ar` 。
+* `ARFLAGS`
+	* 默认值为 `rcs` 。
+* `LD`
+	* 默认值为变量 `CXX` 的值。
 
 　　**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到安装路径下的 `bin` 目录下。
 
