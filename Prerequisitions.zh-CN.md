@@ -145,24 +145,26 @@ internal error in mingw32_gt_pch_use_address, at config/i386/host-mingw32.c:184:
 
 ## PC(MinGW32)
 
-　　关于 MinGW 或 MinGW32 的称谓，参见[这里](https://github.com/FrankHB/pl-docs/blob/master/zh-CN/mingw-vs-mingw-v64.md)的说明。
+　　MinGW32 包含 32 位和 64 位宿主和目标平台。关于 MinGW 或 MinGW32 的称谓，参见[这里](https://github.com/FrankHB/pl-docs/blob/master/zh-CN/mingw-vs-mingw-v64.md)的说明。
 
 　　支持的构建环境：
 
-* 目标 32 位(i686) MinGW GCC 工具链
+* 目标 32 位(i686) MinGW GCC 工具链。
 	* 支持不同的 MinGW 运行时
-		* [MinGW-W64](https://sourceforge.net/projects/mingw-w64/) （目标三元组 i686-w64-mingw32 ）
+		* [MinGW-W64](https://sourceforge.net/projects/mingw-w64/) （目标三元组 i686-w64-mingw32 ）。
 		* [MinGW.org](http://mingw.org/) （目标平台三元组 i686-pc-mingw32 ）
-	* 要求标准库多线程支持，否则只支持构建 YBase ，不支持构建 YFramework
-		* 当前 [GCC 官方](https://gcc.gnu.org)的 libstdc++ 只提供 POSIX 线程模型的支持，不支持 Win32 线程模型
+	* 要求标准库多线程支持，否则只支持构建 YBase ，不支持构建 YFramework 。
+		* 当前 [GCC 官方](https://gcc.gnu.org)的 libstdc++ 只提供 POSIX 线程模型的支持，不支持 Win32 线程模型。
 		* 可考虑使用 [mcfgthread](https://github.com/lhmouse/mcfgthread)
-	* 仅测试 Windows 上的本机构建（构建平台三元组同目标平台三元组）
-		* 一般提交时仅测试 MinGW-W64 的发行版
+	* 仅测试 Windows 上的本机构建（构建平台三元组同目标平台三元组）。
+		* 一般提交时仅测试 MinGW-W64 的发行版。
 
 　　非正式支持的构建环境：
 
-* 目标 64 位(x86_64) MinGW GCC 工具链（目标平台三元组 x86_64-w64-mingw32 或 x86_64-pc-mingw32 ）
-* 以上工具链中使用 LLVM-Clang++ 代替 GCC
+* 目标 64 位(x86_64) MinGW GCC 工具链（目标平台三元组 x86_64-w64-mingw32 或 x86_64-pc-mingw32 ）。
+* 以上工具链中使用 LLVM 和 Clang++ 代替 GCC 。
+	* 只测试 MSYS2 。
+	* 当前暂不支持 LLD（ MSYS2 包 `mingw32/mingw-w64-i686-lld` ）。
 
 　　对 i686 平台， YSLib 版本库中 `/YFramework/MinGW32/lib-i686` 目录用于保存外部依赖项 FreeType2 和修改版 FreeImage 的二进制文件。
 
