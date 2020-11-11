@@ -22,7 +22,7 @@
 
 　　除了指定调用编译器等工具的名称外的其它情形对 SHBuild 是*透明(transparent)* 的，即 SHBuild 不使用[目标平台的标识](Terminology.zh-CN.md)执行不同逻辑。这样，也可能不经修改调用命令的情况下成功[交叉构建](Terminology.zh-CN.md)，但当前未测试。
 
-### 引导(bootstrapping)
+### 引导(Bootstrapping)
 
 　　SHBuild 支持引导，即在受支持的构建环境中直接构建 SHBuild ，不依赖预先构建的 SHBuild 二进制映像。
 
@@ -36,7 +36,7 @@
 
 　　如能成功使用以下的多阶段构建方法（会按需调用引导脚本），一般不建议使用直接构建的版本。
 
-### 自举(self hosting)
+### 自举(Self hosting)
 
 　　SHBuild 支持自举，即可使用构建的 SHBuild 继续构建自身。
 
@@ -56,8 +56,8 @@
 	* 调用脚本 `Tools/Scripts/SHBuild-build.sh` 构建 stage 1 SHBuild 。只依赖编译器进行编译链接。
 	* 主要用于下一阶段使用。不保证具有所有 SHBuild 的功能特性。一般不建议直接使用。
 * 第二阶段(stage 2) ：自举。
-	* 在脚本 `Tools/install-sysroot.sh` 内直接调用成功引导的 `SHBuild` ，构建时链接到之前构建的 `YFramework.dll` 和 `YBase.dll` 。
-	* 自举结果为 stage 2 SHBuild ，这是当前最终生成的 SHBuild ，链接和运行依赖 YFramework.dll 和 YBase.dll 。
+	* 在脚本 `Tools/install-sysroot.sh` 内直接调用成功引导的 `SHBuild` ，构建时链接到之前构建的 YFramework 和 YBase 动态库。
+	* 自举结果为 stage 2 SHBuild ，这是当前最终生成的 SHBuild ，链接和运行依赖上述动态库。
 
 　　这些阶段需要的外部环境对应称为 stage 1 环境和 stage 2 环境。
 
@@ -95,7 +95,7 @@
 
 　　因为 SHBuild 本身和直接依赖的代码已经保证了可移植性，所以静态链接可以成功。得到的可执行文件除了没有扩展名，用法和前述 MinGW 下相同。
 
-　　在进一步编译 YFramework 时会出错，因为 YFramework 中宿主 GUI 支持未在 Linux 上实现。这不影响已经构建的 SHBuild 的可用性。
+　　使用进一步编译 YFramework 可能会出错，因为 YFramework 中宿主 GUI 支持未在 Linux 上实现。这不影响已经构建的 SHBuild 的可用性。
 
 **已知限制** 若系统时间不正确，可能导致冗余的重复构建或无法构建。若文件时间戳无法被正确更新（如编译器或者文件系统实现问题导致无法在命令执行后正确地更新被修改的文件时间，或者不恰当的缓存配置导致修改时间没有立即更新），可能导致冗余的重复构建。
 
