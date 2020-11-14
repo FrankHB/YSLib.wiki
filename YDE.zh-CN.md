@@ -8,7 +8,7 @@
 
 # 构建
 
-　　当前只提供 `build-all.sh` 使用 [SHBuild-BuildApp.sh](Tools/Scripts.zh-CN.md) 构建所有包。
+　　当前只提供 `build-all.sh` 使用 [SHBuild-BuildApp.txt](Tools/Scripts.zh-CN.md) 构建所有包。
 
 ## 准备
 
@@ -16,7 +16,7 @@
 * 参见 [Sysroot](Sysroot.zh-CN.md) 和[入门](GettingStarted.zh-CN.md) 的说明配置环境，确保 Sysroot 部署的 `usr/bin` 目录在 `PATH` 中
 * 运行 `build-all.sh` ，可以提供参数
 
-　　构建的结果参见 SHBuild-BuildApp.sh 的文档。
+　　构建的结果参见 `SHBuild-BuildApp.txt` 的文档。
  
 # 包列表
 

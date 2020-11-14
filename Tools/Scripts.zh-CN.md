@@ -12,7 +12,7 @@
 
 　　**脚本文件总是使用以下约定的扩展名。**
 
-　　除了 Windows 命令解释器使用的 `.cmd` 文件以及 NPLA1 脚本使用的 `.txt` 文件，所有脚本使用 [Shebang](http://zh.wikipedia.org/zh-cn/Shebang) 明确需要使用的解释环境（详见 Shell 脚本的说明）。
+　　除了 Windows 命令解释器使用的 `.cmd` 文件以及 [NPLA1](../Features/NPL.zh-CN.md) 脚本使用的 `.txt` 文件，所有脚本使用 [Shebang](http://zh.wikipedia.org/zh-cn/Shebang) 明确需要使用的解释环境（详见 Shell 脚本的说明）。
 
 　　Windows 命令解释器脚本因为实现限制使用本机 ANSI 代码页的编码，约定为兼容 ASCII 。
 
@@ -40,7 +40,7 @@
 
 　　在支持相对路径的环境中，是否支持相对路径取决于具体脚本。
 
-　　内部的路径的分隔符使用 `/` 。通过脚本提供的 SHBuild_2w 等函数（见以下有关章节），可转换为带有不同路径分隔符的路径字符串。这种转换通常仅在必要时（如明确作为外部工具的输入）使用。
+　　内部的路径的分隔符使用 `/` 。通过脚本提供的 `SHBuild_2w` 等函数（见以下有关章节），可转换为带有不同路径分隔符的路径字符串。这种转换通常仅在必要时（如明确作为外部工具的输入）使用。
 
 　　字符串形式的路径（即路径字符串）可能是保证不以分隔符结尾的文件名和确保以分隔符结尾的目录路径字符串。目录路径指目录路径字符串或其对应的非字符串形式的路径。
 
@@ -48,27 +48,9 @@
 
 **注意** YBase 的 `ystdex::path` 和 YFramework 的 `YSLib::IO::Path` 等数据结构表示根路径外无视结尾分隔符的非字符串形式的路径，因为有效的分隔符仅在根路径中出现。这些实现一般不检查分隔符的合法性，如其中具有包含分隔符的路径组件，也可能正常转换为字符串形式的合法路径。当前脚本只使用字符串形式的路径。
 
-# 工具脚本
-
-　　工具脚本位于版本库目录 `Tools` 及其子目录 `Scripts` 下。
-
-　　工具脚本主要用于开发，包括构建和版本库维护。
-
-　　一部分工具脚本也可被部署到 [Sysroot](../Sysroot.zh-CN.md) 。在 [stage 2 SHBuild](SHBuild.zh-CN.md) 安装后运行的脚本可依赖安装的 Sysroot 实例的文件系统布局。支持维护版本库的开发脚本应保证在此之前（不依赖 Sysroot 的实例或仅依赖构建 stage 1 后可用的有限环境）可用。
-
-## 构建脚本
-
-　　一些开发脚本被用于构建。构建脚本的一般形式提供配置和生成阶段的自动化功能。
-
-　　配置阶段设置交互环境（典型地，通过执行命令前设置的环境变量）。
-
-　　生成阶段调用合适的工具完成构建。
-
-　　配置阶段的接口可能对外隐藏，此时使用默认配置进行构建。
-
 ## Shell 脚本
 
-　　扩展名 `.sh` 的脚本是 shell 脚本，但其中大多数脚本需要使用 [GNU bash](https://www.gnu.org/software/bash/) 运行，如：
+　　扩展名 `.sh` 的脚本文件是 shell 脚本文件。大多数脚本需要使用 [GNU bash](https://www.gnu.org/software/bash/) 运行，如：
 
 ```
 #!/usr/bin/bash
@@ -105,7 +87,7 @@
 * 同 `bash` 的 `-p` 选项启用时效果相同。
 	* 用户应保证不设置 `CDPATH` 等 `-p` 忽略的环境变量及 `$BASH_ENV` 等启动文件以避免未预期的不同行为。
 * 脚本文件不是目标在不同目录中的符号链接。
-	* 对 bash 脚本，允许使用 `BASH_SOURCE[0]` 或 `${BASH_SOURCE%/*}` 等形式较可靠地判断脚本文件的路径。此时，隐含需要附加假定通过脚本文件路径确定其它资源的位置。
+	* 对 bash 脚本，允许使用变量 `BASH_SOURCE` 的值（如 `${BASH_SOURCE[0]}` 或 `${BASH_SOURCE%/*}` 等形式） 较可靠地判断脚本文件的路径。此时，隐含需要附加假定通过脚本文件路径确定其它资源的位置。
 	* 部分脚本可能有更进一步的使用限制或不依赖 `.` 命令及命令解释器调用的差异。此时，可直接使用 `"$0"` 判断路径。
 * 不使用和脚本中函数名冲突的别名。
 	* 在 bash 中，这默认不需要关注，需使用 `shopt -s expand_aliases` 显式启用引起冲突的功能。
@@ -123,9 +105,9 @@
 
 **注意** 当前版本库中的文件不保证跟踪权限。在一些环境中可能因为可执行权限问题导致无法立即执行脚本，参见[这里的说明](../GettingSources.zh-CN.md) 。
 
-　　[正式支持的发布版本](../Releases.zh-CN.md)中的公开 Shell 脚本应保证用 [ShellCheck](https://github.com/koalaman/shellcheck) 0.7 或以上版本（任选）检查没有诊断消息。检查的命令行为 `shellcheck -x -P SCRIPTDIR` 跟随文件名。
+　　[正式支持的发布版本](../Releases.zh-CN.md)中的公开 Shell 脚本应保证用 [ShellCheck](https://github.com/koalaman/shellcheck) 0.7 或以上版本（任选）检查没有诊断消息。检查的命令行为 `shellcheck -x -P SCRIPTDIR` 跟随文件名。除非另行指定，使用明确的方式避免引起检查的问题而不是使用指令消除检查的结果，如使用 `${BASH_SOURCE[0]}` 代替 `$BASH_SOURCE` 以避免 ShellCheck 警告 SC2128 。
 
-## Shell 语言使用规约
+### Shell 语言使用规约
 
 　　除非另行指定，已定义的 shell 函数假定不被其它变量覆盖。这允许实现省略 `readonly -f` 或 `declare -g -r -f` 声明，且允许使用相同的定义覆盖以简化调试。
 
@@ -137,23 +119,59 @@
 
 　　公开函数的函数名及公开的变量名不以 `_` 结尾，否则以一个 `_` 结尾。
 
-　　对 SHBuild 相关工具使用的函数，使用前缀 `SHBuild` 。
+　　对 [SHBuild](SHBuild.zh-CN.md) 相关工具使用的函数，使用前缀 `SHBuild` 。
 
 　　函数出错且无法恢复时退出脚本。
 
 　　版本库中的提供的脚本应通过 [ShellCheck](https://www.shellcheck.net/) 检查。对需要使用 [ShellCheck 指令](https://github.com/koalaman/shellcheck/wiki/Directive)指定脚本起始构造的检查时，在之前添加一行空命令（对 bash 脚本使用 `:` ，非 bash 脚本命令使用 `true` ）以避免非预期地使指令作用于整个脚本。
 
+### 环境变量
+
+　　Shell 脚本可使用以下能通过外部环境指定值的环境变量：
+
+* 用于指定入口位置：
+	* `SHBuild` ：外部 SHBuild 可执行文件路径。
+		* 具体默认值和特定脚本被设计适应的部署环境相关（例如，视不同情形，脚本可使用 `BASH_SOURCE` 或 `"$0"` ）。
+	* `SHBuild_ToolDir` ：工具目录中的脚本目录，由脚本根据版本库所在目录确定。
+* 用于指定版本库中的资源： 
+	* `SHBuild_BaseDir` : SHBuild 目录，是工具目录（参见以下有关章节）中提供 SHBuild 源代码的目录。
+	* `YSLib_BaseDir` ：YSLib 目录，即版本库的工作目录。
+* 用于指定输出目录：
+	* `SHBuild_BuildDir` ：构建使用的中间输出文件路径。
+		* 对不依赖 Sysroot 或 `YSLib/YSTest` 目录下的项目构建脚本，默认值是在完整的版本库中和 `"$YSLib_BaseDir/build/$SHBuild_Host_Platform"` 相同的目录；否则，默认值是当前工作目录 `.`。
+	* `SHBuild_SysRoot` ：输出的 Sysroot 根路径。
+		* 默认值是 `"$YSLib_BaseDir/sysroot"` 。
+* 用于配置构建环境：
+	* `SHBuild_Host_Platform` ：宿主平台前缀，由脚本 `Tools/Scripts/SHBuild-common.sh` 中的函数 `SHBuild_Platform_Detect` 确定。
+	* `SHBuild_SystemPrefix` ：系统前缀，在 Sysroot 根路径下决定安装路径，由脚本 `Tools/Scripts/SHBuild-common.sh` 中的函数 `SHBuild_GetSystemPrefix` 确定。
+	* `SHBuild` 构建使用的变量：详见 SHBuild 的帮助信息。
+	* 其它构建脚本使用的变量：详见以下具体脚本的说明。
+	
+　　一般地，部署的 shell 脚本需引用其它脚本时，以如下方式使用指定入口的环境变量：
+
+* 若脚本只支持 Sysroot ，以 `SHBuild` 在 Sysroot 的安装位置推断其它脚本的路径。
+* 若脚本只支持工具目录中的脚本目录布局，以 `SHBuild_ToolDir` 指定。
+	* 这隐含目录在版本库中的布局，可以此初始化 `YSLib_BaseDir` 等变量的默认值。
+* 若脚本同时支持 Sysroot 中部署的位置和工具目录中的脚本目录布局：则不使用以上的变量。
+	* 引用其它脚本文件时可直接指定包含，如：`. "$(dirname "${BASH_SOURCE[0]}")/SHBuild-common.sh"` 。
+
+　　除指定入口的环境变量，是否支持外部可覆盖默认值的上述环境变量是可选的，取决于各个脚本的具体支持。
+
 ## NPLA1 脚本
 
-　　[NPL](../Features/NPL.zh-CN.md) 脚本可被 [SHBuild](SHBuild.zh-CN.md) 调用。SHBuild 支持特定的选项作为 NPLA1 的脚本解释器。脚本解释器支持 NPLA1 脚本文件。此外，在 shell 脚本中，NPLA1 脚本代码可能以字符串的形式存储和被 SHBuild 调用。
+　　NPLA1 脚本可被 SHBuild 调用。SHBuild 支持特定的选项作为 NPLA1 的脚本解释器。脚本解释器支持 NPLA1 脚本文件。此外，在 shell 脚本中，NPLA1 脚本代码可能以字符串的形式存储和被 SHBuild 调用。
 
-　　在 shell 脚本中，环境变量 `SHBuild` 指定 SHBuild 的可执行文件的路径。具体默认值和特定脚本被设计适应的部署环境相关（例如，视不同情形，脚本可使用 `BASH_SOURCE` 或 `"$0"` ）。
+### 环境变量
 
-　　针对 Sysroot 构建的需求，当前支持 NPLA1 限于特定实现初始化例程支持。
+　　NPLA1 脚本可使用和 shell 脚本通用的环境变量，如 `SHBuild` 。
 
 　　除 stage 1 外，shell 脚本使用环境变量 `NPLA1_ROOT` 指定的根目录作为 SHBuild 加载 NPLA1 脚本使用的起始目录。
 
 　　脚本（包括直接或间接调用 NPLA1 脚本的其它脚本）除默认值外不需要依赖 Sysroot 的安装路径下的目录和文件布局，环境变量 `SHBuild` 和 `NPLA1_ROOT` 可分别指定相互无依赖的路径。当仅指定 `SHBuild` 时，通过指定的 SHBuild 路径推断 `NPLA1_ROOT` 默认值，此时使用假定符合 Sysroot 约定的相对路径。
+
+　　NPLA1 脚本可使用以上约定含义的 shell 环境变量。
+
+### NPLA1 函数
 
 　　NPLA1 脚本可提供部分 shell 脚本中的同名函数。除非另行指定，这些函数的调用接口以及功能和 shell 脚本中的同名函数一致，但实现和以下行为不保证相同：
 
@@ -164,13 +182,33 @@
 
 　　作为公开接口的 NPLA1 函数另见 `doc/NPL.txt` 中的描述。
 
+## 构建脚本
+
+　　一些开发脚本被用于构建。构建脚本的一般形式提供配置和生成阶段的自动化功能。
+
+　　配置阶段设置交互环境（典型地，通过执行命令前设置的环境变量）。
+
+　　生成阶段调用合适的工具完成构建。
+
+　　配置阶段的接口可能对外隐藏，此时使用默认配置进行构建。
+
+　　一些公用的构建脚本可适用于整个项目。其它的构建脚本可构建具体子项目中的目标。
+
+　　构建脚本可以是 makefile 或其它可执行的脚本。其中，makefile 可能使用以上约定含义的 shell 环境变量，但不保证可被外部指定覆盖脚本中指定的默认值。
+
 # Tools
 
-　　未归类的工具目录。这个目录的脚本可以用于整个项目或项目的一部分。
+　　未归类的工具目录。这个目录的脚本是可用于整个项目或非特定子项目的工具脚本，如公用的构建脚本。
+
+　　工具脚本位于版本库目录 `Tools` 及其子目录 `Scripts` 下。
+
+　　工具主要用于开发，包括构建和版本库维护。
+
+　　一部分工具脚本也可被部署到 [Sysroot](../Sysroot.zh-CN.md) 。在 [stage 2 SHBuild](SHBuild.zh-CN.md) 安装后运行的脚本可依赖安装的 Sysroot 实例的文件系统布局。支持维护版本库的开发脚本应保证在此之前（不依赖 Sysroot 的实例或仅依赖构建 stage 1 后可用的有限环境）可用。
 
 ## Tools/install-sysroot.sh
 
-　　[Sysroot](../Sysroot.zh-CN.md) 安装脚本。用于直接构建和部署基础环境。
+　　Sysroot 安装脚本。用于直接构建和部署基础环境。
 
 　　构建时会调用 `Tools/Scripts` 目录下的脚本，按需构建 [stage 1 SHBuild](SHBuild.zh-CN.md) 后间接调用 `SHBuild` 构建 `YBase` 和 `YFramework` 的静态库和动态库，再构建依赖于动态库的 `SHBuild` 。
 
@@ -180,7 +218,7 @@
 
 　　部署时使用 stage 1 SHBuild 更新文件和目录，在必要时创建符号链接或硬链接，若失败则改为普通复制。仅当被部署的文件为中间目标启用硬链接，以免后续操作意外覆盖源文件。注意在 Windows 上创建符号链接可能因为权限不足失败，取决于用户和组策略。建议使用系统管理权限运行以避免可能的权限问题。
 
-### 基本使用方式
+### 基本使用
 
 　　脚本中使用以下配置传递至 `SHBuild` ：
 
@@ -205,15 +243,7 @@ SHBuild_BuildOpt=-xj,2 Tools/install-sysroot.sh
 : ${SHBuild_BuildDir:="$YSLib_BaseDir/build/$SHBuild_Host_Platform"}
 ```
 
-　　其中：
-
-* 变量 `SHBuild_SysRoot` 指定输出的 Sysroot 根路径。
-	* 默认值为 `$YSLib_BaseDir` 下的 `sysroot` 。
-* 变量 `SHBuild_BuildDir` 指定构建使用的中间输出文件路径。
-	* 默认值为 `$YSLib_BaseDir` 下的 `build` 目录下的 `$SHBuild_Host_Platform` 子目录。
-* 变量 `YSLib_BaseDir` 是 YSLib 目录，由脚本根据版本库所在目录确定。
-* 变量 `SHBuild_Host_Platform` 是宿主平台前缀，由脚本 `Tools/Scripts/SHBuild-common.sh` 中的函数 `SHBuild_Platform_Detect` 确定。
-* 变量 `SHBuild_SystemPrefix` 是系统前缀，在 Sysroot 根路径下决定安装路径，由脚本 `Tools/Scripts/SHBuild-common.sh` 中的函数 `SHBuild_GetSystemPrefix` 确定。
+　　其中，各个变量的作用参见以上 shell 环境变量的说明。
 
 　　在 stage 1 SHBuild 构建调用 NPLA1 脚本 `Tools/Scripts/SHBuild-YSLib*.txt` ，调用方式和接受的配置（构建目标等）、具体默认设置和注意事项见对应 shell 脚本的文档相关章节。
 
@@ -287,86 +317,13 @@ SHBuild_BuildOpt=-xj,2 Tools/install-sysroot.sh
 
 ## Tools/Scripts/SHBuild-BuildApp.sh
 
-　　应用程序构建脚本。可利用此工具脚本构建特定_配置_ 下使用 YSLib 库和基础环境开发的应用程序。
-
-　　当前只支持构建，不支持部署。
-
-　　构建时调用的工具链命令行使用 `Tools/Scripts/SHBuild-common-options.sh` 和 `Tools/Scripts/SHBuild-common-toolchain.sh` 中的选项，详见以下相关章节。
+　　应用程序构建脚本。这个脚本被保留，不再具有实际功能。
 
 　　**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到安装路径下的 `bin` 目录下。
 
-### 基本原理
-
-　　**配置**是特定用途的一组程序输出的集合。常见软件配置可以区分目标平台，是否为调试配置等。
-
-　　脚本通过设置特定的环境变量并调用 [`SHBuild`](SHBuild.zh-CN.md) 递归扫描指定目录完成构建。其中调用命令由变量 `SHBuild` 指定，默认值为 `SHBuild` 。
-
-　　脚本支持区分 debug 和非 debug 配置以及静态和 DLL 配置。详见以下说明。
-
-　　debug 配置总称 debug 模式。非 debug 配置总称 release 模式。
-
-### 使用须知
-
-* 使用 `--help` 作为第一个参数调用此工具脚本查看选项和说明。
-* 可以添加基础环境到 `PATH` 环境变量以简化脚本路径。
-* 需要先准备源代码。**注意**源代码目录会被递归扫描，建议在目录中只包含所有需要构建的源文件或被包含的文件。
-
-### 操作说明
-
-　　一般步骤：
-
-* 新建一个 GNU bash 脚本（以下称为_用户构建脚本_ ），通过 `.` 或 `source` 包含此脚本（若无法在 `PATH` 找到，需要使用完整路径）
-* 以源代码所在目录的路径作为参数，执行通过此脚本包含的 `SHBuild_BuildApp` 函数，等待构建完成
-* 直接包含后的脚本仍可使用 `--help` 作为第一个参数调用用户构建脚本查看选项和说明
-
-　　简化操作：也可以不创建用户构建脚本，直接在命令行中执行，例子见[入门](../GettingStarted.zh-CN.md)。
-
-　　若有必要，在**source 行之前**设置 `SHBuild_AppBaseDir` 变量为指定输出文件所在的目录的**完整路径** ，如：
-
-```
-SHBuild_AppBaseDir="`dirname "$0"`/../build"`
-```
-
-　　上述命令行指定相对于用户构建脚本上一层目录的 `build` 子目录下作为基准输出路径。若不显式设置此变量，工具脚本会指定其默认值为用户构建脚本所在的目录。
-
-　　调用函数 `SHBuild_BuildApp` 。函数会自动加入必要的参数调用 SHBuild ，传递的参数依次具体如下：
-* 中间变量 `SHBOPT` 的值，包括根据配置决定的目录设置选项、 `-xid,include -xmode,2` 以及用户在脚本命令行指定的剩余选项 `SHBOPT_BASE`
-* 传递给函数的参数
-* `SHBuild_BuildApp` 的值，用于编译器的库配置（包含路径以及使用 DLL 需要的宏定义 `-DYF_DLL -DYB_DLL` ），由脚本根据静态或动态库配置自动确定，无需重复输入类似选项
-
-**特别注意** 此函数执行**以输出基准路径作为当前工作目录**，需要以此为基准指定源文件路径（ `SHBuild` 使用的 `SRCPATH` 参数）。
-
-　　通过脚本命令行间接传递给 `SHBuild` 的参数 `SHBOPT_BASE` 以及函数 `SHBuild_BuildApp` 的参数都可以进一步对构建过程进行调整，如 `-xj,2` 指定 2 个并行线程构建。
-
-### 配置设置
-
-　　用户构建脚本的第一个参数为 `-c名称` 的形式时，指定名称为**配置名**。传递给 SHBuild 指定使用 `.配置名` 相对路径（无需另外指定 `-xd,` 参数）。如 `-cdebug` 指定输出路径为 `.debug` 。省略此项默认配置名为 `shbuild` 。
-
-　　脚本根据以下规则自动检测配置：
-
-* 若配置名以 `debug` 起始则视为 debug 配置，设置 `SHBuild_Debug` 为配置名。
-* 若配置名以 `static` 结束则视为 static 配置，设置 `SHBuild_Static` 为配置名。
-
-### 环境变量
-
-　　脚本根据变量 `SHBuild_Debug` 和 `SHBuild_Static` 是否为空确定具体配置。
-
-　　默认情况下， release 配置会在链接器命令行加入 `-mwindows` ，[和 debug 配置编译的程序行为不保证相同](../Prerequisitions.zh-CN.md)。设置非空变量 `SHBuild_NoAdjustSubsystem` 禁用此行为。
-
-　　脚本已经导出了用于链接器的包含 YSLib 库命令行参数的变量 `LIBS` 。若有必要，可以重新赋值。
-
-　　脚本导出变量 `SHBuild_CFLAGS` 和 `SHBuild_CXXFLAGS` 传递给 SHBuild 。
-
 ## Tools/Scripts/SHBuild-BuildPkg.sh
 
-　　包构建脚本。当前只支持构建应用程序。
-
-　　当前支持的功能及使用方式和 `Tools/Scripts/SHBuild-BuildApp.sh` 类似，区别为：
-
-* 默认值外不依赖 Sysroot 的安装路径下的目录和文件布局。
-* 执行脚本直接一次性配置后构建，不分离配置和构建过程。
-* 不支持 `--help` 选项，无参数时显示帮助。
-* 直接使用第一参数指定配置名称（无 `-c` 前缀），不支持省略。
+　　包构建脚本。当前只支持构建应用程序，具体步骤和使用的参数参见 `Tools/Script/SHBuild-BuildApp.txt` 。
 
 　　**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到安装路径下的 `bin` 目录下。
 
@@ -891,7 +848,84 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 ## Tools/Scripts/SHBuild-BuildApp.txt
 
-　　功能和 `Tools/Scripts/SHBuild-BuildApp.sh` 类似的 NPLA1 脚本，但执行脚本直接一次性配置后构建。被 `Tools/Scripts/SHBuild-BuildPkg.sh` 调用。
+　　NPLA1 应用程序构建脚本。可利用此工具脚本调用 SHBuild 构建特定*配置(configuration)* 下使用 YSLib 库和基础环境开发的应用程序。
 
 　　**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到安装路径下的 `var/NPLA1` 目录下。
+
+### 基本原理
+
+　　**配置**是特定用途的一组程序输出的集合。常见软件配置可以区分目标平台，是否为调试配置等。
+
+　　脚本通过设置特定的环境变量并调用 SHBuild 递归扫描指定目录完成构建。其中调用命令由环境变量 `SHBuild` 指定。若变量 `SHBuild` 为空，则假定使用脚本程序在 Sysroot 中，由 Sysroot 的布局确定的 SHBuild 的位置作为变量 `SHBuild` 的默认值。
+
+　　脚本支持区分 debug 和非 debug 配置以及静态和 DLL 配置。详见以下说明。
+
+　　debug 配置总称 debug 模式。非 debug 配置总称 release 模式。
+
+### 调用方式
+
+　　无参数调用时，显示帮助文本。以第一参数指定**配置名称**，执行脚本直接一次性配置后构建。之后可选的其它参数被脚本传递给 SHBuild ，详见以下的操作说明。
+
+### 使用须知
+
+　　脚本依赖 Sysroot 。
+
+　　这个脚本被 `Tools/Scripts/SHBuild-BuildPkg.sh` 调用。
+
+　　当前只支持构建，不支持部署。
+
+　　构建时调用的工具链命令行同使用 `Tools/Scripts/SHBuild-common-options.sh` 和 `Tools/Scripts/SHBuild-common-toolchain.sh` 中的选项，详见相关章节。
+
+　　可以添加基础环境到 `PATH` 环境变量以简化脚本路径。
+
+　　需要先准备源代码。**注意**源代码目录会被递归扫描，建议在目录中只包含所有需要构建的源文件或被包含的文件。
+
+### 操作说明
+
+　　一般步骤：
+
+* 新建一个 GNU bash 脚本（以下称为*用户构建脚本* ），调用此脚本（若无法在 `PATH` 找到，需要使用完整路径）。
+* 以源代码所在目录的路径作为参数，执行通过此脚本包含的 `SHBuild_BuildApp` 函数，等待构建完成。
+* 直接包含后的脚本仍可使用无参数调用用户构建脚本查看选项和说明。
+
+　　简化操作：也可以不创建用户构建脚本，直接在命令行中执行，例子见[入门](../GettingStarted.zh-CN.md)。
+
+　　若有必要，在调用本脚本之前设置 `SHBuild_BuildDir` 变量为指定输出文件所在的目录的完整路径，如：
+
+```
+export SHBuild_BuildDir=$(dirname "$0"`/../build)
+```
+
+　　上述命令行指定相对于用户构建脚本上一层目录的 `build` 子目录下作为基准输出路径。若不显式设置此变量，工具脚本会指定其默认值为用户构建脚本所在的目录。
+
+　　调用本脚本。脚本会自动加入必要的参数调用 SHBuild ，传递的参数依次具体如下：
+
+* 中间变量 `SHBOPT` 的值，包括根据配置决定的目录设置选项、 `-xid,include -xmode,2` 以及用户在脚本命令行指定的剩余选项 `SHBOPT_BASE` 。
+* 传递给本脚本的配置名称以外的可选参数。
+* `SHBuild_BuildApp` 的值，用于编译器的库配置（包含路径以及使用 DLL 需要的宏定义 `-DYF_DLL -DYB_DLL` ），由脚本根据静态或动态库配置自动确定，无需重复输入类似选项。
+
+**特别注意** 脚本执行**以输出基准路径作为当前工作目录**，需要以此为基准指定源文件路径（ `SHBuild` 使用的 `SRCPATH` 参数）。
+
+　　通过脚本命令行间接传递给 `SHBuild` 的参数 `SHBOPT_BASE` 以及函数 `SHBuild_BuildApp` 的参数都可以进一步对构建过程进行调整，如 `-xj,2` 指定 2 个并行线程构建。
+
+**注意** 以 SHBuild 作为 NPLA1 脚本解释器时，传递的参数可能会被 SHBuild 截获，而不被继续传递给 脚本中调用的 SHBuild 。为避免这种情形，在 `-xcmd,RunNPLFile` 和本的脚本文件名选项后，可加上 `--` 分隔其余命令行参数。
+
+### 配置设置
+
+　　传递给 SHBuild 指定使用 `.配置名称` 相对路径（无需另外指定 `-xd,` 参数）。如 `-cdebug` 指定输出路径为 `.debug` 。省略此项默认配置名为 `shbuild` 。
+
+　　脚本根据以下规则自动检测配置：
+
+* 若配置名称以 `debug` 起始则视为 debug 配置，设置 `SHBuild_Debug` 为配置名。
+* 若配置名称以 `static` 结束则视为 static 配置，设置 `SHBuild_Static` 为配置名。
+
+### 环境变量
+
+　　脚本根据变量 `SHBuild_Debug` 和 `SHBuild_Static` 是否为空确定具体配置。
+
+　　默认情况下， release 配置会在链接器命令行加入 `-mwindows` ，[和 debug 配置编译的程序行为不保证相同](../Prerequisitions.zh-CN.md)。设置非空变量 `SHBuild_NoAdjustSubsystem` 禁用此行为。
+
+　　脚本已经导出了用于链接器的包含 YSLib 库命令行参数的变量 `LIBS` 。若有必要，可以重新赋值。
+
+　　脚本导出变量 `SHBuild_CFLAGS` 和 `SHBuild_CXXFLAGS` 传递给 SHBuild 。
 

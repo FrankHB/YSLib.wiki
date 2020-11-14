@@ -88,10 +88,10 @@ main()
 　　执行以下命令：
 
 ```
-bash -c "cd $SRC; . SHBuild-BuildApp.sh; SHBuild_BuildApp ."
+bash -c "cd $SRC; SHBuild-BuildPkg.sh release ."
 ```
 
-　　在目录 `$SRC/.shbuild` 下找到构建好的可执行文件（具体文件名取决于源文件名），执行观察结果。
+　　在目录 `$SRC/.release` 下找到构建好的可执行文件（具体文件名取决于源文件名），执行观察结果。
 
 ### 说明
 
@@ -99,34 +99,16 @@ bash -c "cd $SRC; . SHBuild-BuildApp.sh; SHBuild_BuildApp ."
 
 　　`cd $SRC` 切换 shell 的当前工作目录到源代码目录。
 
-　　`. SHBuild-BuildApp.sh` 包含脚本 `SHBuild-BuildApp.sh` ，详见 [Sysroot](Sysroot.zh-CN.md) 。这里的 `.` 是 `bash` 内建包含指令，也可以替换成 `source` 。
+　　`SHBuild-BuildPkg.sh` 调用构建脚本。脚本的参数分别是：
 
-　　`SHBuild_BuildApp .` 以表示当前工作目录（即 `$SRC` ）的 `.` 作为参数，调用上述脚本中的函数 `SHBuild_BuildApp` 。
+* `release` 是一个配置名称。配置名称决定保存生成的文件的输出目录相对当前工作目录的位置，这里输出目录是当前工作目录下的 `.release` 子目录。可以更换配置名称以指定不同的输出目录。
+　　* 若配置名称以 `debug` 起始，启用调试配置，自动使用调试库和构建选项。 
+* `.` 表示构建的目录源代码的根目录为当前工作目录。
+* 之后的可选参数在此省略。
 
-　　`SHBuild_BuildApp` 调用 [SHBuild](Tools/SHBuild.zh-CN.md) 构建，默认会递归扫描整个目录（除了名称以 `.` 起始的子目录外）。若存在多个源文件，这些文件都会被一起编译并链接。为了避免预期以外的结果，之前要求源文件在空目录中。
+　　构建脚本以特定的选项调用 [SHBuild](Tools/SHBuild.zh-CN.md) 工具作为脚本解释器执行 NPLA1 脚本 `SHBuild-BuildApp.txt` ，详见 [Sysroot](Sysroot.zh-CN.md) 。
 
-### 使用自定义输出目录
-
-　　注意 `SHBuild_BuildApp` 的参数不需要是当前目录。若直接执行以下命令：
-
-```
-bash -c ". SHBuild-BuildApp.sh; SHBuild_BuildApp $SRC"
-```
-
-　　则输出在当前工作目录下的 `.shbuild` 子目录中。
-
-　　此外，也可以不启动新的 shell ，直接执行
-
-```
-. SHBuild-BuildApp.sh; SHBuild_BuildApp $SRC
-```
-
-　　这样 `SHBuild-BuildApp.sh` 中的函数直接被导入当前 shell ，之后可以省略这一步骤，直接调用：
-```
-SHBuild_BuildApp $SRC
-```
-
-　　`.shbuild` 目录可以由 `SHBuild-BuildApp.sh` 通过 `-c` 选项指定配置改变。注意 `SHBuild-BuildApp.sh` 的输出都有前缀 `.` 。如果需要任意自定义目录，直接调用 `SHBuild` 。
+　　`SHBuild-BuildApp.txt` 内部再次调用 SHBuild 工具进行构建。默认会递归扫描整个目录（除了名称以 `.` 起始的子目录外）。若存在多个源文件，这些文件都会被一起编译并链接。为了避免预期以外的结果，之前要求源文件在空目录中。
 
 ### 其它方法
 
@@ -134,7 +116,7 @@ SHBuild_BuildApp $SRC
 
 ### 清理
 
-　　无论是 `SHBuild` 还是 `SHBuild-BuildApp.sh` 当前都不提供清理功能。因为包括中间文件的输出文件都在同一个输出目录中，直接删除输出的目录即可。
+　　无论是 `SHBuild` 还是 `SHBuild-BuildPkg.sh` 当前都不提供清理功能。因为包括中间文件的输出文件都在同一个输出目录中，直接删除输出的目录即可。
 
 # 进一步阅读
 
