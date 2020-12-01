@@ -17,19 +17,28 @@
 
 # 库和示例程序构建
 
-　　以下描述构建项目的默认目标：库和示例程序。
+　　以下主要描述构建项目的默认目标：库和示例程序 `YSTest` 。对特定的构建方式，支持附加的其它目标。
 
 **注意** 除了 [SHBuild](Tools/SHBuild.zh-CN.md) 外，当前没有实现子项目间的依赖管理。由于[非正式版不保证二进制兼容性](Releases.zh-CN.md)，直接增量构建可能在更新代码后失败。此时可手动清理构建生成的中间目录即 `build`。
 
 　　另见[构建文档](BuildDocumentation.zh-CN.md)。
 
-## SHBuild
+## 使用构建工具和脚本
 
-　　宿主平台的建议方式。
+　　这是宿主平台的建议构建方式，支持所有的构建目标。
 
-　　详见 [SHBuild](Tools/SHBuild.zh-CN.md) 和 [Sysroot](Sysroot.zh-CN.md) 。
+　　基本使用详见 [SHBuild](Tools/SHBuild.zh-CN.md) 和 [Sysroot](Sysroot.zh-CN.md) 。
 
-　　b600 起用于发布和测试的二进制文件使用此方式构建。
+　　b600 起用于发布和测试的二进制文件使用 SHBuild 构建。
+
+　　当前版本的构建使用以下方式：
+
+* 调用 `Tools/install-sysroot.sh` 构建 Sysroot 。
+	* 确保环境变量 `SHBuild_UseDebug` 和 `SHBuild_UseRelease` 的值非空。
+	* 确保环境变量 `SHBuild_NoStatic` 、 `SHBuild_No3rd` 和 `SHBuild_NoDev` 的值为空。
+* 在 Sysroot 部署完成后，设置环境变量 `PATH` 包含 Sysroot 布局下的[二进制目录](Sysroot.zh-CN.md)。
+	* 对配置名 `debug-static`、`debug`、`release-static` 和 `release` ，以配置名作为第一参数分别调用 `YSTest/SHBuild-YSTest.sh` 构建示例项目 `YSTest` 的各个配置。
+	* 类似地，调用 `YDE/install-all.sh` 构建 [YDE](YDE.zh-CN.md) 中所有包的各个配置。
 
 ## Microsoft Visual Studio
 
