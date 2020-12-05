@@ -52,13 +52,13 @@ Tools/install-sysroot.sh
 
 　　直接在默认输出位置构建和部署基础环境。
 
-**注意** 当前构建脚本默认使用 `uname` 判断目标的体系结构。对于 MSYS2 等环境，结果为基本系统的体系结构而不一定和目标系统相同。若使用 64 位基本系统构建 32 位目标，使用以下命令代替：
+**注意** 当前构建脚本默认使用 `uname` 判断构建系统的体系结构。对 MSYS2 等环境，结果为基本系统的体系结构而不一定和作为构建目标的宿主系统相同。如使用 64 位基本系统构建 32 位目标，需确保环境变量 `MSYSTEM` 设置为 `MINGW32`（在启动 MSYS2 提供的 shell 入口时应正确设置，但直接调用 `bash` 并不保证），或使用以下命令代替：
 
 ```
-SHBuild_Env_Arch=i686 Tools/install-sysroot.sh
+SHBuild_Host_Arch=i686 Tools/install-sysroot.sh
 ```
 
-　　此处[自动环境检测](Prerequisitions.zh-CN.md)的机制同 shell 脚本 `Tools/Scripts/SHBuild-common.sh` 中的函数 `SHBuild_CheckUName` ，详见[脚本](Tools/Scripts.zh-CN.md)的说明。
+　　此处[自动环境检测](Prerequisitions.zh-CN.md)的机制同 shell 脚本 `Tools/Scripts/SHBuild-common.sh` 中的函数 `SHBuild_PrepareBuild` ，详见[脚本](Tools/Scripts.zh-CN.md)的说明。
 
 ## 构建和部署
 
