@@ -46,7 +46,7 @@
 
 　　本节适用于本项目，不直接限制依赖项和用户程序。项目中特定部分的规则及适用性详见 YSLib 项目文档 `doc/ProjectRules.txt` 。
 
-　　使用 ISO C++ 作为主要开发语言。
+　　除脚本（见以下相关章节）外，使用 ISO C++ 作为主要开发语言。
 
 　　不使用和 ISO C++03 以后被接受的特性不兼容的特性，包括但不限于：
 
@@ -261,9 +261,11 @@
 
 　　YSLib 项目维护的代码规范符合 YSLib 项目中的文档约定的规则，包括：
 
-* `doc/CommonRules.txt` 一般规范
-* `doc/ProjectRules.txt` 项目规范
-* `doc/LanguageConvention.txt` 语言使用约定
+* `doc/CommonRules.txt` ：一般规则。
+* `doc/ProjectRules.txt` ：项目规则。
+* `doc/LanguageConvention.txt` ：语言使用约定。
+
+　　YSLib 中的脚本代码应符合以下相关章节的约定。
 
 ## 代码格式化
 
@@ -314,12 +316,245 @@
 	* 可选使用 `--dry-run` 不实际处理文件
 	* 命令行示例： `astyle -vQnrA1TpUk1xjxyxC80 YBase/*.h* YBase/*.cpp YFramework/*.h* YFramework/*.cpp YSTest/*.h* YSTest/*.cpp`
 
+# 脚本
+
+　　YSLib 版本库中包含若干脚本。这些脚本和 YSLib 安装部署的脚本使用本章中的约定。
+
+　　脚本一般通过调用解释器运行。脚本的运行要求宿主环境（符合 YSLib 源码 `YF_Hosted` 定义支持的平台，指具有操作系统的环境）。
+
+　　除非另行指定，脚本以文件的形式部署。
+
+## 外部环境
+
+* 除非另行指定，脚本不假定自身的存储位置。
+	* 一般地，这允许脚本的内容不总是可通过文件系统访问。这包括执行时脚本的来源被移除和不公开以文件的形式部署等情形。
+* 对文件系统中的脚本：
+	* 脚本文件总是普通文件或可解析到普通文件的有效的符号链接。
+	* 除非另行指定，不假定脚本文件所在的位置或其父路径可写。
+
+　　项目中提供的脚本在版本库中具有固定的相对路径。除解释环境适用的公共的约定（如提供一般类 UNIX 系统使用的文件系统布局的 [FHS（文件系统层次结构标准）](https://zh.wikipedia.org/zh-cn/%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E5%B1%82%E6%AC%A1%E7%BB%93%E6%9E%84%E6%A0%87%E5%87%86)），脚本不预设绝对路径的假定。
+
+**警告** 小心处理路径。当前脚本直接或间接使用的所有涉及文件系统递归操作均不假设检查遍历的目标之间是否重复，若使用不恰当的目录链接，可能造成未预期的行为（如复制指向父目录的目录链接时可引起无限递归）。部署时应提前确保不存在这样的链接。
+
+　　脚本实现假定没有可能冲突的并发文件访问。
+
+## 脚本文件
+
+　　**脚本文件总是使用以下约定的扩展名。**
+
+　　除了 Windows 命令解释器使用的 `.cmd` 文件以及 [NPLA1](../Features/NPL.zh-CN.md) 脚本使用的 `.txt` 文件，所有脚本使用 [Shebang](http://zh.wikipedia.org/zh-cn/Shebang) 明确需要使用的解释环境（详见 Shell 脚本的说明）。
+
+　　Windows 命令解释器脚本因为实现限制使用本机 ANSI 代码页的编码，约定为兼容 ASCII 。
+
+　　NPLA1 脚本约定使用带有 BOM 的 UTF-8 编码（去除 BOM 的脚本可能兼容 ASCII ）。详见 [stage 1 SHBuild 中关于 NPL 支持的说明](SHBuild.zh-CN.md)。
+
+## 接口约定
+
+　　脚本变量可能被读取和加载。除非另行指定，非导出的变量和名称以 `_` 结尾的变量，都不是公开接口。
+
+### 路径
+
+　　*路径(path)* 是由有限的路径组件构成的序列。在不引起歧义时，路径即指文件系统路径。文件系统的路径组件能以字符串形式表示。
+
+　　在支持相对路径的环境中，是否支持相对路径取决于具体脚本。
+
+　　内部的路径的分隔符使用 `/` 。通过[工具脚本](Tools/Scripts.zh-CN.md)提供的 `SHBuild_2w` 等函数（见以下有关章节），可转换为带有不同路径分隔符的路径字符串。这种转换通常仅在必要时（如明确作为外部工具的输入）使用。
+
+　　字符串形式的路径（即路径字符串）可能是保证不以分隔符结尾的文件名和确保以分隔符结尾的目录路径字符串。目录路径指目录路径字符串或其对应的非字符串形式的路径。
+
+　　两个路径字符串的拼接可构成新的路径字符串。这两个路径字符串分别是路径前缀和路径后缀。除非另行指定，作为路径前缀使用的路径字符串是文件名。这要求通过串接路径后缀构成访问前缀指定的目录的新的路径时，路径后缀需要以分隔符起始。
+
+**注意** YBase 的 `ystdex::path` 和 YFramework 的 `YSLib::IO::Path` 等数据结构表示根路径外无视结尾分隔符的非字符串形式的路径，因为有效的分隔符仅在根路径中出现。这些实现一般不检查分隔符的合法性，如其中具有包含分隔符的路径组件，也可能正常转换为字符串形式的合法路径。当前脚本只使用字符串形式的路径。
+
+## Shell 脚本
+
+　　扩展名 `.sh` 的脚本文件是 shell 脚本文件。大多数脚本需要使用 [GNU bash](https://www.gnu.org/software/bash/) 运行，如：
+
+```
+#!/usr/bin/bash
+```
+
+　　需要考虑兼容性时，一般使用以下替代：
+
+```
+#!/usr/bin/env bash
+```
+
+　　其它可以直接兼容 POSIX shell 的 `.sh` 脚本使用 Shebang 如：
+
+```
+#!/usr/bin/sh
+```
+
+　　需要考虑兼容性时，一般使用以下替代：
+
+```
+#!/usr/bin/env sh
+```
+
+　　为简化脚本代码，用户需要保证调用 shell 脚本时，环境应满足以下条件，否则行为未指定：
+
+* 使用满足要求的 Shell 语言实现：
+	* 对 bash 脚本：
+		* 满足版本要求：**当前 Bash 最低版本为 4.0 。**
+		* 不使用 POSIX 兼容模式。
+		* 保证能使用 `mapfile` 等 `bash` 内建命令。
+	* 对其它 POSIX shell 脚本：
+		* 使用符合 POSIX 的 shell ，或使用以上要求相同的 `bash` 运行 shell 脚本。
+* 变量 `IFS` 未设置或设置为默认值 `:` 。
+* 同 `bash` 的 `-p` 选项启用时效果相同。
+	* 用户应保证不设置 `CDPATH` 等 `-p` 忽略的环境变量及 `$BASH_ENV` 等启动文件以避免未预期的不同行为。
+* 脚本文件不是目标在不同目录中的符号链接。
+	* 对 bash 脚本，允许使用变量 `BASH_SOURCE` 的值（如 `${BASH_SOURCE[0]}` 或 `${BASH_SOURCE%/*}` 等形式） 较可靠地判断脚本文件的路径。此时，隐含需要附加假定通过脚本文件路径确定其它资源的位置。
+	* 部分脚本可能有更进一步的使用限制或不依赖 `.` 命令及命令解释器调用的差异。此时，可直接使用 `"$0"` 判断路径。
+* 不使用和脚本中函数名冲突的别名。
+	* 在 bash 中，这默认不需要关注，需使用 `shopt -s expand_aliases` 显式启用引起冲突的功能。
+
+　　脚本实现中的调用不受以上限制。
+
+　　若脚本可以确保兼容 POSIX shell ，使用后者而不是前者。
+
+　　如果对应解释器位于其它目录，可以符号链接到上面指定的路径。
+
+　　除非另行指定，本文档约定使用的路径字符串的分隔符为 `/` ，不连续出现在路径中，且不在结尾出现。例外：
+
+* 平台相关的绝对路径转义可出现 `//` 。
+* 构成路径的路径前缀可能以分隔符结尾，直接表示上层目录。
+
+**注意** 当前版本库中的文件不保证跟踪权限。在一些环境中可能因为可执行权限问题导致无法立即执行脚本，参见[这里的说明](../GettingSources.zh-CN.md) 。
+
+　　[正式支持的发布版本](../Releases.zh-CN.md)中的公开 Shell 脚本应保证用 [ShellCheck](https://www.shellcheck.net/) 0.7 或以上版本（任选）检查没有诊断消息。检查的命令行为 `shellcheck -x -P SCRIPTDIR` 跟随文件名。除非另行指定，使用明确的方式避免引起检查的问题而不是使用指令消除检查的结果，如使用 `${BASH_SOURCE[0]}` 代替 `$BASH_SOURCE` 以避免 ShellCheck 警告 SC2128 。
+
+### Shell 语言使用规约
+
+　　除非另行指定，已定义的 shell 函数假定不被其它变量覆盖。这允许实现省略 `readonly -f` 或 `declare -g -r -f` 声明，且允许使用相同的定义覆盖以简化调试。
+
+　　除非另行指定，脚本不区分未设置的环境变量和已设置但具有空值的环境变量，以允许在外部环境配置脚本的执行。这两种情形脚本都可能指定一个非空的初始值，称为变量的*默认值(default value)* 。变量是否使用默认值总在先于第一次使用变量的值的初始化时确定。变量的初始化和默认值满足以下约定：
+
+* 初始化的变量是否只读未指定。
+* 初始化变量时若需使用默认值，可能发生附加的求值（如命令调用）以其结果确定具体默认值。
+* 除非变量的初始化被指定为由特定的函数确定，变量在未指定的脚本被执行时无条件初始化，而不需要使用变量的值前调用特定的函数。
+* 除非另行指定，在特定函数中初始化的变量由此函数指定其默认值。
+* 除非另行指定，初始化时使用的外部环境变量的值可假定和脚本运行环境直接或间接调用脚本前相同。
+
+　　除非另行指定，返回非数值的 shell 函数使用 `echo` 或功能蕴含 `echo` 的命令调用输出返回的值。
+
+　　非生成的代码中不使用包含 `__` 的名称。
+
+　　公开函数的函数名及公开的变量名不以 `_` 结尾，否则以一个 `_` 结尾。
+
+　　对 [SHBuild](SHBuild.zh-CN.md) 相关工具使用的函数，使用前缀 `SHBuild` 。
+
+　　函数出错且无法恢复时退出脚本。
+
+　　版本库中的提供的脚本一般应能通过 ShellCheck 检查。对需要使用 [ShellCheck 指令](https://github.com/koalaman/shellcheck/wiki/Directive)指定脚本起始构造的检查时，在之前添加一行空命令（对 bash 脚本使用 `:` ，非 bash 脚本命令使用 `true` ）以避免非预期地使指令作用于整个脚本。
+
+### 环境变量
+
+　　Shell 脚本可使用以下能通过外部环境指定值的环境变量：
+
+* 用于指定入口位置：
+	* `SHBuild` ：外部 SHBuild 可执行文件路径。
+		* 默认值和特定脚本被设计适应的部署环境相关（例如，视不同情形，脚本可使用 `BASH_SOURCE` 或 `"$0"` ）。
+	* `SHBuild_ToolDir` ：工具目录中的脚本目录。
+		* 默认值由脚本根据版本库所在目录确定。
+* 用于指定版本库中的资源： 
+	* `SHBuild_BaseDir` : SHBuild 目录，是工具目录（参见以下有关章节）中提供 SHBuild 源代码的目录。
+		* 默认值按脚本的相对位置确定。
+	* `YSLib_BaseDir` ：YSLib 目录，即版本库的工作目录。
+		* 默认值按脚本的相对位置确定。
+* 用于指定输出目录：
+	* `SHBuild_BuildDir` ：构建使用的中间输出文件路径。
+		* 默认值定义如下：
+			* 对不依赖 Sysroot 的以及 `YSLib/YSTest` 目录下的项目构建脚本，默认值指定在完整的版本库中和 `"$YSLib_BaseDir/build/$(SHBuild_GetBuildName)"` 相同的目录，且构建 [stage 1](Sysroot.zh-CN.md) YSLib 时确保为绝对路径。
+			* 对 `YSLib/YDE` 目录下的项目构建脚本，默认值是 `".$(SHBuild_GetBuildName)"` 。
+			* 否则，默认值是当前工作目录 `.` 。
+			* 以上调用的函数 `SHBuild_GetBuildName` 在脚本 Tools/Scripts/SHBuild-common.sh 中，依赖具有非空值的变量 `SHBuild_Host_OS` 和 `SHBuild_Host_Arch` 。
+	* `SHBuild_SysRoot` ：输出的 Sysroot 根路径。
+		* 在 stage 1 中，默认值是 `"$YSLib_BaseDir/sysroot"` 。
+* 用于配置构建环境：
+		* 其它情形不用于指定输出目录，不保证具有默认值。
+	* `SHBuild_Env_TempDir` ：构建时使用的临时目录路径。
+		* 由脚本 Tools/Scripts/SHBuild-common.sh 的函数 `SHBuild_PrepareBuild` 初始化。
+		* 默认值由脚本 `Tools/Scripts/SHBuild-common.sh` 中的函数 `SHBuild_GetTempDir` 的调用确定。
+	* `SHBuild_Env_Arch` ：构建系统架构。
+		* 由脚本 Tools/Scripts/SHBuild-common.sh 的函数 `SHBuild_CheckUName` 初始化。
+	* `SHBuild_Env_OS` ：构建系统操作系统。
+		* 初始化和确定值的方式同 `SHBuild_Env_Arch` 。
+	* `SHBuild_Host_Arch` ：宿主架构。
+		* 由脚本 Tools/Scripts/SHBuild-common.sh 的函数 `SHBuild_PrepareBuild` 初始化。
+		* 默认值使用以下方式指定：
+			* 当 `SHBuild_Env_OS` 的值是 `Win32` 且外部变量 `MSYSTEM` 的值是 `MSYSTEM64` 时，默认值为 `x86_64` 。
+			* 当 `SHBuild_Env_OS` 的值是 `Win32` 且外部变量 `MSYSTEM` 的值是 `MSYSTEM32` 时，默认值为 `i686` 。
+			* 其它情形默认值同 `SHBuild_Env_Arch` 初始化后的值。
+	* `SHBuild_Host_OS` ：宿主操作系统。
+		* 初始化的方式同 `SHBuild_Host_Arch` 。
+		* 默认值同 `SHBuild_Env_OS` 初始化后的值。
+	* `SHBuild` 构建使用的变量：详见 SHBuild 的帮助信息。
+	* 其它构建脚本使用的变量：详见以下具体脚本的说明。
+
+　　若以上变量在上述任一情形存在作为路径的默认值且外部环境指定变量的值，则指定的值应表示合法的路径。
+
+　　一般地，部署的 shell 脚本需引用其它脚本时，以如下方式使用指定入口的环境变量：
+
+* 若脚本只支持 Sysroot ，以 `SHBuild` 在 Sysroot 的安装位置推断其它脚本的路径。
+* 若脚本只支持工具目录中的脚本目录布局，以 `SHBuild_ToolDir` 指定。
+	* 这隐含目录在版本库中的布局，可以此初始化 `YSLib_BaseDir` 等变量的默认值。
+* 若脚本同时支持 Sysroot 中部署的位置和工具目录中的脚本目录布局：则不使用以上的变量。
+	* 引用其它脚本文件时可直接指定包含，如：`. "$(dirname "${BASH_SOURCE[0]}")/SHBuild-common.sh"` 。
+
+　　除指定入口的环境变量，是否支持外部可覆盖默认值的上述环境变量是可选的，取决于各个脚本的具体支持。
+
+## NPLA1 脚本
+
+　　NPLA1 脚本可被 SHBuild 调用。SHBuild 支持特定的选项作为 NPLA1 的脚本解释器。脚本解释器支持 NPLA1 脚本文件。此外，在 shell 脚本中，NPLA1 脚本代码可能以字符串的形式存储和被 SHBuild 调用。
+
+### 环境变量
+
+　　NPLA1 脚本可使用和 shell 脚本通用的环境变量，如 `SHBuild` 。
+
+　　除 stage 1 外，shell 脚本使用环境变量 `NPLA1_ROOT` 指定的根目录作为 SHBuild 加载 NPLA1 脚本使用的起始目录。
+
+　　脚本（包括直接或间接调用 NPLA1 脚本的其它脚本）除默认值外不需要依赖 Sysroot 的安装路径下的目录和文件布局，环境变量 `SHBuild` 和 `NPLA1_ROOT` 可分别指定相互无依赖的路径。当仅指定 `SHBuild` 时，通过指定的 SHBuild 路径推断 `NPLA1_ROOT` 默认值，此时使用假定符合 Sysroot 约定的相对路径。
+
+　　NPLA1 脚本可使用以上约定含义和默认值的 shell 环境变量并初始化 NPLA1 脚本内的同名变量，但部分变量的作用域和初始化方式可能不同：
+
+* 在 Tools/Scripts/SHBuild-YSLib-common.txt 中直接初始化变量 `SHBuild_Env_Arch` 和 `SHBuild_Env_OS` 。
+* 在 Tools/Scripts/SHBuild-YSLib-common.txt 的函数 `SHBuild_GetPlatformStrings`（详见版本库中的 `doc/NPL.txt`）的调用中初始化变量 `SHBuild_Host_Arch` 和 `SHBuild_Host_OS` 。
+
+　　注意在 NPLA1 脚本中创建的变量不是环境变量；但和 shell 脚本类似，若需作为其它外部命令的环境变量，可先导出再调用对应的程序。
+
+### NPLA1 函数
+
+　　NPLA1 脚本可提供部分 shell 脚本中的同名函数。除非另行指定，这些函数的调用接口以及功能和 shell 脚本中的同名函数一致，但实现和以下行为不保证相同：
+
+* 出错时的诊断方式；
+* 缓存的变量及相关的输出提示信息；
+* 性能；
+* 影响的非公开环境变量等其它外部环境状态。
+
+　　作为公开接口的 NPLA1 函数另见 `doc/NPL.txt` 中的描述。
+
+## 构建脚本
+
+　　一些开发脚本被用于构建。构建脚本的一般形式提供配置和生成阶段的自动化功能。
+
+　　配置阶段设置交互环境（典型地，通过执行命令前设置的环境变量）。
+
+　　生成阶段调用合适的工具完成构建。
+
+　　配置阶段的接口可能对外隐藏，此时使用默认配置进行构建。
+
+　　一些公用的构建脚本可适用于整个项目。其它的构建脚本可构建具体子项目中的目标。
+
+　　构建脚本可以是 makefile 或其它可执行的脚本。其中，makefile 可能使用以上约定含义的 shell 环境变量，但不保证可被外部指定覆盖脚本中指定的默认值。
+
 # 参考
 
-* YSLib 项目文档 `doc/Dependencies.txt` 了解组织结构、开发规则、默认使用的外部依赖项（包括语言实现）和相关约定
-* [结构和特性](Features.zh-CN.md) 中的树形结构
-* YSLib 项目文档 `doc/ProjectRules.txt` 了解组织结构、开发规则和相关约定
-* YSLib 项目文档 `doc/YBase.txt` 了解顶级子项目 YBase
-* YSLib 项目文档 `doc/YFramework.txt` 了解顶级子项目 YFramework
-* YSLib 项目文档 `doc/YSLib.txt` 了解 YFramework 的次级子项目 YSLib
+* YSLib 项目文档 `doc/Dependencies.txt` 了解组织结构、开发规则、默认使用的外部依赖项（包括语言实现）和相关约定。
+* [结构和特性](Features.zh-CN.md) 中的树形结构了解项目依赖性。
+* YSLib 项目文档 `doc/ProjectRules.txt` 了解组织结构、开发规则和相关约定。
+* YSLib 项目文档 `doc/YBase.txt` 了解顶级子项目 YBase 。
+* YSLib 项目文档 `doc/YFramework.txt` 了解顶级子项目 YFramework 。
+* YSLib 项目文档 `doc/YSLib.txt` 了解 YFramework 的次级子项目 YSLib 。
 
