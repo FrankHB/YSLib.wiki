@@ -506,10 +506,6 @@ LDFLAGS_OPT_DBG=' '
 
 　　C 编译器警告命令行选项，默认值为 `$C_CXXFLAGS_WARNING $C_CXXFLAGS_IMPL_WARNING` 。
 
-### 变量 CFLAGS_COMMON
-
-　　C 编译器一般命令行选项，默认值为 `$C_CXXFLAGS_COMMON $CFLAGS_STD $CFLAGS_WARNING` 。
-
 ### 变量 CXXFLAGS_STD
 
 　　指定 C++ 标准的编译器命令行选项，默认值为 `-std=c++11` 。
@@ -525,10 +521,6 @@ LDFLAGS_OPT_DBG=' '
 * `-Wsign-promo`
 * 变量 `CXXFLAGS_IMPL_WARNING` 的内容
 
-### 变量 CXXFLAGS_COMMON
-
-　　C++ 编译器一般命令行选项，默认值为 `$CXXFLAGS_STD $C_CXXFLAGS_COMMON $CXXFLAGS_WARNING $CXXFLAGS_IMPL_COMMON` 。
-
 ### 变量 CXXFLAGS_OPT_DBG
 
 　　C++ 编译器优化和调试相关的命令行选项。在未设置非空的 `SHbuild_Debug` 时，默认值包含以下列表中的内容：
@@ -540,45 +532,17 @@ LDFLAGS_OPT_DBG=' '
 
 ### 变量 CFLAGS
 
-　　C 编译器使用的命令行选项，默认值为 `$C_CXXFLAGS_PIC $CFLAGS_COMMON $C_CXXFLAGS_COMMON_IMPL_ $CXXFLAGS_OPT_DBG` 。其中，`C_CXXFLAGS_COMMON_IMPL_` 是根据支持的编译器在内部定义的非公开变量。
+　　C 编译器使用的命令行选项，默认值为 `$CFLAGS_STD $C_CXXFLAGS_PIC $C_CXXFLAGS_COMMON $CFLAGS_WARNING $C_CXXFLAGS_COMMON_IMPL_ $CXXFLAGS_OPT_DBG` 。其中，`C_CXXFLAGS_COMMON_IMPL_` 是根据支持的编译器在内部定义的非公开变量。
 
 **注意** 当前和 C++ 编译器选项共用 `CXXFLAGS_OPT_DBG` 。
 
 ### 变量 CXXFLAGS
 
-　　C++ 编译器使用的命令行选项，默认值为 `$C_CXXFLAGS_PIC $CXXFLAGS_COMMON $C_CXXFLAGS_COMMON_IMPL_ $CXXFLAGS_OPT_DBG` 。其中，`C_CXXFLAGS_COMMON_IMPL_` 是根据支持的编译器在内部定义的非公开变量。
+　　C++ 编译器使用的命令行选项，默认值为 `$CXXFLAGS_STD $C_CXXFLAGS_PIC $C_CXXFLAGS_COMMON $CXXFLAGS_WARNING $CXXFLAGS_IMPL_COMMON $C_CXXFLAGS_COMMON_IMPL_ $CXXFLAGS_OPT_DBG` 。其中，`C_CXXFLAGS_COMMON_IMPL_` 是根据支持的编译器在内部定义的非公开变量。
 
 ### 变量 LDFLAGS_OPT_DBG
 
 　　链接器优化和调试相关的命令行选项。在未设置非空的 `SHbuild_Debug` 时，默认值为 `$LDFLAGS_STRIP $LDFLAGS_IMPL_OPT $LDFLAGS_GC` 。
-
-### 变量 LDFLAGS_DYN_BASE
-
-　　指定动态库基础链接选项，默认值和平台相关：若为 Win32 环境则使用 `-shared -Wl,--dll` 否则为 `-shared` 。
-
-### 变量 LDFLAGS_DYN_EXTRA
-
-　　指定动态库附加链接选项，默认值等价于 `-Wl,--no-undefined,--dynamic-list-data,--dynamic-list-cpp-new,--dynamic-list-cpp-typeinfo` 。
-
-### 变量 LDFLAGS_DYN
-
-　　指定动态库链接选项，默认值为 `$LDFLAGS_DYN_EXTRA $LDFLAGS_DYN` 。
-
-### 变量 LIBS_RPATH
-
-　　用于指定在运行时 ELF 映像需要的动态库的路径的链接器选项。在 Win32 默认不设置，其它平台默认值为 `-Wl,-rpath,'\$ORIGIN:\$ORIGIN/../lib'` 。
-
-### 变量 LIBPFX
-
-　　库前缀。在 Win32 默认不设置，其它平台默认值为 `lib` 。
-
-### 变量 DSOSFX
-
-　　动态库文件名后缀。在 Win32 默认为 `.dll` ，其它平台默认值为 `.so` 。
-
-### 变量 EXESFX
-
-　　可执行文件名后缀。在 Win32 默认为 `.exe` ，其它平台默认不设置。
 
 ### 变量 LDFLAGS
 
@@ -661,15 +625,17 @@ LDFLAGS_OPT_DBG=' '
 
 　　`Tools/Scripts/SHBuild-YSLib-common.txt` 包含一些公共的库，包括支持类似 `Tools/Scripts/SHBuild-common-options.sh` 和 `Tools/Scripts/SHBuild-common-toolchain.sh` 的选项以环境变量的方式配置，但 C 编译器相关的选项除外（不使用而被忽略）。除[关于 shell 和 NPLA1 脚本之间的一般差异](../Development.zh-CN.md)外，和 `Tools/Scripts/SHBuild-common-options.sh` 和 `Tools/Scripts/SHBuild-common-toolchain.sh` 的不同为：
 
-* 生成变量默认值的选项之间的空白符可能不同（通常可确保为一个空格）。
-* 按需初始化变量。配置时为确定变量的默认值的检查的调用顺序可能不同。
-* 使用 debug 模式时，`CXXFLAGS_OPT_DBG` 设置为 `-O0 -g -D_GLIBCXX_DEBUG -D_GLIBCXX_DEBUG_PEDANTIC` ，不再被环境变量覆盖。
-* 附加支持构建应用的配置，在导出的 `LDFLAGS` 的值中添加 `LIBS_RPATH` 的值。
-* 提供和 shell 脚本不同的函数，详见版本库中的 `doc/NPL.txt` 。
+* 通过调用函数进入**构建环境变量检测**并在之后进入回调函数中构建。
+	* 按需初始化变量。构建环境变量检测可能延迟访问以避免不必要初始化的值。配置时为确定变量的默认值的检查的调用顺序可能不同。
+	* 使用 debug 模式时，`CXXFLAGS_OPT_DBG` 设置为 `-O0 -g -D_GLIBCXX_DEBUG -D_GLIBCXX_DEBUG_PEDANTIC` ，不再被环境变量覆盖。
+	* 生成变量默认值的选项之间的空白符可能不同（通常可确保为一个空格）。
+	* 附加支持构建应用的配置，在导出的 `LDFLAGS` 的值中添加 `LIBS_RPATH`（参见以下有关内说明）的值。
+* 支持更多变量和默认值。除非另行指定，这些变量在构建环境变量检测中使用。参见以下各节。
+* 提供部分和 shell 脚本不同的函数，详见版本库中的 `doc/NPL.txt` 。
 
 　　这个脚本被 `Tools/Scripts/SHBuild-YSLib-build.txt` 加载，并被 `Tools/install-sysroot.sh` 间接调用。
 
-　　可以在外部调用这个脚本的命令行设置变量以覆盖直接指定需要的选项，如：
+　　可以在外部调用这个脚本的命令行设置变量以覆盖直接指定构建环境变量检测确定的选项，如：
 
 ```
 CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
@@ -679,7 +645,52 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 　　**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到安装路径下的 `var/NPLA1` 目录下。
 
-### Tools/Scripts/SHBuild-YSLib-build.txt
+### 变量 LDFLAGS_DYN_BASE
+
+　　指定动态库基础链接选项，默认值和平台相关：若为 Win32 环境则使用 `-shared -Wl,--dll` 否则为 `-shared` 。
+
+### 变量 LDFLAGS_DYN_EXTRA
+
+　　指定动态库附加链接选项，默认值等价于 `-Wl,--no-undefined,--dynamic-list-data,--dynamic-list-cpp-new,--dynamic-list-cpp-typeinfo` 。
+
+### 变量 LDFLAGS_DYN
+
+　　指定动态库链接选项，默认值为 `$LDFLAGS_DYN_EXTRA $LDFLAGS_DYN` 。
+
+### 变量 LIBS_RPATH
+
+　　用于指定在运行时 ELF 映像需要的动态库的路径的链接器选项。在 Win32 默认不设置，其它平台默认值为 `-Wl,-rpath,'\$ORIGIN:\$ORIGIN/../lib'` 。
+
+### 变量 LIBPFX
+
+　　库前缀。在 Win32 默认不设置，其它平台默认值为 `lib` 。
+
+### 变量 DSOSFX
+
+　　动态库文件名后缀。在 Win32 默认为 `.dll` ，其它平台默认值为 `.so` 。
+
+### 变量 EXESFX
+
+　　可执行文件名后缀。在 Win32 默认为 `.exe` ，其它平台默认不设置。
+
+### SHBuild 附加构建选项环境变量
+
+　　若回调函数中调用 SHBuild 构建，可在此之前设置**扩展环境变量**并调用函数 `SHBuild_Extend_CallVariables` 以更新被 SHBuild 使用的环境变量 `LDFLAGS` 和 `LIBS` 的值。这些影响 SHBuild 工具调用构建工具的命令行的 **SHBuild 附加构建选项环境变量**，包括：
+
+* `SHBuild_CFLAGS`
+* `SHBuild_CXXFLAGS`
+* `SHBuild_LDFLAGS`
+* `SHBuild_LIBS`
+
+　　除非另行指定，SHBuild 附加构建选项环境变量的默认值为空，不被脚本设置。
+
+### 其它函数和可在外部设置的其它变量
+
+　　详见版本库中的 `doc/NPL.txt` 。
+
+　　其它变量不被构建环境变量检测访问，而通过函数调用生效，如 `SHBuild_Extend_CallVariables` 。
+
+## Tools/Scripts/SHBuild-YSLib-build.txt
 
 　　这个脚本当前包括和安装相关的流程，实现 `Tools/install-sysroot.sh` 在 stage 1 SHBuild 构建后的主要逻辑。
 
@@ -723,10 +734,11 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 　　在 stage 2 构建时接受以下外部环境变量（部分被 SHBuild 直接以环境变量的方式接受）：
 
-* `INCLUDES` 包含路径，和非 SHBuild 中的 `Makefile` 惯用法含义类似。
-* `LDFLAGS` 链接命令行选项。
-* `LIBS` 作为命令行选项的链接时使用的库路径。
-* `LIBS_RPATH` 非 Windows 平台使用的 `rpath` 路径。
+* `INCLUDES` ：包含路径，和非 SHBuild 中的 `Makefile` 惯用法含义类似。
+* `LDFLAGS` ：链接命令行选项。
+* `LIBS` ：作为命令行选项的链接时使用的库路径。
+* `LIBS_RPATH` ：非 Windows 平台使用的 `rpath` 路径。
+* SHBuild 附加构建选项环境变量：参见 Tools/Scripts/SHBuild-YSLib-common.txt 。其中变量 `SHBuild_CXXFLAGS` 同时作用在预编译头构建。
 
 ## Tools/Scripts/SHBuild-BuildApp.txt
 
@@ -805,7 +817,5 @@ export SHBuild_BuildDir=$(dirname "$0"`/../build)
 
 　　默认情况下， release 配置会在链接器命令行加入 `-mwindows` ，[和 debug 配置编译的程序行为不保证相同](../Prerequisitions.zh-CN.md)。设置非空变量 `SHBuild_NoAdjustSubsystem` 禁用此行为。
 
-　　脚本使用包含 YSLib 库的编译器命令行。若有必要，可设置 SHBuild 使用的变量 `SHBuild_CFLAGS` 和 `SHBuild_CXXFLAGS` 作为前缀。
-
-　　脚本已经导出了用于链接器的包含使用 YSLib 库命令行参数的变量 `LDFLAGS` 和 `LIBS` 。若有必要，可设置变量 `SHBuild_LDFLAGS` 和 `SHBuild_LIBS` 作为前缀。
+　　脚本使用包含 YSLib 库的编译器命令行。脚本已经导出了用于链接器的包含使用 YSLib 库命令行参数的变量 `LDFLAGS` 和 `LIBS` 。若有必要，可设置 SHBuild 附加构建选项环境变量（参见 Tools/Scripts/SHBuild-YSLib-common.txt ）。
 
