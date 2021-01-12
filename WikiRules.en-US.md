@@ -138,7 +138,14 @@ Names of markdown files should be with `.md` extension.
 
 ### Dialects
 
-Unless explicitly specified elsewhere, only common dialects are to be used. Currently this should be [GFM](https://help.github.com/articles/github-flavored-markdown). And if the content may be presented on [Bitbucket](https://bitbucket.org) wiki, more strict rules applies, notably [there is currently no inline HTML support](https://bitbucket.org/site/master/issue/6930/support-some-or-all-html-in-markdown-bb).
+Unless explicitly specified elsewhere, only common dialects are to be used. Currently this should be [GFM](https://help.github.com/articles/github-flavored-markdown).
+
+And if the content may be presented on [Bitbucket](https://bitbucket.org) wiki, stricter rules applies, notably:
+
+* There is currently [no inline HTML support](https://jira.atlassian.com/browse/BCLOUD-6930).
+* There is currently [no anchor support](https://jira.atlassian.com/browse/BCLOUD-8276).
+
+**NOTE** This repository is not intended deployed in Bitbucket wiki now. The stricter rules on Bitbucket wiki above are not applicable here.
 
 ### Syntactic restrictions
 
