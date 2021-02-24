@@ -60,10 +60,10 @@ git pull
 
 **已知缺陷** Windows 上的 Mercurial 不跟踪可执行位。
 
-　　若在其它环境中因此无法执行脚本，在 `Tools` 目录下执行以下命令变通：
+　　若在其它环境中因此无法执行脚本，在版本库根目录下执行以下 shell 命令变通：
 
 ```
-find -type f -name *.sh -exec chmod +x {} \;
+find . -type f -name "*.sh" -exec chmod +x {} \;
 ```
 
 　　因为约定[总是使用 `*.sh` 作为可执行的脚本的扩展名](Tools/Scripts.zh-CN.md)，不需要考虑其它文件。
