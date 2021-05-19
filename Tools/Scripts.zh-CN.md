@@ -408,7 +408,7 @@ SHBuild_PrepareBuild
 　　非空时，指定变量的值：
 
 ```
-CXXFLAGS_OPT_DBG='-O0 -g -D_GLIBCXX_DEBUG -D_GLIBCXX_DEBUG_PEDANTIC'
+CXXFLAGS_OPT_DBG='-O0 -g -D_GLIBCXX_DEBUG_PEDANTIC'
 LDFLAGS_OPT_DBG=' '
 ```
 
@@ -672,7 +672,7 @@ SHBuild_CheckPCH "$INCLUDE_PCH" "$SHBuild_PCH_stdinc_h"
 
 * 通过调用函数进入**构建环境变量检测**并在之后进入回调函数中构建。
 	* 按需初始化变量。构建环境变量检测可能延迟访问以避免不必要初始化的值。配置时为确定变量的默认值的检查的调用顺序可能不同。
-	* 使用 debug 模式时，`CXXFLAGS_OPT_DBG` 设置为 `-O0 -g -D_GLIBCXX_DEBUG -D_GLIBCXX_DEBUG_PEDANTIC` ，不再被环境变量覆盖。
+	* 使用 debug 模式时，`CXXFLAGS_OPT_DBG` 设置为 `-O0 -g -D_GLIBCXX_DEBUG_PEDANTIC` ，不再被环境变量覆盖。
 	* 生成变量默认值的选项之间的空白符可能不同（通常可确保为一个空格）。
 	* 附加支持构建应用的配置，在导出的 `LDFLAGS` 的值中添加 `LIBS_RPATH`（参见以下相关说明）的值。
 	* 附加检查 [sanitizer](https://github.com/google/sanitizers/wiki) （参见以下相关章节的说明）。
