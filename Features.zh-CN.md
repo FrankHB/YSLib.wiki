@@ -1,49 +1,83 @@
 ﻿# 版本库结构和文件说明
 
-　　以下只包括一级目录和少数特定的二级目录说明。
+　　版本库依赖支持子目录的层次文件系统。以下只包括版本库根目录下的顶级子目录和少数特定的二级子目录及其中的部分文件的说明。
 
-* `/.git` Git 目录（可通过 hg-git 同步）
-* `/.hg` Mercurial 目录
-* `/3rdparty` 第三方依赖项
-* `/Data` 最终用户环境中部署的数据目录
-* `/Tools` 开发使用的（辅助）工具
-	* `/Tools/SHBuild` SHBuild 构建工具
-	* `/Tools/Scripts` 用于构建和建立 SHBuild 环境的工具脚本
-* `/YBase` 顶级子项目 YBase
-* `/YFramework` 顶级子项目 YFramework
-* `/YSTest` 测试用示例项目目录（项目名为 YSTest ，以实际内容命名的项目名为 YReader ）
-	* `/YSTest/Android` 示例项目 YReader 的 Android 平台项目（未完成正式支持）
-	* `/YSTest/DS_ARM7` 示例项目 YReader 的 ARM7 项目（仅用于 DS 平台，用于生成 ARM7 ELF 二进制映像）
-	* `/YSTest/DS_ARM9` 示例项目 YReader 的 ARM9 项目（包括 DS 平台 ARM9 部分，于生成 ARM9 ELF 二进制映像；源代码和其它平台共享）
-	* `/YSTest/DS` 示例项目 YReader 的 DS 平台可执行文件项目（仅用于 DS 平台，用于生成 NDS 文件）
-	* `/YSTest/MinGW32` 示例项目 YReader 的 MinGW32 平台可执行文件项目（仅用于 MinGW32 平台，用于生成 EXE 文件）
-* `/build` 默认构建目录
-* `/doc` 开发文档
-* `/doc/vsd` 架构示意 Visio 文档
-* `/test` 测试项目目录
-* `/.hgignore` Mercurial 忽略文件
-* `/.hgtags` Mercurial 标签文件
-* `/CC BY-SA 3.0 legalcode.txt` 文档许可证： Creative Commons Legal Code Attribution-ShareAlike 3.0 Unported
-* `/Doxyfile` Doxygen 配置文件
-* `/FTL.TXT` 许可证： The FreeType Project LICENSE
-* `/gpl-2.0.txt` 许可证： GNU GENERAL PUBLIC LICENSE Version 2
-* `/gpl-3.0.txt` 许可证： GNU GENERAL PUBLIC LICENSE Version 3
-* `/LICENSE.txt` 整体许可证
-* `/LICENSE_HISTORY.txt` 整体许可证：历史版本
-* `/license-fi.txt` 许可证： FreeImage Public License - Version 1.0
-* `/Readme.zh-CN.txt` 自述文件
-* `/YSTest.sln` Visual Studio 解决方案文件
-* `/YSTest.workspace` Code::Blocks 工作空间文件
+* `.git` Git 目录（可通过 hg-git 同步）
+* `.hg` Mercurial 目录
+* `3rdparty` 第三方依赖项
+* `Data` 最终用户环境中部署的数据目录
+* `Tools` 开发使用的（辅助）工具
+	* `Tools/SHBuild` SHBuild 构建工具
+	* `Tools/Scripts` 用于构建和建立 SHBuild 环境的工具脚本
+* `YBase` 顶级子项目 YBase
+* `YFramework` 顶级子项目 YFramework
+* `YSTest` 测试用示例项目目录（项目名为 YSTest ，以实际内容命名的项目名为 YReader ）
+	* `YSTest/Android` 示例项目 YReader 的 Android 平台项目（未完成正式支持）
+	* `YSTest/DS_ARM7` 示例项目 YReader 的 ARM7 项目（仅用于 DS 平台，用于生成 ARM7 ELF 二进制映像）
+	* `YSTest/DS_ARM9` 示例项目 YReader 的 ARM9 项目（包括 DS 平台 ARM9 部分，于生成 ARM9 ELF 二进制映像；源代码和其它平台共享）
+	* `YSTest/DS` 示例项目 YReader 的 DS 平台可执行文件项目（仅用于 DS 平台，用于生成 NDS 文件）
+	* `YSTest/MinGW32` 示例项目 YReader 的 MinGW32 平台可执行文件项目（仅用于 MinGW32 平台，用于生成 EXE 文件）
+* `build` 默认构建目录（可选构建时生成）
+* `doc` 开发文档
+* `doc/vsd` 架构示意 Visio 文档
+* `test` 测试代码目录
+* `.gitignore` Git 忽略文件
+* `.hgeol` Mercurial EOL 插件配置文件
+* `.hgignore` Mercurial 忽略文件
+* `.hgtags` Mercurial 标签文件
+* `CC BY-SA 3.0 legalcode.txt` 文档许可证： Creative Commons Legal Code Attribution-ShareAlike 3.0 Unported
+* `Doxyfile` Doxygen 配置文件
+* `FTL.TXT` 许可证： The FreeType Project LICENSE
+* `gpl-2.0.txt` 许可证： GNU GENERAL PUBLIC LICENSE Version 2
+* `gpl-3.0.txt` 许可证： GNU GENERAL PUBLIC LICENSE Version 3
+* `LICENSE.txt` 整体许可证
+* `LICENSE_HISTORY.txt` 整体许可证：历史版本
+* `license-fi.txt` 许可证： FreeImage Public License - Version 1.0
+* `Readme.zh-CN.txt` 自述文件
+* `YSTest.sln` Visual Studio 解决方案文件
+* `YSTest.workspace` Code::Blocks 工作空间文件
 
+**注释** 以上布局中的顶级子目录可作为顶级子项目或作为项目模块在开文档中引用，其名称起始使用大写字母，以目录的名称原文作为模块名称。其它构建时生成以外的目录也可被引用，但不使用目录名称作为模块名称。
+
+　　顶级子项目或其中的平台子目录中，可包含以下目录：
+
+* `include` 可被安装部署的公开头文件
+* `source` 被构建的源文件
+ 
 　　以下目录会被默认支持的构建配置生成：
 
-* `/YDE/` 下以 `.` 起始的特定宿主平台为子目录名的构建目录是 [stage 2 环境](Sysroot.zh-CN.md)下的 [YDE 项目](YDE.zh-CN.md)的生成文件目录
-* `/build/` 下以特定的宿主平台为子目录名的默认构建目录，默认配置构建时会创建不同的平台目录，其中的子目录可包括：
+* `YDE/` 下以 `.` 起始的特定宿主平台为子目录名的构建目录是 [stage 2 环境](Sysroot.zh-CN.md)下的 [YDE 项目](YDE.zh-CN.md)的生成文件目录
+* `build/` 下以特定的宿主平台为子目录名的默认构建目录，默认配置构建时会创建不同的平台目录，其中的子目录可包括：
 	* `.stage1` [stage 1 环境](Tools/SHBuild.zh-CN.md) 构建和生成目录
 	* `.test` [测试项目](Test.zh-CN.md)构建和生成文件目录
 	* 以 `.` 起始的其它 [Sysroot](Sysroot.zh-CN.md) 构建目录，用于创建 [stage 2 环境](Sysroot.zh-CN.md)的 YSLib 库以及基于 stage 2 环境的 Sysroot 方式的 YSTest 的构建
 	* 其它非 Sysroot 的 YSLib 和 YSTest 项目生成文件目录
-* `/sysroot` 使用[脚本](Tools/Scripts.zh-CN.md)构建的默认 [Sysroot （含 stage 2 环境）](Sysroot.zh-CN.md) 生成目录
+* `sysroot` 使用[脚本](Tools/Scripts.zh-CN.md)构建的默认 [Sysroot （含 stage 2 环境）](Sysroot.zh-CN.md) 生成目录
+
+## 文件系统布局约定
+
+　　版本库遵循一定的文件系统布局规则。这些规则在这里和一些开发文档中被描述。没有通过这些描述被明确的布局应被视为实现细节，其改变可不被文档描述。
+
+　　不论是否是实现细节，特定的路径都可被版本库的忽略文件路径涵盖。
+
+**注意** 版本库中的文件系统布局和 Sysroot 约定的部署实例的布局相互独立，不适用此处的规则，且布局可能存在差异。
+
+　　虽然没有在项目初始指定，版本库中部分目录和文件结构及使用方式与现有的一些约定类似或兼容：
+
+* 部分文件系统布局和使用符合 [cxx-pflR1](https://api.csswg.org/bikeshed/?force=1&url=https://raw.githubusercontent.com/vector-of-bool/pitchfork/develop/data/spec.bs) 。
+	* 顶级子目录 `build` 符合 [`build/`](https://api.csswg.org/bikeshed/?force=1&url=https://raw.githubusercontent.com/vector-of-bool/pitchfork/develop/data/spec.bs#tld.build) 指定的目的和作用。
+	* 顶级子项目或其中的平台子目录中的子目录 `include` 和 `source` 对应符合 [`include/`](https://api.csswg.org/bikeshed/?force=1&url=https://raw.githubusercontent.com/vector-of-bool/pitchfork/develop/data/spec.bs#tld.include) 和 [`src/`](https://api.csswg.org/bikeshed/?force=1&url=https://raw.githubusercontent.com/vector-of-bool/pitchfork/develop/data/spec.bs#tld.src) 指定的目的和作用，其使用符合[分离放置布局](https://api.csswg.org/bikeshed/?force=1&url=https://raw.githubusercontent.com/vector-of-bool/pitchfork/develop/data/spec.bs#src.header-placement)。
+	* 顶级子目录 `test` 符合 [`tests/`](https://api.csswg.org/bikeshed/?force=1&url=https://raw.githubusercontent.com/vector-of-bool/pitchfork/develop/data/spec.bs#tld.tests) 指定的主要目的和作用，但不限于非单元测试。
+	* 顶级子目录 `Data` 符合 [`data/`](https://api.csswg.org/bikeshed/?force=1&url=https://raw.githubusercontent.com/vector-of-bool/pitchfork/develop/data/spec.bs#tld.data) 指定的主要目的和作用，但强调最终用户环境，且不适用生成文档的源代码。
+	* 顶级子目录 `doc` 符合 [`docs/`](https://api.csswg.org/bikeshed/?force=1&url=https://raw.githubusercontent.com/vector-of-bool/pitchfork/develop/data/spec.bs#tld.docs) 指定的目的和作用。
+	* 因为不使用版本管理的子模块机制，不使用 [`libs/`](https://api.csswg.org/bikeshed/?force=1&url=https://raw.githubusercontent.com/vector-of-bool/pitchfork/develop/data/spec.bs#tld.libs) 和 [`extras/`](https://api.csswg.org/bikeshed/?force=1&url=https://raw.githubusercontent.com/vector-of-bool/pitchfork/develop/data/spec.bs#submod.extras) ，符合指定的规则。
+* 部分文件系统布局和使用符合 [Jonathan de Boyne Pollard 约定的 slashpackage 内部结构](http://jdebp.uk/FGA/slashpackage.html)。
+	* 顶级子项目或其中的平台子目录中的子目录 `source` 符合指定的目的和作用。
+	* 默认构建目录是名为 `build` 的一级子目录，可能不存在，符合指定的目的和作用。
+	* 除构建目录外的文件预期不应被构建过程修改，默认与之兼容。
+	* 不要求 `source` 链接到 `build` ，与之不兼容。
+	* 构建 Sysroot 可能直接链接文件到输出目录，与之不兼容。
+	* 仅要求部署过程正常时的部署目标目录的完整性，不要求更新是原子的或可事务性回滚，与之不兼容。
 
 # 项目结构和特性
 
