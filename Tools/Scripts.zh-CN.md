@@ -100,7 +100,7 @@ SHBuild_PrepareBuild
 
 　　匹配版本号的起始行，应为一个表示行数的正整数。默认值为 `"1"` 。
 
-### 变量 PatchBegin
+### 变量 PatchEnd
 
 　　匹配版本号的结束行，应为一个表示行数的正整数。默认值为 `"20"` 。
 
@@ -438,7 +438,7 @@ LDFLAGS_OPT_DBG=' '
 
 ### 变量 C_CXXFLAGS_PIC
 
-　　C 和 C++ 编译器共用的 PIC （ Position Independent Code ，位置无关代码）生成选项，默认值在 Win32 上为空，其它平台上为 `-fPIC` 。
+　　C 和 C++ 编译器共用的 PIC （ Position Independent Code ，位置无关代码）生成选项，默认值在 Win32 上为空，其它平台上为 `-fPIC -fno-semantic-interposition` 。
 
 　　用于保证生成的对象文件可被用于生成动态库。
 
