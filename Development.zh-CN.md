@@ -63,22 +63,28 @@
 
 ### 基准实现要求
 
-　　默认基于 ISO C++11 环境，但并不要求实现完整支持所有特性。
+　　YSLib 依赖 ISO C++ 独立实现或宿主实现，附加以下要求：
 
-　　依赖 ISO C++ 独立实现或宿主实现，附加以下要求：
-
+* 满足[标准使用(en-US)](StandardUsing.en-US.md) 中具体特性的要求。
+	* **注释** 默认基于 ISO C++11 环境，但并不要求实现完整支持所有特性。
+	* **注释** 一些特性具有替代实现或者是可选的，而不被依赖。
 * 满足 ISO C++11 [implimits] 建议的最小实现要求。
-* 标准库要求基于 ISO C++11 定义的宿主实现。
-	* 需以下整数类型（ ISO C++11 中为可选支持）：
-		* 定宽整数 `std::intN_t` 和 `std::uintN_t` （其中 N 为 8 、 16 、 32 或 64 ）；
+* 标准库基于 ISO C++11 定义的宿主实现，并满足以下要求：
+	* **注释** 语言实现不需要是完整的宿主实现。
+	* 提供以下符合标准的整数类型：
+		* 定宽整数 `std::intN_t` 和 `std::uintN_t` （其中 N 为 8 、 16 、 32 或 64 ）。
 		* 类型 `std::uintptr_t` 。
+		* **注释** 定宽整数在 ISO C++11 中为可选支持。
 	* 满足以下实现定义行为的要求：
-		* 至少支持 `std::placeholders::_7`（按 ISO C++11 Annex B [implimits] ，符合标准的下限为 10 ）。
-	* 假定用于迭代器 `difference_type`（含 `std::ptrdiff_t` ）或坐标计算的有符号整数作为显式转换的目标类型且结果不能在范围内表示时，不引起副作用且结果的值不是能在此范围内表示的任意值（即为小于 `0` 的值）。
-		* 当前标准中结果由实现定义。[WG21 P0907](http://wg21.link/p0907) 已提议修改使用补码表示，符合此要求。
+		* 至少支持 `std::placeholders::_7`。
+		* **注释** 按 ISO C++11 Annex B [implimits] ，符合标准的下限为 10 ，因此已被上述规则涵盖。
+	* 假定用于迭代器的 `difference_type` 或坐标计算的有符号整数作为显式转换的目标类型且结果不能在范围内表示时，不引起副作用且结果的值不是能在此范围内表示的任意值（即为小于 `0` 的值）。
+		* **注释** 一个典型的例子是 `std::ptrdiff_t` 。
+		* 当前标准中，转换到有符号数的结果由实现定义。
+		* [WG21 P0907](http://wg21.link/p0907) 已提议修改使用补码表示，并在 ISO C++20 采纳，按，符合此要求。
+		* **注释** 一般的到有符号数转换的由实现定义的行为仍不被依赖。
 	* 假定特定类型的特定操作无异常抛出（但不依赖异常规范的行为），当前包括：
 		* `std::string` 的默认构造函数（ [WG21 N4002](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4002.pdf) 引入了显式指定 `noexcept` ，仅从标准草案 [WG21 N4296](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4296.pdf) 起有效）。
-* 实现已解决[标准使用(en-US)](StandardUsing.en-US.md) 中的 Workarounds 列出的 Defect Report 问题。
 * 假定被包含在具有外部链接实体的函数体或声明命名空间作用域中外部链接名称的被 ODR 使用([odr-used](http://eel.is/c++draft/basic.def.odr#3)) 的 lambda 表达式相同。
 	* 否则会引起被包含的代码中的 lambda 在多个翻译单元 ODR 使用时[违反 ODR 引发未定义行为](http://eel.is/c++draft/basic.def.odr#6) 。此类未定义行为包括以下情形：
 		* 所在函数体在 `extern inline` 函数。这被 [CWG 765](http://wg21.cmeerw.net/cwg/issue765) 解决并存在于 ISO C++11 和[之后的标准文本](http://eel.is/c++draft/dcl.fct.spec#4)中。
@@ -107,6 +113,12 @@
 * 假定在标准库宏 `NDEBUG` 被定义的翻译单元中的代码不违反异常规范。
 	* 这允许改进代码生成，如使用 [G++ 的 `-fno-enforce-eh-specs` 选项](https://gcc.gnu.org/onlinedocs/gcc/C_002b_002b-Dialect-Options.html)。
 	* 程序应不依赖违反异常规范时调用标准库的函数的行为。否则，程序行为未定义。
+
+　　YSLib 中具体子项目可要求更严格的实现假定，违反这些假定要求诊断，并可能在不保证支持的构建配置环境下终止构建。需要显式提供诊断时，若可行，应使用符合上述要求的可移植特性。此外，YSLib 实现可依赖可选的语言实现扩展。具体的更严格的假定和可选特性使用参见项目版本库中 `doc` 目录下的相关项目文档。
+
+**注释** 一些诊断通过语言规则保证而无需显式提供。提供诊断使用的可移植特性的一个例子是 `#error` 预处理命令。
+
+**原理** YBase 对标准库的修正实现要求更严格的关于实现细节的假定。YBase 对标准库的不分替代（如 `std::addressof` ）需依赖更严格的实现特性才能完整实现和标准库相同的保证（尽管不分保证作为 YBase 替代是可选提供的）。依赖更严格的实现假定也允许依赖和向用户代码提供特定平台配置的功能特性，以及提供质量更好的高性能实现。
 
 ### 历史实现要求
 
@@ -314,7 +326,11 @@
 	* 可选使用 `-v` 显示详细过程
 	* 可选使用 `-Q` 只显示被处理的文件
 	* 可选使用 `--dry-run` 不实际处理文件
-	* 命令行示例： `astyle -vQnrA1TpUk1xjxyxC80 YBase/*.h* YBase/*.cpp YFramework/*.h* YFramework/*.cpp YSTest/*.h* YSTest/*.cpp`
+	* 命令行示例：`astyle -vQnrA1TpUk1xjxyxC80 YBase/*.h* YBase/*.cpp YFramework/*.h* YFramework/*.cpp YSTest/*.h* YSTest/*.cpp`
+
+## 构建选项
+
+　　一般地，在脚本中默认指定的工具链的警告选项应能支持代码规范。
 
 # 脚本
 
