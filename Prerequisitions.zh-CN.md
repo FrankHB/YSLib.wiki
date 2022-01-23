@@ -172,12 +172,14 @@ internal error in mingw32_gt_pch_use_address, at config/i386/host-mingw32.c:184:
 
 　　支持的运行环境：
 
-* Microsoft Windows XP 或以上版本操作系统
-	* 对于 64 位目标工具链构建的程序，需要 64 位操作系统
-* 构建环境匹配的附加运行库，默认支持的工具链包括：
+* Microsoft Windows XP 或以上版本的操作系统。
+	* 对于 64 位目标工具链构建的程序，需要 64 位操作系统。
+	* 当前默认发行的二进制文件使用 MSYS2 环境（详见以下小节）构建，要求 Microsoft Windows 7 64 位或以上版本的操作系统。
+* 构建环境匹配的附加运行库，默认支持的工具链要求包括以下动态库文件：
 	* `libwinpthread-1.dll`
 	* `libgcc_s_dw2-1.dll`
 	* `libstdc++-6.dll`
+	* `libquadmath-0.dll`（自 build 932 起）
 
 　　注意以上运行库未在发布版本中打包。此处依赖的详细说明参见开发文档 `doc/Dependencies.txt` @1.5.2 。
 
@@ -187,9 +189,11 @@ internal error in mingw32_gt_pch_use_address, at config/i386/host-mingw32.c:184:
 
 ### MSYS2
 
-　　建议使用 [MSYS2](http://sourceforge.net/projects/msys2) ，相关问题可参考[官方 Wiki](https://sourceforge.net/p/msys2/wiki/Home/) 。
+　　建议使用 [MSYS2](http://msys2.org/) 环境。
 
-　　MSYS2 以从 [Arch Linux](https://wiki.archlinux.org/index.php/Main_page_%28简体中文%29) 移植的 [pacman](https://wiki.archlinux.org/index.php/Pacman_%28简体中文%29) 作为包管理器，可以直接通过命令行安装和移除不同的包，包括开发工具。以下环境也可用于开发其它 MSYS2 或 MinGW32 应用（忽略标注为 YSLib 的步骤即可）。
+　　MSYS2 以从 [Arch Linux](https://wiki.archlinux.org/index.php/Main_page_%28简体中文%29) 移植的 [pacman](https://wiki.archlinux.org/index.php/Pacman_%28简体中文%29) 作为包管理器，可以直接通过命令行安装和移除不同的包，包括开发工具。
+
+　　以下环境也可用于开发其它 MSYS2 或 MinGW32 应用（忽略标注为 YSLib 的步骤即可）。
 
 #### 体系结构和命令行调用
 
