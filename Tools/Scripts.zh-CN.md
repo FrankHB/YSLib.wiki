@@ -28,25 +28,17 @@
 
 ### 基本使用
 
-　　脚本中使用以下配置传递至 `SHBuild` ：
+　　脚本接受在 stage 2 使用的`SHBuild` 命令行中的选项为命令行参数，如
 
 ```
-: ${SHBuild_BuildOpt:="-xj,6"}
-: ${SHBuild_LogOpt:="-xlogfl,128"}
-: ${SHBuild_Opt:="${SHBuild_LogOpt} ${SHBuild_BuildOpt}"}
-```
-
-　　因此可以直接用 `export` 或直接在命令行指定变量覆盖默认行为，如
-
-```
-SHBuild_BuildOpt=-xj,2 Tools/install-sysroot.sh
+Tools/install-sysroot.sh -xj,2
 ```
 
 　　使用 2 个并行线程构建。
 
 　　脚本也支持变量配置构建使用的路径，默认如下：
 
-```
+```bash
 : ${SHBuild_SysRoot:="$YSLib_BaseDir/sysroot"}
 SHBuild_PrepareBuild
 : ${SHBuild_BuildDir:="$YSLib_BaseDir/build/$(SHBuild_GetBuildName)"}
@@ -399,11 +391,11 @@ SHBuild_PrepareBuild
 
 **注意** G++ 和 Clang++ 不完全兼容。以下部分变量通过 `Tools/Scripts/SHBuild-common-toolchain.sh` 中的例程判断 G++ 和 Clang ，并自动使用不同的选项默认值。因此直接通过名称和符号链接等方式伪装会失效而可能导致错误。
 
-　　以下所有变量仅在空（包括未设置）时提供默认值，按顺序被指定。可在外部设置为非空值以避免被本脚本中的值覆盖。以下仅列出部分相对不容易变动的默认值，其它默认值参见脚本源代码。若不需要默认值，可以提前设置非空值或在 `.` 指令后直接设置其它（可能为空的）值。
+　　以下所有变量仅在外部环境设置为空或未设置时提供默认值，按顺序被指定。可在外部设置为非空值以避免被本脚本中的值覆盖。以下仅列出部分相对不容易变动的默认值，其它默认值参见脚本源代码。若不需要默认值，可以提前设置非空值或在 `.` 指令后直接设置其它（可能为空的）值。
 
 ### 变量 SHBuild_Debug
 
-　　默认为空。
+　　默认值为空。
 
 　　非空时，指定变量的值：
 
@@ -414,45 +406,69 @@ LDFLAGS_OPT_DBG=' '
 
 ### 变量 C_CXXFLAGS_GC
 
-　　C/C++ 编译器生成二进制节 GC 选项，默认值为 `-fdata-sections -ffunction-sections` 。
+　　C/C++ 编译器生成二进制节 GC 选项。
+
+　　默认值为 `-fdata-sections -ffunction-sections` 。
 
 　　设置后会被检查是否支持，参见下文。
 
 ### 变量 LDFLAGS_GC
 
-　　链接器生成二进制节 GC 选项，默认值为 `-Wl,--gc-sections` 。
+　　链接器生成二进制节 GC 选项。
+
+　　默认值为 `-Wl,--gc-sections` 。
 
 　　设置后会和 `C_CXXFLAGS_GC` 通过 `$CXX` 作为编译器编译链接简单程序测试是否支持。若不支持，此变量和 `C_CXXFLAGS_GC` 都会被置空。
 
 **已知限制** [Windows 上的工具链可能缺乏 `/dev/null` 的必要支持](http://sourceforge.net/p/msys2/discussion/general/thread/2d6adff2/?limit=25)，因此此项检查使用的输出路径指定为 `/tmp/null` 。
 
-### 变量 LDFLAGS_STRIP
-
-　　链接器剥离符号选项，默认值为 `-s` 。
-
-### 变量 C_CXXFLAGS_ARCH
-
-　　C 和 C++ 编译器共用的体系结构相关选项，默认值为空。
-
-　　不限制具体形式，使用 G++ 时可以是 `-march=native` 。
-
 ### 变量 C_CXXFLAGS_PIC
 
-　　C 和 C++ 编译器共用的 PIC （ Position Independent Code ，位置无关代码）生成选项，默认值在 Win32 上为空，其它平台上为 `-fPIC -fno-semantic-interposition` 。
+　　C 和 C++ 编译器共用的 PIC （ Position Independent Code ，位置无关代码）生成选项。
+
+　　默认值在 Win32 上为空，其它平台上为 `-fPIC -fno-semantic-interposition` 。
 
 　　用于保证生成的对象文件可被用于生成动态库。
 
+### 变量 LDFLAGS_STRIP
+
+　　链接器剥离符号选项。
+
+　　默认值为 `-s` 。
+
+### 变量 C_CXXFLAGS_EXT
+
+　　指定 C/C++ 语言扩展的选项。
+
+　　默认值和平台相关：若为 Win32 环境则为空，否则为 `-D_POSIX_C_SOURCE=200809L` 。
+
+**注释** 若实现环境没有提供适当的宏定义，YFramework 中使用 POSIX 平台文件系统 API 的实现要求不被满足而可能构建失败。
+
+### 变量 C_CXXFLAGS_ARCH
+
+　　C 和 C++ 编译器共用的体系结构相关选项。
+
+　　默认值为空。
+
+　　不限制具体形式，使用 G++ 时可以是 `-march=native` 。
+
 ### 变量 C_CXXFLAGS_COMMON
 
-　　C 和 C++ 编译器共用的公共选项，默认值为 `-pipe $C_CXXFLAGS_GC $C_CXXFLAGS_ARCH -pedantic-errors` 。
+　　C 和 C++ 编译器共用的公共选项。
+
+　　默认值为 `-pipe $C_CXXFLAGS_GC $C_CXXFLAGS_ARCH -pedantic-errors $C_CXXFLAGS_EXT` 。
 
 ### 变量 C_CXXFLAGS_OPT_LV
 
-　　C 和 C++ 编译器优化等级选项，默认值为 `-O3` 。
+　　C 和 C++ 编译器优化等级选项。
+
+　　默认值为 `-O3` 。
 
 ### 变量 C_CXXFLAGS_WARNING
 
-　　C 和 C++ 编译器共用的警告命令行选项，默认值包括以下列表中的内容：
+　　C 和 C++ 编译器共用的警告命令行选项。
+
+　　默认值包括以下列表中的内容：
 
 * `-Wall`
 * `-Wcast-align`
@@ -474,15 +490,21 @@ LDFLAGS_OPT_DBG=' '
 
 ### 变量 C_CXXFLAGS_IMPL_WARNING
 
-　　和特定实现相关的 C 和 C++ 编译器共用的警告命令行选项，默认值包括若干特定实现的选项。
+　　和特定实现相关的 C 和 C++ 编译器共用的警告命令行选项。
+
+　　默认值包括若干特定实现的选项。
 
 ### 变量 CXXFLAGS_IMPL_WARNING
 
-　　和特定实现相关的 C++ 编译器警告命令行选项，默认值包括若干特定实现的选项。
+　　和特定实现相关的 C++ 编译器警告命令行选项。
+
+　　默认值包括若干特定实现的选项。
 
 ### 变量 CXXFLAGS_IMPL_COMMON
 
-　　和特定实现相关的 C++ 编译器一般命令行选项，默认值包括若干特定实现的选项。
+　　和特定实现相关的 C++ 编译器一般命令行选项。
+
+　　默认值包括若干特定实现的选项。
 
 　　默认值按以下方式检查和指定线程参数：
 
@@ -498,23 +520,33 @@ LDFLAGS_OPT_DBG=' '
 
 ### 变量 CXXFLAGS_IMPL_OPT
 
-　　和特定工具相关的 C++ 编译器优化命令行选项，默认值包括若干特定实现的选项。
+　　和特定工具相关的 C++ 编译器优化命令行选项。
+
+　　默认值包括若干特定实现的选项。
 
 ### 变量 CFLAGS_STD
 
-　　指定 C 标准的编译器命令行选项，默认值为 `-std=c11` 。
+　　指定 C 标准的编译器命令行选项。
+
+　　默认值为 `-std=c11` 。
 
 ### 变量 CFLAGS_WARNING
 
-　　C 编译器警告命令行选项，默认值为 `$C_CXXFLAGS_WARNING $C_CXXFLAGS_IMPL_WARNING` 。
+　　C 编译器警告命令行选项。
+
+　　默认值为 `$C_CXXFLAGS_WARNING $C_CXXFLAGS_IMPL_WARNING` 。
 
 ### 变量 CXXFLAGS_STD
 
-　　指定 C++ 标准的编译器命令行选项，默认值为 `-std=c++11` 。
+　　指定 C++ 标准的编译器命令行选项。
+
+　　默认值为 `-std=c++11` 。
 
 ### 变量 CFLAGS_WARNING
 
-　　C 编译器警告命令行选项，默认值包含以下列表中的内容：
+　　C 编译器警告命令行选项。
+
+　　默认值包含以下列表中的内容：
 
 * 变量 `CFLAGS_WARNING` 的内容
 * `-Wctor-dtor-privacy`
@@ -525,7 +557,9 @@ LDFLAGS_OPT_DBG=' '
 
 ### 变量 CXXFLAGS_OPT_DBG
 
-　　C++ 编译器优化和调试相关的命令行选项。在未设置非空的 `SHbuild_Debug` 时，默认值包含以下列表中的内容：
+　　C++ 编译器优化和调试相关的命令行选项。在未设置非空的 `SHbuild_Debug` 时。
+
+　　默认值包含以下列表中的内容：
 
 * 变量 `C_CXXFLAGS_OPT_LV` 的内容
 * 变量 `CXXFLAGS_OPT_UseAssert` 没有被设置非空值时包含 `-NDEBUG`
@@ -534,29 +568,34 @@ LDFLAGS_OPT_DBG=' '
 
 ### 变量 CFLAGS
 
-　　C 编译器使用的命令行选项，默认值为 `$CFLAGS_STD $C_CXXFLAGS_PIC $C_CXXFLAGS_COMMON $CFLAGS_WARNING $C_CXXFLAGS_COMMON_IMPL_ $CXXFLAGS_OPT_DBG` 。其中，`C_CXXFLAGS_COMMON_IMPL_` 是根据支持的编译器在内部定义的非公开变量。
+　　C 编译器使用的命令行选项。
+
+　　默认值为 `$CFLAGS_STD $C_CXXFLAGS_PIC $C_CXXFLAGS_COMMON $CFLAGS_WARNING $C_CXXFLAGS_COMMON_IMPL_ $CXXFLAGS_OPT_DBG` 。其中，`C_CXXFLAGS_COMMON_IMPL_` 是根据支持的编译器在内部定义的非公开变量。
 
 **注意** 当前和 C++ 编译器选项共用 `CXXFLAGS_OPT_DBG` 。
 
 ### 变量 CXXFLAGS
 
-　　C++ 编译器使用的命令行选项，默认值为 `$CXXFLAGS_STD $C_CXXFLAGS_PIC $C_CXXFLAGS_COMMON $CXXFLAGS_WARNING $CXXFLAGS_IMPL_COMMON $C_CXXFLAGS_COMMON_IMPL_ $CXXFLAGS_OPT_DBG` 。其中，`C_CXXFLAGS_COMMON_IMPL_` 是根据支持的编译器在内部定义的非公开变量。
+　　C++ 编译器使用的命令行选项。
+
+　　默认值为 `$CXXFLAGS_STD $C_CXXFLAGS_PIC $C_CXXFLAGS_COMMON $CXXFLAGS_WARNING $CXXFLAGS_IMPL_COMMON $C_CXXFLAGS_COMMON_IMPL_ $CXXFLAGS_OPT_DBG` 。其中，`C_CXXFLAGS_COMMON_IMPL_` 是根据支持的编译器在内部定义的非公开变量。
 
 ### 变量 LDFLAGS_OPT_DBG
 
-　　链接器优化和调试相关的命令行选项。在未设置非空的 `SHbuild_Debug` 时，默认值为 `$LDFLAGS_STRIP $LDFLAGS_IMPL_OPT $LDFLAGS_GC` 。
+　　链接器优化和调试相关的命令行选项。在未设置非空的 `SHbuild_Debug` 时。
+
+　　默认值为 `$LDFLAGS_STRIP $LDFLAGS_IMPL_OPT $LDFLAGS_GC` 。
 
 ### 变量 LDFLAGS
 
-　　链接器使用的命令行选项，默认值依次包含以下内容：
+　　链接器使用的命令行选项。
+
+　　默认值依次包含以下内容：
 
 * 变量 `C_CXXFLAGS_PIC` 的内容。
 * 和变量 `CXXFLAGS_IMPL_COMMON` 中等价的线程命令行选项。
 * 变量 `LDFLAGS_OPT_DBG` 的内容。
-* 生成可执行程序时且要求按需调整链接器参数时，附加的值：
-	* 当需要生成 Win32 子系统程序时，附加 `-mwindows` 。
-* 动态可执行程序时，变量 `LIBS_RPATH` 的内容。
-* 动态链接库时，变量 `LDFLAGS_DYN` 的内容。
+* 可选的其它选项（参见以下 `Tools/Scripts/SHBuild-YSLib-common.txt` ）。
 
 　　默认使用 `-Wl,` 传递链接器特定的命令行。
 
@@ -674,8 +713,8 @@ SHBuild_CheckPCH "$INCLUDE_PCH" "$SHBuild_PCH_stdinc_h"
 	* 按需初始化变量。构建环境变量检测可能延迟访问以避免不必要初始化的值。配置时为确定变量的默认值的检查的调用顺序可能不同。
 	* 使用 debug 模式时，`CXXFLAGS_OPT_DBG` 设置为 `-O0 -g -D_GLIBCXX_DEBUG_PEDANTIC` ，不再被环境变量覆盖。
 	* 生成变量默认值的选项之间的空白符可能不同（通常可确保为一个空格）。
-	* 附加支持构建应用的配置，在导出的 `LDFLAGS` 的值中添加 `LIBS_RPATH`（参见以下相关说明）的值。
-	* 附加检查 [sanitizer](https://github.com/google/sanitizers/wiki) （参见以下相关章节的说明）。
+	* 附加支持构建应用的配置，在导出的变量的默认值中添加扩展的选项（参见以下相关说明）替换 shell 脚本中指定的默认值（可影响其它默认值）。
+	* 附加检查 [sanitizer](https://github.com/google/sanitizers/wiki) 。参见以下相关章节的说明。
 * 支持更多变量和默认值。除非另行指定，这些变量在构建环境变量检测中使用。参见以下各节。
 * 提供部分和 shell 脚本不同的函数，详见版本库中的 `doc/NPL.txt` 。
 
@@ -693,31 +732,45 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 ### 变量 LDFLAGS_DYN_BASE
 
-　　指定动态库基础链接选项，默认值和平台相关：若为 Win32 环境则使用 `-shared -Wl,--dll` 否则为 `-shared` 。
+　　指定动态库基础链接选项。
+
+　　默认值和平台相关：若为 Win32 环境则使用 `-shared -Wl,--dll` ，否则为 `-shared` 。
 
 ### 变量 LDFLAGS_DYN_EXTRA
 
-　　指定动态库附加链接选项，默认值等价于 `-Wl,--no-undefined,--dynamic-list-data,--dynamic-list-cpp-new,--dynamic-list-cpp-typeinfo` 。
+　　指定动态库附加链接选项。
+
+　　默认值等价于 `-Wl,--no-undefined,--dynamic-list-data,--dynamic-list-cpp-new,--dynamic-list-cpp-typeinfo` 。
 
 ### 变量 LDFLAGS_DYN
 
-　　指定动态库链接选项，默认值为 `$LDFLAGS_DYN_EXTRA $LDFLAGS_DYN` 。
+　　指定动态库链接选项。
+
+　　默认值为 `$LDFLAGS_DYN_BASE $LDFLAGS_DYN_EXTRA` 。
 
 ### 变量 LIBS_RPATH
 
-　　用于指定在运行时 ELF 映像需要的动态库的路径的链接器选项。在 Win32 默认不设置，其它平台默认值为 `-Wl,-rpath,'\$ORIGIN:\$ORIGIN/../lib'` 。
+　　用于指定在运行时 ELF 映像需要的动态库的路径的链接器选项。
+
+　　在 Win32 默认不设置，其它平台默认值为 `-Wl,-rpath,'\$ORIGIN:\$ORIGIN/../lib'` 。
 
 ### 变量 LIBPFX
 
-　　库前缀。在 Win32 默认不设置，其它平台默认值为 `lib` 。
+　　库前缀。
+
+　　在 Win32 默认不设置，其它平台默认值为 `lib` 。
 
 ### 变量 DSOSFX
 
-　　动态库文件名后缀。在 Win32 默认为 `.dll` ，其它平台默认值为 `.so` 。
+　　动态库文件名后缀。
+
+　　在 Win32 默认值为 `.dll` ，其它平台默认值为 `.so` 。
 
 ### 变量 EXESFX
 
-　　可执行文件名后缀。在 Win32 默认为 `.exe` ，其它平台默认不设置。
+　　可执行文件名后缀。
+
+　　在 Win32 默认值为 `.exe` ，其它平台默认不设置。
 
 ### Sanitizer 检查支持
 
@@ -730,6 +783,16 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 **注意** [GCC 不支持 MSan](https://gcc.gnu.org/legacy-ml/gcc/2014-10/msg00006.html) 。 MSan 要求标准库[使用带 MSan 的选项构建](https://github.com/google/sanitizers/wiki/MemorySanitizerLibcxxHowTo)，否则[会有假阳性结果](https://github.com/google/sanitizers/issues/542)。
 
 **注意** 具体调整的选项参见脚本具体实现，不保持构建版本之间稳定。* **注意** 构建脚本不保证构建的二进制程序的具体可用性。构建的程序可能因为程序及 sanitizer 实现的缺陷运行时出错，可能另需具体排查原因修复。
+
+### 扩展选项的默认值
+
+　　变量 `LDFLAGS` 的默认值依次包含：
+
+* 和 shell 脚本中相同的默认值。
+* 生成可执行程序时且要求按需调整链接器参数时，附加的值：
+	* 当需要生成 Win32 子系统程序时，附加 `-mwindows` 。
+* 构建动态可执行程序时，变量 `LIBS_RPATH` 的内容。
+* 构建动态库或应用时，变量 `LDFLAGS_DYN` 的内容。
 
 ### SHBuild 附加构建选项环境变量
 
@@ -788,7 +851,8 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 　　在 stage 1 构建时，接受以下环境变量：
 
-* `INCLUDES_freetype` 指定覆盖包含路径的编译器命令行选项，默认值以 `-I` 起始，使用版本库目录下的 `3rdparty/freetype/include` 目录带有适当引号的完整路径。
+* `INCLUDES_freetype` 指定覆盖包含路径的编译器命令行选项。
+	* 默认值以 `-I` 起始，使用版本库目录下的 `3rdparty/freetype/include` 目录带有适当引号的完整路径。
 
 　　在 stage 2 构建时接受以下外部环境变量（部分被 SHBuild 直接以环境变量的方式接受）：
 
