@@ -59,6 +59,8 @@ Unless explicitly specified, when the meaning is in conflict for multiple editio
 * `zh-CN`
 * `zh`
 
+**NOTE** The form of these literals conforms to the recommendation of [IETF language tag](https://en.wikipedia.org/wiki/IETF_language_tag), specifically, the "language" and "region" syntax elements in [RFC 5646](https://www.rfc-editor.org/rfc/rfc5646.html).
+
 If no one edition in above languages is complete, the documentation is defective.
 
 A language tag may be used to annotate one or more words in text. An annotation of such use is a *language tag annotation*, which consists of a tag combined with one pair of enclosing parentheses (namely, `(` and `)`).
@@ -84,7 +86,11 @@ Stylistic usage of letter cases shall be respected in the following precedence:
 7. All lowercase style shall be used for words in the embedded translations or detailed descriptions in parentheses in other cases.
 8. Sentence case should be used otherwise.
 
-English wording documentation is intended to be conforming to [the ISO/IEC directive, part 3](http://std.dkuug.dk/jtc1/sc22/wg9/isodir3.pdf). Note the use of modal verbs is distinct with [RFC 2119](http://www.ietf.org/rfc/rfc2119.txt). For RFC documents, RFC 2119 is preferred, but not necessary with the case clarification (i.e. [RFC 8174](https://tools.ietf.org/html/rfc8174)) for documents published earlier than RFC 8174 due to compatibility issues.
+English wording documentation is intended to be conforming to [the ISO/IEC directive, part 3](http://std.dkuug.dk/jtc1/sc22/wg9/isodir3.pdf).
+
+**NOTE** The use of modal verbs is distinct with [RFC 2119](http://www.ietf.org/rfc/rfc2119.txt).
+
+For wording referenced from RFC documents, RFC 2119 is preferred, but not necessary with the case clarification (i.e. [RFC 8174](https://tools.ietf.org/html/rfc8174)) for documents published earlier than RFC 8174 due to compatibility issues.
 
 The following grammartical forms of English (with `en` or `en-US` tags) are considered idiomatic and application of such forms may be preferred:
 
@@ -138,7 +144,9 @@ Names of markdown files should be with `.md` extension.
 
 ### Dialects
 
-Unless explicitly specified elsewhere, only common dialects are to be used. Currently this should be [GFM](https://help.github.com/articles/github-flavored-markdown).
+Unless explicitly specified elsewhere, only common dialects are to be used. Currently this should be [GFM (GitHub Flavored Markdown)](https://help.github.com/articles/github-flavored-markdown).
+
+**NOTE** This is not [GLFM (GitLab Flavored Markdown)](https://docs.gitlab.com/ee/user/markdown.html), which also abbreviated as GFM formerly.
 
 And if the content may be presented on [Bitbucket](https://bitbucket.org) wiki, stricter rules applies, notably:
 
@@ -168,4 +176,30 @@ This document is used by the YSLib project. It may be also referenced by other r
 Known refereced by:
 
 * [Programming Language Documentations](https://github.com/FrankHB/pl-docs) by FrankHB
+
+# Annex (Informative)
+
+## Alternaive imcompatible rules
+
+Usually there the rules of documentation here are compatible to other rules in various specifications. However, some of the well-known rules are considered overspecified (albeit not rigouous) and with insufficient quality in specification. Thus, these rules are *deliberately* kept incompatible, and never accepted here: 
+
+* The specification may be too vague by missing separating the comformance rules and the suggestions, so it is difficult to manually verify the conformance just by the specification text.
+	* Some confusions may be from the lack of rules on the modal verbs.
+	* Some rules may be underspecified for external resources. For example, the claim of "be a valid Markdown file" is unclear without further notes, because there is no unique standard to determine the definition of "valid", since there are multiple dialects of the Markdown language and no flavor is definitely more representative than others.
+* The rules of mandated letter cases (in particular, capitalization) may be too restrictive.
+	* This may be generally too subjective. It can be good to sticking to a well-name for to ease for use cases for technical merits (like for machine verication), but the fixed spelling on cases may be overspecified.
+		* The exception is when the name is standardized and machine-oriented by default.
+		* As a notable instance, [RFC 5646](https://www.rfc-editor.org/rfc/rfc5646.html) recommends but does not mandate the capitalization for the codes from [ISO 639-1](https://en.wikipedia.org/wiki/ISO_639-1) and [ISO 3166-1](https://en.wikipedia.org/wiki/ISO_3166-1), while the preferred capitalization diverges in the 2 standards.
+	* On the other hand, mandotory like "README" instead of "Readme" is too restrictve. It will be problatic to be transferred between case-insensitive enviornments and case-sensitive environments (e.g. names in filesystems), where one environment may allow entries of `README` and `Readme` coexisting but another may not.
+		* When techically feasible to having different cases coexisting, "README" and "Readme" are symmentric, i.e. no one is definitely more preferred than the other for machines. It is then not intuitive to reason why "README" must be preferred to "Readme" instead of the exact opposite in the specification, in particular with the fact that such entry is mainly created for human readers but not machines.
+		* Instead, keeping one overridable as well as a recommended default form (which does not necessarily to be all capitalized) of spelling is better for both portability and other needs.
+		* Further, names like "README.md" are less consistent to "README.MD". The latter is at least required in some ancient systems not support the small case, hence even more preferred for portability (in extreme cases).
+* Prioritizing non-regional subtags for languages should not be recommended normally, because this is less accurate, and the confusion may even be offensive to specific culture, since there can be lack of consensus that one subtag can override another without changing the meaning of the text (which is not the case of the relationship between tags and subtags).
+* Validation of hyperlinks should be acknowledged not always possible when the linked resource is out of the control (i.e. external) in a document.
+	* Anyway, there is no persistency guarantee for most hyperlinks in the Web.
+	* Mandating the state of the referenced resource of hyperlinks unconditionally will make any verification result one-time, because the exteranl links may be broken immediately after the verification. Then the conformance is non-deterministic.
+	* Such mandatory is applicable only for hyperlinks provable to be persistent. But this is infeasible with automatic methods at least for external links on the Web, because the test of persistency may be unreliable until the link is broken.
+	* So, unless external links are not allowed (which seems an overkill), rules having impractical assumptions of the validation process should be in the specification.
+
+An example of most bullets above can be found in the [specification](https://github.com/RichardLitt/standard-readme/blob/master/spec.md) of [standard-readme](https://github.com/RichardLitt/standard-readme).
 
