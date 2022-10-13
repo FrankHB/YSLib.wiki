@@ -26,6 +26,39 @@
 
 **注意** 特定平台可能有额外限制，详见各个平台运行时环境的说明。
 
+# 环境变量
+
+　　[环境变量](https://zh.wikipedia.org/zh-cn/%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F)是程序的实现环境（典型地，如操作系统）的运行环境提供的一种机制。程序在运行时可能访问这些环境变量，以提供不同的行为，或在程序之间、程序与外部环境之间传递信息。
+
+**注释** 非宿主实现的平台可能不支持环境变量。本项目的程序在这些平台上不使用环境变量。
+
+　　没有依赖这些具体应用或其提供的实现环境时，如有可能，应当避免使用依赖这些具体的使用方式。
+
+　　一些情形程序通过判断特定的环境变量配置功能。特别地，设置特定的环境变量为非空值可能启用功能。
+
+　　一般地，只要环境变量被支持，一个环境变量总是能被设置为非空的字符串（至少本项目支持的平台能假定如此）。但是，访问环境变量的行为仍可能依赖具体平台的不同细节，而影响可移植性：
+
+* 环境变量的名称可能是大小写敏感或不敏感的：名称仅有大小写不同的环境变量可能被视为不同或同一个。
+	* 例如，Windows（指 Win32 环境，下同）的环境变量名对大小写不敏感。其它大部分实现环境对环境变量的大小写敏感。
+	* 因此，作为公开接口提供的环境变量应当总是具有固定的、大小写敏感的拼写，且避免出现仅有不同大小写的可能因同名冲突的不同环境变量名。
+* 环境变量可被设置为空值。具有空值的环境变量可能会或不会被视为没有被设置（或被取消设置）的环境变量。
+	* 例如，设置 Windows 的某个环境变量为空值，效果即删除环境变量。其它大部分实现环境中，设置环境变量为空值，环境变量不被删除。
+	* 一些环境可能指定不同的行为，如[较新版本的 MSYS2 支持配置 `MSYS=noemptyenvvalues` ](https://www.msys2.org/news/#2022-09-24-changed-behavior-for-empty-env-vars) 。
+	* 因此，不直接判断环境变量被设置，而判断环境变量是否为空值。
+* 环境变量名可能具有不同的限制。
+	* 仅假定 ISO C 基本字符集的标识符（大小写拉丁字母、数字和下划线 `_` ）可被用于环境变量名。
+* 具体环境变量的访问方式可能和具体宿主平台中访问环境变量的具体程序相关，如：
+	* [POSIX shell 变量](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#tag_18_05_03)引用 [XBD 环境变量](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap08.html#tag_08)，可使用 `$VAR` 访问变量 `VAR` 的值。
+	* [Windows `set` 命令](https://learn.microsoft.com/windows-server/administration/windows-commands/set_1) 显示或设置环境变量，可使用 `%VAR%` 访问变量 `VAR` 的值。
+	* [Powershell 支持环境变量](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_environment_variables)，可通过 `$Env:VAR` 访问变量 `VAR` 的值。
+* 以下*周知的(well-known)* 环境变量因在各个被本项目支持的宿主实现平台普遍可用，而可被直接使用，但使用方式并非完全相同：
+	* [`PATH`](https://zh.wikipedia.org/zh-cn/PATH_%28%E5%8F%98%E9%87%8F%29) 表示程序中执行（外部程序提供的）命令使用的搜索路径。
+		* 对 Windows ，另见 [`path` 命令](https://learn.microsoft.com/windows-server/administration/windows-commands/path)（其中使用 `%PATH%` 引用环境变量 `PATH` ）。
+		* 另见 [POSIX](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#tag_18_09_01_01) 的规定。
+		* `PATH` 的值可支持多个路径名称，其中分隔符不一定相同，如 Windows 使用 `;` ，而 POSIX 使用 `:` 。
+
+　　除非需要依赖具体实现环境或另行指定，本项目中提供的环境变量应当避免上述依赖差异。
+
 # 文件系统
 
 　　为最大化可移植性，原则上 YSLib 的程序逻辑**不依赖自身组件具有显式编码的具体文件路径**，因此默认不要求在具体系统约定的周知(well-known) 的文件系统位置（如 [Windows DLL 搜索路径](https://docs.microsoft.com/zh-cn/windows/win32/dlls/dynamic-link-library-search-order)中的目录和 [FHS](https://zh.wikipedia.org/zh-cn/%E6%96%87%E4%BB%B
@@ -299,7 +332,7 @@ path=H:\NDS\efsroot\
 
 ## 根路径
 
-　　**根路径(root path)**是框架初始化时参考的基本路径，由如下方式确定：
+　　**根路径(root path)** 是框架初始化时参考的基本路径，由如下方式确定：
 
 * Win32 和 Linux（除 Android ）：程序映像所在的目录。
 * Android ：SD 卡目录（自动按顺序检测 `/sdcard` 、 `/mnt/sdcard` 或 `/storage/sdcard0` 之一）。
@@ -311,7 +344,7 @@ path=H:\NDS\efsroot\
 
 ## 配置路径
 
-　　公共配置文件 `yconf.txt` 所在目录的路径前缀（结尾带有路径分隔符）称为框架的**配置路径(configuration path)**，决定和平台相关的配置加载起始位置。配置路径和配置文件相对路径（对 `yconf.txt` ，即配置文件名）组合得到配置文件路径。
+　　公共配置文件 `yconf.txt` 所在目录的路径前缀（结尾带有路径分隔符）称为框架的**配置路径(configuration path)** ，决定和平台相关的配置加载起始位置。配置路径和配置文件相对路径（对 `yconf.txt` ，即配置文件名）组合得到配置文件路径。
 
 　　配置路径的确定方式和平台相关。
 

@@ -79,7 +79,7 @@
 
 **注意** [GCC 4.9 起使用 LTO 默认不启用 -ffat-lto-objects 选项](http://gcc.gnu.org/gcc-4.9/changes.html)，因此需要链接器具有 LTO 插件支持，否则在启用 `-flto` 选项时会出现无法解析符号的链接错误。
 
-**注意** [GCC 的 LTO wrapper 默认使用 `make`](https://github.com/gcc-mirror/gcc/blob/master/gcc/lto-wrapper.c#L1309) ，若没有 `make` 也没有通过指定 `MAKE` 环境变量替代，构建时使用 `-flto` 会失败。
+**注意** [GCC 的 LTO wrapper 默认使用 `make`](https://github.com/gcc-mirror/gcc/blob/master/gcc/lto-wrapper.c#L1309) ，若没有 `make` 也没有通过指定 `MAKE` [环境变量](Run.zh-CN.md)替代，构建时使用 `-flto` 会失败。
 
 ## PC/DS(DS)
 
@@ -139,6 +139,8 @@ internal error in mingw32_gt_pch_use_address, at config/i386/host-mingw32.c:184:
 
 　　另外，[部分 Windows 版本可能存在不明原因的内核缺陷导致类似的问题](https://github.com/msys2/MINGW-packages/issues/5067)。不仅限于构建，这些问题可能对运行也有影响。
 
+　　硬件故障（如有缺陷的物理内存）也可能导致类似的故障，但这和使用的操作系统版本无关。
+
 ### 预编译头文件
 
 　　部分构建使用可选的预编译头文件。
@@ -197,7 +199,7 @@ internal error in mingw32_gt_pch_use_address, at config/i386/host-mingw32.c:184:
 
 #### 体系结构和命令行调用
 
-　　一个 MSYS2 环境同时支持 MSYS2 和 i686(x86) 和 x86_64(x64) 的 MinGW32 三个目标平台。其中 MSYS2 目标类似 [Cygwin](https://www.cygwin.com/) ，运行时依赖特定的 POSIX 兼容层 DLL （这里一般是 msys-2.0.dll ），性能往往较依赖 [MSVCRT](https://msdn.microsoft.com/en-us/library/abx4dbyh.aspx) （默认版本现在 Windows 系统中应都已存在部署）的 MinGW32 目标低。所以不需要严格的 POSIX 兼容的应用尽量使用 MinGW 而不是 MSYS2 目标。
+　　一个 MSYS2 环境同时支持 MSYS2 和 i686(x86) 和 x86_64(x64) 的 MinGW32 三个目标平台。其中 MSYS2 目标类似 [Cygwin](https://www.cygwin.com/) ，运行时依赖特定的 POSIX 兼容层 DLL （这里一般是 msys-2.0.dll ），性能往往较依赖 [MSVCRT](https://msdn.microsoft.com/library/abx4dbyh.aspx) （默认版本现在 Windows 系统中应都已存在部署）的 MinGW32 目标低。所以不需要严格的 POSIX 兼容的应用尽量使用 MinGW 而不是 MSYS2 目标。
 
 　　MSYS2 自身也存在不同的体系结构而成为目标平台。和 MinGW32 不同，每个基础环境是 i686 和 x86_64 之一。在 x64 Windows 上，可以通过部署多个基础环境，合理设置环境变量 `PATH` 来切换使用 i686 或 x86_64 （而 32 位 Windows 只支持 i686 ）路径；但一般情形下只需要使用其中之一。这个决定一般会作用到所有 MSYS2 程序，如 `bash` 。
 
@@ -225,23 +227,24 @@ internal error in mingw32_gt_pch_use_address, at config/i386/host-mingw32.c:184:
 
 　　（某些步骤和原理也可参考[官方 Wiki](https://sourceforge.net/p/msys2/wiki/MSYS2%20installation/) 。）
 
-* 进入[官方发布站点](https://sourceforge.net/projects/msys2/files/Base/)/[北京理工大学镜像](http://mirror.bit.edu.cn/msys2/Base/)/[清华大学 TUNA 镜像](https://mirrors.tuna.tsinghua.edu.cn/msys2/distrib/)/[中国科学技术大学开源软件镜像](http://mirrors.ustc.edu.cn/msys2/distrib/)的其中一个子目录下载 MSYS2 基础环境
-	* 目录 `i686` 和 `x86_64` 针对 MSYS2 而非 MinGW32 目标
-	* 一般尽量选择较新的 `x86_64` 版本
-	* 如果有能解压缩 `.xz` 的软件，可以直接下载压缩包，否则选择 `.exe` 文件；对应版本内容一致
-* 安装 MSYS2 基础环境到自定义的目录如 `C:\msys2` （以下称为**MSYS2 根目录**）
-	* 注意 Win32 下 `PATH_MAX` 为 `260` ，此处最好避免过长的路径以使一些软件具有更好的兼容性
-	* 对压缩包直接利用现有工具解压；对可执行文件直接执行安装 
-	* 之后，**必须**执行 MSYS2 根目录下的 `msys2_shell.bat` 确保完成安装
-* 设置环境变量
-	* 可总是使用 MSYS2 根目录下自带的批处理文件打开 终端（默认是 `mintty` ），会自动在终端环境的 `PATH` 变量前加入对应所需的路径，不需要另行设置
-		* 对较新的版本（安装了 `filesystem-2016.05-2` 或更新版本的包）的 MSYS2 基础环境安装，分别运行 `msys2_shell.cmd -msys` 、 `msys2_shell.cmd -mingw32` 和 `mingw64_shell.bat -mingw64` 进入对应的 MSYS2 、 MinGW32 和 MinGW64 的 shell
-		* 对未更新 `filesystem-2016.05-2` 或更新版本的包的 MSYS2 旧版本基础环境安装，分别运行 `msys2_shell.cmd` 、 `mingw32_shell.bat` 和 `mingw64_shell.bat` 进入对应的 MSYS2 、 MinGW32 和 MinGW64 的 shell
-	* 也可直接一次性设置 Windows 系统环境变量（注意需要符合 Windows 的路径格式，每个路径之间以分号分隔），这样可以对其它命令行环境（如 `cmd` ）生效
-		* 需要设置 `bash` 所在的 MSYS 工具的目录（即 MSYS2 根目录下的 `/usr/bin` ）以及 MinGW 目标编译器和其它工具所在的目录（对 32 位的目标为 MSYS2 根目录下的 `/mingw32/bin` ）
-		* **注意** 因为 MSYS 和 MinGW 是不同的目标，使用不同的 GCC （可能被同时安装），需要保证 MinGW 编译器被优先搜索，所以 MinGW 目录一般应在 MSYS 目录之前
-	* [一些构建环境可能会依赖环境变量 `MSYSTEM` 的值， MSYS2 根目录批处理文件进入的不同环境对此有不同的设置](http://sourceforge.net/p/msys2/tickets/4/)，但当前 YSLib 不依赖此变量，可以不另行设置
-* 确保能搜索到正确的 MinGW 编译器
+* 进入[官方发布站点](https://sourceforge.net/projects/msys2/files/Base/)/[北京理工大学镜像](http://mirror.bit.edu.cn/msys2/Base/)/[清华大学 TUNA 镜像](https://mirrors.tuna.tsinghua.edu.cn/msys2/distrib/)/[中国科学技术大学开源软件镜像](http://mirrors.ustc.edu.cn/msys2/distrib/)的其中一个子目录下载 MSYS2 基础环境：
+	* 目录 `i686` 和 `x86_64` 针对 MSYS2 而非 MinGW32 目标。
+	* 一般尽量选择较新的 `x86_64` 版本。
+	* 如果有能解压缩 `.xz` 的软件，可以直接下载压缩包，否则选择 `.exe` 文件；对应版本内容一致。
+* 安装 MSYS2 基础环境到自定义的目录如 `C:\msys2` （以下称为**MSYS2 根目录**）。
+	* 注意 Win32 下 `PATH_MAX` 为 `260` ，此处最好避免过长的路径以使一些软件具有更好的兼容性。
+	* 对压缩包直接利用现有工具解压；对可执行文件直接执行安装。
+	* 之后，**必须**执行 MSYS2 根目录下的 `msys2_shell.bat` 确保完成安装。
+* 设置环境变量：
+	* 可总是使用 MSYS2 根目录下自带的批处理文件打开 终端（默认是 `mintty` ），会自动在终端环境的 `PATH` 变量前加入对应所需的路径，不需要另行设置。
+		* 对较新的版本（安装了 `filesystem-2016.05-2` 或更新版本的包）的 MSYS2 基础环境安装，分别运行启动脚本 `msys2_shell.cmd -msys` 、 `msys2_shell.cmd -mingw32` 和 `mingw64_shell.cmd -mingw64` 进入对应的 MSYS2 、 MinGW32 和 MinGW64 的 shell 。
+		* 对未更新 `filesystem-2016.05-2` 或更新版本的包的 MSYS2 旧版本基础环境安装，分别运行启动脚本 `msys2_shell.cmd` 、 `mingw32_shell.bat` 和 `mingw64_shell.bat` 进入对应的 MSYS2 、 MinGW32 和 MinGW64 的 shell 。
+	* 也可直接一次性设置 Windows 系统环境变量，这样可以对其它命令行环境（如 `cmd` ）生效。
+		* **注意** 环境变量的值需要符合 Windows 的路径格式，每个路径之间以分号分隔。
+		* 需要设置 `bash` 所在的 MSYS 工具的目录（即 MSYS2 根目录下的 `/usr/bin` ）以及 MinGW 目标编译器和其它工具所在的目录（对 32 位的目标为 MSYS2 根目录下的 `/mingw32/bin` ）。
+		* **注意** 因为 MSYS 和 MinGW 是不同的目标，使用不同的 GCC （可能被同时安装），需要保证 MinGW 编译器被优先搜索，所以 MinGW 目录一般应在 MSYS 目录之前。
+	* [一些构建环境可能会依赖环境变量 `MSYSTEM` 的值， MSYS2 根目录批处理文件进入的不同环境对此有不同的设置](http://sourceforge.net/p/msys2/tickets/4/)。YSLib 中的构建脚本可使用此变量判断平台。MSYS2 中对应的启动脚本会自动完成这些设置。
+* 确保能搜索到正确的 MinGW 编译器。
 	* 可以进入 Shell 执行命令 `/usr/bin/which gcc` ，确定输出的结果为 MinGW 编译器（默认为 `/mingw32/bin/gcc.exe` 和 `/mingw64/bin/gcc.exe` 之一）而不是 MSYS 编译器（默认为 `/usr/bin/gcc.exe` ）
 	* 若已确保 MSYS 根目录下 `/usr/bin` 目录在环境变量 `PATH` 中，直接进入 `cmd` 或 Shell 直接执行 `which gcc` ，方法和效果与上述方法相同
 	* 可以直接在命令行执行 `gcc -v` 查看输出，确认 `Target: ` 带有后缀 `-w64-mingw32`
