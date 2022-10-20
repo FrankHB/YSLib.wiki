@@ -225,7 +225,7 @@
 
 ## 版本库
 
-　　项目使用的版本控制系统(version controlling system) 具有版本库(repository)作为持久存储实体。
+　　项目使用的版本控制系统(version controlling system) 具有存储库(repository) 作为持久存储实体，即版本库。
 
 　　当前使用的主要版本控制系统为 [Mercurial](https://www.mercurial-scm.org/) 。因为是分布式版本控制，也用于直接分发源代码。
 
@@ -304,23 +304,107 @@
 
 　　实际的平台实现可能复用部分实现，配置之间可存在某种构成依赖关系的[偏序关系](https://zh.wikipedia.org/zh-cn/偏序关系)（如继承关系）。这些在项目中所有被配置的平台称为*公共平台(common platform)* ，其中能对应生成输出的称为*具体平台(concrete platform)* ，否则为*抽象平台(abstract platform)* 。
 
+　　对一个平台配置，程序可提供更多的子配置共用现有的相同的配置。子配置可继续对平台特性具体特化，而对原始配置的用户程序隐藏细节。
+
+　　普遍适用于一般功能配置也可被作为平台配置的一部分而作为子配置。
+
+**注释** 例如，多线程和非多线程版本、调试和非调试版本可作为平台配置的功能子配置。
+
+**原理** 尽管功能配置提供的特性可能是普遍的，但它的实现依赖的特性不都在每个平台中存在，而可能需要一定程度的模拟和仿真，或可选地提供部分特性。提供功能子配置可把这些特性作为次要的实现细节，和原始的平台上的更显著特性隔离。
+
+　　若存在这样的子配置，应当满足：
+
+* 这些子配置应当在每个部署的用户程序的依赖中保持唯一，即一个环境中不能同时依赖不同的子配置的程序映像。
+	* **原理** 这样不但不需要保持子配置之间的 ABI 兼容性，同时 API 也可以存在不兼容（而不仅仅是调试符号等附加元数据的差异）。
+* 相应地，依赖不同子配置的用户程序也具有对应的子配置。用户程序可以仅提供其中的部分子配置的程序映像。
+	* **原理** 对每个子配置需要提供单独的依赖路径以避免冲突，因此一般不能在同一个部署中直接复用不同子配置的程序映像。为了避免不必要的资源占用，支持用户程序仅提供部分子配置（而非所有子配置的映像）是必要的。
+* 除非另行指定，被复用的公开库的程序名称在不同子配置中应当存在差异。
+	* **原理** 尽管不会同时被一个用户程序依赖，每个部署中，不同的子配置的程序映像通常仍需共存。在名称上要求差异允许文件系统直接支持这种策略。
+
 ### 标识
 
 　　不同平台可以标识符加以区分。由于平台受到不同环境因素决定的正交性，通常此类标识符可以分解为表示这些正交环境的标识符的元组形式，用 `-` 等字符分隔。
 
 　　一种常用的方式是 GNU 构建系统的[系统类型(en-US)](https://www.gnu.org/savannah-checkouts/gnu/autoconf/manual/autoconf-2.69/html_node/System-Type.html#System-Type)，经典表示方式为三元组(triplet) ，或其省略形式：
 
-* 一般包括体系结构、系统厂商和系统软件环境
-* 第一项不可省略，之后的项可省略
-* 体系结构一般指定 CPU 要求的最小指令集架构
-* 系统厂商指集成平台的环境厂商
-* 系统软件环境保证满足 ABI 要求，可以包含操作系统及本机语言运行时实现的名称
+* 一般包括体系结构、系统厂商和系统软件环境。
+* 第一项不可省略，之后的项可省略。
+* 体系结构一般指定 CPU 要求的最小指令集架构。
+* 系统厂商指集成平台的环境厂商。
+* 系统软件环境保证满足 ABI 要求，可以包含操作系统及本机语言运行时实现的名称。
 
 　　确定为宿主环境时，系统软件同时指定操作系统和运行时环境而拆分为两项，三元组扩充为四元组，如 [Gentoo 使用的 CHOST (en-US)](https://wiki.gentoo.org/wiki/CHOST)。
 
 　　在不够充分体现平台的必要差异（尤其是体系结构相关的配置）时也可通过自行定义标识符并指定与三元组的对应关系，如 [Debian multiarch (en-US)]([https://wiki.debian.org/Multiarch/Tuples]) 。
 
-　　除非必要时另行指定， YSLib 使用三元组作为指定平台标识的基本形式。
+　　系统类型用来提供一定程度的兼容（替换和互操作）：
+
+* 系统类型代表了系统厂商的预设的配置集合，因此可提供符合相对上的（事实）标准的构建和运行环境。
+* 这种兼容性有时会被过度依赖，乃至被误认为完全的 ABI 兼容：
+	* 系统类型不保证涵盖所有 ABI 细节，满足相同的系统类型的程序实例之间不一定符合完全相同的 ABI 而可相互替换或互操作，即原则上即不保证完全的 ABI 兼容。
+		* **原理** 实现的差异原则上不适合或无法通过系统类型区分。否则，系统类型事实上需要任意地长以涵盖不同细节，而会导致程序部署环境的碎片化，使维护兼容性的原始目的失去主要意义。
+	* 一个主要实例：不同构建工具链生成的二进制程序之间不总是保证完全的 ABI 兼容。
+		* 同一个版本的同一工具链通过某些构建选项即可能构建出不能保证 ABI 兼容的二进制程序映像。
+			* 例如，GCC 使用 `-m` 前缀选项可能影响 ABI 。
+		* 即便使用工具链发行版固定的默认预设选项，不同版本工具链在设计上不能完全保证二进制兼容性。
+			* 例如，为兼容 ISO C++11 中关于 `std::basic_string` 和 `std::list` 等 API 改动，GCC 5 显式提供[不同的 ABI 配置](https://gcc.gnu.org/onlinedocs/libstdc++/manual/using_dual_abi.html) 而在支持这些改动的配置上[放弃对原有 libstdc++ 的 ABI 兼容保证。
+	* 相同的系统类型可以对应不同的依赖集合，已被作为实用的维护兼容性的方法。
+		* 这种差异通常隐藏在系统库之下，此时提供不同的二进制兼容映像可以在部署时对依赖系统库的程序隐藏这些差异。
+	* **注释** 现代 Microsoft Windows（基于 Windows NT 执行体）是应用包括这类兼容性在内的多种策略的一个典型实例：
+		* 隐藏二进制差异的主要实例是 Microsoft Windows NT 的 Win32 和 [POSIX 子系统](https://zh.wikipedia.org/zh-cn/%E5%BE%AE%E8%BD%AFPOSIX%E5%AD%90%E7%B3%BB%E7%BB%9F)，用户程序通过链接到不同的子系统 DLL ，可共享上层 ABI 。
+		* [Cygwin](https://www.cygwin.com/) 是一个类似的 POSIX 子系统替代实现，其用户程序当前默认依赖系统库 `cygwin1.dll` 。
+		* Windows Subsystem for Linux (WSL) 则不是这种兼容性的实例。
+			* 因为映像格式的差异，它的用户空间程序使用的系统类型更接近 x86_64-pc-linux（具体系统类型取决于安装的发行版；典型地是 x86_64-pc-linux-gnu ）。
+			* 部署 WSL 环境需要涉及一整套不同系统类型的二进制映像，仅在子系统的内部实现存在（对 Windows NT 执行体而言的）隐藏实现差异的情形。
+		* 不涉及子系统但同样通过 DLL 隐藏二进制的实例是隐藏系统库的版本差异：不同版本的 C 运行时(CRT) 和 Microsoft VC++ 运行时库可以在一个 Windows 系统实例中共存。
+			* 特别地，MSVCRT 和 UCRT 作为不同的 CRT ，可在同一个系统映像中安装，并作为同一个系统类型的不同实现提供。
+			* 同时，不同的 CRT 可具有不同的工具链支持。
+			* 不同版本的运行时中每个子配置（多线程和非多线程版本、调试和非调试版本）共用相同的配置，在此不视为存在差异。
+			* CRT 的多版本部署和其它一些系统中 libc 显式影响系统类型不同。
+				* **原理** 尽管同样是作为语言实现的一部分部署的系统库（至少在通常以此[为由](https://www.gnu.org/licenses/gcc-exception-3.1-faq.html)取得[许可证豁免](https://www.gnu.org/licenses/gcc-exception-3.1.html)的意义上），仅有后者通常是影响整个系统部署的库，而不适合通过相同的系统类型提供二进制不兼容的版本。否则，这会使整个系统中的几乎所有二进制程序映像之间都不具有二进制兼容性，而无法通过[通常的机制](https://en.wikipedia.org/wiki/Dynamic_linker#Implementations)共享二进制代码。
+		* [MSYS2 提供的不同环境](https://www.msys2.org/docs/environments/MSYS) 是体现上述所有各种不同兼容性方式的一个复杂实例。
+			* 其中，MSYS2 环境基于 Cygwin ，是通过类似子系统 DLL 部署的兼容层，其用户程序当前默认依赖系统库 `msys-2.0.dll` 。
+			* 其余环境被视为原生的 Win32 应用，使用 Win32 子系统。按体系结构归类分组，每一组内可存在原生的共用相同系统类型的不同实现。
+				* 例如，`/mingw64` 、`/clang64` 和 `/ucrt64` 中部署的二进制程序共享系统类型 `x86_64-w64-mingw32` 。
+				* 其中 `/mingw64` 中的程序依赖的 CRT 和另两种共享 `x86_64-w64-mingw32` 的环境不同，而 `/clang64` 中的程序依赖的 C++ 运行时库也和另两种环境不同。
+		* 上述的这些配置仍然没有穷尽系统库的 ABI 的差异。
+			* 例如，GCC 工具链中预设了[无法保证 ABI 相互兼容的不同异常处理和线程模型](https://github.com/FrankHB/pl-docs/blob/master/zh-CN/mingw-vs-mingw-v64.md)（每个不同的模型同时可需要部署不同的 DLL 作为系统库依赖）。
+		* 包括上述 MSYS2 中的每个环境的使用 GCC 的不同发行版都预设了具体的内部依赖，如：
+			* MSYS2 中，`x86_64-w64-mingw32` 环境使用 SEH 异常处理模型，其用户程序当前默认依赖系统库 `libgcc_s_seh-1.dll` 。
+			* MSYS2 中，`i686-w64-mingw32` 环境使用 Dwarf2 线程处理模型，其用户程序当前默认依赖系统库 `libgcc_s_dw2-1.dll` 。
+			* 一些发行版如 [MinGW-builds](https://github.com/niXman/mingw-builds) 默认使用 SjLj 异常处理模型，其用户程序当前默认依赖系统库 `libgcc_s_sjlj-1.dll` 。
+			* MSYS2 和大多数其它 [MinGW-w64](https://www.mingw-w64.org/) 发行版中长期使用 POSIX 线程模型提供较完善的 C++ 标准库线程特性实现，当前使用 [winpthreads](https://www.mingw-w64.org/#headers-libraries-and-runtime) ，其用户程序当前默认依赖系统库 `libwinpthread-1.dll` 。
+			* 预期可在现代环境中替代 [winpthreads](https://www.mingw-w64.org/contribute/#mcfgthread) 的 [mcfgthread](https://github.com/lhmouse/mcfgthread) 对[上游的修改已被讨论](https://gcc.gnu.org/pipermail/gcc-patches/2022-October/602704.html)，使用新的线程模型 `mcf` ，其用户程序会依赖不同的系统库。
+		* 实现系统库时，可依赖非系统库 API 。通常，系统库可直接在运行时依赖 Windows NT 执行体。系统库之间也可存在其它单向的内部依赖。这些情形下，系统库自身不是符合环境要求的程序。
+			* 例如，mcfgthread 依赖非 Win32 API ，自身不是严格意义的 Win32 程序（尽管构建时仍在运行于 Win32 子系统的假定下链接）。
+			* POSIX 子系统依赖 Win32 系统。
+* 为了避免兼容性保证过程的复杂性，除非另行指定，关于系统类型：
+	* 可标识通过源代码部署的单一配置。构建支持和其它外部环境应当被文档明确。
+	* 避免认为其它形式部署的唯一依据。特别地，支持可共享相同二进制部署的[平台子配置](#平台配置)。
+
+　　除非另行指定：
+
+* 本项目的文档描述使用和三元组兼容的方式指定平台标识的基本形式。
+* 若同一个平台配置存在多个不同的标识符，默认使用以下规则确定：
+	* 对使用 MinGW-w64 实现的工具链，使用[工具链定义的三元组](https://sourceforge.net/p/mingw-w64/wiki2/TypeTriplets/)
+	* 否则，使用 [GNU config](https://savannah.gnu.org/projects/config) 的最新版本中指定的标识符。
+		* 即 [config.guess](https://git.savannah.gnu.org/gitweb/?p=config.git;a=blob_plain;f=config.guess;hb=HEAD) 和 [config.sub](https://git.savannah.gnu.org/gitweb/?p=config.git;a=blob_plain;f=config.sub;hb=HEAD) 脚本。
+	* **注意** MinGW.org 和 MinGW-w64 都使用 `mingw32` 而非 `mingw64` ，这和 GNU guess 不同。应当避免[可能存在的混淆](https://github.com/msys2/MINGW-packages/issues/8020)。
+* **注释** 通常不使用 [Clang 的三元组](https://clang.llvm.org/docs/CrossCompilation.html#target-triple)。
+	* **原理** 尽管形式上更清晰，`<sys>-<abi>` 的划分实际使之成为四元组而非三元组，这种明确划分不总是符合现实的复杂需求。
+		* 这在关于 ABI 兼容的不明确性和歧义更加显著。这类不一致对适配更多不在现有清单上的平台更加困难，特别是未指定 `<vendor>` 时。
+			* **注释** 一个歧义的例子：`gnu` 在 Linux 上特指 glibc ，而在 Windows 上却指 libstdc++ 代表的 Itanium C++ ABI 实现。后者的 C 运行时库（通称 CRT ）却和 `msvc` 兼容。
+		* 和 GNU guess 不同，Clang 三元组使用的情形相当有限，甚至[长期以来并不具有用户文档中明确的列表或检查规则](https://stackoverflow.com/questions/15036909/)。
+			* 虽然 `clang` 接受 `-triple` 指定三元组，`clang --print-targets` 却输出平台标识符而非三元组。
+			* 三元组实际来自 [LLVM 而非 Clang 的支持](https://llvm.org/doxygen/Triple_8h_source.html)。
+			* 更接近此处需求的是同时使用 LLVM 的 [`rustc --print target-list`](https://docs.rust-embedded.org/embedonomicon/compiler-support.html#built-in-target) 的输出。
+		* 默认 `<unknown>` 但不一定在清单中被排除。这种随意性引起一些解析和理解上的困难。
+			* **注释** 在清单中滥用 `<unknown>` 的大量（却不是每个）例子可在 `rustc --print target-list` 的输出中找到。例如，通常读者（和系统维护者）难以理解：为何存在 `wasm32-unknown-emscripten` 和 `wasm32-wasi` 的同时还有 `wasm32-unknown-unknown` 而非 `wasm32-unknown` ？
+* 具体构建过程可按需不同形式的标识符。
+	* **原理** 平台配置不一定通过系统类型描述。
+		* **注释** 例如，`cmake -G` 支持的标识依赖生成系统的配置，而非运行程序的系统类型。
+	* **原理** 在不需要关心系统类型中各个组成部分的情形，其它的平台标识符可提供更简单明确的替代。
+		* **注释** `cmake -G clang --print-targets` 的结果是一个实例。
 
 ### 多平台构建
 

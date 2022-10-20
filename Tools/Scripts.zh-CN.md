@@ -291,6 +291,10 @@ SHBuild_PrepareBuild
 
 * MinGW64
 * MinGW32
+* MinGW_Clang64
+* MinGW_Clang32
+* MinGW_UCRT64
+* MinGW_ClangARM64
 * 第一个参数指定的操作系统名
 
 　　当前 `Win32` 系统外的结果和 `SHBuild_CheckUName` 初始化 `SHBuild_Env_OS` 的结果一致。否则，处理如下：

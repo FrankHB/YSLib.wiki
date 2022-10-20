@@ -30,7 +30,10 @@
 
 　　其中，除 `var` 外，这些目录中的内容在安装或维护部署情形外通常应保持只读。
 
-　　对 MinGW32 和 MinGW64 平台，系统前缀字符串指定的路径和 MSYS2 构建系统的 `/etc/msystem` 脚本指定的 `MSYSTEM_PREFIX` 的值一致，对应 [MSYS2 支持的两个 `mingw` 子系统路径](https://github.com/msys2/msys2/wiki/MSYS2-introduction#file-system)。
+　　对 MSYS2 支持的宿主和目标平台，系统前缀字符串指定的路径和 MSYS2 构建系统的 `/etc/msystem` 脚本指定的 `MSYSTEM_PREFIX` 的值一致。
+
+* 对 MinGW32 和 MinGW64 ，这也对应 [MSYS2 支持的子系统路径](https://www.msys2.org/wiki/MSYS2-introduction/#subsystems)。
+* MSYS2 可能支持其它平台的组合，可能直接可用，但并不保证每个配置都提供支持和被测试。详见[先决条件](Prerequisitions.zh-CN.md)中关于平台的描述。
 
 　　上述 `bin` 目录可以加入[环境变量 `PATH`](Run.zh-CN.md) 中以便其中的程序被命令行执行。当前若使用 [YDE](YDE.zh-CN.md) 构建脚本，这是必要的。
 
