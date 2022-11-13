@@ -46,7 +46,7 @@ Each item in a list is normally specified by (committee) document or CWG/LWG/EWG
 * "split from" for the original item containing the material
 * "subsumed by" for the target of migration (e.g. for duplicated issues)
 * "with" indicating additional specifications not covered by specified one in the context
- 
+
 # Basic rules
 
 **The Forwarding Compatibility Rule:** All language features incompatible with published/normative future versions of the language specification shall not be mandated or depend on.
@@ -116,7 +116,7 @@ Currently, compatibility limitations include:
 * Availablilty of `constexpr` on functions and function templates may be limited, when the dialect of an earlier standard (before the edition of the standard requires them) is used.
 	* As a result, operations relies on such replacements may not work in contexts requiring constant expressions.
 	* Additional implementation support may improve the availability of `constexpr`.
-		* **NOTE** Sometimes, compiler builtins may provide `constexpr` being implementable without the limitation even an earlier standard is used; sometimes there are just no such extensions. 
+		* **NOTE** Sometimes, compiler builtins may provide `constexpr` being implementable without the limitation even an earlier standard is used; sometimes there are just no such extensions.
 	* Replacements of features beyond ISO C++20 shall have `constexpr` required by the interface, whenever they are implementable portably.
 		* **Rationale** With `std::is_constant_evaluated` since C++20, different paths of implementations of portable C++ code are allowed, so reducing the quality specifically for contexts not requring constant expressions is not a problem.
 	* If there are problems of implementation complexity of the replacments targeting before C++20 to meet the requirements of `constexpr` reducing the quality of the features used in the contexts not requiring constant expressions (e.g. expectable performance degration), `constexpr` may not be provided by design.		
@@ -172,7 +172,7 @@ There is no well-defined behavior guaranteed if library-wise rules are violated.
 	* Reserved namespace with public interface as well as namespace `ystdex` are collectively specified as *public top-level namespaces*.
 		* Currently public top-level namespaces are:
 			* namespace `ystdex`
-			* namespace `ystdex_swap` 
+			* namespace `ystdex_swap`
 	* To simplify the code, any top-level names without explicit qualified preifx `::` shall be used as-if they are prefixed with with `::`.
 * Only YBase.LibDefect can inject names into namespace `std` and other namespaces specified by the standard (as parts of implementation) when necessary in provide being [conforming](http://eel.is/c++draft/conforming). Otherwise, they shall be conform to [the rules of the library user code](http://eel.is/c++draft/constraints).
 * Documented reserved marco names besides [the standard rules](http://eel.is/c++draft/reserved.names) shall be also avoided by the library user code.
@@ -198,7 +198,7 @@ Replacements in YBase consist of following components with caveats:
 		* Nonconforming interface shall not introduce differences on requirements on the program using that interface.
 		* Nonconforming interface shall be still compatible to other rules. That is, use of the interface shall not alter well-formness and the well-defined behavior of the program, except cases restricted by compatibility limitations.
 	* **YStandardEx dedicated replacements** provide interface compatible to specifications as well as their drafts by less conformance requirements compared to direct replacements.
-		* Nonconformance may occur in a form same to that in the case of YStandardEx direct replacements. 
+		* Nonconformance may occur in a form same to that in the case of YStandardEx direct replacements.
 		* Nonconformance shall occur in a form that loosing the requirements of rules in the published standard or specification, or in a form with explicitly supported extensions which are not compatible to these rules; otherwise, the interface should be designed as direct replacements or non replacements.
 
 See following paragraphs for precise definition of components and more detailed descriptions on policies of their use.
@@ -234,7 +234,7 @@ As patches, namely parts of language implementations, the code in YBase.LibDefec
 The code has been carefully tuned to be compatible to supported environments, to keep out undefined behavior merely caused by this implementation.
 
 ### Library compatibility features
- 
+
 To reduce impact on user code to adopt new versions of specifications, several post-C++03 library features are provided in the top-level namespace `ystdex` (with inlined namespace if the features have been in published standards) in module YBase.YStandardEx, either by `using` declarations from namespace `std` iff. provided by the standard library, or being implemented from scratch when the features are not available from the standard library (not the library implementation, i.e. implementation-specific interface are still forbidden).
 
 They are designed to be (bidirectionally) drop-in replacements (with necessary filename change in `#include` directives) of corresponding specific version of `std` or `std::experimental` interface, with a few exceptions:
@@ -609,7 +609,7 @@ These features were still under development but the approved versions were super
 These features were once adopted by the working paper but later removed away, so no actions would be taken until introduced to the draft again:
 
 * [CWG 1308](https://wg21.cmeerw.net/cwg/issue1308): Completeness of class type within an exception-specification (see [CWG 1330](https://wg21.cmeerw.net/cwg/issue1330))
-* [LWG 1029](http://wg21.cmeerw.net/cwg/issue86): Specialized algorithms for memory management need to be concept-constrained templates 
+* [LWG 1029](http://wg21.cmeerw.net/cwg/issue86): Specialized algorithms for memory management need to be concept-constrained templates
 * [LWG 1001](http://wg21.cmeerw.net/lwg/issue1001): Pointers, concepts and headers (see [LWG 1178](http://wg21.cmeerw.net/lwg/issue1178))
 * [N2525](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2525.pdf): Allocator-specific Swap and Move Behavior (i.e. `allocator_propagate_*`)
 * [N2620](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2620.pdf): Concepts for the C++0x Standard Library: Diagnostics library
@@ -756,7 +756,7 @@ Other superseded TR1 features in the listed headers above may be also relied on 
 ### Other TSes
 
 Although not used directly for evolution rules, some adopted modifications have already in the final draft of technical specifications:
- 
+
 * [N4480](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4480.html): Programming Languages — C++ Extensions for Library Fundamentals
 	* with [N4288](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4288.html): Strike `string_view::clear` from Library Fundamentals (adopted 2014-11)
 * [N4562](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4562.html): Working Draft, C++ Extensions for Library Fundamentals, Version 2
@@ -859,7 +859,7 @@ Several features removed in C++17 are **not** depended on (revised b853[2019-02-
 C++11 library features used indirectly (not mandated, but with design in mind that could make more interface usable, e.g. macro substitution or template instantiations):
 
 * [N2761](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2761.pdf): Towards support for attributes in C++ (Revision 6)
- 
+
 Other C++11 core and library features used directly (without the features the program will either be ill-formed or has unexpected behavior for some input allowed by the API):
 
 * [CWG 45](http://wg21.cmeerw.net/cwg/issue45): Access to nested classes (since b273[2012-01-01])
@@ -959,7 +959,7 @@ Other C++11 core and library features used directly (without the features the pr
 * [N2239](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2239.html): A finer-grained alternative to sequence points (revised) (since b297[2012-03-27]; notably order of aggregate initialization, see also [CWG 1030](http://wg21.cmeerw.net/cwg/issue1030))
 * [N2240](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2240.html): Two missing traits: `enable_if` and `conditional`, [added specification when `B` is `false`](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2283.html) (since b206[2011-05-03])
 * [N2241](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2241.html): Diagnostics Enhancements for C++0x (Rev. 1), [reworded](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2283.html) (since b476[2014-02-16]; i.e. `<system_error>`)
-	* with [LWG 805](http://wg21.cmeerw.net/lwg/issue805): `posix_error::posix_errno` concerns (since b550[2014-11-04]; i.e. `errc`) 
+	* with [LWG 805](http://wg21.cmeerw.net/lwg/issue805): `posix_error::posix_errno` concerns (since b550[2014-11-04]; i.e. `errc`)
 * [N2242](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2242.pdf): Proposed Wording for Variadic Templates (Revision 2) (since b251[2011-10-08])
 * [N2244](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2244.html): Wording for `decay`, `make_pair` and `make_tuple` (since b206[2011-05-03])
 * features from [N2246](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2246.html): 2 of the least crazy ideas for the standard library in C++0x (i.e. `next`/`prev`/`is_sorted_until`/`is_heap_until`)
@@ -995,7 +995,7 @@ Other C++11 core and library features used directly (without the features the pr
 * [N2543](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2543.htm): STL singly linked lists (revision 3) (since b218[2011-06-04]; i.e. `<forward_list>`)
 * [N2544](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2544.pdf): Unrestricted Unions (Revision 2) (since b569[2015-01-29])
 * [N2546](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2546.pdf): Removal of `auto` as a storage-class specifier (since b206[2011-05-03])
-	* [CWG 629](http://wg21.cmeerw.net/cwg/issue629): `auto` parsing ambiguity 
+	* [CWG 629](http://wg21.cmeerw.net/cwg/issue629): `auto` parsing ambiguity
 * [N2559](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2559.htm): Nesting Exception Objects (Revision 1) (since b477[2014-02-19])
 	* with [LWG 819](http://wg21.cmeerw.net/lwg/issue819): `rethrow_if_nested`
 	* with [LWG 1136](http://wg21.cmeerw.net/lwg/issue1136): Incomplete specification of `nested_exception::rethrow_nested()`
@@ -1030,7 +1030,7 @@ Other C++11 core and library features used directly (without the features the pr
 * [N3052](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2010/n3052.html): Converting Lambdas to Function Pointers (since b360[2012-12-07])
 * features except in `<type_traits>` from [N3053](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2010/n3053.html): Defining Move Special Member Functions (since b230[2011-08-07])
 	* with [LWG 1309](http://wg21.cmeerw.net/lwg/issue1309): Missing expressions for Move/CopyConstructible
-		* [LWG 1283](http://wg21.cmeerw.net/lwg/issue1283): MoveConstructible and MoveAssignable need clarification of moved-from state 
+		* [LWG 1283](http://wg21.cmeerw.net/lwg/issue1283): MoveConstructible and MoveAssignable need clarification of moved-from state
 * [N3143](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2010/n3143.html): Proposed wording for US 90 (since b206[2011-05-03]; i.e. `std::forward`)
 * [N3168](http://www.open-std.org/JTC1/SC22/WG21/docs/papers/2010/n3168.htm): Problems with Iostreams Member Functions (Amended from US 137) (since b805[2017-09-26])
 * [N3189](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2010/n3189.htm): Observers for the three *handler functions* (since b550[2014-11-04])
@@ -1064,7 +1064,7 @@ Some post-C++11 features are used **conditionally**:
 	* replaced by `ystdex::make_reverse_iterator` conditionally since b833[2018-07-29]
 * [N3421](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2012/n3421.htm): Making Operator Functors `greater<>` (since b679[2016-03-19]; see also [N3657](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2013/n3657.htm))
 * [N3478](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2012/n3478.html): Core Issue 1512: Pointer comparison vs qualification conversions (since b562[2014-12-22])
-	* [CWG 73](http://wg21.cmeerw.net/cwg/issue73): Pointer equality 
+	* [CWG 73](http://wg21.cmeerw.net/cwg/issue73): Pointer equality
 	* [CWG 1512](http://wg21.cmeerw.net/cwg/issue1512): Pointer comparison vs qualification conversions
 * [N3493](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2013/n3493.html): Compile-time integer sequences (since b589[2015-04-03])
 * [N3652](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2013/n3652.html): Relaxing constraints on `constexpr` functions/`constexpr` member functions and implicit `const` (adopted 2013-04; since b591[2015-04-15])
@@ -1248,12 +1248,12 @@ These post-C++11 library features are **not** depended on **currently** (revised
 	* with [LWG 2724](https://wg21.cmeerw.net/lwg/issue2724): The `protected virtual` member functions of `memory_resource` should be `private`
 	* conditionally with [LWG 2740](https://wg21.cmeerw.net/lwg/issue2740): `constexpr optional<T>::operator->`
 		* only with `constexpr addressof` (i.e. since C++17 or with some extensions)
-	* with [LWG 2756](https://wg21.cmeerw.net/lwg/issue2756): C++ WP `optional<T>` should '`forward`' `T`'s implicit conversions 
+	* with [LWG 2756](https://wg21.cmeerw.net/lwg/issue2756): C++ WP `optional<T>` should '`forward`' `T`'s implicit conversions
 	* **without** [LWG 2825](https://wg21.cmeerw.net/lwg/issue2825): [LWG 2756](https://wg21.cmeerw.net/lwg/issue2756) breaks class template argument deduction for optional, as the resolution need [deduction guides](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2017/p0091r4.html) unsupported here yet
 	* with [LWG 2806](https://wg21.cmeerw.net/lwg/issue2842): Base class of `bad_optional_access`
 	* with [LWG 2842](https://wg21.cmeerw.net/lwg/issue2842): `in_place_t` check for `optional::optional(U&&)` should decay `U`
 	* with [LWG 2843](https://wg21.cmeerw.net/lwg/issue2843): Unclear behavior of `std::pmr::memory_resource::do_allocate()`
-	* with part (for `optional`) of [LWG 2857](https://wg21.cmeerw.net/lwg/issue2857): `{variant,optional,any}::emplace` should return the constructed value 
+	* with part (for `optional`) of [LWG 2857](https://wg21.cmeerw.net/lwg/issue2857): `{variant,optional,any}::emplace` should return the constructed value
 		* partially replaced by `ystdex::any`
 	* with [LWG 2900](https://wg21.cmeerw.net/lwg/issue2900): The copy and move constructors of `optional` are not `constexpr`
 	* with [LWG 2961](https://wg21.cmeerw.net/lwg/issue2961): Bad postcondition for `set_default_resource` (similart to [LWG 2522](https://wg21.cmeerw.net/lwg/issue2522) targetting Library Fundamentals V2)
@@ -1271,7 +1271,7 @@ These post-C++11 library features are **not** depended on **currently** (revised
 	* see also [LWG 2766](https://wg21.cmeerw.net/lwg/issue2766)
 * [P0209R2](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2016/p0209r2.pdf) `make_from_tuple`: `apply` for construction (adopted 2016-06, by LWG motion 23 in [N4603](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2016/n4603.html))
 	* replaced by `ystdex::make_from_tuple`
-* [P0298R3](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2017/p0298r3.pdf): A byte type definition 
+* [P0298R3](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2017/p0298r3.pdf): A byte type definition
 	* replaced by `ystdex::byte`, except when the core language support unavailable before C++17, where the name is provided as an alias of `unsigned char`
 	* see also [P0583R0](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2017/p0583r0.pdf).
 * [P0550R2](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2017/p0550r2.pdf): Transformation Trait `remove_cvref`
@@ -1310,7 +1310,7 @@ Some applied resolution also works on replacements, listed here for exposition-o
 * [LWG 386](https://wg21.cmeerw.net/lwg/issue386): Reverse iterator's `operator[]` has impossible return type
 	* replaced by `ystdex::reverse_iterator::operator[]`
 
-### Replaced alternatively 
+### Replaced alternatively
 
 These features were once adopted by the working paper but later removed away, and further actions different to the committee are considered by this project for practical reasons (e.g. compatibility and availability in lack of other features):
 
@@ -1550,7 +1550,7 @@ These post-C++03 (adopted, any proposed or any not proposed but theorotically al
 	* [CWG 1715](https://wg21.cmeerw.net/cwg/issue1715): Access and inherited constructor templates
 	* [CWG 1736](https://wg21.cmeerw.net/cwg/issue1736): Inheriting constructor templates in a local class
 	* [CWG 1903](https://wg21.cmeerw.net/cwg/issue1903): What declarations are introduced by a non-member `using-declaration`?
-	* [CWG 1941](https://wg21.cmeerw.net/cwg/issue1941): SFINAE and inherited constructor default arguments 
+	* [CWG 1941](https://wg21.cmeerw.net/cwg/issue1941): SFINAE and inherited constructor default arguments
 	* [CWG 1959](https://wg21.cmeerw.net/cwg/issue1959): Inadvertently inherited copy constructor
 	* [CWG 1991](https://wg21.cmeerw.net/cwg/issue1991): Inheriting constructors vs default arguments
 * following resolution of [P0165R3](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2016/p0165r3.html): C++ Standard Library Issues to be moved in Issaquah (adopted 2016-10)

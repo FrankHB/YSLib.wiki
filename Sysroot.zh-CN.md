@@ -17,7 +17,7 @@
 
 # 布局
 
-　　在满足前述要求的前提下， Sysroot 部署实例使用的文件系统布局原则上和[一般类 UNIX 系统使用的布局](https://zh.wikipedia.org/zh-cn/%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E5%B1%82%E6%AC%A1%E7%BB%93%E6%9E%84%E6%A0%87%E5%87%86)同构，具体子目录布局如下：
+　　在满足前述要求的前提下，Sysroot 部署实例使用的文件系统布局原则上和[一般类 UNIX 系统使用的布局](https://zh.wikipedia.org/zh-cn/%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E5%B1%82%E6%AC%A1%E7%BB%93%E6%9E%84%E6%A0%87%E5%87%86)同构，具体子目录布局如下：
 
 * `.shbuild` ：使用 [SHBuild](Tools/SHBuild.zh-CN.md) 构建时的临时目录（可以在部署后手动删除）。
 * [系统前缀字符串](Tools/Scripts.zh-CN.md)指定的作为[安装路径前缀](Tools/Scripts.zh-CN.md)的最后一个路径组件的目录文件名（如 `usr` ）：被部署的用户空间目录，其中的内容使用 [Linux](http://www.tldp.org/LDP/Linux-Filesystem-Hierarchy/html/usr.html) 等现代 UNIX 变体类似的约定：
@@ -93,7 +93,7 @@ SHBuild_Host_Arch=i686 Tools/install-sysroot.sh
 	* `Tools/Script/SHBuild-common-options.sh`
 	* `Tools/Script/SHBuild-common-toolchain.sh`
 	* `Tools/Script/SHBuild-BuildApp.sh`
-	* `Tools/Script/SHBuild-BuildPkg.sh`	    
+	* `Tools/Script/SHBuild-BuildPkg.sh`
 
 ### 可选工具
 

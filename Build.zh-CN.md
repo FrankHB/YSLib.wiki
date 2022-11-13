@@ -35,7 +35,7 @@
 
 * 调用 `Tools/install-sysroot.sh` 构建 Sysroot 。
 	* 确保环境变量 `SHBuild_UseDebug` 和 `SHBuild_UseRelease` 的值非空。
-	* 确保环境变量 `SHBuild_NoStatic` 、 `SHBuild_No3rd` 和 `SHBuild_NoDev` 的值为空。
+	* 确保环境变量 `SHBuild_NoStatic` 、`SHBuild_No3rd` 和 `SHBuild_NoDev` 的值为空。
 * 在 Sysroot 部署完成后，设置环境变量 `PATH` 包含 Sysroot 布局下的[二进制目录](Sysroot.zh-CN.md)。
 	* 对配置名 `debug-static`、`debug`、`release-static` 和 `release` ，以配置名作为第一参数分别调用 `YSTest/SHBuild-YSTest.sh` 构建示例项目 `YSTest` 的各个配置。
 	* 类似地，调用 `YDE/install-all.sh` 构建 [YDE](YDE.zh-CN.md) 中所有包的各个配置。
@@ -44,7 +44,7 @@
 
 　　源代码包含 Microsoft Visual Studio 2012/2013 解决方案 .sln 文件。可以直接生成解决方案。注意若修改被依赖项目代码后直接生成，依赖项目也不会重新编译，需要手动清除或重新编译。
 
-　　当前包含了平台中立项目（便于源代码管理，不实际生成）、 DS 项目 、 MinGW32 项目和 Android 项目，但仅支持生成使用 make 的平台（ DS 和 Android ，需要对应的工具链支持）。因为正确支持的语言特性不足， Visual Studio 使用的编译器不能正常生成 Win32 项目。
+　　当前包含了平台中立项目（便于源代码管理，不实际生成）、DS 项目 、MinGW32 项目和 Android 项目，但仅支持生成使用 make 的平台（ DS 和 Android ，需要对应的工具链支持）。因为正确支持的语言特性不足，Visual Studio 使用的编译器不能正常生成 Win32 项目。
 
 　　使用 Microsoft Visual Studio 打开文件，需特定的环境变量以保证使用 makefile 的项目可构建。以下（使用 兼容 `bash` 的）路径仅为示例：
 
@@ -73,7 +73,7 @@ PATH = /d/clang-android/bin:/c/Program\ Files/Java/jdk1.8.0_211/bin:$PATH
 
 **注意** 打开工作空间后直接生成，其中的项目不都能成功构建，因为并非所有项目都保证能生成。项目名没有平台后缀的不用于构建，仅作为项目原型便于开发。
 
-　　当前包含了平台中立项目（项目名不含下划线，便于源代码管理，不实际生成）、 DS 项目和 MinGW32 项目，支持构建 DS 项目和 MinGW32 项目，每个分别包含 debug 和 release 配置。除此之外， MinGW32 项目还支持 debug_DLL 配置和 release_DLL 配置，用于生成动态链接库或使用动态链接库生成可执行文件。
+　　当前包含了平台中立项目（项目名不含下划线，便于源代码管理，不实际生成）、DS 项目和 MinGW32 项目，支持构建 DS 项目和 MinGW32 项目，每个分别包含 debug 和 release 配置。除此之外，MinGW32 项目还支持 debug_DLL 配置和 release_DLL 配置，用于生成动态链接库或使用动态链接库生成可执行文件。
 
 　　对于 DS 可以分别编译其它各个项目，但不能运行。可以在工具菜单添加 DeSmuME 命令行运行。
 
@@ -132,4 +132,4 @@ make -r BUILD=$Configuration clean
 
 * YSTest/DS_ARM9 依赖 YFramework 。
 * YSTest 依赖 YSTest/DS_ARM7 和 YSTest/DS_ARM9 。
- 
+

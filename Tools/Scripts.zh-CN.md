@@ -22,7 +22,7 @@
 
 　　构建时会调用 `Tools/Scripts` 目录下的脚本，按需构建 [stage 1 SHBuild](SHBuild.zh-CN.md) 后间接调用 `SHBuild` 构建 `YBase` 和 `YFramework` 的静态库和动态库，再构建依赖于动态库的 `SHBuild` 。
 
-　　构建使用变量 `SHBuild_BuildDir` 指定的路径作为中间输出目录，默认为 YSLib 版本库根目录下的 `build/$(SHBuild_GetBuildName)` 目录。 
+　　构建使用变量 `SHBuild_BuildDir` 指定的路径作为中间输出目录，默认为 YSLib 版本库根目录下的 `build/$(SHBuild_GetBuildName)` 目录。
 
 　　构建脚本同时可安装文件，完成 Sysroot 所需文件的部署。安装的起始目标位置由称为**安装路径**的目录路径指定，其字符串形式去除结尾分隔符的目录文件名为**安装路径前缀**。安装过程在必要时可创建 Sysroot 根目录、安装路径指定的目录及其子目录。安装路径的确定方式详见以下的使用方式。
 
@@ -64,9 +64,9 @@ SHBuild_PrepareBuild
 
 * `SHBuild_Env_Arch` ：参见函数 `SHBuild_CheckUName` 。
 * `SHBuild_Env_OS` ：参见函数 `SHBuild_CheckUName` 。
-* `SHBuild_Env_TempDir` ：缓存函数 `SHBuild_GetTempDir` 的输出。 
+* `SHBuild_Env_TempDir` ：缓存函数 `SHBuild_GetTempDir` 的输出。
 * `SHBuild_Env_uname` ：缓存命令 `uname` 的输出。
-* `SHBuild_Env_uname_m` ：缓存命令 `uname -m` 的输出。 
+* `SHBuild_Env_uname_m` ：缓存命令 `uname -m` 的输出。
 
 ## Tools/Scripts/GenerateProjects.sh
 
@@ -544,7 +544,7 @@ LDFLAGS_OPT_DBG=' '
 * 否则，检查带有 `-mthread` 选项的构建。若（直接调用编译器驱动）构建通过，则链接器选项添加 `-mthreads` ，并检查编译。
 	* 若编译不通过，则编译器选项添加 `-D_MT` ，否则添加 `-mthreads` 。
 * 否则，若通过 `-dumpspecs` 的内容检查匹配 `no-pthread:` 且带有 `-pthread` 时无法构建，则保持编译器和链接器选项不变。
-* 否则，编译器和链接器选项添加 `-pthread` 。 
+* 否则，编译器和链接器选项添加 `-pthread` 。
 
 **注意** 当前不检查失败原因。参见函数 `SHBuild_GetTempDir` 的已知限制。
 
@@ -687,7 +687,7 @@ LDFLAGS_OPT_DBG=' '
 ## Tools/Scripts/SHBuild-self-host.sh
 
 　　[SHBuild](SHBuild.zh-CN.md) 自举测试用脚本。
- 
+
 　　使用 SHBuild 编译并静态链接构建 SHBuild 。和 stage 1 SHBuild 类似，直接使用 YSLib 源文件。
 
 ## Tools/Scripts/SHBuild-self-host-DLL.sh
@@ -702,7 +702,7 @@ LDFLAGS_OPT_DBG=' '
 
 　　包含脚本依次执行：
 
-* 初始化变量 [`SHBuild_ToolDir`](../Development.zh-CN.md) 。 
+* 初始化变量 [`SHBuild_ToolDir`](../Development.zh-CN.md) 。
 * 初始化变量 [`YSLib_BaseDir`](../Development.zh-CN.md) 。
 * 初始化变量 `SHBuild_PCH_stdinc_h` 。
 * 包含脚本 Tools/Scripts/SHBuild-common-options.sh 。
@@ -808,11 +808,11 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 　　构建环境变量检测支持 sanitizer ：若在变量 `CFLAGS`、`CXXFLAGS`、`LDFLAGS` 或 `SHBuild_CXXFLAGS` 中包含启用被支持的 sanitizer 的选项 （以 `-fsanitizer=address` 起始），配置最终在 `CFLAGS`、`CXXFLAGS` 和 `LDFLAGS` 最后添加自动调整的选项。
 
-　　构建配置支持 ASan、 TSan、 MSan、 UBSan 和 LSan 。Sanitizer 自身支持的系统和编译器详见 sanitizer 的文档。
+　　构建配置支持 ASan、TSan、MSan、UBSan 和 LSan 。Sanitizer 自身支持的系统和编译器详见 sanitizer 的文档。
 
 　　ASan 使用的选项要求和建议参见 [FAQ](https://github.com/google/sanitizers/wiki/AddressSanitizer#faq) 。
 
-**注意** [GCC 不支持 MSan](https://gcc.gnu.org/legacy-ml/gcc/2014-10/msg00006.html) 。 MSan 要求标准库[使用带 MSan 的选项构建](https://github.com/google/sanitizers/wiki/MemorySanitizerLibcxxHowTo)，否则[会有假阳性结果](https://github.com/google/sanitizers/issues/542)。
+**注意** [GCC 不支持 MSan](https://gcc.gnu.org/legacy-ml/gcc/2014-10/msg00006.html) 。MSan 要求标准库[使用带 MSan 的选项构建](https://github.com/google/sanitizers/wiki/MemorySanitizerLibcxxHowTo)，否则[会有假阳性结果](https://github.com/google/sanitizers/issues/542)。
 
 **注意** 具体调整的选项参见脚本具体实现，不保持构建版本之间稳定。* **注意** 构建脚本不保证构建的二进制程序的具体可用性。构建的程序可能因为程序及 sanitizer 实现的缺陷运行时出错，可能另需具体排查原因修复。
 
@@ -946,7 +946,7 @@ export SHBuild_BuildDir=$(dirname "$0"`/../build)
 
 　　调用本脚本。脚本会自动加入必要的参数调用 SHBuild ，传递的参数依次具体如下：
 
-* 中间变量 `SHBOPT` 的值，包括根据配置决定的目录设置选项、 `-xid,include -xmode,2` 以及用户在脚本命令行指定的剩余选项 `SHBOPT_BASE` 。
+* 中间变量 `SHBOPT` 的值，包括根据配置决定的目录设置选项、`-xid,include -xmode,2` 以及用户在脚本命令行指定的剩余选项 `SHBOPT_BASE` 。
 * 传递给本脚本的配置名称以外的可选参数。
 * `SHBuild_BuildApp` 的值，用于编译器的库配置（包含路径以及使用 DLL 需要的宏定义 `-DYF_DLL -DYB_DLL` ），由脚本根据静态或动态库配置自动确定，无需重复输入类似选项。
 
@@ -969,7 +969,7 @@ export SHBuild_BuildDir=$(dirname "$0"`/../build)
 
 　　环境变量 `SHBuild_Debug` 和 `SHBuild_Static` 可按上述自动检测配置过程指定配置类型。
 
-　　默认情况下， release 配置会在链接器命令行加入 `-mwindows` ，[和 debug 配置编译的程序行为不保证相同](../Prerequisitions.zh-CN.md)。设置非空变量 `SHBuild_NoAdjustSubsystem` 禁用此行为。
+　　默认情况下，release 配置会在链接器命令行加入 `-mwindows` ，[和 debug 配置编译的程序行为不保证相同](../Prerequisitions.zh-CN.md)。设置非空变量 `SHBuild_NoAdjustSubsystem` 禁用此行为。
 
 　　脚本使用包含 YSLib 库的编译器命令行。脚本已经导出了用于链接器的包含使用 YSLib 库命令行参数的变量 `LDFLAGS` 和 `LIBS` 。若有必要，可设置 SHBuild 附加构建选项环境变量（参见 Tools/Scripts/SHBuild-YSLib-common.txt ）。
 

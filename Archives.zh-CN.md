@@ -6,7 +6,7 @@
 	* 因为分享限制，地址可能需要更新。
 * [OSDN](https://osdn.net)：进入 [YSLib 项目下载页](https://osdn.net/projects/yslib/releases/)查看发布的文件。
 
-**注意** 作为归档的压缩包文件一般统一使用 7z ，但不同的归档使用不同的压缩算法和选项，对系统资源要求不尽相同。作为极端情况， V0.6 后的 `doc` 下的压缩包使用具有 1.5GiB 字典的 PPMd 达到约 5% 的压缩比，这一般也要求解压缩时需**预留 20 倍压缩包大小的空余空间，以及 1.5GiB 空余（物理）内存**。
+**注意** 作为归档的压缩包文件一般统一使用 7z ，但不同的归档使用不同的压缩算法和选项，对系统资源要求不尽相同。作为极端情况，V0.6 后的 `doc` 下的压缩包使用具有 1.5GiB 字典的 PPMd 达到约 5% 的压缩比，这一般也要求解压缩时需**预留 20 倍压缩包大小的空余空间，以及 1.5GiB 空余（物理）内存**。
 
 # 命名规约
 
@@ -54,7 +54,7 @@ V0.6 起不单独提供头文件，可使用源代码包或 Sysroot 包代替。
 
 　　[Beta 阶段](Releases.zh-CN.md)前，二进制文件不用于对所有被支持的平台提供完整可用的环境。
 
-　　除以下另行指定， V0.6(build 600) 起，仅第一类支持（支持等级详见 YSLib 项目文档 `doc/ProjectRules.txt` ）且具有 Sysroot 的平台配置提供完整的二进制文件，包括库和示例项目等。
+　　除以下另行指定，V0.6(build 600) 起，仅第一类支持（支持等级详见 YSLib 项目文档 `doc/ProjectRules.txt` ）且具有 Sysroot 的平台配置提供完整的二进制文件，包括库和示例项目等。
 
 ## External
 
@@ -104,7 +104,7 @@ V0.6 起不单独提供头文件，可使用源代码包或 Sysroot 包代替。
 ### Linux
 
 * [ArchLinux 包](https://pan.baidu.com/s/18CcFi4qGRwDMKkIt553tTQ#list/path=%2FShared%2Farchlinux.org)
- 
+
 ## 文档工具
 
 * [Doxygen](https://pan.baidu.com/s/18CcFi4qGRwDMKkIt553tTQ#list/path=%2FShared%2Fdoxygen.nl)

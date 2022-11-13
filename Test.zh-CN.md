@@ -9,7 +9,7 @@
 * 参见[构建](Build.zh-CN.md)
 * 参见[开发说明](Development.zh-CN.md)
 * 配置满足[先决条件](Prerequisitions.zh-CN.md)的对应平台运行环境
- 
+
 # 依赖
 
 　　当前测试脚本 `test.sh` 依赖[工具脚本](Tools/Scripts.zh-CN.md) ，并使用相同的解释环境。

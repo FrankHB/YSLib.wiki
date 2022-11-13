@@ -177,7 +177,7 @@ There should be no redundant characters allowed between the annotated words and 
 
 # Cross references
 
-This document is used by the YSLib project. It may be also referenced by other repositories. 
+This document is used by the YSLib project. It may be also referenced by other repositories.
 
 **Except for the following list, do not edit unless ultimately necessary.**
 
@@ -189,7 +189,7 @@ Known refereced by:
 
 ## Alternaive imcompatible rules
 
-Usually there the rules of documentation here are compatible to other rules in various specifications. However, some of the well-known rules are considered overspecified (albeit not rigouous) and with insufficient quality in specification. Thus, these rules are *deliberately* kept incompatible, and never accepted here: 
+Usually there the rules of documentation here are compatible to other rules in various specifications. However, some of the well-known rules are considered overspecified (albeit not rigouous) and with insufficient quality in specification. Thus, these rules are *deliberately* kept incompatible, and never accepted here:
 
 * The specification may be too vague by missing separating the comformance rules and the suggestions, so it is difficult to manually verify the conformance just by the specification text.
 	* Some confusions may be from the lack of rules on the modal verbs.

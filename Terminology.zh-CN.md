@@ -77,7 +77,7 @@
 * 可计算性(computability) ：参见数学。
 	* 通常由 [Church-Turing 论题](https://zh.wikipedia.org/zh-cn/邱奇－图灵论题)定义。
 * 计算(computation) ：由可计算性定义的操作的等价类。
-* 计算模型(computation model) ：描述计算的模型，是对计算建模的结果。 
+* 计算模型(computation model) ：描述计算的模型，是对计算建模的结果。
 * 集合(set) ：一种数学模型，参见 [NBG 集合论](https://zh.wikipedia.org/zh-cn/%E5%86%AF%E8%AF%BA%E4%BC%8A%E6%9B%BC-%E5%8D%9A%E5%86%85%E6%96%AF-%E5%93%A5%E5%BE%B7%E5%B0%94%E9%9B%86%E5%90%88%E8%AE%BA)。
 * [类](https://zh.wikipedia.org/zh-cn/%E7%B1%BB_%28%E6%95%B0%E5%AD%A6%29)(class) ：参见 NBG 集合论和范畴论。
 * 真类(proper class) ：参见 NBG 集合论和范畴论。
@@ -229,7 +229,7 @@
 
 　　当前使用的主要版本控制系统为 [Mercurial](https://www.mercurial-scm.org/) 。因为是分布式版本控制，也用于直接分发源代码。
 
-　　每个文件系统上存储的版本库实例中， `.hg` 目录存储版本库元数据。
+　　每个文件系统上存储的版本库实例中，`.hg` 目录存储版本库元数据。
 
 # 设计和模型
 
@@ -414,5 +414,5 @@
 
 　　多个构建过程可能串联组成更大的构建过程。不同构建过程存在输出和输入之间的依赖。此时，前一过程输出的目标平台需要兼容于后一过程作为输入的宿主平台，否则无法直接运行。典型情况下这些平台是相同的，但也可以存在平台之间自身保证二进制[互操作](#规范)兼容性（如支持 x86_64 的体系结构上混用 i686 和 x86_64 ）的情况。
 
-　　一些构建系统如 [GNU 工具链(en-US) 使用更复杂的术语](https://gcc.gnu.org/onlinedocs/gccint/Configure-Terms.html)，单独引入构建(build) 平台。为确保一般性并简化模型， YSLib 不使用这个概念，而把构建平台作为第一级构建过程（即 GNU autoconf 的“配置”）的宿主平台。
+　　一些构建系统如 [GNU 工具链(en-US) 使用更复杂的术语](https://gcc.gnu.org/onlinedocs/gccint/Configure-Terms.html)，单独引入构建(build) 平台。为确保一般性并简化模型，YSLib 不使用这个概念，而把构建平台作为第一级构建过程（即 GNU autoconf 的“配置”）的宿主平台。
 

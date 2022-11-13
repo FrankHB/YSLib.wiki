@@ -3,7 +3,7 @@
 * 参见[构建](Build.zh-CN.md)
 * 参见[开发说明](Development.zh-CN.md)
 * 配置满足[先决条件](Prerequisitions.zh-CN.md)的对应平台运行环境
- 
+
 # 平台环境
 
 　　以下适用包含 YSLib 程序和其它程序的构建和运行环境。并非每一个程序都需要区分特定平台，一些程序的行为是平台中立的。关于 YSLib 版本库内的及安装 YSLib 部署的脚本的运行环境，另见[脚本运行](Development.zh-CN.md)的相关说明。
@@ -72,7 +72,7 @@
 	* 这样仍可兼容 FAT 等大小写不敏感的文件系统。
 * 要求支持符合 YSLib 项目规范的开发（参见项目的 `doc/ProjectRules.txt` ）。
 
-　　一般地， YBase 不要求文件系统访问；使用 YFramework 框架的程序，由 YFramework 中的框架初始化等逻辑引入文件系统访问。
+　　一般地，YBase 不要求文件系统访问；使用 YFramework 框架的程序，由 YFramework 中的框架初始化等逻辑引入文件系统访问。
 
 # 二进制依赖项
 
@@ -163,7 +163,7 @@
 　　在 Win32 上一个正确的公共配置文件的内容可能是这样的：
 
 ```
-YFramework 
+YFramework
 (
 	DataDirectory "C:\Data\\"
 )
@@ -196,7 +196,7 @@ YFramework
 
 　　对使用 CHRLib 提供的 GBK 编码转换的程序，需保证数据目录下存在数据文件 `cp113.bin` 。
 
-　　对 Win32 平台， CHRLib 初始化 GBK 转换例程读取数据文件失败时，首先尝试使用 NLS 替代：
+　　对 Win32 平台，CHRLib 初始化 GBK 转换例程读取数据文件失败时，首先尝试使用 NLS 替代：
 
 * 通过读取注册表取得 NLS 文件路径，默认为系统目录下的 `C_936.NLS`（文件名大小写可能不同，这不影响加载）。
 * **注意** 并非所有 Windows 安装带有指定的 NLS 文件。
@@ -233,7 +233,7 @@ YFramework
 
 ## DS
 
-　　以下说明中， `$NDSEmulator` 为模拟器 [DeSmuME](DeSmuME.en-US.md) 可执行文件的绝对路径， `$TargetPath` 为 ROM 映像文件（ `.nds` 文件）的路径， $FAT_Path为 FAT 目录路径（见以下说明）。
+　　以下说明中，`$NDSEmulator` 为模拟器 [DeSmuME](DeSmuME.en-US.md) 可执行文件的绝对路径，`$TargetPath` 为 ROM 映像文件（ `.nds` 文件）的路径，$FAT_Path为 FAT 目录路径（见以下说明）。
 
 　　之前经测试的最小版本为 0.9.6 。建议使用最新版本。
 
@@ -301,7 +301,7 @@ path=H:\NDS\efsroot\
 "$ANDROID_SDK/platform-tools/adb" -e install -r "$1"
 ```
 
-　　此处 `-e` 指定 TCP/IP 设备（通常是模拟器），若使用 USB 设备（通常是物理机器）应移除或使用较新的 `adb` 的 `-d` 选项代替； `"$1"` 指定 APK 文件路径。
+　　此处 `-e` 指定 TCP/IP 设备（通常是模拟器），若使用 USB 设备（通常是物理机器）应移除或使用较新的 `adb` 的 `-d` 选项代替；`"$1"` 指定 APK 文件路径。
 
 　　之后，在 Android 的 GUI 环境下直接运行安装的程序。
 
@@ -335,7 +335,7 @@ path=H:\NDS\efsroot\
 　　**根路径(root path)** 是框架初始化时参考的基本路径，由如下方式确定：
 
 * Win32 和 Linux（除 Android ）：程序映像所在的目录。
-* Android ：SD 卡目录（自动按顺序检测 `/sdcard` 、 `/mnt/sdcard` 或 `/storage/sdcard0` 之一）。
+* Android ：SD 卡目录（自动按顺序检测 `/sdcard` 、`/mnt/sdcard` 或 `/storage/sdcard0` 之一）。
 * 其它平台：第一次初始化时的当前工作目录。
 
 　　确定根路径在框架初始化或要求确定根路径时进行。若定位程序映像，同时会解析符号链接。若定位根路径失败，抛出异常。

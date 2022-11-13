@@ -10,7 +10,7 @@
 
 　　除非另行指定，其它章节也适用于本节内构建的非最终阶段 SHBuild 。本章仅补充仅适用于这些 SHBuild 的特点和功能。
 
-　　关于使用 `bash` 构建库、 SHBuild 、测试项目和基于 SHBuild 上的用户程序，参见[关于 **MinGW Sysroot** 的说明](../Sysroot.zh-CN.md)。
+　　关于使用 `bash` 构建库、SHBuild 、测试项目和基于 SHBuild 上的用户程序，参见[关于 **MinGW Sysroot** 的说明](../Sysroot.zh-CN.md)。
 
 　　当前只支持[本机构建](Terminology.zh-CN.md)。
 
@@ -94,7 +94,7 @@
 
 　　对以上文件，对应的内建 C 和 C++ 编译器规则分别被调用。其它文件不被视为源文件。
 
-　　和 `make` 类似， SHBuild 的内建规则依赖文件修改时间(mtime) 判断一个目标是否最新。
+　　和 `make` 类似，SHBuild 的内建规则依赖文件修改时间(mtime) 判断一个目标是否最新。
 
 　　内建规则使用的编译器和环境变量参见直接运行 `SHBuild` 的使用说明。
 
@@ -130,5 +130,5 @@
 
 ### 应用
 
-　　当前 stage 1 SHBuild 构建 YSLib 库使用[脚本](Scripts.zh-CN.md)已以此方式实现。 Shell 脚本调用 stage 1 SHBuild 解释这些脚本，其中进一步调用 stage 1 SHBuild 执行其它构建命令。
+　　当前 stage 1 SHBuild 构建 YSLib 库使用[脚本](Scripts.zh-CN.md)已以此方式实现。Shell 脚本调用 stage 1 SHBuild 解释这些脚本，其中进一步调用 stage 1 SHBuild 执行其它构建命令。
 

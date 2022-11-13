@@ -3,7 +3,7 @@
 * [获取源代码](GettingSources.zh-CN.md)
 * 安装带有图形界面前端的 Doxygen
 * 安装 Graphviz/Dot 工具（见注意事项）
- 
+
 # 构建
 
 　　使用 Doxywizard(Doxygen GUI) 打开目录下的 Doxygen 文件，选择 Run 选项卡，点击 Run doxygen 按钮等待完成即可。

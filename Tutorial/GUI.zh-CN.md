@@ -1,8 +1,8 @@
 ﻿# 图形支持
 
-　　YSLib 现阶段不强调图形学功能。作为 GUI 的基础， YSLib 主要在命名空间 `Drawing` 内提供以下两类图形接口：
+　　YSLib 现阶段不强调图形学功能。作为 GUI 的基础，YSLib 主要在命名空间 `Drawing` 内提供以下两类图形接口：
 
-* 在 YSLib::Core::YGDIBase 描述图形的位置、大小等几何属性的对象 `Point` 、 `Size` 和 `Rect` 。
+* 在 YSLib::Core::YGDIBase 描述图形的位置、大小等几何属性的对象 `Point` 、`Size` 和 `Rect` 。
 * 在 YSLib::Service 中提供简单图形和字形的光栅化、像素操作和块传输等绘制功能。
 
 　　在了解 YSLib 开发时会少量涉及上述的第一类接口，需要了解其意义和简单的用法。进一步描述详见接口文档。
@@ -30,7 +30,7 @@ Rect r4{10, 20, 40, 50}; // 同上。
 
 　　类模板 `GGraphics` 表示*二维图形接口上下文* ，是一个表示缓冲区的指针（不保证具有所有权）和大小组成的数据结构。一般使用的是其实例 `Graphics` 和 `ConstGraphics` 。
 
-　　类 `PaintContext` 包含了 GUI 绘制中的一些必要信息，其中由 `Graphics` 对象表示目标， `Point` 对象表示参考位置， `Rect` 对象表示需要保证绘制的边界范围。
+　　类 `PaintContext` 包含了 GUI 绘制中的一些必要信息，其中由 `Graphics` 对象表示目标，`Point` 对象表示参考位置，`Rect` 对象表示需要保证绘制的边界范围。
 
 # GUI 应用接口概述
 
@@ -53,14 +53,14 @@ auto& state(FetchGUIState());
 
 　　一般意义的事件本质上是可以容纳回调(callback) 的对象，是发布-订阅模式的实现。用户通过事件提供的接口注册回调，在事件被触发调用时订阅者可以调用这些被预先发布的回调。
 
-　　YSLib 事件由模块 YSLib::Core::YEvent 提供的 `GEvent` 类模板提供，包含多播支持，即 `GEvent` 中可以有多个回调函数，在触发事件时依优先级和插入顺序调用这些回调函数。 `GEvent` 支持的回调通过**事件处理器(event handler)** `GHEvent` 类模板提供，除限定返回类型 `void` 外，使用方式基本兼容于 `std::function` （提供 ISO C++ 定义的**可调用对象(callable object)** 作为回调），此外提供两个方面的增强：
+　　YSLib 事件由模块 YSLib::Core::YEvent 提供的 `GEvent` 类模板提供，包含多播支持，即 `GEvent` 中可以有多个回调函数，在触发事件时依优先级和插入顺序调用这些回调函数。`GEvent` 支持的回调通过**事件处理器(event handler)** `GHEvent` 类模板提供，除限定返回类型 `void` 外，使用方式基本兼容于 `std::function` （提供 ISO C++ 定义的**可调用对象(callable object)** 作为回调），此外提供两个方面的增强：
 
 * 可比较相等。这意味着 `GEvent` 不需要保存特定的引用即可支持查询或移除特定回调（若可调用对象自身支持 `==` 则通过 `==` 操作定义结果，否则总是认为同类型可调用对象都相等）。
 * 通过 YBase 库模块 YStandardEx::Functional 的 `ystdex::make_expanded` 模板提供允许比事件处理器提供模板更少参数的可调用对象的支持，允许省略在右边的若干参数。缺乏此支持时，一个可调用对象的函数形参即使未被使用，仍然需要出现在声明的参数列表中，带来一些不便。
 
-　　另外， GEvent 的 `operator()` 会忽略回调抛出的 `std::bad_function_call` 异常。
+　　另外，GEvent 的 `operator()` 会忽略回调抛出的 `std::bad_function_call` 异常。
 
-　　和消息不同， YSLib 的事件默认总是被同步处理的。不同的事件使用不同的枚举标识，携带特定类型的**事件参数(event argument)** 对象。
+　　和消息不同，YSLib 的事件默认总是被同步处理的。不同的事件使用不同的枚举标识，携带特定类型的**事件参数(event argument)** 对象。
 
 　　用户通过给事件提供不同的可调用对象作为回调，在其中可以实现应用程序特定的逻辑。
 
@@ -68,7 +68,7 @@ auto& state(FetchGUIState());
 
 　　部件是 GUI 的可见元素抽象。体现 GUI 逻辑的事件最终被分发到具体的**部件**上，在部件持有的事件上进行响应。
 
-　　部件具有一系列基本的可视化属性，例如位置和大小。其它一些状态决定它如何被绘制以及和其它部件的关系或者具有用户程序关心的数据。 YSLib 中的部件实现模块 YSLib::UI::YWidget 提供的 `UI::IWidget` 接口以及作为基类的 `UI::Widget` ，通过处理 `UI::Paint` 事件使其被绘制。
+　　部件具有一系列基本的可视化属性，例如位置和大小。其它一些状态决定它如何被绘制以及和其它部件的关系或者具有用户程序关心的数据。YSLib 中的部件实现模块 YSLib::UI::YWidget 提供的 `UI::IWidget` 接口以及作为基类的 `UI::Widget` ，通过处理 `UI::Paint` 事件使其被绘制。
 
 　　基本的部件只能处理 `UI::Paint` 标识的绘制事件，可以处理其它事件（例如直接响应表示用户输入的事件）的部件称为**控件(control)** 。模块 YSLib::UI::YControl 提供了控件的基类 `UI::Control` 。其它大部分部件派生于这个类以提供不同的功能。
 
@@ -86,10 +86,10 @@ auto& paint_event(FetchEvent<Paint>(ctl)); // 取 ctl 的 UI::Paint 事件，通
 
 // 使用 lambda 表达式添加回调是简便的做法：
 FetchEvent<Click>(ctl) += [](CursorEventArgs&&){
-	std::cout << "Control clicked!" << std::endl; 
+	std::cout << "Control clicked!" << std::endl;
 };
 FetchEvent<Click>(ctl) += []{ // 得力于 GHEvent 允许省略参数的特性，这里可以省略没有用到的形式参数。
-	std::cout << "Control clicked again!" << std::endl; 
+	std::cout << "Control clicked again!" << std::endl;
 };
 ```
 
@@ -110,9 +110,9 @@ Control ctl2(Rect(10, 20, 40, 20)); // 位置为 (10, 20) ，大小为 (40, 20) 
 Control ctl3({10, 20, 40, 20}); // 同上。
 ```
 
-　　出于动态加载部件的需要， YSLib 提供的部件总是可以通过一个 Rect 值构造以及默认构造（相当于 Rect 为空），因此不限于 `UI::Control` 使用。
+　　出于动态加载部件的需要，YSLib 提供的部件总是可以通过一个 Rect 值构造以及默认构造（相当于 Rect 为空），因此不限于 `UI::Control` 使用。
 
-　　在创建部件之后，使用函数 `GetLocationOf` 、 `GetSizeOf` 和 `GetBoundsOf` 等查询这些属性；相对地，使用函数 `SetLocationOf` 、 `SetSizeOf` 和 `SetBoundsOf` 等设置这些属性。通过这些函数设置位置和大小会分别触发 `Move` 和 `Resize` 事件。 
+　　在创建部件之后，使用函数 `GetLocationOf` 、`GetSizeOf` 和 `GetBoundsOf` 等查询这些属性；相对地，使用函数 `SetLocationOf` 、`SetSizeOf` 和 `SetBoundsOf` 等设置这些属性。通过这些函数设置位置和大小会分别触发 `Move` 和 `Resize` 事件。
 
 ## 视图树和容器
 
@@ -127,7 +127,7 @@ Panel pnl(Size(200, 100));
 Control ctl({10, 20, 100, 40});
 
 pnl += ctl; // ctl 作为 pnl 的子部件，在 pnl 左上角的位置 (10, 20) 显示。
-yassume(&pnl == FetchContainerPtrOf(ctl)); // 宏 yassume 由 YBase 提供，默认和标准库的宏 assert 行为一致，表示断言； 函数 FetchContainerPtr 取得指向容器的指针。
+yassume(&pnl == FetchContainerPtrOf(ctl)); // 宏 yassume 由 YBase 提供，默认和标准库的宏 assert 行为一致，表示断言；函数 FetchContainerPtr 取得指向容器的指针。
 ```
 
 ### 顶层窗口(top level window)
@@ -143,11 +143,11 @@ Control ctl(Size(200, 100));
 Host::ShowTopLevel(ctl);
 ```
 
-　　对 Windows ， `Host::ShowTopLevel` 支持更多的样式和扩展样式参数调整宿主窗口。具体使用详见 [MSDN](http://msdn.microsoft.com/en-us/library/windows/desktop/ms632680(v=vs.85).aspx) 。当调用 `Host::ShowTopLevel` 时，会自动创建具有独立线程和（ Win32 意义上的）消息循环 Windows 窗口，这个过程可能发生阻塞。
+　　对 Windows ，`Host::ShowTopLevel` 支持更多的样式和扩展样式参数调整宿主窗口。具体使用详见 [MSDN](http://msdn.microsoft.com/en-us/library/windows/desktop/ms632680(v=vs.85).aspx) 。当调用 `Host::ShowTopLevel` 时，会自动创建具有独立线程和（ Win32 意义上的）消息循环 Windows 窗口，这个过程可能发生阻塞。
 
 ## 常用部件
 
-　　`UI` 命名空间下除了 `Widget` 、 `Control` 、 `Panel` 和 `YDesktop` 几类直接作为框架必要类型的部件外，还有更多提供不同实用功能的部件。
+　　`UI` 命名空间下除了 `Widget` 、`Control` 、`Panel` 和 `YDesktop` 几类直接作为框架必要类型的部件外，还有更多提供不同实用功能的部件。
 
 　　注意，非控件的部件不能取 `UI::Paint` 外的事件，否则会抛出异常。
 
@@ -155,7 +155,7 @@ Host::ShowTopLevel(ctl);
 
 　　这是显示文本标签的部件。
 
-　　简单的用法是创建部件后，修改 `Text` 属性。它接受的是模块 YSLib::Core::YString 提供的 `String` 类型的 UCS-2 字符串，可以直接通过 `std::u16string` 或 `const char16_t*` 等构造。因此内建的 `u` 前缀的字面量可以直接用于赋值 `Text` 。 YSLib 中 GUI 的其它部分也使用这样的字符串。
+　　简单的用法是创建部件后，修改 `Text` 属性。它接受的是模块 YSLib::Core::YString 提供的 `String` 类型的 UCS-2 字符串，可以直接通过 `std::u16string` 或 `const char16_t*` 等构造。因此内建的 `u` 前缀的字面量可以直接用于赋值 `Text` 。YSLib 中 GUI 的其它部分也使用这样的字符串。
 
 ### UI::Button
 

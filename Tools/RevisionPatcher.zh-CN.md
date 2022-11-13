@@ -18,5 +18,5 @@
 
 ### 清单(manifest) 文件
 
-　　因为文件名包含 `patch` ， [Windows 可能默认要求以管理员权限运行](https://github.com/bmatzelle/gow/issues/156) 。安装脚本使用 manifest 文件指定免除此需要。
+　　因为文件名包含 `patch` ，[Windows 可能默认要求以管理员权限运行](https://github.com/bmatzelle/gow/issues/156) 。安装脚本使用 manifest 文件指定免除此需要。
 

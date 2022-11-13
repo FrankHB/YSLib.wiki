@@ -72,7 +72,7 @@
 * 标准库基于 ISO C++11 定义的宿主实现，并满足以下要求：
 	* **注释** 语言实现不需要是完整的宿主实现。
 	* 提供以下符合标准的整数类型：
-		* 定宽整数 `std::intN_t` 和 `std::uintN_t` （其中 N 为 8 、 16 、 32 或 64 ）。
+		* 定宽整数 `std::intN_t` 和 `std::uintN_t` （其中 N 为 8 、16 、32 或 64 ）。
 		* 类型 `std::uintptr_t` 。
 		* **注释** 定宽整数在 ISO C++11 中为可选支持。
 	* 满足以下实现定义行为的要求：
@@ -131,7 +131,7 @@
 			* `ystdex::pmr::pool_resource` 的实现从 b843[2018-11-10] 起依赖这项特性。
 			* 从 b863[2019-07-26] 起不使用不完整类型的元素而不再依赖这项特性。
 		* 使用默认分配器（ `std::allocator` 的实例）的关联容器（即 `std::map` 和 `std::set` ）的 `value_type` 类型。
-			* 对 `std::vector` 、 `std::list` 和 `std::forward_list` ， [WG21 N4510](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4510.html) 引入了不完整类型的支持。这**不在**此处要求。关联容器的要求预期在未来被添加。
+			* 对 `std::vector` 、`std::list` 和 `std::forward_list` ，[WG21 N4510](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4510.html) 引入了不完整类型的支持。这**不在**此处要求。关联容器的要求预期在未来被添加。
 			* 已知 libstdc++ 的实现符合这个条件。
 			* 在 YSLib 中仅被 `YSLib::ValueNode` 通过在 `std::map` 使用递归的键类型的实现从 b338[2012-09-13] 起依赖。
 			* 因为使用 `ystdex::map` 替代 `std::map` ，从 b830[2017-08-11] 起取消这个要求，不再依赖标准库实现提供的扩展特性。
@@ -202,7 +202,7 @@
 
 　　（当前 Android 和 Linux 仅支持单一本机体系结构，实际仅测试 Android ARMv7 和 Linux x86_64 。）
 
-　　构建 YFramework 时需包含 `3rdparty/include` 目录的头文件。 [Sysroot](Sysroot.zh-CN.md) 安装脚本 [Tools/install-sysroot.sh](Tools/Scripts.zh-CN.md) 会复制包括上面的头文件在内的文件。
+　　构建 YFramework 时需包含 `3rdparty/include` 目录的头文件。[Sysroot](Sysroot.zh-CN.md) 安装脚本 [Tools/install-sysroot.sh](Tools/Scripts.zh-CN.md) 会复制包括上面的头文件在内的文件。
 
 　　当前已经使用的详细外部依赖项详见 YSLib 项目文档 `doc/Dependencies.txt` 。
 
@@ -233,13 +233,13 @@
 
 　　作为公开接口的模块是公开模块。公开模块的头文件在单独的目录中以便部署。
 
-　　按 ISO C 和 ISO C++ 规定， C 或 C++ 模块中存在的非头文件的源文件和包含的头文件构成一个 C 或 C++ （预处理）翻译单元，简称**单元**。注意这里包含的头文件不仅限于模块中的头文件。
+　　按 ISO C 和 ISO C++ 规定，C 或 C++ 模块中存在的非头文件的源文件和包含的头文件构成一个 C 或 C++ （预处理）翻译单元，简称**单元**。注意这里包含的头文件不仅限于模块中的头文件。
 
 　　关于模块的进一步说明以及模块路径的形式文法和头文件依赖的基本规则，参见 YSLib 项目文档 `doc/ProjectRules.txt` 。
 
 ## 文件系统布局
 
-　　作为 C++ 项目， YSLib 把每个顶级子项目的源文件和公开模块头文件分别保存在不同的目录中，即 `include` 和 `source` 。非公开模块若有头文件，也位于 `source` 。
+　　作为 C++ 项目，YSLib 把每个顶级子项目的源文件和公开模块头文件分别保存在不同的目录中，即 `include` 和 `source` 。非公开模块若有头文件，也位于 `source` 。
 
 　　特定于目标平台配置的代码会直接位于 `平台名` 目录下，称为**平台扩展**。对应的两个目录为 `平台名/include` 和 `平台名/source` 。
 
@@ -253,9 +253,9 @@
 
 ## YSLib 及其本体
 
-　　在 YBase 和 YFramework 分离之前， YSLib 是一整个库。原 YSLib 大部分仍然在 YFramework 中，仍然可称为 YSLib ，是一个 YFramework 下的次级子项目。注意和整个项目名的不同，以下称为 **YSLib 库**，以示区分。
+　　在 YBase 和 YFramework 分离之前，YSLib 是一整个库。原 YSLib 大部分仍然在 YFramework 中，仍然可称为 YSLib ，是一个 YFramework 下的次级子项目。注意和整个项目名的不同，以下称为 **YSLib 库**，以示区分。
 
-　　YSLib 库中， Adaptor 用于适配特定于具体外部依赖的接口。可以通过修改其中的代码替换外部依赖，包括部分标准库兼容接口。
+　　YSLib 库中，Adaptor 用于适配特定于具体外部依赖的接口。可以通过修改其中的代码替换外部依赖，包括部分标准库兼容接口。
 
 　　其它部分的接口和实现都是严格平台中立且不依赖外部特定接口而变化的，称为**本体**。本体中提供了 YSLib 的主要功能。
 
@@ -302,7 +302,7 @@
 * `astyle`
 	* 可通过 MSYS2 包 `mingw-w64-i686-astyle` 或 `mingw-w64-x86_64-astyle` 安装，以下命令行以这里的 2.05.1 版本为基准测试
 	* （版本 2.05 ）命令行选项的文档参见[这里](http://astyle.sourceforge.net/astyle.html)
-		* `--help` 取得的文档可能[有问题](https://github.com/Alexpux/MINGW-packages/issues/1011)， `--delete-empty-lines` 对应的短选项应为 `-xe` 而不是 `-xd`
+		* `--help` 取得的文档可能[有问题](https://github.com/Alexpux/MINGW-packages/issues/1011)，`--delete-empty-lines` 对应的短选项应为 `-xe` 而不是 `-xd`
 	* 使用命令行选项 `-A1 -T -p -U -k1 -xj -xy -xC80`
 		* 短选项可以缩写
 		* 和上述 `clang-format` 比较，少了部分功能，主要有
@@ -477,7 +477,7 @@
 		* 默认值和特定脚本被设计适应的部署环境相关（例如，视不同情形，脚本可使用 `${BASH_SOURCE[0]}` 或 `"$0"` ）。
 	* `SHBuild_ToolDir` ：工具目录中的脚本目录（参见[脚本](Tools/Scripts.zh-CN.md)）。
 		* 默认值由脚本根据版本库所在目录确定。
-* 用于指定版本库中的资源： 
+* 用于指定版本库中的资源：
 	* `SHBuild_BaseDir` : SHBuild 目录，是工具目录中提供 SHBuild 源代码的目录。
 		* 默认值按 `SHBuild_ToolDir` 初始化后的相对位置确定，为 `"$SHBuild_ToolDir/../SHBuild"`。
 	* `YSLib_BaseDir` ：YSLib 目录，即版本库的工作目录。

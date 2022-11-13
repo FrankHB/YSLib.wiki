@@ -4,7 +4,7 @@
 
 　　关于本项目对平台的定义和项目保持的环境约束，包括开发需要的以下基础环境外的其它第三方依赖，在了解下文内容后，参见[开发说明](Development.zh-CN.md)。
 
-**注意** [获取到源代码](GettingSources.zh-CN.md)并不保证能够直接构建 YSLib （特别是对于直接从版本库获取的途径）。如需自行构建，应注意[开发说明](Development.zh-CN.md)中有关外部依赖项的部分获取必要的其它文件。
+**注意** [获取到源代码](GettingSources.zh-CN.md)并不保证能够直接构建 YSLib（特别是对于直接从版本库获取的途径）。如需自行构建，应注意[开发说明](Development.zh-CN.md)中有关外部依赖项的部分获取必要的其它文件。
 
 　　关于运行环境，另见[运行时平台环境的说明](Run.zh-CN.md)。
 
@@ -28,7 +28,7 @@
 
 　　使用 `make` 的平台需要 POSIX shell 支持。
 
-　　除非另行指定， `make` 使用 GNU make ，版本 3.78 以上（建议使用 4.0 以上版本，虽然 YSLib makefile 不使用不兼容的特性）；不使用 `mingw32-make` 。
+　　除非另行指定，`make` 使用 GNU make ，版本 3.78 以上（建议使用 4.0 以上版本，虽然 YSLib makefile 不使用不兼容的特性）；不使用 `mingw32-make` 。
 
 　　注意 `make` 可能被构建工具使用，详见以下链接时优化的说明。
 
@@ -60,7 +60,7 @@
 * 明确**不依赖多线程执行环境**时，保证在指定[平台](Terminology.zh-CN.md)上可用的的公开 API 可构建并满足接口约定的语义，可在单线程执行环境中运行。
 * 明确**严格不依赖多线程执行环境**时，在不依赖多线程执行环境的要求上，还应保证语义一致。
 * 否则，不保证接口提供的功能可用。
- 
+
 　　YSLib 整体不依赖多线程执行环境。特定的依赖多线程执行的情形包括以下话题：
 
 * 使用 ISO C++ 线程环境（首先要求实现满足[整体要求](Development.zh-CN.md)）：
@@ -77,7 +77,7 @@
 
 　　MSYS2 的 MinGW 目标的 binutils-git 包的 `gnu-ar` 较早启用了 LTO 插件，可以直接使用。现在 MSYS2 的 MinGW 目标的 binutils 包也应支持。其它工具链需自行验证。
 
-**注意** [GCC 4.9 起使用 LTO 默认不启用 -ffat-lto-objects 选项](http://gcc.gnu.org/gcc-4.9/changes.html)，因此需要链接器具有 LTO 插件支持，否则在启用 `-flto` 选项时会出现无法解析符号的链接错误。
+**注意** [GCC 4.9 起使用 LTO 默认不启用 -ffat-lto-objects 选项](http://gcc.gnu.org/gcc-4.9/changes.html)，因此需要链接器具有 LTO 插件支持，否则在启用 `-flto` 选项时会出现无法解析符号的链接错误。因为本项目当前只支持 GCC 5.0 以上的版本，使用 GCC 时这总是应当被注意。
 
 **注意** [GCC 的 LTO wrapper 默认使用 `make`](https://github.com/gcc-mirror/gcc/blob/master/gcc/lto-wrapper.c#L1309) ，若没有 `make` 也没有通过指定 `MAKE` [环境变量](Run.zh-CN.md)替代，构建时使用 `-flto` 会失败。
 
@@ -117,13 +117,13 @@ export DEVKITARM=/C/devkitPro/devkitARM
 
 ### Windows 子系统(subsystem)
 
-　　[Windows NT 内核以上支持不同的称为*子系统* 的用户模式运行时环境](http://zh.wikipedia.org/zh-cn/Windows_NT%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84) ，主要包括 Win32 子系统、 OS/2 子系统和 POSIX 子系统。
+　　[Windows NT 内核以上支持不同的称为*子系统* 的用户模式运行时环境](http://zh.wikipedia.org/zh-cn/Windows_NT%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84) ，主要包括 Win32 子系统、OS/2 子系统和 POSIX 子系统。
 
-　　因为标准库实现以及 YFramework 的部分组件依赖 Win32 API ， YSLib 在 Windows 上的实现依赖 Win32 子系统。
+　　因为标准库实现以及 YFramework 的部分组件依赖 Win32 API ，YSLib 在 Windows 上的实现依赖 Win32 子系统。
 
 　　Microsoft Visual C++ 提供 [`/SUBSYSTEM` 链接器选项](http://msdn.microsoft.com/zh-cn/library/fcc1zstk.aspx)来指定不同的子系统。在此 `CONSOLE` 指定控制台程序，而 `WINDOWS` 指定非控制台的通常使用 GUI 的程序，它们都使用 Win32 子系统实现。
 
-　　控制台程序和 GUI 程序的入口不同，也有一些行为上的不同。例如，启动控制台程序默认会显示命令行窗口； GUI 程序忽略命令行的交互式输入。
+　　控制台程序和 GUI 程序的入口不同，也有一些行为上的不同。例如，启动控制台程序默认会显示命令行窗口；GUI 程序忽略命令行的交互式输入。
 
 ### 操作系统版本
 
@@ -171,7 +171,7 @@ internal error in mingw32_gt_pch_use_address, at config/i386/host-mingw32.c:184:
 * 虽然可支持，没有测试 `MSYSTEM` 为 `UCRT64` 的工具链。
 * 暂不在配置[脚本](Tools/Scripts.zh-CN.md)以外支持和测试 `MSYSTEM` 为 `CLANGARM64` 的工具链（宿主平台三元组 aarch64-w64-mingw32 ）。
 
-　　对 i686 平台， YSLib 版本库中 `/YFramework/MinGW32/lib-i686` 目录用于保存外部依赖项 FreeType2 和修改版 FreeImage 的二进制文件。
+　　对 i686 平台，YSLib 版本库中 `/YFramework/MinGW32/lib-i686` 目录用于保存外部依赖项 FreeType2 和修改版 FreeImage 的二进制文件。
 
 　　对 x86_64 平台，需要自行编译依赖项。若构建环境存在可二进制兼容的 FreeType2 ，只需要编译修改版本的 FreeImage 。
 
@@ -240,13 +240,13 @@ internal error in mingw32_gt_pch_use_address, at config/i386/host-mingw32.c:184:
 	* 之后，**必须**执行 MSYS2 根目录下的 `msys2_shell.bat` 确保完成安装。
 * 设置环境变量：
 	* 可总是使用 MSYS2 根目录下自带的批处理文件打开 终端（默认是 `mintty` ），会自动在终端环境的 `PATH` 变量前加入对应所需的路径，不需要另行设置。
-		* 对较新的版本（安装了 `filesystem-2016.05-2` 或更新版本的包）的 MSYS2 基础环境安装，分别运行启动脚本 `msys2_shell.cmd -msys` 、 `msys2_shell.cmd -mingw32` 和 `mingw64_shell.cmd -mingw64` 进入对应的 MSYS2 、 MinGW32 和 MinGW64 的 shell 。
-		* 对未更新 `filesystem-2016.05-2` 或更新版本的包的 MSYS2 旧版本基础环境安装，分别运行启动脚本 `msys2_shell.cmd` 、 `mingw32_shell.bat` 和 `mingw64_shell.bat` 进入对应的 MSYS2 、 MinGW32 和 MinGW64 的 shell 。
+		* 对较新的版本（安装了 `filesystem-2016.05-2` 或更新版本的包）的 MSYS2 基础环境安装，分别运行启动脚本 `msys2_shell.cmd -msys` 、`msys2_shell.cmd -mingw32` 和 `mingw64_shell.cmd -mingw64` 进入对应的 MSYS2 、MinGW32 和 MinGW64 的 shell 。
+		* 对未更新 `filesystem-2016.05-2` 或更新版本的包的 MSYS2 旧版本基础环境安装，分别运行启动脚本 `msys2_shell.cmd` 、`mingw32_shell.bat` 和 `mingw64_shell.bat` 进入对应的 MSYS2 、MinGW32 和 MinGW64 的 shell 。
 	* 也可直接一次性设置 Windows 系统环境变量，这样可以对其它命令行环境（如 `cmd` ）生效。
 		* **注意** 环境变量的值需要符合 Windows 的路径格式，每个路径之间以分号分隔。
 		* 需要设置 `bash` 所在的 MSYS 工具的目录（即 MSYS2 根目录下的 `/usr/bin` ）以及 MinGW 目标编译器和其它工具所在的目录（对 32 位的目标为 MSYS2 根目录下的 `/mingw32/bin` ）。
 		* **注意** 因为 MSYS 和 MinGW 是不同的目标，使用不同的 GCC （可能被同时安装），需要保证 MinGW 编译器被优先搜索，所以 MinGW 目录一般应在 MSYS 目录之前。
-	* [一些构建环境可能会依赖环境变量 `MSYSTEM` 的值， MSYS2 根目录批处理文件进入的不同环境对此有不同的设置](http://sourceforge.net/p/msys2/tickets/4/)。YSLib 中的构建脚本可使用此变量判断平台。MSYS2 中对应的启动脚本会自动完成这些设置。
+	* [一些构建环境可能会依赖环境变量 `MSYSTEM` 的值，MSYS2 根目录批处理文件进入的不同环境对此有不同的设置](http://sourceforge.net/p/msys2/tickets/4/)。YSLib 中的构建脚本可使用此变量判断平台。MSYS2 中对应的启动脚本会自动完成这些设置。
 * 确保能搜索到正确的 MinGW 编译器。
 	* 可以进入 Shell 执行命令 `/usr/bin/which gcc` ，确定输出的结果为 MinGW 编译器（默认为 `/mingw32/bin/gcc.exe` 和 `/mingw64/bin/gcc.exe` 之一）而不是 MSYS 编译器（默认为 `/usr/bin/gcc.exe` ）
 	* 若已确保 MSYS 根目录下 `/usr/bin` 目录在环境变量 `PATH` 中，直接进入 `cmd` 或 Shell 直接执行 `which gcc` ，方法和效果与上述方法相同
@@ -266,13 +266,13 @@ internal error in mingw32_gt_pch_use_address, at config/i386/host-mingw32.c:184:
 ```
 ## 清华大学 TUNA 镜像（ 2016-09-23 已变更，注意大小写）
 Server = http://mirrors.tuna.tsinghua.edu.cn/msys2/mingw/i686
-## 中国科学技术大学开源软件镜像（之前曾停止更新，最后更新 2015-06-18 ； 2015-11-01 已恢复）
+## 中国科学技术大学开源软件镜像（之前曾停止更新，最后更新 2015-06-18 ；2015-11-01 已恢复）
 Server = http://mirrors.ustc.edu.cn/msys2/mingw/i686
 ## 北京理工大学镜像（最后更新早于 2017-02-09）
 Server = http://mirror.bit.edu.cn/msys2/REPOS/MINGW/i686
 ```
 
-　　因为包 mingw-w64-x86_64-freetype 的 FreeType2 可二进制兼容， x86_64 平台只需要编译修改版本的 FreeImage 。
+　　因为包 mingw-w64-x86_64-freetype 的 FreeType2 可二进制兼容，x86_64 平台只需要编译修改版本的 FreeImage 。
 
 #### MSYS2 程序运行问题
 
@@ -337,7 +337,7 @@ export make=/path-to-another-msys2-root/mingw32/make
 
 　　在 MinGW 工具链的命令行中，选项 `-mconsole` 和 `-mwindows` 对应 Microsoft VC++ 工具链的子系统选项。若没有指定，一般默认为前者。通常 `-mwindows` 隐式使用一些附加的库，如 `-lgdi32 -lcomdlg32` 。和 VC++ 不同，当前使用的 MinGW 实现一般可以支持统一使用 `main` 作为入口，不需要特别修改。
 
-　　对 `gcc` 或 `g++` ，使用 `-dumpspecs` 查看内建支持的 specs 。 Clang/Clang++ 不适用 specs ，需要查看文档和源代码。
+　　对 `gcc` 或 `g++` ，使用 `-dumpspecs` 查看内建支持的 specs 。Clang/Clang++ 不适用 specs ，需要查看文档和源代码。
 
 ## PC/Android
 
@@ -361,7 +361,7 @@ export make=/path-to-another-msys2-root/mingw32/make
 　　当前仅用于可移植性测试。要点：
 
 * 当前仅测试 x86-64 （提供 FreeImage 二进制文件）
-* 可用被支持版本的 G++ 或 Clang++ 
+* 可用被支持版本的 G++ 或 Clang++
 * 因为不提供 freetype2 的二进制库，需要保证 freetype2 库文件可用，可以通过 `pkg-source` 找到或位于 `/usr/lib` 路径中
 * 使用 XCB 作为系统库，但功能不全
 

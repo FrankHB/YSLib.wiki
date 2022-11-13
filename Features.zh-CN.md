@@ -43,7 +43,7 @@
 
 * `include` 可被安装部署的公开头文件
 * `source` 被构建的源文件
- 
+
 　　以下目录会被默认支持的构建配置生成：
 
 * `YDE/` 下以 `.` 起始的特定宿主平台为子目录名的构建目录是 [stage 2 环境](Sysroot.zh-CN.md)下的 [YDE 项目](YDE.zh-CN.md)的生成文件目录
@@ -124,7 +124,7 @@
 ## YReader ：示例
 
 * ShlExplorer ：文件列表浏览
-* 控件测试：按钮点击、窗口拖曳、 FPS （伪）显示等
+* 控件测试：按钮点击、窗口拖曳、FPS （伪）显示等
 * Shell 切换
 * ShlReader ：文本浏览
 	* 读取并显示文本文件的内容
@@ -168,7 +168,7 @@
 
 　　YSLib 对 C++ 标准库[具有明确的要求](Prerequisitions.zh-CN.md)，且仅使用[明确的标准库特性](StandardUsing.en-US.md)。
 
-　　和 [LLVM 编码标准对 C++ 标准库的使用(en-US)](http://llvm.org/docs/CodingStandards.html#c-standard-library)类似， YSLib 强调尽可能依赖标准库的公开接口。仅在具有充足理由时不依赖标准库而提供和使用自定义 API （基本上总是因为设计和实现的质量不足够满足需求和以上要求的原因）。
+　　和 [LLVM 编码标准对 C++ 标准库的使用(en-US)](http://llvm.org/docs/CodingStandards.html#c-standard-library)类似，YSLib 强调尽可能依赖标准库的公开接口。仅在具有充足理由时不依赖标准库而提供和使用自定义 API （基本上总是因为设计和实现的质量不足够满足需求和以上要求的原因）。
 
 　　对标准库特性使用的具体限制见[开发说明](Development.zh-CN.md)及 YSLib 项目文档 `doc/LanguageConvention.txt` 等规则。
 
@@ -184,7 +184,7 @@
 
 * YBase.YStandardEx
 	* 为了兼容性需要，一些标准库接口的实现会被保留。但当合适的版本可用时，通过条件包含选择别名声明，优先使用标准库提供的版本。
-	* Meta 、 TypeTraits 以及其它元编程设施
+	* Meta 、TypeTraits 以及其它元编程设施
 		* 其它元编程设施因为没有被标准化、风格和可用性问题，提供了 C++14 兼容的元函数和类似 [Range-v3](https://github.com/ericniebler/range-v3) 及 [Boost.Hana](http://boostorg.github.io/hana/) 的实现使用的接口。
 	* IntegerSequence
 		* 主要接口兼容 C++14 的 `std::integer_sequence` ，但早于提案 [N3493](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2013/n3493.html) 。
@@ -219,11 +219,11 @@
 		* ISO C++17 的 `<map>` 在 ISO C++11 下的移植和扩展。
 		* 支持不完整键类型，不依赖特定扩展（如 libstdc++ 的 `std::map`）。
 	* Invoke
-		* 提供 `std::invoke` 的替代。 
+		* 提供 `std::invoke` 的替代。
 	* Apply
 		* 提供 `std::apply` 的替代。
 	* Function
-		* 提供 `std::function` 的替代。 
+		* 提供 `std::function` 的替代。
 	* Rational
 		* 类模板 `fixed_point` 和提案 [P0037R1](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2016/p0037r1.html) 中的有相似之处，但模板参数类型更明确，且提出较早。
 	* 一些非直接的（以同名接口一一替代的）标准库替代接口
@@ -241,12 +241,12 @@
 			* 因为使用 `ystdex::map`  ，支持不完整键类型。
 	* 一些通常典型地用于标准库内部实现的接口
 		* 实际上也适于被用户代码使用。
-		* `has_mem_value` 、 `has_nested_allocator` 和 `enable_if_transparent_t` 等检查类型要求的元编程设施。
+		* `has_mem_value` 、`has_nested_allocator` 和 `enable_if_transparent_t` 等检查类型要求的元编程设施。
 		* `search_map` 提供关联容器查找，适合实现 `map` 等的 `operator[]` 和 [`try_emplace`](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4279.html) 等设施。
 			* 支持迭代器提示参数。使用比当前(2016-03) 最新开发版本的 libstdc++ 更紧凑的实现（而 [libc++ 对 `map::try_emplace`，用 `lower_bound` 近似](http://stackoverflow.com/questions/34382073/re-implementing-stdmaptry-emplace-from-c17-in-c11)，也包括对用户代码提供提示参数的情况（直接忽略提示），后者尽管满足复杂度要求但特定情况下容易更低效。
 	* 其它可在 C++11 下使用的标准库扩展
 		* ISO/IEC TS 19568:2015 C++ Extensions for Library Fundamentals （最终草案 [N4480](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4480.html)） 以及 ISO/IEC DTS 19568 C++ Extensions for Library Fundamentals, Version 2 （草案 [N4564](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4564.pdf)）的一些接口在 C++11 下的实现和 YStandardEx 扩展。
-			* 提供元函数 `and_` 、 `or_` 和 `not_` 。
+			* 提供元函数 `and_` 、`or_` 和 `not_` 。
 				* 是早于提案 [P0013R0](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/p0013r0.html) 的实现。
 				* 比原始提案及 libstdc++ 中使用的实现更简单。
 				* 以别名模板的形式支持 [P0013R1](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/p0013r1.html) 。
@@ -267,7 +267,7 @@
 			* 第二快的是 [RapidJSON](https://github.com/miloyip/rapidjson) 。虽然同样使用状态转移查找表，它使用刻意避免分支判断的实现机制，使用的表较大而对缓存可能不友好，导致在典型的实现中反而不一定更快。此外实测表明，使用 GCC 的 `__attribute__((flatten))` 即能明显影响这里的性能，程度和算法优化相比无法忽视。
 			* 其它朴素实现都明显落后于[使用状态查找表](http://bjoern.hoehrmann.de/utf-8/decoder/dfa/)算法的性能。
 	* YSLib.Core.YEvent
-		* 在不进行体系结构和 ABI 相关优化的限制前提下， `YSLib::GEvent` 的性能超过[这里](https://github.com/FrankHB/nano-signal-slot)的除了 `jl_signal` 所有实现。而后者基于特定实现的 ABI 进行了较为复杂的优化。（待定：整合[新的测试](https://github.com/NoAvailableAlias/signal-slot-benchmarks)。）
+		* 在不进行体系结构和 ABI 相关优化的限制前提下，`YSLib::GEvent` 的性能超过[这里](https://github.com/FrankHB/nano-signal-slot)的除了 `jl_signal` 所有实现。而后者基于特定实现的 ABI 进行了较为复杂的优化。（待定：整合[新的测试](https://github.com/NoAvailableAlias/signal-slot-benchmarks)。）
 		* 除了没有 Boost.Signal2 的线程安全和定制返回类型策略的接口外，所有功能都不弱于上述测试中的例子。
 		* 此外，基于 `ystdex::make_expanded` 提供允许省略未使用的参数这个实用特性，是以上测试用例都不具备的。事实上，尚没有已知的 C++ 库中提供类似的特性。其它语言可能提供类似的特性简化 GUI 开发，如 [{x:Bind}](https://msdn.microsoft.com/en-us/library/windows/apps/mt204783.aspx) ，但实现原理上，其运行时性能不可能超过此处的方式（静态语言在翻译时确定参数列表）。
 
