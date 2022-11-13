@@ -14,7 +14,7 @@
 
 　　关于每个顶级子项目下不同的命名空间参见 `doc/YBase.txt` 和 `doc/YFramework.txt` 以及 Doxygen 生成的文档。
 
-　　**在以下讨论中，若没有特别说明，所有非宏名的标识符都在 `namespace YSLib` 中。**
+**注意** 在以下讨论中，若没有特别说明，所有非宏名的标识符都在 `namespace YSLib` 中。
 
 　　注意避免命名空间使用冲突。除非是在一个很有限的块作用域内，一般而言，`using namespace std;` 总是不被推荐的，但 `using namespace YSLib;` 在**非头文件**中则是被允许的。
 
@@ -26,11 +26,11 @@
 
 ## 标识符命名
 
-因为无法完全避免使用不同风格命名的外部依赖，YSLib 强调区分命名的来源而不是使用单一命名风格。
+　　因为无法完全避免使用不同风格命名的外部依赖，YSLib 强调区分命名的来源而不是使用单一命名风格。
 
-YBase 使用和 ISO C++ 标准库相容的风格。YFramework 则约定使用框架名称，其中可能包含一些前缀，如 `I` 表示只有抽象方法的类（接口类），`G` 表示用于泛型（与元编程目的相区别）的类模板的名称等。
+　　YBase 使用和 ISO C++ 标准库相容的风格。YFramework 则约定使用框架名称，其中可能包含一些前缀，如 `I` 表示只有抽象方法的类（接口类），`G` 表示用于泛型（与元编程目的相区别）的类模板的名称等。
 
-详细的命名规约参见 `doc/CommonRules.txt` 和 `doc/YFramework.txt` 。
+　　详细的命名规约参见 `doc/CommonRules.txt` 和 `doc/YFramework.txt` 。
 
 # YSLib 应用程序基本模型
 
