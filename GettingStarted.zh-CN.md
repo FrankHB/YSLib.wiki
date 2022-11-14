@@ -31,12 +31,15 @@
 
 　　当前建议直接在本机环境中从源代码构建安装 YSLib ，参照以下步骤和要点：
 
-* 参照[先决条件](Prerequisitions.zh-CN.md)的**PC(MinGW32)**一节给出的链接下载 MSYS2 并配置环境，执行脚本安装所需的工具；或者参照**PC/Linux**一节配置 Linux 开发环境。
+* 参照[先决条件](Prerequisitions.zh-CN.md)的 **PC(MinGW32)** 一节给出的链接下载 MSYS2 并配置环境，执行脚本安装所需的工具。
+	* **注释** 若不需要构建 GUI 应用程序，也可以参照先决条件的 **PC/Linux** 一节，在 Linux 环境下本机构建。
 * [获取源代码](GettingSources.zh-CN.md)。
 	* 若直接从版本库获取，直接构建可能找不到库而在链接时失败。可以自行参照文档构建缺少的外部依赖项，或[从归档仓库下载](Archives.zh-CN.md)二进制文件放置到指定的库文件路径中，详见[开发说明](Development.zh-CN.md)。
 	* 文件不包含 POSIX 权限。若需在依赖文件权限的环境（包括典型的 Linux 环境）中直接运行 shell 脚本，需确保（可能被间接调用的）脚本文件可执行，如运行 `find Tools -type f -name "*.sh" -exec chmod +x {} \;` 。
 * 参照 [Sysroot](Sysroot.zh-CN.md) ，运行 `Tools/install-sysroot.sh` 脚本以构建 YSLib 并安装头所需的文件，得到 Sysroot 环境。然后，把 `sysroot/usr/bin` 目录的完整路径加入 `PATH` 环境变量（一般应添加在最前端）。
 	* **注意** 除非了解确切的作用，不要添加 YSLib 中的其它目录到 `PATH` ；添加不合适的目录可能会导致脚本运行失败。
+
+**注释** 以上是对新手的建议步骤。为了避免在之后的步骤中出现需要回溯解决的问题，这些步骤务求详尽。若已了解构建环境配置或为自动化部署，通常总是可以使用一行脚本在受支持的环境中直接构建 Sysroot 。
 
 # 开发基础
 
