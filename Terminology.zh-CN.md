@@ -74,16 +74,16 @@
 * 形式方法(formal method) ：包含形式化的[方法](#自指)。
 * *<动词>* 建模(model) ：建立形式化输出的形式。
 * *<名词>* 模型(model) ：建模的结果。
-* 可计算性(computability) ：参见数学。
-	* 通常由 [Church-Turing 论题](https://zh.wikipedia.org/zh-cn/邱奇－图灵论题)定义。
-* 计算(computation) ：由可计算性定义的操作的等价类。
-* 计算模型(computation model) ：描述计算的模型，是对计算建模的结果。
 * 集合(set) ：一种数学模型，参见 [NBG 集合论](https://zh.wikipedia.org/zh-cn/%E5%86%AF%E8%AF%BA%E4%BC%8A%E6%9B%BC-%E5%8D%9A%E5%86%85%E6%96%AF-%E5%93%A5%E5%BE%B7%E5%B0%94%E9%9B%86%E5%90%88%E8%AE%BA)。
 * [类](https://zh.wikipedia.org/zh-cn/%E7%B1%BB_%28%E6%95%B0%E5%AD%A6%29)(class) ：参见 NBG 集合论和范畴论。
 * 真类(proper class) ：参见 NBG 集合论和范畴论。
 * [二元关系](https://zh.wikipedia.org/zh-cn/%E4%BA%8C%E5%85%83%E5%85%B3%E7%B3%BB)(binary relationship) ：一种基于集合上定义的数学实体。
 * [等价关系](https://zh.wikipedia.org/zh-cn/%E7%AD%89%E4%BB%B7%E5%85%B3%E7%B3%BB)(equivalence relationship) ：自反的(reflexive) 、对称的(symentric) 和传递的(transitive) 的二元关系。
 * [等价类](https://zh.wikipedia.org/zh-cn/%E7%AD%89%E4%BB%B7%E7%B1%BB)(equivalence class) ：等价关系划分集合得到的类。
+* 可计算性(computability) ：参见数学。
+	* 通常由 [Church-Turing 论题](https://zh.wikipedia.org/zh-cn/邱奇－图灵论题)定义。
+* 计算(computation) ：由可计算性定义的操作的等价类。
+* 计算模型(computation model) ：描述计算的模型，是对计算建模的结果。
 * 序列(sequence) ：有序集合。
 * 形式语义(formal semantics) ：使用形式化的方式表达的语义。
 * 形式语言(formal language) : 特定形式化的方式确定的元素的全集。
@@ -133,7 +133,7 @@
 
 　　提供上下文 *<程序设计语言>* ，特别是语言规范的定义。
 
-　　主要用例参见版本库中的项目文档 `doc/NPL.txt` 。
+　　主要用例参见存储库中的项目文档 `doc/NPL.txt` 。
 
 * 广义实体：*<通用领域>* 实体。语言抽象的目标，不另行定义（意义最终取决于自然语言）。
 * 名称(name) ：一种特殊的广义实体，专用于指称另一个广义实体。
@@ -217,9 +217,9 @@
 
 　　项目中的组成部分之间的依赖称为**内部依赖**，其它依赖为**外部依赖**。
 
-## [源代码](#程序设计语言)
+## 源代码
 
-　　源代码用于生成指定目标代码(target code) 。
+　　[源代码](#程序设计语言)用于生成指定目标代码(target code) 。
 
 　　通常源代码以文件形式保存，即源代码文件(source code file) ，简称源文件(source file) 。
 
@@ -335,7 +335,7 @@
 
 　　确定为宿主环境时，系统软件同时指定操作系统和运行时环境而拆分为两项，三元组扩充为四元组，如 [Gentoo 使用的 CHOST (en-US)](https://wiki.gentoo.org/wiki/CHOST)。
 
-　　在不够充分体现平台的必要差异（尤其是体系结构相关的配置）时也可通过自行定义标识符并指定与三元组的对应关系，如 [Debian multiarch (en-US)]([https://wiki.debian.org/Multiarch/Tuples]) 。
+　　在不够充分体现平台的必要差异（尤其是体系结构相关的配置）时也可通过自行定义标识符并指定与三元组的对应关系，如 [Debian multiarch (en-US)](https://wiki.debian.org/Multiarch/Tuples) 。
 
 　　系统类型用来提供一定程度的兼容（替换和互操作）：
 
@@ -410,9 +410,9 @@
 
 　　构建系统中可能涉及多个平台。
 
-　　运行构建系统的环境和被构建的程序的环境不需要相同，对应的平台分别称为宿主平台(host platform) 和目标平台(target platform) 。宿主平台和目标平台相同时称为本机(native) 构建；不同时称为交叉(build) 构建。
+　　运行构建系统的环境和被构建的程序的环境不需要相同，对应的平台分别称为宿主平台(host platform) 和目标平台(target platform) 。宿主平台和目标平台相同时称为本机(native) 构建；不同时称为交叉(cross) 构建。
 
 　　多个构建过程可能串联组成更大的构建过程。不同构建过程存在输出和输入之间的依赖。此时，前一过程输出的目标平台需要兼容于后一过程作为输入的宿主平台，否则无法直接运行。典型情况下这些平台是相同的，但也可以存在平台之间自身保证二进制[互操作](#规范)兼容性（如支持 x86_64 的体系结构上混用 i686 和 x86_64 ）的情况。
 
-　　一些构建系统如 [GNU 工具链(en-US) 使用更复杂的术语](https://gcc.gnu.org/onlinedocs/gccint/Configure-Terms.html)，单独引入构建(build) 平台。为确保一般性并简化模型，YSLib 不使用这个概念，而把构建平台作为第一级构建过程（即 GNU autoconf 的“配置”）的宿主平台。
+　　一些构建系统如 [GNU 工具链(en-US) 使用更复杂的术语](https://gcc.gnu.org/onlinedocs/gccint/Configure-Terms.html)，单独引入构建(build) 平台。为确保一般性并简化模型，本文档不要求单独使用这个概念，而默认构建平台是第一级构建过程（即 GNU autoconf 的“配置”）的宿主平台。
 
