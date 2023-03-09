@@ -1,0 +1,10 @@
+# NOTE: The following rules are enforced in the whole repository.
+#	Only use "BIN" to provide defaults or to override previous rules.
+[patterns]
+# NOTE: Project files.
+**.md = CRLF
+
+# NOTE: Do not use "native" in public repositories.
+[repository]
+native = CRLF
+
