@@ -2,9 +2,9 @@
 
 　　YSLib 项目提供一系列工具脚本。这些脚本主要集中位于 `Tools` 和 `Tools/Scripts` 。其余特定局部用途的脚本可能位于其它目录，这些脚本可能依赖版本库内的工具脚本或 YSLib 安装时部署的工具脚本。
 
-　　关于脚本的解释环境和其它一般规则，参见[关于脚本的开发说明](../Development.zh-CN.md)。
+　　关于脚本的解释环境和其它一般规则，参见[关于脚本的开发说明](../Development.zh-CN.md#脚本)。
 
-**注释** 维护者和开发者需要阅读开发说明，以保持脚本程序符合文档的描述。其中的一些信息（如关于环境变量等运行时环境的描述）也可能提供对脚本的非开发者用户有帮助的说明，作为[运行环境](Run.zh-CN.md)中说明的补充。
+**注释** 维护者和开发者需要阅读开发说明，以保持脚本程序符合文档的描述。其中的一些信息（如关于环境变量等运行时环境的描述）也可能提供对脚本的非开发者用户有帮助的说明，作为[运行环境](../Run.zh-CN.md)中说明的补充。
 
 # Tools
 
@@ -30,7 +30,7 @@
 
 ### 基本使用
 
-　　脚本接受在 stage 2 使用的`SHBuild` 命令行中的选项为命令行参数，如
+　　脚本接受在 stage 2 使用的 `SHBuild` 命令行中的选项为命令行参数，如
 
 ```
 Tools/install-sysroot.sh -xj,2
@@ -38,7 +38,7 @@ Tools/install-sysroot.sh -xj,2
 
 　　使用 2 个并行线程构建。
 
-　　脚本也支持变量配置构建使用的路径，默认如下：
+　　脚本也支持变量配置构建使用的路径，默认相当于使用如下 bash 命令配置变量：
 
 ```bash
 : ${SHBuild_SysRoot:="$YSLib_BaseDir/sysroot"}
@@ -46,7 +46,10 @@ SHBuild_PrepareBuild
 : ${SHBuild_BuildDir:="$YSLib_BaseDir/build/$(SHBuild_GetBuildName)"}
 ```
 
-　　其中，各个变量的作用参见以上 shell 环境变量的说明。
+　　其中：
+
+* [`SHBuild_PrepareBuild`](#函数-shbuild_preparebuild) 是 `Tools/Scripts/SHBuild-common.sh` 中的函数。
+* 各个变量参见[开发文档中的环境变量的说明](../Development.zh-CN.md#环境变量)。
 
 　　在 stage 1 SHBuild 构建调用 NPLA1 脚本 `Tools/Scripts/SHBuild-YSLib*.txt` ，调用方式和接受的配置（构建目标等）、具体默认设置和注意事项见对应 shell 脚本的文档相关章节。
 
@@ -86,17 +89,13 @@ SHBuild_PrepareBuild
 
 　　当前只支持 Mercurial 或 Git 版本库的已添加或修改的未提交文件。
 
-　　以下环境变量确定使用 Mercurial 或 Git ：
+　　使用的版本控制系统会被检查。通过检查的条件、确定使用的版本控制的机制及支持的控制检查的环境变量同 Tools/Scripts/SHBuild-YSLib*.txt 公用的版本控制系统支持，参见以下相关章节的说明。
 
-* 若环境变量 `PatchHg` 非空，则检查 `hg` 命令可用；
-* 否则，若环境变量 `PatchGit` 非空，则检查 `git` 命令可用；
-* 否则，依次检查 `hg` 和 `git` 命令可用，若 `hg` 可用则不再检查 `git` 。
-
-　　检查可用的命令要求在对应的仓库中，同时确定仓库的顶层目录路径（对 Git ，要求存在工作区）。否则，若检查都失败，则脚本出错，不再继续运行。
+　　若检查都失败，则脚本出错，不再继续运行。
 
 　　脚本利用 `hg` 或 `git` 命令把未提交的这些修改导出为补丁备份到版本库根目录的 `bak.patch` ，然后使用这些内容调用 RevisionPatcher 取得文件和对应的新的版本号列表，最后使用 `sed` 查找对应文件并更新版本号。
 
-　　使用的 `sed` 应支持 `-b -i` 选项。可使用 Linux 或 MSYS2 的发行版中的 sed 4.8 程序。
+　　脚本依赖 `sed` 命令。使用的 `sed` 应支持 `-b -i` 选项。可使用 Linux 或 MSYS2 的发行版中的 sed 4.8 程序。
 
 **警告** 某些 Win32 版本的 `sed` ，如 MSYS2 MinGW64 sed 4.4 可能损坏文本文件的行尾。有些替代版本可能解决[这一问题](https://stackoverflow.com/questions/4652652)。
 
@@ -140,9 +139,25 @@ SHBuild_PrepareBuild
 
 　　使用变量 `SHBuild_Output` 指定输出路径。默认值为 `SHBuild` ，即在当前工作目录下生成名为 `SHBuild` 的可执行文件（视宿主平台不同可能带后缀如 Win32 带 `.exe` ）。
 
-　　调用函数 `SHBuild_CheckPCH` 检查预编译头：若变量 SHBuild_NoPCH 非空则跳过预编译头，否则使用预编译头包含标准库头。预编译的头文件目标由 YBase 下的 `stdinc.h` ，之后构建时包含预编译头路径为 `$SHBuild_PCH_stdinc_h` 。后者的默认路径为当前工作目录下的 `stdinc.h` 。
+　　调用函数 `SHBuild_CheckPCH` 检查预编译头：若变量 `SHBuild_NoPCH` 非空则跳过预编译头，否则使用预编译头包含标准库头。预编译的头文件目标由 YBase 下的 `stdinc.h` ，之后构建时包含预编译头路径为 `$SHBuild_PCH_stdinc_h` 。后者的默认路径为当前工作目录下的 `stdinc.h` 。
 
-**已知缺陷** 不自动更新预编译头。
+　　因为升级或更换编译器和/或选项，可导致预编译头文件（ `.gch` 文件）不和生成的环境匹配而不被识别。
+
+**注意** 预编译头文件不保证对不同的操作系统版本兼容，参见[先决条件](../Prerequisitions.zh-CN.md)中 PC(Win32) 平台关于操作系统版本的说明。
+
+　　不被识别的预编译头文件通常：
+
+* 可引起编译器警告，并忽略预编译头文件。
+	* 若仅需避免产生警告，确保编译器命令行使用恰当选项，如添加 `-Wno-invalid-pch` 。
+* 可能引起无法构建的错误。
+
+　　一般仍然需要避免使用不匹配的预编译头文件。若无法保证预编译头文件和使用的工具链和选项匹配：
+
+* 可设置变量 `SHBuild_NoPCH` 的值非空以跳过预编译头文件的使用。
+* 可以手动删除生成的预编译头文件。在没有设置变量 `SHBuild_NoPCH` 的情形下构建通常会默认自动生成。
+	* **注释** 具体的支持和生成预编译头文件的位置参见具体构建目标的说明，如 [Sysroot](../Sysroot.zh-CN.md#构建中间文件) 。
+
+**已知缺陷** 构建时不自动更新预编译头。
 
 ## Tools/Scripts/SHBuild-BuildApp.sh
 
@@ -254,7 +269,7 @@ SHBuild_PrepareBuild
 * `aarch64` ：输入是 aarch64 。
 * `unknown` ：不支持的体系结构。
 
-　　若同时指定环境变量 `SHBuild_Env_Arch` 和 `SHBuild_Env_OS` ，不进行[自动环境检测](Prerequisitions.zh-CN.md)，不依赖 `uname` 。
+　　若同时指定环境变量 `SHBuild_Env_Arch` 和 `SHBuild_Env_OS` ，不进行[自动环境检测](../Prerequisitions.zh-CN.md)，不依赖 `uname` 。
 
 ### 函数 SHBuild_GetTempDir
 
@@ -327,7 +342,7 @@ SHBuild_PrepareBuild
 
 ### 函数 SHBuild_CheckPCH
 
-　　检查是否设置了非空的 `SHBuild_NoPCH` ，否则调用 `SHBuild_BuildGCH` 并生成 GNU 风格预编译头文件并设置内部变量 `SHBuild_IncPCH` 为合适的命令行选项用于包含生成的预编译头文件。
+　　检查是否设置了非空的变量 `SHBuild_NoPCH` ，否则调用 `SHBuild_BuildGCH` 并生成 GNU 风格预编译头文件并设置内部变量 `SHBuild_IncPCH` 为合适的命令行选项用于包含生成的预编译头文件。
 
 　　支持两个参数，同 `SHBuild_BuildGCH` 的前两个参数。
 
@@ -391,15 +406,15 @@ SHBuild_PrepareBuild
 
 　　当前支持的结果包括：
 
-* 参数为 `MinGW64` 时，结果为 `/mingw64` ；
-* 参数为 `MinGW32` 时，结果为 `/mingw32` ；
+* 参数为 `MinGW64` 时，结果为 `/mingw64` 。
+* 参数为 `MinGW32` 时，结果为 `/mingw32` 。
 * 否则，结果为 `/usr` 。
 
 　　本函数的结果符合 [Sysroot](../Sysroot.zh-CN.md) 中关于 Sysroot 的目录布局的约定。
 
 ### 函数 SHBuild_S2_Prepare
 
-　　初始化 [stage 2 Sysroot](../sysroot.zh-CN.md) 环境。
+　　初始化 [stage 2 Sysroot](../Sysroot.zh-CN.md) 环境。
 
 　　函数可使用一个参数作为变量 `SHBuild_SysRoot` 的默认值。
 
@@ -694,7 +709,7 @@ LDFLAGS_OPT_DBG=' '
 
 　　[SHBuild](SHBuild.zh-CN.md) 自举测试用脚本。
 
-　　使用 SHBuild 编译并动态链接构建 SHBuild 。依赖 `/usr/lib` 中存在的 YFramework.dll 和 YBase.dll 。
+　　使用 SHBuild 编译并动态链接构建 SHBuild 。依赖 `/usr/lib` 中存在的 YFramework 和 YBase 动态库文件。
 
 ## Tools/Scripts/SHBuild-YSLib.sh
 
@@ -702,8 +717,8 @@ LDFLAGS_OPT_DBG=' '
 
 　　包含脚本依次执行：
 
-* 初始化变量 [`SHBuild_ToolDir`](../Development.zh-CN.md) 。
-* 初始化变量 [`YSLib_BaseDir`](../Development.zh-CN.md) 。
+* 初始化变量 [`SHBuild_ToolDir`](../Development.zh-CN.md#环境变量) 。
+* 初始化变量 [`YSLib_BaseDir`](../Development.zh-CN.md#环境变量) 。
 * 初始化变量 `SHBuild_PCH_stdinc_h` 。
 * 包含脚本 Tools/Scripts/SHBuild-common-options.sh 。
 * 赋值变量 `INCLUDE_PCH` 为版本库的 YBase/include/stdinc.h 。
@@ -735,11 +750,30 @@ SHBuild_CheckPCH "$INCLUDE_PCH" "$SHBuild_PCH_stdinc_h"
 
 　　可通过外部环境变量配置脚本行为。
 
-### Tools/Scripts/SHBuild-YSLib-common.txt
+### 版本控制系统支持
+
+　　脚本以相同的方式检查和识别版本控制系统。
+
+　　以下环境变量提示使用 Mercurial 或 Git ：
+
+* 若[环境变量 `SHBuild_VCS_hg`](../Development.zh-CN.md#环境变量) 非空，则检查 `hg` 命令可用。
+* 否则，若[环境变量 `SHBuild_VCS_git`](../Development.zh-CN.md#环境变量) 非空，则检查 `git` 命令可用。
+* 否则，依次检查 `hg` 和 `git` 命令可用，若 `hg` 可用则不再检查 `git` 。
+
+　　命令可用需要满足以下条件：
+
+* 被检查的命令应在 `$PATH` 中。
+	* 若在 Windows 中使用 shell ，可能需要提前设置环境以确保继承环境变量。
+　　* **注意** MSYS2 提供的 `mercurial` 包的可执行文件是脚本而不是可执行文件，不被 NPLA1 脚本调用的 Windows 命令行支持。
+　　* **注释** 不使用 `HG` 环境变量，因为可能设置为不被支持的 `hg` 程序路径。事实上，MSYS2 的包 `mercurial` 安装到 `/etc/profile.d/mercurial.sh` 设置 `HG` 为脚本，覆盖从其它位置继承的 `hg.exe` 。
+* 且当前工作目录求在对应的版本库中，同时确定仓库的顶层目录路径。
+	* 对 Git ，要求存在工作区。
+
+## Tools/Scripts/SHBuild-YSLib-common.txt
 
 　　`Tools/Scripts/SHBuild-YSLib-common.txt` 包含一些公共的库，包括支持类似 `Tools/Scripts/SHBuild-common-options.sh` 和 `Tools/Scripts/SHBuild-common-toolchain.sh` 的选项以环境变量的方式配置，但 C 编译器相关的选项除外（不使用而被忽略）。
 
-　　除[关于 shell 和 NPLA1 脚本之间的一般差异](../Development.zh-CN.md)外，和 `Tools/Scripts/SHBuild-common-options.sh` 和 `Tools/Scripts/SHBuild-common-toolchain.sh` 的不同为：
+　　除关于 [shell 脚本](../Development.zh-CN.md#shell-脚本)和 [NPLA1 脚本](../Development.zh-CN.md#npla1-脚本)之间的一般差异外，与 `Tools/Scripts/SHBuild-common-options.sh` 和 `Tools/Scripts/SHBuild-common-toolchain.sh` 的不同为：
 
 * 通过调用函数进入**构建环境变量检测**并在之后进入回调函数中构建。
 	* 按需初始化变量。构建环境变量检测可能延迟访问以避免不必要初始化的值。配置时为确定变量的默认值的检查的调用顺序可能不同。
@@ -758,7 +792,7 @@ SHBuild_CheckPCH "$INCLUDE_PCH" "$SHBuild_PCH_stdinc_h"
 CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 ```
 
-　　**使用预编译头选项和缺陷同 `Tools/Scripts/SHBuild-build.sh` 。其中的特性未指定使用 shell 实现，和后者可能存在 shell 环境中可见的差异。**
+**警告** 使用预编译头选项和缺陷同 [`Tools/Scripts/SHBuild-build.sh`](#toolsscriptsshbuild-buildsh) 。其中的特性未指定使用 shell 实现，和后者可能存在 shell 环境中可见的差异。
 
 　　**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到安装路径下的 `var/NPLA1` 目录下。
 
@@ -856,7 +890,7 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 * `SHBuild_NoStatic` 非空时跳过静态库构建。
 * `SHBuild_NoDynamic` 非空时跳过动态库构建。
 * `SHBuild_No3rd` 非空时跳过第三方库安装。
-	* 对[外部依赖项](../Development.zh-CN.md)中的库，只安装启用的配置决定的必要的外部依赖。启用的配置由 `SHBuild_UseDebug` 和 `SHBuild_UseRelease` 指定。
+	* 对[外部依赖项](../Development.zh-CN.md#外部依赖项)中的库，只安装启用的配置决定的必要的外部依赖。启用的配置由 `SHBuild_UseDebug` 和 `SHBuild_UseRelease` 指定。
 * `SHBuild_NoDev` 非空时跳过可选的开发工具构建和安装。
 * `SHBuild_Rebuild_S1` 非空时跳过文件存在性检查，总是重新构建 stage 1 SHBuild 。
 * `SHBuild_NoDev` 非空时跳过 stage 2 SHBuild 后的开发工具构建和安装。
@@ -885,6 +919,7 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 * `INCLUDES_freetype` 指定覆盖包含路径的编译器命令行选项。
 	* 默认值以 `-I` 起始，使用版本库目录下的 `3rdparty/freetype/include` 目录带有适当引号的完整路径。
+* [环境变量 `SHBuild_VCS_hg` 或 `SHBuild_VCS_git`](../Development.zh-CN.md#环境变量) 指定构建时的版本控制系统，作用参见以下说明。
 
 　　在 stage 2 构建时接受以下外部环境变量（部分被 SHBuild 直接以环境变量的方式接受）：
 
@@ -893,6 +928,22 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 * `LIBS` ：作为命令行选项的链接时使用的库路径。
 * `LIBS_RPATH` ：非 Windows 平台使用的 `rpath` 路径。
 * SHBuild 附加构建选项环境变量：参见 Tools/Scripts/SHBuild-YSLib-common.txt 。其中变量 `SHBuild_CXXFLAGS` 同时作用在预编译头构建。
+
+### 版本字符串
+
+　　在 stage 1 构建 YFramework 前，通过选择的版本控制系统指定确定版本字符串，可在被构建的 YFramework 库中引用。
+
+　　确定版本字符串时，检查对应的命令，具体方式详见以上关于版本控制系统支持的描述。若检查都失败，则版本字符串为空串。否则，使用第一个检查成功的命令生成对应的版本字符串。
+
+**已知限制** 若使用 `git` 生成版本字符串，当前同时依赖 `sed` 命令。
+
+　　若版本字符串非空，则通过宏定义的方式参与之后的构建。当前影响以下源文件所在的翻译单元：
+
+* `YFramework/source/YSLib/Core/YCoreUtilities.cpp`
+
+　　在构建前，若被影响的上述翻译单元已被构建，在生成目录中对应的（以 `.d` 为扩展名的）依赖文件被修改，以添加对版本控制系统中的特定文件的依赖。这能使最新的版本控制系统的修改影响生成的目标代码，而无需手动修改这些翻译单元的源文件。
+
+**已知限制** 当前自动更新依赖的实现同时依赖 `sed -i` 命令。
 
 ## Tools/Scripts/SHBuild-BuildApp.txt
 

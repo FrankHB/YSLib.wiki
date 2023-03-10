@@ -61,8 +61,7 @@
 
 # 文件系统
 
-　　为最大化可移植性，原则上 YSLib 的程序逻辑**不依赖自身组件具有显式编码的具体文件路径**，因此默认不要求在具体系统约定的周知(well-known) 的文件系统位置（如 [Windows DLL 搜索路径](https://docs.microsoft.com/zh-cn/windows/win32/dlls/dynamic-link-library-search-order)中的目录和 [FHS](https://zh.wikipedia.org/zh-cn/%E6%96%87%E4%BB%B
-6%E7%B3%BB%E7%BB%9F%E5%B1%82%E6%AC%A1%E7%BB%93%E6%9E%84%E6%A0%87%E5%87%86) 定义的目录）部署。但具体平台配置可以自行限定目录布局作为默认运行时环境，如 [Sysroot](Sysroot.zh-CN.md) 。其中外部文件可有默认路径，参见以下相关章节。
+　　为最大化可移植性，原则上 YSLib 的程序逻辑**不依赖自身组件具有显式编码的具体文件路径**，因此默认不要求在具体系统约定的周知(well-known) 的文件系统位置（如 [Windows DLL 搜索路径](https://docs.microsoft.com/zh-cn/windows/win32/dlls/dynamic-link-library-search-order)中的目录和 [FHS](https://zh.wikipedia.org/zh-cn/%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E5%B1%82%E6%AC%A1%E7%BB%93%E6%9E%84%E6%A0%87%E5%87%86) 定义的目录）部署。但具体平台配置可以自行限定目录布局作为默认运行时环境，如 [Sysroot](Sysroot.zh-CN.md) 。其中外部文件可有默认路径，参见以下相关章节。
 
 　　YSLib 中的库使用的文件系统路径具有以下约束：
 
@@ -80,7 +79,7 @@
 
 　　运行程序前，应确保程序能找到二进制依赖项：
 
-* 确保[先决条件](Prerequisition.zh-CN.md)中的依赖项可以在 `PATH` 环境变量的目录被找到，或者复制到程序所在的目录。
+* 确保[先决条件](Prerequisitions.zh-CN.md)中的依赖项可以在 `PATH` 环境变量的目录被找到，或者复制到程序所在的目录。
 * 对于静态链接 YFramework 和 YBase 程序，不需要其它二进制程序文件的部署。
 * 使用 DLL 的程序可能依赖 YFramework.dll 和 YBase.dll ，或者 debug 配置的 YFrameworkd.dll 和 YBased.dll 。这些库已经在 sysroot 的 `bin` 目录下安装，因此可以直接把 `bin` 目录加入 `PATH` 环境变量，而不必复制或移动库文件。
 
@@ -190,7 +189,7 @@ YFramework
 * Android ： SD 卡目录（自动检测同上）下的 `Data` 目录
 * 其它平台：当前工作目录
 
-　　当前可用数据文件位于 YSLib 项目的 `/Data` 下，可自行复制到数据目录。
+　　当前可用数据文件位于 YSLib 存储库的 `Data` 目录下，可自行复制到数据目录。
 
 ### CHRLib 的 GBK 转换例程初始化
 

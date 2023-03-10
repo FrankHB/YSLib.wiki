@@ -57,7 +57,7 @@
 
 ### 线程执行环境
 
-　　除非另行指定，线程执行环境使用 ISO C++ 的定义，参见 [ISO C++ [intro.multithread]](http://www.eel.is/c++draft/intro.multithread) 。
+　　除非另行指定，线程执行环境使用 ISO C++ 的定义，参见 [ISO C++ \[intro.multithread\]](http://www.eel.is/c++draft/intro.multithread) 。
 
 　　库或接口的集合对多线程环境的依赖性满足以下要求：
 
@@ -97,7 +97,7 @@
 
 　　支持的运行环境：
 
-* Nintendo/iQue DS[Lite/i/LL]
+* Nintendo/iQue DS\[Lite/i/LL]
 	* 仅测试了 iQue DS Lite
 * DeSmuME 0.9.9 **（注意新版本因为[自动 DLDI](http://wiki.desmume.org/index.php?title=Faq#How_can_I_run_homebrew_games_that_require_DLDI_patching_.3F) 存在缺陷，暂时不支持运行自制程序。）**
 
@@ -175,7 +175,7 @@ internal error in mingw32_gt_pch_use_address, at config/i386/host-mingw32.c:184:
 * 虽然可支持，没有测试 `MSYSTEM` 为 `UCRT64` 的工具链。
 * 暂不在配置[脚本](Tools/Scripts.zh-CN.md)以外支持和测试 `MSYSTEM` 为 `CLANGARM64` 的工具链（宿主平台三元组 aarch64-w64-mingw32 ）。
 
-　　对 i686 平台，YSLib 版本库中 `/YFramework/MinGW32/lib-i686` 目录用于保存外部依赖项 FreeType2 和修改版 FreeImage 的二进制文件。
+　　对 i686 平台，存储库中 `YFramework/MinGW32/lib-i686` 目录用于保存外部依赖项 FreeType2 和修改版 FreeImage 的二进制文件。
 
 　　对 x86_64 平台，需要自行编译依赖项。若构建环境存在可二进制兼容的 FreeType2 ，只需要编译修改版本的 FreeImage 。
 

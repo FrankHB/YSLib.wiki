@@ -10,7 +10,7 @@
 	* [运行](Run.zh-CN.md)
 * [结构和特性](Features.zh-CN.md)
 	* [（内部）项目依赖性](ProjectDependencies.zh-CN.md)说明
-	* [NPL](NPL.zh-CN.md)
+	* [NPL](Features/NPL.zh-CN.md)
 * 应用开发环境
 	* [Sysroot](Sysroot.zh-CN.md)
 	* [YDE](YDE.zh-CN.md)

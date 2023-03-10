@@ -103,23 +103,32 @@ SHBuild_Host_Arch=i686 Tools/install-sysroot.sh
 * [SXML2XML](Tools/SXML2XML.zh-CN.md)
 * [ProjectGenerator](Tools/ProjectGenerator.zh-CN.md)
 
-## 构建时的警告
+## 构建中间文件
 
-　　除引导 [stage 1 SHBuild](Tools/SHBuild.zh-CN.md) 最后的链接器警告外，因为升级或更换编译器和/或选项，导致预编译头文件（ `.gch` 文件）不能被识别的警告也可被安全忽略。
+　　当前工具不对构建的中间文件显式管理。若需清理，可以手动删除对应的文件或所在的生成目录。一般生成的文件和源代码的目录结构对应。
 
-* 此时编译器应能自动忽略这些文件。
-* 若需要预编译头文件在后续重复构建时的性能提升，可以清理这些文件，一般在对应项目生成的相同目录；可手动搜索构建目录中所有 `.gch` 文件并删除后再运行构建脚本，默认包括以下位置：
-	* 项目中的 `/Tools/SHBuild` 用于 stage 1 SHBuild 构建。
-	* 项目中的 `/build` 构建目录。
-	* 安装 stage 1 SHBuild 后默认在部署的 `/sysroot/.shbuild` 继续构建目录。
-* 若不需要使用预编译头文件，可参考[脚本](Tools/Scripts.zh-CN.md)说明设置变量。
-* 若仅需避免产生警告，确保编译器命令行使用恰当选项，如添加 `-Wno-invalid-pch` 。
+　　若需要预编译头文件在后续重复构建时的性能提升，或者意图重新生成这些文件，可以手动清理这些文件。预编译头文件一般在对应项目生成其它的文件的顶层目录相同；可手动搜索构建目录中所有 `.gch` 文件并删除后再运行构建脚本。默认生成预编译头文件前硬链接被预编译的头文件并在同一个目录中生成，包括以下位置：
 
-**注意** 预编译头文件不保证对不同的 Windows 系统版本兼容，参见[先决条件](Prerequisitions.zh-CN.md)中 PC(Win32) 平台关于操作系统版本的说明。
+* 存储库中的 `Tools/SHBuild`（即源代码目录），用于 [stage 1 SHBuild](Tools/SHBuild.zh-CN.md) 构建。
+* 安装 stage 1 SHBuild 后默认在[构建中间输出目录 `$SHBuild_BuildDir`](Development.zh-CN.md#环境变量) 下的 `.shbuild` 等作为 SHbuild 输出目录的子目录。
+
+## 构建时的诊断
+
+　　一些构建时的诊断可被安全忽略：
+
+* [预编译头文件文件不匹配引起的编译器警告](Tools/Scripts.zh-CN.md#toolsscriptsshbuild-buildsh)。
+* 在输出标记为 `(ignored)` 被忽略的链接器错误。
+	* 这些错误典型地出现在 [MinGW 平台启用 LTO 时](https://bugs.launchpad.net/gcc-arm-embedded/+bug/1853451)。
+		* 这应不会影响生成的二进制文件。
+		* 默认以 release 配置构建时，启用 LTO 而可能引起错误。
+		* 设置启用 LTO 编译器和链接器选项时，[引导 stage 1 SHBuild](Tools/SHBuild.zh-CN.md#引导) 最后的链接器可能引起错误。
+		* 可[在链接器选项使用 `-save-temps`](https://github.com/official-stockfish/Stockfish/pull/2978)变通。
+
+　　若不需要使用预编译头文件或仅需要避免警告，可参考[脚本的说明设置变量跳过预编译头文件或添加忽略警告的选项](Tools/Scripts.zh-CN.md#toolsscriptsshbuild-buildsh)。
 
 # Sysroot 开发指令
 
-　　使用 Sysroot 开发，首先需安装 Sysroot 环境，参见以上安装脚本的说明。
+　　使用 Sysroot 开发，首先需安装 Sysroot 环境，参见以上[安装脚本的说明](#安装脚本)。
 
 ## 应用程序构建脚本
 

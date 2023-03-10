@@ -37,7 +37,7 @@
 　　YSLib 项目中的文档主要包括以下几个部分：
 
 * 主要供项目维护者参考的开发文档，详见[开发说明](Development.zh-CN.md)。
-	* 目录 `/doc/vsd` 下的文档可使用 Microsoft Office Visio 或 Microsoft Visual Studio 2013 查看。
+	* 目录 `doc/vsd` 下的文档可使用 Microsoft Office Visio 或 Microsoft Visual Studio 2013 查看。
 * 源代码文档，可使用 Doxygen 生成，参见[构建文档](BuildDocumentation.zh-CN.md)。
 	* 当前源代码中的 Doxygen 命令主要编码为简体中文。未来计划使用 Doxygen 的 `~[LanguageId]` 命令生成多种语言的文档。其它注释主要使用英文。
 * 其它非生成的文本文件，如 `Readme.zh-CN.txt` 。

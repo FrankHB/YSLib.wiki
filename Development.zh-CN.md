@@ -68,7 +68,7 @@
 * 满足[标准使用(en-US)](StandardUsing.en-US.md) 中具体特性的要求。
 	* **注释** 默认基于 ISO C++11 环境，但并不要求实现完整支持所有特性。
 	* **注释** 一些特性具有替代实现或者是可选的，而不被依赖。
-* 满足 ISO C++11 [implimits] 建议的最小实现要求。
+* 满足 ISO C++11 \[implimits] 建议的最小实现要求。
 * 标准库基于 ISO C++11 定义的宿主实现，并满足以下要求：
 	* **注释** 语言实现不需要是完整的宿主实现。
 	* 提供以下符合标准的整数类型：
@@ -77,7 +77,7 @@
 		* **注释** 定宽整数在 ISO C++11 中为可选支持。
 	* 满足以下实现定义行为的要求：
 		* 至少支持 `std::placeholders::_7`。
-		* **注释** 按 ISO C++11 Annex B [implimits] ，符合标准的下限为 10 ，因此已被上述规则涵盖。
+		* **注释** 按 ISO C++11 Annex B \[implimits] ，符合标准的下限为 10 ，因此已被上述规则涵盖。
 	* 假定用于迭代器的 `difference_type` 或坐标计算的有符号整数作为显式转换的目标类型且结果不能在范围内表示时，不引起副作用且结果的值不是能在此范围内表示的任意值（即为小于 `0` 的值）。
 		* **注释** 一个典型的例子是 `std::ptrdiff_t` 。
 		* 当前标准中，转换到有符号数的结果由实现定义。
@@ -125,19 +125,19 @@
 　　以下要求已被修改或取消。
 
 * 假定提供撤销标准库未定义行为的保证：
-	* 撤销 [res.on.functions]/2.5 对特定不完整类型作为模板实际参数引起未定义行为的限制，包括：
+	* 撤销 [\[res.on.functions\]/2.5](http://eel.is/c++draft/res.on.functions#2.5) 对特定不完整类型作为模板实际参数引起未定义行为的限制，包括：
 		* 使用默认分配器（ `std::allocator` 的实例）的 `std::vector` 的 `value_type` 类型。
 			* 这被包含在 [WG21 N4510](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4510.html) 。
-			* `ystdex::pmr::pool_resource` 的实现从 b843[2018-11-10] 起依赖这项特性。
-			* 从 b863[2019-07-26] 起不使用不完整类型的元素而不再依赖这项特性。
+			* `ystdex::pmr::pool_resource` 的实现从 b843\[2018-11-10] 起依赖这项特性。
+			* 从 b863\[2019-07-26] 起不使用不完整类型的元素而不再依赖这项特性。
 		* 使用默认分配器（ `std::allocator` 的实例）的关联容器（即 `std::map` 和 `std::set` ）的 `value_type` 类型。
 			* 对 `std::vector` 、`std::list` 和 `std::forward_list` ，[WG21 N4510](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4510.html) 引入了不完整类型的支持。这**不在**此处要求。关联容器的要求预期在未来被添加。
 			* 已知 libstdc++ 的实现符合这个条件。
-			* 在 YSLib 中仅被 `YSLib::ValueNode` 通过在 `std::map` 使用递归的键类型的实现从 b338[2012-09-13] 起依赖。
-			* 因为使用 `ystdex::map` 替代 `std::map` ，从 b830[2017-08-11] 起取消这个要求，不再依赖标准库实现提供的扩展特性。
+			* 在 YSLib 中仅被 `YSLib::ValueNode` 通过在 `std::map` 使用递归的键类型的实现从 b338\[2012-09-13] 起依赖。
+			* 因为使用 `ystdex::map` 替代 `std::map` ，从 b830\[2017-08-11] 起取消这个要求，不再依赖标准库实现提供的扩展特性。
 * 假定特定类型的特定操作无异常抛出（但不依赖异常规范的行为），包括：
 	* `std::function::swap` （ [LWG 2062](http://wg21.cmeerw.net/lwg/issue2062) 起有效）。
-		*  因为使用 `ystdex::function` 替代 `std::function` ，从 b848[2018-12-24] 起取消这个要求。
+		* 因为使用 `ystdex::function` 替代 `std::function` ，从 b848\[2018-12-24] 起取消这个要求。
 
 ### 可选实现支持
 
@@ -190,13 +190,13 @@
 
 　　YFramework 默认依赖经过修改的 FreeType2 和 FreeImage 。其中前者当前仅修改头文件，经过特别处理和官方发布的直接构建的版本二进制兼容，可以被系统库替换。
 
-　　当前版本中，不同宿主平台对应的静态库文件（后缀名为 `.a` ）查找的目录如下：
+　　当前版本中，存储库中不同宿主平台对应的静态库文件（后缀名为 `.a` ）的目录如下：
 
-* /YFramework/DS/lib
-* /YFramework/MinGW32/lib
-* /YFramework/MinGW64/lib
-* /YFramework/Android/lib
-* /YFramework/Linux/lib
+* YFramework/DS/lib
+* YFramework/MinGW32/lib
+* YFramework/MinGW64/lib
+* YFramework/Android/lib
+* YFramework/Linux/lib
 
 　　其中，使用的 FreeImage 静态库对应 YFramework 的 `debug` 和非 `debug` 配置，文件名分别为 `libFreeImaged.a` 和 `libFreeImage.a` 。这可在同一个目录树中共存。
 
@@ -210,10 +210,10 @@
 
 　　在 build 885 之前，版本库历史的对应的宿主平台中的静态库位于以下位置：
 
-* /YFramework/DS/lib
-* /YFramework/MinGW32/lib-i686
-* /YFramework/Android/lib
-* /YFramework/Linux/lib-x86_64
+* YFramework/DS/lib
+* YFramework/MinGW32/lib-i686
+* YFramework/Android/lib
+* YFramework/Linux/lib-x86_64
 
 　　其中 Android 平台只包括 FreeType2 ，Linux 平台只包括 FreeImage 。其它平台包括 FreeType2 和 FreeImage 库文件。
 
@@ -358,11 +358,11 @@
 
 　　**脚本文件总是使用以下约定的扩展名。**
 
-　　除了 Windows 命令解释器使用的 `.cmd` 文件以及 [NPLA1](../Features/NPL.zh-CN.md) 脚本使用的 `.txt` 文件，所有脚本使用 [Shebang](http://zh.wikipedia.org/zh-cn/Shebang) 明确需要使用的解释环境（详见 Shell 脚本的说明）。
+　　除了 Windows 命令解释器使用的 `.cmd` 文件以及 [NPLA1](Features/NPL.zh-CN.md#实现) 脚本使用的 `.txt` 文件，所有脚本使用 [Shebang](http://zh.wikipedia.org/zh-cn/Shebang) 明确需要使用的解释环境（详见 [shell 脚本的说明](#shell-脚本)）。
 
 　　Windows 命令解释器脚本因为实现限制使用本机 ANSI 代码页的编码，约定为兼容 ASCII 。
 
-　　NPLA1 脚本约定使用带有 BOM 的 UTF-8 编码（去除 BOM 的脚本可能兼容 ASCII ）。详见 [stage 1 SHBuild 中关于 NPL 支持的说明](SHBuild.zh-CN.md)。
+　　NPLA1 脚本约定使用带有 BOM 的 UTF-8 编码（去除 BOM 的脚本可能兼容 ASCII ）。详见 [stage 1 SHBuild 中关于 NPL 支持的说明](Tools/SHBuild.zh-CN.md#npl-支持)。
 
 ## 接口约定
 
@@ -374,7 +374,7 @@
 
 　　在支持相对路径的环境中，是否支持相对路径取决于具体脚本。
 
-　　内部的路径的分隔符使用 `/` 。通过[工具脚本](Tools/Scripts.zh-CN.md)提供的 `SHBuild_2w` 等函数（见以下有关章节），可转换为带有不同路径分隔符的路径字符串。这种转换通常仅在必要时（如明确作为外部工具的输入）使用。
+　　内部的路径的分隔符使用 `/` 。通过[工具脚本](Tools/Scripts.zh-CN.md)提供的 [`SHBuild_2w`](Tools/Scripts.zh-CN.md#函数-SHBuild_2w) 等函数，可转换为带有不同路径分隔符的路径字符串。这种转换通常仅在必要时（如明确作为外部工具的输入）使用。
 
 　　字符串形式的路径（即路径字符串）可能是保证不以分隔符结尾的文件名和确保以分隔符结尾的目录路径字符串。目录路径指目录路径字符串或其对应的非字符串形式的路径。
 
@@ -438,7 +438,7 @@
 * 平台相关的绝对路径转义可出现 `//` 。
 * 构成路径的路径前缀可能以分隔符结尾，直接表示上层目录。
 
-**注意** 当前版本库中的文件不保证跟踪权限。在一些环境中可能因为可执行权限问题导致无法立即执行脚本，参见[这里的说明](../GettingSources.zh-CN.md) 。
+**注意** 当前版本库中的文件不保证跟踪权限。在一些环境中可能因为可执行权限问题导致无法立即执行脚本，参见[这里的说明](GettingSources.zh-CN.md) 。
 
 　　[正式支持的发布版本](../Releases.zh-CN.md)中的公开 Shell 脚本应保证用 [ShellCheck](https://www.shellcheck.net/) 0.7 或以上版本（任选）检查没有诊断消息。检查的命令行为 `shellcheck -x -P SCRIPTDIR` 跟随文件名。除非另行指定，使用明确的方式避免引起检查的问题而不是使用指令消除检查的结果，如使用 `${BASH_SOURCE[0]}` 代替 `$BASH_SOURCE` 以避免 ShellCheck 警告 SC2128 。
 
@@ -462,7 +462,7 @@
 
 　　公开函数的函数名及公开的变量名不以 `_` 结尾，否则以一个 `_` 结尾。
 
-　　对 [SHBuild](SHBuild.zh-CN.md) 相关工具使用的函数，使用前缀 `SHBuild` 。
+　　对 [SHBuild](Tools/SHBuild.zh-CN.md) 相关工具使用的函数，使用前缀 `SHBuild` 。
 
 　　函数出错且无法恢复时退出脚本。
 
@@ -476,11 +476,11 @@
 	* `SHBuild` ：外部 SHBuild 可执行文件路径。
 		* 默认值和特定脚本被设计适应的部署环境相关（例如，视不同情形，脚本可使用 `${BASH_SOURCE[0]}` 或 `"$0"` ）。
 	* `SHBuild_ToolDir` ：工具目录中的脚本目录（参见[脚本](Tools/Scripts.zh-CN.md)）。
-		* 默认值由脚本根据版本库所在目录确定。
-* 用于指定版本库中的资源：
-	* `SHBuild_BaseDir` : SHBuild 目录，是工具目录中提供 SHBuild 源代码的目录。
+		* 默认值由脚本根据存储库所在目录确定。
+* 用于指定存储库中的资源：
+	* `SHBuild_BaseDir` : SHBuild 目录，是工具目录中提供 SHBuild 的源代码的目录。
 		* 默认值按 `SHBuild_ToolDir` 初始化后的相对位置确定，为 `"$SHBuild_ToolDir/../SHBuild"`。
-	* `YSLib_BaseDir` ：YSLib 目录，即版本库的工作目录。
+	* `YSLib_BaseDir` ：YSLib 目录，即版本库检出后的工作目录。
 		* 默认值按 `SHBuild_ToolDir` 初始化后的相对位置确定，为 `"$SHBuild_ToolDir/../.."`。
 * 用于指定输出目录：
 	* `SHBuild_BuildDir` ：构建使用的中间输出文件路径。
@@ -509,6 +509,13 @@
 	* `SHBuild_Host_OS` ：宿主操作系统。
 		* 初始化的方式同 `SHBuild_Host_Arch` 。
 		* 默认值同 `SHBuild_Env_OS` 初始化后的值。
+	* `SHBuild_VCS_` 起始的变量：指定使用的版本控制系统。
+		* `SHBuild_VCS_hg` ：若非空，指定使用 [Mercurial](https://www.mercurial-scm.org/) 。
+		* `SHBuild_VCS_git` ：若非空，指定使用 [Git](http://git-scm.com/) 。
+		* 除非另行指定，若同时指定使用 Mercurial 和 Git 两者，则使用 Mercurial 。
+		* 指定使用版本控制系统是提示，不保证是实际的选择。具体使用前，脚本可能自动对可用性（命令行 `hg` 和 `git` 及当前工作目录是否位于对应的版本库）进行检查，当不满足要求时可能忽略提示。
+		* **原理** 若当前工作目录同时位于多个版本控制系统的版本库，使用提示可以明确选择其中之一。
+		* **注释** 本项目的[源代码可从 Mercurial 或 Git 中取得](GettingSources.zh-CN.md)。
 	* `SHBuild` 构建使用的变量：详见 SHBuild 的帮助信息。
 	* 其它构建脚本使用的变量：详见以下具体脚本的说明。
 
@@ -528,7 +535,7 @@
 
 　　NPLA1 脚本可被 SHBuild 调用。SHBuild 支持特定的选项作为 NPLA1 的脚本解释器。脚本解释器支持 NPLA1 脚本文件。此外，在 shell 脚本中，NPLA1 脚本代码可能以字符串的形式存储和被 SHBuild 调用。
 
-### 环境变量
+### NPLA1 环境变量
 
 　　NPLA1 脚本可使用和 shell 脚本通用的环境变量，如 `SHBuild` 。
 
@@ -547,9 +554,9 @@
 
 　　NPLA1 脚本可提供部分 shell 脚本中的同名函数。除非另行指定，这些函数的调用接口以及功能和 shell 脚本中的同名函数一致，但实现和以下行为不保证相同：
 
-* 出错时的诊断方式；
-* 缓存的变量及相关的输出提示信息；
-* 性能；
+* 出错时的诊断方式。
+* 缓存的变量及相关的输出提示信息。
+* 性能。
 * 影响的非公开环境变量等其它外部环境状态。
 
 　　作为公开接口的 NPLA1 函数另见 `doc/NPL.txt` 中的描述。
@@ -558,7 +565,7 @@
 
 　　一些开发脚本被用于构建。构建脚本的一般形式提供配置和生成阶段的自动化功能。
 
-　　配置阶段设置交互环境（典型地，通过执行命令前设置的环境变量）。
+　　配置阶段设置交互环境。典型地，通过执行命令前设置的环境变量指定可配置项。
 
 　　生成阶段调用合适的工具完成构建。
 
