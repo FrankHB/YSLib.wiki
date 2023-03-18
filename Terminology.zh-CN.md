@@ -78,11 +78,13 @@
 * [类](https://zh.wikipedia.org/zh-cn/%E7%B1%BB_%28%E6%95%B0%E5%AD%A6%29)(class) ：参见 NBG 集合论和范畴论。
 * 真类(proper class) ：参见 NBG 集合论和范畴论。
 * [二元关系](https://zh.wikipedia.org/zh-cn/%E4%BA%8C%E5%85%83%E5%85%B3%E7%B3%BB)(binary relationship) ：一种基于集合上定义的数学实体。
-* [等价关系](https://zh.wikipedia.org/zh-cn/%E7%AD%89%E4%BB%B7%E5%85%B3%E7%B3%BB)(equivalence relationship) ：自反的(reflexive) 、对称的(symentric) 和传递的(transitive) 的二元关系。
+* [等价关系](https://zh.wikipedia.org/zh-cn/%E7%AD%89%E4%BB%B7%E5%85%B3%E7%B3%BB)(equivalence relationship) ：[自反的(reflexive)](https://zh.wikipedia.org/zh-cn/%E8%87%AA%E5%8F%8D%E5%85%B3%E7%B3%BB) 、[对称的(symentric)](https://zh.wikipedia.org/zh-cn/%E5%AF%B9%E7%A7%B0%E5%85%B3%E7%B3%BB) 且[传递的(transitive)](https://zh.wikipedia.org/zh-cn/%E4%BC%A0%E9%80%92%E5%85%B3%E7%B3%BB) 二元关系。
+* [偏序关系](https://zh.wikipedia.org/zh-cn/%E5%81%8F%E5%BA%8F%E5%85%B3%E7%B3%BB)(paritial order relationship) ：自反的、[反对称的(asymentric)](https://zh.wikipedia.org/zh-cn/%E9%9D%9E%E5%AF%B9%E7%A7%B0%E5%85%B3%E7%B3%BB) 且传递的的二元关系。
+* [严格偏序关系](https://zh.wikipedia.org/zh-cn/%E5%81%8F%E5%BA%8F%E5%85%B3%E7%B3%BB)(paritial order relationship) ：[反自反的(irreflexive)](https://zh.wikipedia.org/zh-cn/%E8%87%AA%E5%8F%8D%E5%85%B3%E7%B3%BB#%E7%9B%B8%E5%85%B3%E6%A6%82%E5%BF%B5)、反对称的且传递的的二元关系。
 * [等价类](https://zh.wikipedia.org/zh-cn/%E7%AD%89%E4%BB%B7%E7%B1%BB)(equivalence class) ：等价关系划分集合得到的类。
 * 可计算性(computability) ：参见数学。
 	* 通常由 [Church-Turing 论题](https://zh.wikipedia.org/zh-cn/邱奇－图灵论题)定义。
-* 计算(computation) ：由可计算性定义的操作的等价类。
+* 计算(computation) ：由可计算性定义的操作的等价类，可表现为特定的外在的行为(behavior) 。
 * 计算模型(computation model) ：描述计算的模型，是对计算建模的结果。
 * 序列(sequence) ：有序集合。
 * 形式语义(formal semantics) ：使用形式化的方式表达的语义。
@@ -91,6 +93,14 @@
 * 计算复杂度(computational complexity) ：某个形式化计算模型中以有限的正整数作为模型决定的规模(metric) 作为参数的渐进(asymptotic) 性质确定的度量。
 	* 时间复杂度(time complexity) ：描述步骤规模的计算复杂度。
 	* 空间复杂度(space comlexity) ：描述存储规模的计算复杂度。
+* 并发(concurrency) ：计算的非确定性的(non-deterministic) 组合(composition) 的性质。
+	* 并发的(concurrent) ：已被并发方式组合的。
+* 并行(parallelism) ：确定性的(deterministic) 计算行为蕴含的可提升渐进效率(asymptotic efficiency) 而不改变计算预期的其它行为的性质。
+	* 并行的(parallel) ：已蕴含并行的。
+	* 可并行化的(parallelizable) ：允许改变而蕴含并行的。
+	* **注释** 渐进效率可使用渐进形式的复杂度描述。
+	* **注释** 一个表达渐进效率的具体例子是[大 O 记号(en-US)](https://en.wikipedia.org/wiki/Big_O_notation) 。
+* 二进制(binary) ：实数的二进位制表示格式。
 
 # 规范
 
@@ -120,6 +130,9 @@
 * 派生语言实现(derived language implementation) ：派生已有实现的部分或全部得到的语言实现。以下简作“派生实现”。
 * *<语言>* 实现环境(environment of implementation) ：对应特定语言实现的特定不变状态（对机器来说可以是配置项，对人来说不确定，所以一般忽略）的集合。
 * *<语言>* 互操作(interoperation) ：不同的语言实现环境中发生的交互。
+* *<语言>* 嵌入实现(embedded implemenation) ：在现有的其它语言实现上建立的可共享部分实现环境支持互操作的语言实现。
+* 宿主语言(host language) ：提供嵌入实现的现有实现中使用的语言。
+* 客户语言(guest language) ：嵌入实现中被宿主语言支持实现的语言。
 * 未定义的(undefined) ：可能导致违反[规范](#自指)的约束但语言规范同时没有要求提供任何可能影响[符合性](#非自指)的保证（如具有诊断消息）的。
 	* **注释** 表示置于语言规则下的行为等不可预测。
 * 良定义的(well-defined) ：明确地非未定义的。
@@ -146,22 +159,46 @@
 * 语法(syntax) ：以语言中的串作为基本元素，描述语言的字面(literal) 结构模式(pattern) 的语言规则，通常是文法的一部分。
 * 语义(semantics) ：非语法的考虑逻辑上的释义(interpretation) 或含义(meaning) 的规则、原理和过程，通常可被语法以外的文法描述并可约束含义的表达。
 * 实例(instance) ：具有代表性含义的集合的元素。
-* 代码(code)：任意有限的语言的实例片段组成的语法范畴。
+* 代码(code) ：任意有限的语言的实例片段组成的语法范畴。
 * 伪代码(pseudo code)：抽象语言实现的语言的代码。
 	* **注释** 习惯上和具体语言实现代码完全一致的代码可以不作为伪代码考虑。
 * 程序(program) ：具体语言实现接受的以代码表示的输入，或被变换后对应的输出。
-* 行为(behavior) ：语言实现或在满足符合性的具体语言实现中的程序的外部表现。基于可操作性考虑，一般仅约束实现的机器[接口](#非自指)。
+* 数据(data) ：程序处理的一般信息。
+	* **注释** 通常不直接作为代码处理。
+* 编码(encode) ：变换数据为确切格式的代码。
+	* **注释** 格式通常使用语言定义。
+* 解码(decode) ：变换确切格式的代码为数据。
+	* **注释** 编码和解码可以是对应可逆的。
+* 行为(behavior) ：语言实现或在满足符合性的具体语言实现中的程序的外部表现。
+	* 基于可操作性考虑，一般仅约束实现的机器[接口](#非自指)。
+	* **注释** 程序的行为是具体的[计算行为](#计算机科学)的实例。
 * 计算作用(computational effect) ：可被某个形式化计算模型描述的行为。
 * 翻译(translation) ：不同语言的程序之间的变换，可作为语言实现的形式。
 	* **注释** 输入和输出具有相同表示的恒等变换不被视为翻译。
+* IR（intermediate representation ，中间表示）：翻译过程中使用的和输入及输出都不同的表示。
+* 翻译器(translator) ：实现翻译的程序。
 * 运行(run) ：实现程序或组成程序的实体的行为的动作。
 * 加载(load) ：运行程序或组成程序的实体时从实现环境取得相关实体的动作，可蕴含创建这些实体的副本或翻译其中的代码到特定形式。
 * 执行(execute) ：处理程序或组成程序的实体，使这些实体或实体的副本作为资源被消费而蕴含这些实体被运行，同时可能蕴含消费实现环境的其它资源。
 	* **注释** 执行强调资源的消费，是运行的子集。资源被消费后不再可用。因此，除非同时蕴含资源的*再生(reclaim)* ，被执行的同一实体不预期被再次执行。再生资源包括实体加载时翻译或取得副本，及实现环境中补充的替代资源。
 * 解释(interpretation) ：通过不依赖显式指定的附加的程序翻译而直接运行表现行为的具体语言实现的形式。
+* 解释器(interpreter) ：实现解释的程序。
+	* **注释** 解释器是翻译器的真子集。
+* 编译(compilation) ：通过依赖显式指定的附加的程序翻译而运行翻译的输出表现行为的具体语言实现的形式。
+	* **注释** 典型的编译以生成 IR 作为附加的程序翻译过程。
+* 编译器(compiler) ：实现编译的程序。
+	* **注释** 编译器是翻译器的真子集。
 * 源语言(source language) ：翻译的输入的语言。
-* 目标语言(destination language) ：翻译的输入的语言。
+* 目标语言(target language) ：编译的输出的语言。
+* 转译器(transpiler) ：源语言和目标语言都能作为典型的源语言的翻译器。
+	* **注释** 或称为**源到源翻译器(source-to-source translator)** 。
+* 转译编译器(transcompiler) ：源语言和目标语言都能作为典型的源语言的编译器。
+	* **注释** 或称为**源到源编译器(source-to-source compiler)** 。
+	* **注释** 通常转译器需要明确的 IR ，所以都是转译编译器。
 * 源代码(source code) ：源语言编码的代码。
+* *<翻译>* 目标代码(target code) ：目标语言编码的代码。
+* 目标代码(code code) ：编译器输出的代码。
+	* **注释** 编译器输出的目标代码是翻译的目标代码的特例，一般具有[二进制](#计算机科学)编码。
 * 源程序(source program) ：形式为作为翻译的输入的源代码程序。
 * 复杂度(complexity) ：以程序的规模作为参数的关于程序的直接执行的[计算复杂度](#计算机科学)。
 * 元语言(metalanguage) ：描述其它语言的语言。
@@ -223,7 +260,7 @@
 
 ## 源代码
 
-　　[源代码](#程序设计语言)用于生成指定目标代码(target code) 。
+　　[源代码](#程序设计语言)用于生成指定目标代码。
 
 　　通常源代码以文件形式保存，即源代码文件(source code file) ，简称源文件(source file) 。
 
@@ -302,7 +339,7 @@
 
 　　环境模拟和程序模拟的主要差异为是否独立的、专用的宿主平台程序作为中介以维护目标平台和宿主平台的隔离。
 
-　　在一般意义上，**仿真(simulation)** 指对需要分析的问题建立的模型(model) 的过程、方法和机制，在软件工程以外也被称为模拟，如计算机模拟(computer simulation) 。对于以计算机系统为目标的仿真，建立的模型可以是具体的实物（包括硬件和软件），称为仿真器(simulator) 。以软件接口为主要操作方式实现的仿真器同时实现了环境模拟，但侧重不同：精确重现需要分析行为，而非实用的功能等价性和体系中的可替换性。
+　　在一般意义上，**仿真(simulation)** 指对需要分析的问题建立的[模型](#计算机科学)的过程、方法和机制，在软件工程以外也被称为模拟，如计算机模拟(computer simulation) 。对于以计算机系统为目标的仿真，建立的模型可以是具体的实物（包括硬件和软件），称为仿真器(simulator) 。以软件接口为主要操作方式实现的仿真器同时实现了环境模拟，但侧重不同：精确重现需要分析行为，而非实用的功能等价性和体系中的可替换性。
 
 ### 平台配置
 
