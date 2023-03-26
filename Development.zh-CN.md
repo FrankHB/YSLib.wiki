@@ -50,12 +50,16 @@
 
 　　不使用和 ISO C++03 以后被接受的特性不兼容的特性，包括但不限于：
 
-* 被取消的特性，如 `export` 关键字；
-* 在 ISO C++03 中标记为 deprecated 而在之后版本去除的特性，如 const char 数组类型左值到 char* 右值的转换，
-* 在 ISO C++03 中标记为 deprecated 但在之后版本重新取消 deprecated 的特性，如修饰命名空间作用域声明的 `static` ；
+* 被取消的特性，如 ISO C++03 后导出模板的 `export` 关键字。
+	* 不限制有条件使用的之后的其它特性，如 `export` 被作为模块。（当前不使用模块。）
+* 在 ISO C++03 中标记为 deprecated 而在之后版本去除的特性，如 `const char` 数组类型左值到 `char*` 右值的转换。
+* 在 ISO C++03 中标记为 deprecated 但在之后版本重新取消 deprecated 的特性，如修饰命名空间作用域声明的 `static` 。
 * 实现的 Defect Report ，如 [CWG 615](http://wg21.cmeerw.net/cwg/issue615) 。
+* 显式排除的特定的语言特性：
+	* [P0145R3](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2016/p0145r3.pdf) ：ISO C++17 指定的特定表达式的求值顺序。
+		* **注释** 使用 [G++ 的 `-fno-strong-eval-order` 选项](https://gcc.gnu.org/onlinedocs/gcc/C_002b_002b-Dialect-Options.html)可显式指定假定避免依赖这项特性。
 
-　　注意即使使用特定模式，一些实现也可能引入之后的 Defect Report 而不保证兼容，如 [GCC PR65890](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=65890) 。
+　　注意即使使用特定模式，一些实现也可能引入之后的 Defect Report 而不保证兼容，如 [GCC PR 65890](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=65890) 。
 
 　　关于精确的特性使用规则、具体使用及备选的特性的清单等，详见[标准使用（英文）](StandardUsing.en-US.md) 。
 
@@ -72,7 +76,7 @@
 * 标准库基于 ISO C++11 定义的宿主实现，并满足以下要求：
 	* **注释** 语言实现不需要是完整的宿主实现。
 	* 提供以下符合标准的整数类型：
-		* 定宽整数 `std::intN_t` 和 `std::uintN_t` （其中 N 为 8 、16 、32 或 64 ）。
+		* 定宽整数 `std::intN_t` 和 `std::uintN_t`（其中 N 为 8 、16 、32 或 64 ）。
 		* 类型 `std::uintptr_t` 。
 		* **注释** 定宽整数在 ISO C++11 中为可选支持。
 	* 满足以下实现定义行为的要求：
@@ -98,18 +102,28 @@
 
 　　假定 YSLib 实现和用户程序的代码满足以下要求：
 
-* 假定异常和标准库 RTTI 对象满足 ODR ，即使是在使用动态库的宿主实现中，但影响用户代码生成的实现的二进制约定（如 [ARM64](https://reviews.llvm.org/rL205139) ）除外。
+* 假定异常和标准库 RTTI 对象满足 ODR ，即使是在使用动态库的宿主实现中。
+	* 但影响用户代码生成的实现的二进制约定（如 [ARM64](https://reviews.llvm.org/rL205139) ）且不使用以下错误实现变通的情形除外。
 	* 这要求用户代码不依赖影响相关符号可见性而导致 ODR 失效的特性。
 		* 例如，这不允许如 `dlopen` 使用 `RTLD_LOCAL` 加载具有相关符号的库。
-	* 这允许 `std::type_info` 的比较操作的散列操作的高效实现。
-		* 使用 libstdc++ 时，需要定义宏 `__GXX_MERGED_TYPEINFO_NAMES` 为 `1` 。
-			* 这对应默认选项的[修改](https://gcc.gnu.org/viewcvs/gcc?view=revision&revision=149964) 。
-			* 一般不调整 `__GXX_TYPEINFO_EQUALITY_INLINE` ，使用默认选项。
-		* 其它实现暂不使用选项支持，以避免和二进制约定冲突。
+	* 这允许 `std::type_info` 的比较操作和散列操作的高效实现，并避免一些实现错误。
+		* 使用 libstdc++ (libsupc++) 时，需要重定义宏 `__GXX_TYPEINFO_EQUALITY_INLINE` 和宏 `__GXX_MERGED_TYPEINFO_NAMES` 为 `1` 。
+			* 这是对 `std::type_info` 比较操作的错误实现的变通。
+				* 参见 [GCC r179236](https://gcc.gnu.org/viewcvs/gcc?view=revision&revision=179236) 的修改。
+				* 参见 [GCC PR 103240](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=103240) 。
+			* 一般在编译器命令行中使用 `-U` 选项取消可能存在的预定义再使用 `-D` 选项重新显式定义，以避免预定义宏被重定义。
+			* 调整 `__GXX_TYPEINFO_EQUALITY_INLINE` 对启用 `__GXX_MERGED_TYPEINFO_NAMES` 是必要的。
+			* **注释** `__GXX_MERGED_TYPEINFO_NAMES` 默认值被[修改](https://gcc.gnu.org/viewcvs/gcc?view=revision&revision=149964) 以支持上述影响符号可见性的特性。
+		* 其它实现暂不使用选项支持，以避免和上述二进制约定冲突。
 			* libc++ 不支持另行调整，由实现根据平台环境指定 `_LIBCPP_HAS_NONUNIQUE_TYPEINFO` 。
-	* 链接时除实现的二进制约定，假定 `std::type_info` 相关的符号被共享。
+			* 另见以下关于 `std::type_info` 比较的限制。
+	* 链接时除上述二进制约定，假定 `std::type_info` 相关的符号被共享。
 		* 这不允许在实现生成以外显式地[隐藏相关的符号](https://stackoverflow.com/questions/19496643/using-clang-fvisibility-hidden-and-typeinfo-and-type-erasure)（如通过 `#pragma` 预处理指令或 `-fvisibility=hidden` 编译器命令行选项）。
 		* 这一般要求在兼容 GNU ld 的链接器在[命令行选项](https://sourceware.org/binutils/docs/ld/Options.html#Options)中使用 `--dynamic-list-cpp-typeinfo` 等方式导出相关符号（也允许但不要求使用 `-rdynamic` 或 `-export-dynamic` ）。
+* 不依赖 RTTI 的 `std::type_info` 对象在未命名命名空间中同名不同实体的比较结果：
+	* libc++ 没有正确支持这些比较，参见 [LLVM PR 34907](https://bugs.llvm.org/show_bug.cgi?id=34907)([LLVM GitHub issue 34255](https://github.com/llvm/llvm-project/issues/34255))。
+	* Clang++ [当前没有正确支持生成相关名称](https://github.com/llvm/llvm-project/issues/59790)。
+	* **注释** 在未命名命名空间的实体和命名命名空间的实体之间的比较不被涵盖。
 * 假定在标准库宏 `NDEBUG` 被定义的翻译单元中的代码不违反异常规范。
 	* 这允许改进代码生成，如使用 [G++ 的 `-fno-enforce-eh-specs` 选项](https://gcc.gnu.org/onlinedocs/gcc/C_002b_002b-Dialect-Options.html)。
 	* 程序应不依赖违反异常规范时调用标准库的函数的行为。否则，程序行为未定义。
@@ -136,14 +150,14 @@
 			* 在 YSLib 中仅被 `YSLib::ValueNode` 通过在 `std::map` 使用递归的键类型的实现从 b338\[2012-09-13] 起依赖。
 			* 因为使用 `ystdex::map` 替代 `std::map` ，从 b830\[2017-08-11] 起取消这个要求，不再依赖标准库实现提供的扩展特性。
 * 假定特定类型的特定操作无异常抛出（但不依赖异常规范的行为），包括：
-	* `std::function::swap` （ [LWG 2062](http://wg21.cmeerw.net/lwg/issue2062) 起有效）。
+	* `std::function::swap`（ [LWG 2062](https://wg21.cmeerw.net/lwg/issue2062) 起有效）。
 		* 因为使用 `ystdex::function` 替代 `std::function` ，从 b848\[2018-12-24] 起取消这个要求。
 
 ### 可选实现支持
 
 　　允许使用 ISO C++11 以后兼容最新标准草案的正式标准中的特性（可通过 `__cplusplus` 宏和 [SG10 建议的特性检查](https://isocpp.org/std/standing-documents/sd-6-sg10-feature-test-recommendations)判断）。
 
-### 其它
+### 扩展特性
 
 　　不依赖实现的方言扩展，但在确保实现能支持时，在特定的代码中可通过条件包含等方式选用。
 
@@ -180,7 +194,7 @@
 
 　　**外部依赖项**在构建项目的上下文中，指构建时可能使用的外部依赖，是不由本项目维护和单独发布的依赖项。
 
-　　YSLib 项目严格使用 ISO C++ 的子集和特定实现的可选的扩展。关于依赖的语言特性，参见[这里(en-US)](StandardUsing.en-US.md) 。
+　　YSLib 项目严格使用 ISO C++ 的子集和特定实现的可选的扩展。关于依赖的语言特性，参见以上[语言使用和实现要求](#语言使用和实现要求)的说明。
 
 　　在所有目标平台上，除了**系统库**外，外部依赖项是相同的，但可能使用不同的版本，也不一定按相同的配置构建。系统库的概念和 [GNU GPLv3](http://www.gnu.org/licenses/gpl.html) 的 [system library exception](http://www.gnu.org/licenses/gpl-faq.html#SystemLibraryException) 中的 system library 定义类似，在此指特定平台或操作系统提供运行时支持的、由特定第三方环境提供开发支持的外部依赖，例如提供特定平台的 ISO C++ 标准库部分实现的 libstdc++ 和提供 Windows API 实现的 GDI32 等。
 
@@ -233,7 +247,7 @@
 
 　　作为公开接口的模块是公开模块。公开模块的头文件在单独的目录中以便部署。
 
-　　按 ISO C 和 ISO C++ 规定，C 或 C++ 模块中存在的非头文件的源文件和包含的头文件构成一个 C 或 C++ （预处理）翻译单元，简称**单元**。注意这里包含的头文件不仅限于模块中的头文件。
+　　按 ISO C 和 ISO C++ 规定，C 或 C++ 模块中存在的非头文件的源文件和包含的头文件构成一个 C 或 C++（预处理）翻译单元，简称**单元**。注意这里包含的头文件不仅限于模块中的头文件。
 
 　　关于模块的进一步说明以及模块路径的形式文法和头文件依赖的基本规则，参见 YSLib 项目文档 `doc/ProjectRules.txt` 。
 
@@ -290,7 +304,7 @@
 	* 配置选项的文档参见[这里](http://clang.llvm.org/docs/ClangFormatStyleOptions.html)
 	* 通过命令行 `-style=` 指定使用选项文件 `Tools/YSLib.clang-format`
 	* **注意** 至少以下格式需要手动调整
-		* 在 [r278121](http://lists.llvm.org/pipermail/cfe-commits/Week-of-Mon-20160808/167367.html) 添加 [SpaceAfterTemplateKeyword 支持](https://reviews.llvm.org/D23317) 前 [只支持 `template <` 而不支持 `template<`](http://stackoverflow.com/questions/34423615/cpp-template-spacing-using-clang-format-3-6-not-working-as-expected)
+		* 在 [LLVM r278121](http://lists.llvm.org/pipermail/cfe-commits/Week-of-Mon-20160808/167367.html) 添加 [SpaceAfterTemplateKeyword 支持](https://reviews.llvm.org/D23317) 前 [只支持 `template <` 而不支持 `template<`](http://stackoverflow.com/questions/34423615/cpp-template-spacing-using-clang-format-3-6-not-working-as-expected)
 		* 行末的 `\` 前可能附加多个空格
 		* `{}` 会被拆分
 		* 部分宏会被作为块的起始叠加缩进
@@ -301,7 +315,7 @@
 	* 命令行示例（同时替换 `template <` ）： `find YBase YFramework YSTest -name "*.h" -o -name "*.hpp" -o -name "*. cpp" | xargs -i sh -c "clang-format -i -style=file {} && sed -bi 's/template </template</g' {}"`
 * `astyle`
 	* 可通过 MSYS2 包 `mingw-w64-i686-astyle` 或 `mingw-w64-x86_64-astyle` 安装，以下命令行以这里的 2.05.1 版本为基准测试
-	* （版本 2.05 ）命令行选项的文档参见[这里](http://astyle.sourceforge.net/astyle.html)
+	*（版本 2.05 ）命令行选项的文档参见[这里](http://astyle.sourceforge.net/astyle.html)
 		* `--help` 取得的文档可能[有问题](https://github.com/Alexpux/MINGW-packages/issues/1011)，`--delete-empty-lines` 对应的短选项应为 `-xe` 而不是 `-xd`
 	* 使用命令行选项 `-A1 -T -p -U -k1 -xj -xy -xC80`
 		* 短选项可以缩写
