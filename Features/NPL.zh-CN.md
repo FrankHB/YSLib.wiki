@@ -161,11 +161,11 @@
 	* \[R<sup>6</sup>RS] [Revised<sup>6</sup> Report on the Algorithmic Language Scheme](http://www.r6rs.org/final/r6rs.pdf)
 	* \[R<sup>6</sup>RS-Rationale] [Revised<sup>6</sup> Report on the Algorithmic Language Scheme -Rationale-](http://www.r6rs.org/final/r6rs-rationale.pdf)
 	* \[R<sup>7</sup>RS] [Revised<sup>7</sup> Report on the Algorithmic Language Scheme](https://small.r7rs.org/attachment/r7rs.pdf)
+* \[Fl91] Matthias Felleisen, [On the Expressive Power of Programming Languages](https://www.ccs.neu.edu/racket/pubs/scp91-felleisen.ps.gz), _Science of Computer Programming_ [Volume 17, Issues 1–3](https://www.sciencedirect.com/journal/science-of-computer-programming/vol/17/issue/1), December 1991, pp. 35–75.
 * \[EGAL] James Noble, Andrew P. Black, Kim B. Bruce, Michael Homer and Mark S. Miller, [The Left Hand of Equals](http://web.cecs.pdx.edu/~black/publications/egal.pdf), Onward! 2016: _Proceedings of the 2016 ACM International Symposium on New Ideas, New Paradigms, and Reflections on Programming and Software_, October 2016, pp. 224–237.
 * \[So90] Harald Søndergaard and Peter Sestoft, [Referential transparency, definiteness and unfoldability](http://www.itu.dk/people/sestoft/papers/SondergaardSestoft1990.pdf), [_Acta Informatica_](https://link.springer.com/journal/236) 27, 1990, pp. 505–517.
 * \[Rust] [The Rust Reference](https://doc.rust-lang.org/reference/index.html)
 	* 不定期更新。
-* \[Fl91] Matthias Felleisen, [On the Expressive Power of Programming Languages](https://www.ccs.neu.edu/racket/pubs/scp91-felleisen.ps.gz), _Science of Computer Programming_ [Volume 17, Issues 1–3](https://www.sciencedirect.com/journal/science-of-computer-programming/vol/17/issue/1), December 1991, pp. 35–75.
 * \[Fi94] Andrzej Filinski, [Representing Monads](https://dl.acm.org/doi/pdf/10.1145/174675.178047), POPL '94: _Proceedings of the 21st ACM SIGPLAN-SIGACT symposium on Principles of programming languages_, February 1994, pp. 446–457.
 * \[Hi90] Robert Hieb, R. Kent Dybvig and Carl Bruggema, [Representing Control in the Presence of First-Class Continuation](https://legacy.cs.indiana.edu/~dyb/pubs/stack.pdf), _ACM SIGPLAN Notices_, Volume 25, Issue 6, Jun. 1990, pp. 66–77.
 * \[Racket] [Racket Documentation](https://docs.racket-lang.org/)
@@ -341,6 +341,8 @@
 
 　　这种性质被称为*可有效计算性(effective computability)* ，或 *Turing 完备性(Turing completeness)* 。在可物理实现的计算普遍遵循 [Church–Turing 论题(Church–Turing thesis)](https://zh.wikipedia.org/zh-cn/%E9%82%B1%E5%A5%87%EF%BC%8D%E5%9B%BE%E7%81%B5%E8%AE%BA%E9%A2%98) 的情形下，这同时是*可计算性(computability)* 。以上性质一般不加分辨。
 
+　　具体的语言中允许的表达的可计算性是*表达能力(expressive power)* 。另见 \[Fl91] 。
+
 　　特定的场合要求更弱的性质。例如，类型检查等情形需要*全(total)* 计算而确保实现总是[可终止](#计算复杂度约定)。这种要求在完整的实现中可通过附加的设施（用户提供的标注或证明）保证，而不应通过系统设计的规则静态地排除，否则实现是不完整的。仅在作为领域特定语言时，通过从需求中排除可计算性，静态规则作为优化是被允许的。
 
 ##### 一致性
@@ -399,7 +401,7 @@
 
 　　封闭世界假定表面上可能简化实现，但在一般的模型中是不必要的，因为保持问题合规性的论域应已由清晰的需求描述规范，不应为此阻碍实现[变化的自由](#变化的自由)。
 
-　　使用封闭世界假定的一个主要实用意义是使模型在有限的信息下能推理出逻辑上更强的结论。在重视结论的知识系统中，这通常是一种优化；但在重视表达能力（而通过其它方式辅助求解问题）的通用模型中，这种前提是一种直接的限制。同时，封闭世界假定的优化不保证对所有输入有效，对否定输入还可能导出一些矛盾。
+　　使用封闭世界假定的一个主要实用意义是使模型在有限的信息下能推理出逻辑上更强的结论。在重视结论的知识系统中，这通常是一种优化；但在重视[表达能力](#完整性)（而通过其它方式辅助求解问题）的通用模型中，这种前提是一种直接的限制。同时，封闭世界假定的优化不保证对所有输入有效，对否定输入还可能导出一些矛盾。
 
 **注释**
 
@@ -493,6 +495,10 @@
 
 　　无限制的特例要求指定更多的附加规则避免潜在的违反一致性的风险，而违反这个要求。
 
+　　因为不需要特设只有对象语言中可用的规则，[复用元语言规则](#可复用性)有利于实现统一性。
+
+　　以统一的方式复用元语言和对象语言公共设施在[语法](../Terminology.zh-CN.md#计算机科学)设计上称为*光滑性(smoothness)* ，而这可推广到[语义](../Terminology.zh-CN.md#计算机科学)上（另见[正交性](#正交性)），以避免对*抽象能力(power of abstraction)* 的限制(\[Shu10] §1.1.2) 。
+
 **原理**
 
 　　在语言设计上，这类似 \[R<sup>n</sup>RK] 的设计原则 G1 ：
@@ -569,7 +575,7 @@
 
 　　这是[最小接口原则](#最小接口原则)和[关注点分离原则](#关注点分离原则)在接口设计上的应用。
 
-　　一般地，正交的设计使相同目的可使用更精简的接口组合方式实现。这也使接口具有更强的*抽象能力(power of abstraction)* 。
+　　一般地，正交的设计使相同目的可使用更精简的接口组合方式实现。这也使接口具有更强的[抽象能力](#统一性)。
 
 ### 方法论
 
@@ -1354,6 +1360,36 @@
 
 　　其它外部表示和内部表示的外延由派生实现定义。
 
+#### 同像性
+
+　　外部表示和内部表示可能部分共享相同的规则。这些表示是*同像的(homoiconic)* 。语言支持同像的表示及其有关特性的性质是[*同像性(homoiconicity)*](https://zh.wikipedia.org/zh-cn/%E5%90%8C%E5%83%8F%E6%80%A7) 。
+
+　　典型地，同像性允许复用代码和数据之间的表示。特别地，同像性允许对象语言中的代码作为数据(code as data) ，而不需要显式地处理为和代码不同的数据结构，显著简化[元编程](../Terminology.zh-CN.md#程序设计语言)的接口复杂性。
+
+　　除非另行指定，NPL 和派生实现不限制语言中任何不同表示之间可能具有的同像性。
+
+**原理**
+
+　　[存储程序的体系结构](https://zh.wikipedia.org/zh-cn/%E5%86%AF%C2%B7%E8%AF%BA%E4%BC%8A%E6%9B%BC%E7%BB%93%E6%9E%84)自然而普遍地依赖代码和数据具有相同的表示，以便有效地把存储的数据直接作为代码提供给控制部件。
+
+　　存储程序型计算机因此能自然地支持[自修改代码](https://zh.wikipedia.org/zh-cn/%E8%87%AA%E4%BF%AE%E6%94%B9%E4%BB%A3%E7%A0%81)。在更高层次的抽象中，高级语言可能改变这些性质的可用性，使其符合[最小接口原则](#最小接口原则)，符合安全设计的需要。
+
+　　但是，自修改程序在一些情形下仍然必要。为了[通用目的](#变化的自由)，这些设计应符合[易预测性](#易预测性)，而非完全禁止。
+
+　　通过语言规则指定的同像性不具有体系结构设计时依赖的具体数据表示容易引起非预期操作的风险，有必要作为公开特性。
+
+　　不需对代码和数据分别提供不同的特性有利于语言设计和使用的[简单性](#简单性)。
+
+　　这同时使对象语言不需要提供特设的对自身的*反射(reflection)* 特性，因为潜在可被反射的对象伴随一般的元编程无处不在而可被随时引入或排除，直至另行指定的规则限制这种能力。
+
+　　这也是使对象语言的设计符合[光滑性](#统一性)的主要机制。
+
+**注释**
+
+　　自修改程序在一般意义下对运行时生成代码的 JIT(just-in-time) [编译器](../Terminology.zh-CN.md) 是必要的。这有助于提升程序运行时性能。
+
+　　另行指定的规则包含显式的涉及表示的转换规则，例如[语法分析等阶段](#实现的执行阶段)可能转换外部表示为不同的（不确定种类的）内部表示，这些表示不保证其中的组成在变换前后一一对应。但是，NPL 规则没有明确指定破坏可能具有对应的规则，因此不同内部表示之间的非同像性仅在派生实现中可能指定。
+
 ### 演绎规则
 
 　　演绎系统具有的演绎规则决定演绎推理(deductive reasoning) 的输出。
@@ -1511,6 +1547,20 @@
 　　[同一性](#基本语义概念)在作为等价关系蕴含实体上的任何其它等价关系。被蕴含的等价关系可具有更多的限制条件。
 
 　　实体的同一性是普遍的，但不是普适的，它仍不足以在所有上下文中都被关注。
+
+　　同时，同一性无法保证在对象语言的所有实体上被实现；否则，会引起根本上显著的问题，限制[语言的可扩展性](#变化的自由)，而和[通用目的语言的一般属性](#形而上学)冲突：
+
+* 这类普遍同一性的具体判断依赖[外延性](https://zh.wikipedia.org/zh-cn/%E5%A4%96%E5%BB%B6%E6%80%A7)，实质上是语言要求的相等性。
+	* 这要求任意具体的实现通过已知的、有限的方式构造，直接破坏[封装性](#封装)。
+		* 特别地，在[函数](#函数)等实体上的定义体现[函数外延性(function existionality)](https://ncatlab.org/nlab/show/function+extensionality) ，非常依赖具体实体的构造。
+	* 即便不考虑实现细节，如 λ 演算这样较为简单（但足够有[表达能力](#完整性))）的形式系统，一般的外延性即是[不可判定的](https://zh.wikipedia.org/zh-cn/%E6%B1%BA%E5%AE%9A%E6%80%A7%E5%95%8F%E9%A1%8C)。
+		* **注释** 这种不可判定使某些具体编码具有不唯一的表示，如 [Church 数(en-US)](https://en.wikipedia.org/wiki/Church_encoding#Use) 。
+	* 尽管有的系统如[公理化集合论](https://zh.wikipedia.org/zh-cn/%E5%85%AC%E7%90%86%E5%8C%96%E9%9B%86%E5%90%88%E8%AE%BA)通过[公理语义](#形式语义方法)（具体地，[外延公理](https://zh.wikipedia.org/zh-cn/%E5%A4%96%E5%BB%B6%E5%85%AC%E7%90%86)）可以确切定义外延性，这同样依赖破坏封装的具体实现。
+	* 即便非通用目的语言也可能类似地因为外延性上的不可判定等问题，[存在充分理由拒绝默认提供函数外延性的等价谓词](https://github.com/coq/coq/wiki/extensional_equality)。
+* 进一步，为满足[简单性](#简单性)和[可用性](#可用性)，这自然地要求任意具体的实现是对象语言的源代码中可表达，而破坏语言的可扩展性。
+	* **注释** 例如，语言中不能引入隐藏具体实现细节的[互操作](../Terminology.zh-CN.md#规范)。
+	* **注释** 作为反例，λ 演算中的对象都被 λ 项编码。但这引起的限制在通用目的语言中无法接受。
+		* 例如，[原生的算术](https://zh.wikipedia.org/zh-cn/%E9%82%B1%E5%A5%87%E6%95%B0)在[算法复杂度意义上即是低效](https://en.wikipedia.org/wiki/Church_encoding#Use)的，而通过机器数等方式的实现在复杂度和常数上都更高效。但后者的实现依赖外部系统，不能表达为 λ 项。
 
 　　决定普适的等价谓词中蕴含的统一的等价关系是不可能的，因此语言中应允许共存多个等价谓词。具体等价谓词的设计可由派生实现及语言的用户提供。
 
@@ -1689,7 +1739,7 @@
 
 　　续延可由符合[项规约系统](#项重写系统)的[规约步骤](#规约规则和求值)的集合或未指定的其它形式的[表示](#基本语义概念)。
 
-　　不同形式的续延的调用都能具有类似的控制作用，但表达能力不尽相同。
+　　不同形式的续延的调用都能具有类似的控制作用，但[表达能力](#完整性)不尽相同。
 
 　　有界续延可从无界续延或有界续延通过添加*续延界限(delimiter)* （或称为*提示(prompt)* ）派生。派生的结果是原续延的一部分，表达原续延对应的计算的*子计算(subcomputation)* ，又称*部分续延(partial continuation)* 。
 
@@ -2972,7 +3022,7 @@ C ::= [] | Ce | vC
 * 为了描述类型规则，外在解释最终需要在整个系统中引入和对象语言不同的[元语言](../Terminology.zh-CN.md#程序设计语言)，而增加复杂性。
 	* 即便存在强调可扩展的对象语言（如 [MLPolyR](https://arxiv.org/abs/0910.2654)），至少语言规范中定义的元语言没有被证明可以和被描述类型规则的对象语言合并。
 	* 即便能证明可以合并，这种方式也显著地大大增加了设计的复杂性，违反[避免不必要付出的代价](#避免不必要付出的代价)。
-	* 根本上，这种方式损害对象语言设计的*光滑性(smoothness)* (\[Shu10] §1.1.2) ，很可能大大削弱对象语言的[可用性](#可用性)。
+	* 根本上，这种方式损害对象语言设计的[光滑性](#统一性)，很可能大大削弱对象语言的[可用性](#可用性)。
 * 没有确切的充分依据证明引入类型系统带来的性质是通过非类型论的直接扩展演绎系统的方式不能实现或者其实现有现实困难的。
 	* 因此先验地要求类型的存在缺乏必要性。即便可实现需求，在通用目的上通常是舍近求远的过度设计。
 	* 即便引入类型的方式有现成的工程实践而可以提升工程效率，也可能是[过早的优化](#避免不成熟的优化)。
