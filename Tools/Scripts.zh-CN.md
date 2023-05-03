@@ -511,20 +511,22 @@ LDFLAGS_OPT_DBG=' '
 
 　　默认值为 `-O3` 。
 
-### 变量 C_CXXFLAGS_WARNING
+### 函数 SHBuild_Get_C_CXXFLAGS_WARNING
 
-　　C 和 C++ 编译器共用的警告命令行选项。
+　　取 C 和 C++ 编译器共用的警告命令行选项的默认值。
 
-　　默认值包括以下列表中的内容：
+　　结果包括以下列表中的内容：
 
 * `-Wall`
 * `-Wcast-align`
 * `-Wdeprecated`
 * `-Wdeprecated-declarations`
+* `-Wdouble-promotion`
 * `-Wextra`
 * `-Wfloat-equal`
 * `-Wformat=2`
 * `-Winvalid-pch`
+* `-Wlogical-op`
 * `-Wmissing-declarations`
 * `-Wmissing-include-dirs`
 * `-Wmultichar`
@@ -532,20 +534,32 @@ LDFLAGS_OPT_DBG=' '
 * `-Wredundant-decls`
 * `-Wshadow`
 * `-Wsign-conversion`
+* `-Wsuggest-attribute=const`
+* `-Wsuggest-attribute=noreturn`
+* `-Wsuggest-attribute=pure`
+* `-Wtrampolines`
 
-　　使用符合项目要求支持的 Clang++ 和 G++ 应支持这些选项。
+　　通过检查 C++ 编译器和版本已知不支持的选项会被替换为其它功能近似的选项或被排除。
+
+**注释** 当前仅检查 C++ 编译器，假定 C 编译器和 C++ 编译器版本对应一致（即 G++ 蕴含 GCC ，Clang++ 蕴含 Clang ）。
+
+### 变量 C_CXXFLAGS_WARNING
+
+　　C 和 C++ 编译器共用的警告命令行选项。
+
+　　默认值是调用[函数 `SHBuild_Get_C_CXXFLAGS_WARNING`](#函数-shbuild_get_c_cxxflags_warning) 得到的值。
 
 ### 变量 C_CXXFLAGS_IMPL_WARNING
 
 　　和特定实现相关的 C 和 C++ 编译器共用的警告命令行选项。
 
-　　默认值包括若干特定实现的选项。
+　　默认值为空值。
 
 ### 变量 CXXFLAGS_IMPL_WARNING
 
 　　和特定实现相关的 C++ 编译器警告命令行选项。
 
-　　默认值包括若干特定实现的选项。
+　　默认值为空值。
 
 ### 变量 CXXFLAGS_IMPL_COMMON
 
@@ -581,7 +595,10 @@ LDFLAGS_OPT_DBG=' '
 
 　　C 编译器警告命令行选项。
 
-　　默认值为 `$C_CXXFLAGS_WARNING $C_CXXFLAGS_IMPL_WARNING` 。
+　　默认值包含以下列表中的内容：
+
+* 变量 `C_CXXFLAGS_WARNING` 的内容
+* 变量 `C_CXXFLAGS_IMPL_WARNING` 的内容
 
 ### 变量 CXXFLAGS_STD
 
@@ -589,18 +606,38 @@ LDFLAGS_OPT_DBG=' '
 
 　　默认值为 `-std=c++11` 。
 
-### 变量 CFLAGS_WARNING
+### 函数 SHBuild_Get_CXXFLAGS_WARNING
 
-　　C 编译器警告命令行选项。
+　　取 C++ 编译器的警告命令行选项的默认值。
 
-　　默认值包含以下列表中的内容：
+　　结果包括以下列表中的内容：
 
-* 变量 `CFLAGS_WARNING` 的内容
+* 变量 `C_CXXFLAGS_WARNING` 的内容
+* 变量 `C_CXXFLAGS_IMPL_WARNING` 的内容
+* `-Wconditionally-supported`
 * `-Wctor-dtor-privacy`
+* `-Wdeprecated`（仅当旧版本 GCC 中这个选项支持 C++ 但不支持 C 时）
+* `-Wno-deprecated-register`
+* `-Wno-mismatched-tags`
+* `-Wno-missing-braces`（仅当 Clang++ < 6.0 ，作为[这个问题](https://bugs.llvm.org/show_bug.cgi?id=21629)的变通）
 * `-Wnon-virtual-dtor`
 * `-Woverloaded-virtual`
 * `-Wsign-promo`
+* `-Wshorten-64-to-32`
+* `-Wstrict_null_sentinal`
+* `-Wsuggest-final-methods`
+* `-Wsuggest-final-types`
+* `-Wweak-vtables`
+* `-Wzero-as-null-pointer-constant`
 * 变量 `CXXFLAGS_IMPL_WARNING` 的内容
+
+　　除以上变量中的内容外，通过检查 C++ 编译器和版本已知不支持的选项会被替换为其它功能近似的选项或被排除。
+
+### 变量 CXXFLAGS_WARNING
+
+　　C++ 编译器警告命令行选项。
+
+　　默认值是调用[函数 `SHBuild_Get_CXXFLAGS_WARNING`](#函数-shbuild_get_cxxflags_warning) 得到的值。
 
 ### 变量 CXXFLAGS_OPT_DBG
 
@@ -667,6 +704,11 @@ LDFLAGS_OPT_DBG=' '
 * `LD`
 	* 默认值为变量 `CXX` 的值。
 
+　　以下只读变量在初始化配置时被初始化：
+
+* `SHBuild_CXX_Name` ：C++ 编译器名称，在指定 `AR` 的值前初始化。参见函数 `SHBuild_CheckCXX` 。
+* `SHBuild_CXX_Version` ：C++ 编译器版本号。参见函数 `SHBuild_CXX_GetVersion` 。
+
 　　**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到安装路径下的 `bin` 目录下。
 
 ### 函数 SHBuild_CheckCompiler
@@ -693,11 +735,57 @@ LDFLAGS_OPT_DBG=' '
 
 ### 函数 SHBuild_CheckCXX
 
-　　尝试调用参数指定的编译器以检查 C++ 编译器风格。结果是以下之一：
+　　尝试调用参数指定的编译器以检查 C++ 编译器名称。结果是以下之一：
 
 * 空值（不支持的编译器）
 * `Clang++`
 * `G++`
+
+### 函数 SHBuild_CC_CheckSimple
+
+　　尝试调用 `"$CC"` 指定的编译器以管道输入的最小程序检查 C 编译器命令行调用。
+
+　　最小程序是 `int main(void){return 0;}` 。
+
+　　结果是以下之一：
+
+* 成功时：`success` 。
+* 失败时：空。
+
+### 函数 SHBuild_CXX_CheckSimple
+
+　　尝试调用 `"$CXX"` 指定的编译器以管道输入的最小程序检查 C 编译器命令行调用。
+
+　　最小程序是 `int main(){}` 。
+
+　　结果是以下之一：
+
+* 成功时：`success` 。
+* 失败时：空。
+
+### 函数 SHBuild_CC_GetVersion
+
+　　尝试调用 `"$CC"` 指定的编译器以管道输入的程序取 C 编译器版本号。
+
+　　结果是以下之一：
+
+* 成功时：GCC 或 Clang 版本号的 `X.Y.Z` 转换为 `X * 10000 + Y * 100 + Z` 的数值的字符串。
+* 失败时：空。
+
+**已知缺陷** 不支持无法取得 `__GNUC_PATCHLEVEL__` 的旧版本 GCC 。
+**已知缺陷** 不支持 Apple Clang 。
+
+### 函数 SHBuild_CXX_GetVersion
+
+　　尝试调用 `"$CXX"` 指定的编译器以管道输入的程序取 C++ 编译器版本号。
+
+　　结果是以下之一：
+
+* 成功时：G++ 或 Clang++ 版本号的 `X.Y.Z` 转换为 `X * 10000 + Y * 100 + Z` 的数值的字符串。
+* 失败时：空。
+
+**已知缺陷** 不支持无法取得 `__GNUC_PATCHLEVEL__` 的旧版本 GCC 。
+**已知缺陷** 不支持 Apple Clang 。
 
 ## Tools/Scripts/SHBuild-self-host.sh
 
