@@ -302,21 +302,19 @@ SHBuild_PrepareBuild
 
 　　通过参数指定的操作系统和体系结构名，并结合环境变量，确定平台名称，检查非空并返回。
 
-　　当前支持的结果包括：
+　　第一个和第二个参数分别指定操作系统名和体系结构名，接受的取值参见函数 `SHBuild_CheckUName` 。
 
-* MinGW64
-* MinGW32
-* MinGW_Clang64
-* MinGW_Clang32
-* MinGW_UCRT64
-* MinGW_ClangARM64
-* 第一个参数指定的操作系统名
+　　当前 `Win32` 系统外的结果和 `SHBuild_CheckUName` 初始化 `SHBuild_Env_OS` 的结果一致。处理如下：
 
-　　当前 `Win32` 系统外的结果和 `SHBuild_CheckUName` 初始化 `SHBuild_Env_OS` 的结果一致。否则，处理如下：
-
-* 若环境变量 `MSYSTEM` 设置为 `MINGW64` 或 `MINGW32` ，结果对应为 `MinGW64` 或 `MinGW32` 。
-* 否则，若操作系统名为 `Win32` ：
-	* 若体系结构为 `x86_64` ，则结果为 `MinGW64` 。
+* 若操作系统名为 `Win32` ：
+	* 若环境变量 `MSYSTEM` 设置为 [MSYS2 支持的环境](https://www.msys2.org/docs/environments/)，结果对应如下：
+		* `MINGW64`：`MinGW64` 。
+		* `MINGW32`：`MinGW32` 。
+		* `CLANG64`：`MinGW_Clang64` 。
+		* `CLANG32`：`MinGW_UCRT64` 。
+		* `CLANGARM64`：`MinGW_ClangARM64` 。
+		* `UCRT64`：`MinGW_UCRT64` 。
+	* 否则，若体系结构为 `x86_64` ，则结果为 `MinGW64` 。
 	* 否则，结果为 `MinGW32` 。
 * 否则，结果为操作系统名。
 
@@ -694,15 +692,17 @@ LDFLAGS_OPT_DBG=' '
 　　以下可在环境外部配置，在值确定后被导出：
 
 * `CC`
-	* 默认值为 `gcc` 。
+	* 若操作系统为 `Win32` 且 `MSYSTEM` 指定为默认使用 llvm 工具链（即 Clang ）的环境，默认值为 `clang` ，否则为 `gcc` 。
 * `CXX`
-	* 默认值为 `g++` 。
+	* 若操作系统为 `Win32` 且 `MSYSTEM` 指定为默认使用 llvm 工具链（即 Clang++ ）的环境，默认值为 `clang++` ，否则为 `g++` 。
 * `AR`
 	* 默认值为变量 `CXX` 指定的 C++ 编译器确定的自动检测结果；若非 Clang++ 和 G++ ，则使用 `ar` 。
 * `ARFLAGS`
 	* 默认值为 `rcs` 。
 * `LD`
 	* 默认值为变量 `CXX` 的值。
+
+　　关于 `MSYSTEM` 指定的环境和使用的工具链的对应关系，参见 [MSYS2 支持的环境](https://www.msys2.org/docs/environments/)；关于支持的 `MSYSTEM` 的值和 MSYS2 环境，另见函数 `SHBuild_Platform_Detect` 。
 
 　　以下只读变量在初始化配置时被初始化：
 
@@ -717,7 +717,9 @@ LDFLAGS_OPT_DBG=' '
 
 　　检查编译器时，首先排除参数指定的编译器不可执行的情形，然后通过尝试编译以参数指定的源程序进行。
 
-　　前四参数分别指定编译器的路径、尝试编译的源程序、检查成功时输出的结果和检查失败时输出的结果，之后的参数指定编译选项。
+　　前四参数分别指定编译器的路径、尝试编译的源程序、检查成功时输出的结果和检查失败时输出的结果，之后的参数指定编译选项和源文件。选项和源文件参数中，应在语言选项（如 `-xc++` ）后出现一次表示输入源程序的 `-` 。
+
+**注释** 这允许自由安排参数中 `-` 的顺序。一般地，`-` 应出现在 `-xc++` 等参数之后，而出现在链接的库选项之前（如有）。若指定链接的其它库选项在 `-` 之前，其中的符号在使用 GNU ld 等对出现顺序敏感的链接器时，无法在源程序中引用而链接失败。
 
 　　检查前断言前两个参数非空。指定编译选项的参数为空时，第三和第四参数可能不提供或为空。
 
