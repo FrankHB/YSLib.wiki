@@ -706,7 +706,7 @@ LDFLAGS_OPT_DBG=' '
 
 　　以下只读变量在初始化配置时被初始化：
 
-* `SHBuild_CXX_Name` ：C++ 编译器名称，在指定 `AR` 的值前初始化。参见函数 `SHBuild_CheckCXX` 。
+* `SHBuild_CXX_Name` ：C++ 编译器名称，在确定 `CXXFLAGS` 和 `AR` 等配置变量的默认值值前初始化。参见函数 `SHBuild_CheckCXX` 。
 * `SHBuild_CXX_Version` ：C++ 编译器版本号。参见函数 `SHBuild_CXX_GetVersion` 。
 
 　　**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到安装路径下的 `bin` 目录下。
@@ -887,7 +887,11 @@ SHBuild_CheckPCH "$INCLUDE_PCH" "$SHBuild_PCH_stdinc_h"
 	* 生成变量默认值的选项之间的空白符可能不同（通常可确保为一个空格）。
 	* 附加支持构建应用的配置，在导出的变量的默认值中添加扩展的选项（参见以下相关说明）替换 shell 脚本中指定的默认值（可影响其它默认值）。
 	* 附加检查 [sanitizer](https://github.com/google/sanitizers/wiki) 。参见以下相关章节的说明。
-* 支持更多变量和默认值。除非另行指定，这些变量在构建环境变量检测中使用。参见以下各节。
+* 支持更多变量和默认值。
+	* 除非另行指定，这些变量在构建环境变量检测中使用。参见以下各节。
+	* 在构建动态库或应用程序时，使用空 `C_CXXFLAGS_GC` 值。
+		* **原理** 这些选项[影响编译时代码生成，不总是优化的](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html)。对静态库，因为始终无法预测可能需要排除的定义，启用这些选项是合理的。否则，通常从源代码直接确保排除冗余定义更有效。
+		* **注释** `LDFLAGS_GC` 的值仍被保持。对使用空的 `C_CXXFLAGS_GC` 值构建的目标文件这没有预期的作用，但对其它情形（典型地，静态库）仍然有效。
 * 提供部分和 shell 脚本不同的函数，详见版本库中的 `doc/NPL.txt` 。
 
 　　这个脚本被 `Tools/Scripts/SHBuild-YSLib-build.txt` 加载，并被 `Tools/install-sysroot.sh` 间接调用。
