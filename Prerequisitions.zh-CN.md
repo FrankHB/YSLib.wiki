@@ -16,7 +16,7 @@
 
 　　若不使用特定的特性或构建平台，构建环境的部分要求是可选的。
 
-　　以下各节的环境配置以“宿主平台/目标平台(目标平台名)”为标题指定，其中目标平台名是正式的配置名称（也在其它项目文档中作为配置名称使用），若和平台一致则被省略；其它平台的标识当前仅为明确开发流程，在用户文档中使用。对宿主平台和目标平台两者一致的情形，只标识一个平台。关于“平台”的一般含义，参见[术语](Terminology.zh-CN.md)。
+　　以下各节的环境配置以“[宿主平台](Terminology.zh-CN.md#环境)/[目标平台](Terminology.zh-CN.md#环境)(目标平台名)”为标题指定，其中目标平台名是正式的配置名称（也在其它项目文档中作为配置名称使用），若和平台一致则被省略；其它平台的标识当前仅为明确开发流程，在用户文档中使用。对宿主平台和目标平台两者一致的情形，只标识一个平台。关于“平台”的一般含义，参见[术语](Terminology.zh-CN.md)。
 
 ## 公共构建环境
 
@@ -103,7 +103,7 @@
 
 　　环境变量 `DEVKITARM` 指定一个 POSIX 路径，其中的 `bin` 子目录下包括工具。示例（ POSIX shell 使用 Windows 路径）：
 
-```
+```shell
 export DEVKITARM=/C/devkitPro/devkitARM
 ```
 
@@ -111,7 +111,7 @@ export DEVKITARM=/C/devkitPro/devkitARM
 
 　　devkitPro 在 Windows 下提供 MSYS ，在 devkitPro 安装目录下 `msys/bin` 包含 `bash` 等程序。可把此路径添加到环境变量 `PATH` 。也可使用 MSYS2 替代。
 
-　　发布和一般提交时仅测试 devkitPro 最新版本，目标平台三元组 arm-none-eabi。
+　　发布和一般提交时仅测试 devkitPro 最新版本，目标平台[三元组](Terminology.zh-CN.md#平台标识) arm-none-eabi。
 
 ## PC(Win32)
 
@@ -119,9 +119,9 @@ export DEVKITARM=/C/devkitPro/devkitARM
 
 　　但以下的部分信息和 MinGW 通用。
 
-### Windows 子系统(subsystem)
+### Windows 子系统
 
-　　[Windows NT 内核以上支持不同的称为*子系统* 的用户模式运行时环境](http://zh.wikipedia.org/zh-cn/Windows_NT%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84) ，主要包括 Win32 子系统、OS/2 子系统和 POSIX 子系统。
+　　[Windows NT 内核以上支持不同的称为*子系统(subsystem)* 的用户模式运行时环境](http://zh.wikipedia.org/zh-cn/Windows_NT%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84) ，主要包括 Win32 子系统、OS/2 子系统和 POSIX 子系统。
 
 　　因为标准库实现以及 YFramework 的部分组件依赖 Win32 API ，YSLib 在 Windows 上的实现依赖 Win32 子系统。
 
@@ -135,7 +135,7 @@ export DEVKITARM=/C/devkitPro/devkitARM
 
 　　GCC 的**预编译头文件不保证对系统兼容**：升级系统后可能出现错误，例如升级 Windows 10 1803 以后的系统，使用旧的预编译头文件（而不更改编译器二进制文件），可能出现以下内部错误：
 
-```
+```text
 internal error in mingw32_gt_pch_use_address, at config/i386/host-mingw32.c:184: MapViewOfFileEx: 试图访问无效的地址。
 ```
 
@@ -151,13 +151,13 @@ internal error in mingw32_gt_pch_use_address, at config/i386/host-mingw32.c:184:
 
 ## PC(MinGW32)
 
-　　MinGW32 包含 32 位和 64 位宿主和目标平台。关于 MinGW 或 MinGW32 的称谓，参见[这里](https://github.com/FrankHB/pl-docs/blob/master/zh-CN/mingw-vs-mingw-v64.md)的说明。
+　　MinGW32 包含 32 位和 64 位[宿主和目标平台](Terminology.zh-CN.md#环境)。关于 MinGW 或 MinGW32 的称谓，参见[这里](https://github.com/FrankHB/pl-docs/blob/master/zh-CN/mingw-vs-mingw-v64.md)的说明。
 
 　　支持的构建环境：
 
 * 目标 32 位(i686) MinGW GCC 工具链。
 	* 支持不同的 MinGW 运行时
-		* [MinGW-W64](https://sourceforge.net/projects/mingw-w64/) （目标三元组 i686-w64-mingw32 ）。
+		* [MinGW-W64](https://sourceforge.net/projects/mingw-w64/) （目标平台[三元组](Terminology.zh-CN.md#平台标识) i686-w64-mingw32 ）。
 		* [MinGW.org](http://mingw.org/) （目标平台三元组 i686-pc-mingw32 ）
 	* 要求标准库多线程支持，否则只支持构建 YBase ，不支持构建 YFramework 。
 		* 当前 [GCC 官方](https://gcc.gnu.org)的 libstdc++ 只提供 POSIX 线程模型的支持，不支持 Win32 线程模型。
@@ -254,7 +254,7 @@ internal error in mingw32_gt_pch_use_address, at config/i386/host-mingw32.c:184:
 * 确保能搜索到正确的 MinGW 编译器。
 	* 可以进入 Shell 执行命令 `/usr/bin/which gcc` ，确定输出的结果为 MinGW 编译器（默认为 `/mingw32/bin/gcc.exe` 和 `/mingw64/bin/gcc.exe` 之一）而不是 MSYS 编译器（默认为 `/usr/bin/gcc.exe` ）
 	* 若已确保 MSYS 根目录下 `/usr/bin` 目录在环境变量 `PATH` 中，直接进入 `cmd` 或 Shell 直接执行 `which gcc` ，方法和效果与上述方法相同
-	* 可以直接在命令行执行 `gcc -v` 查看输出，确认 `Target: ` 带有后缀 `-w64-mingw32`
+	* 可以直接在命令行执行 `gcc -v` 查看输出，确认 `Target:` 带有后缀 `-w64-mingw32`
 * 建议手动执行 `pacman -Syu` 自行升级，或 `pacman -S` 安装所需的包的最新版本
 * 若用于构建 YSLib ，建议[获取源代码](GettingSources.zh-CN.md)后，进入 `bash` （此处也可以使用其它 Shell ）后运行 POSIX Shell 脚本 `Tools/msys2-pacman-update.sh` 以确保 YSLib 构建需要的依赖项被安装
 	* 脚本不会重复安装已经安装的包
@@ -267,7 +267,7 @@ internal error in mingw32_gt_pch_use_address, at config/i386/host-mingw32.c:184:
 
 　　若 `pacman` 下载过慢，可用文本编辑器打开 MSYS 根目录下的 `/etc/pacman.d` 中的配置文件，编辑对应的镜像地址。如对于 32 位的 MinGW 包，在 `mirrorlist.mingw32` 的其它非注释行之前插入：
 
-```
+```mirrorlist
 ## 清华大学 TUNA 镜像（ 2016-09-23 已变更，注意大小写）
 Server = http://mirrors.tuna.tsinghua.edu.cn/msys2/mingw/i686
 ## 中国科学技术大学开源软件镜像（之前曾停止更新，最后更新 2015-06-18 ；2015-11-01 已恢复）
@@ -293,13 +293,13 @@ Server = http://mirror.bit.edu.cn/msys2/REPOS/MINGW/i686
 
 　　如果确定只使用少数程序，在命令行指定替换。例如 x86_64 的 MSYS2 bash 环境中使用 i686 MinGW32 GCC ，指定 LTO 调用的 `make` ：
 
-```
+```shell
 export MAKE=/path-to-another-msys2-root/mingw32/make
 ```
 
 　　或直接替换所有 `make` ：
 
-```
+```shell
 export make=/path-to-another-msys2-root/mingw32/make
 ```
 
@@ -335,9 +335,9 @@ export make=/path-to-another-msys2-root/mingw32/make
 
 　　当前未测试。
 
-### Windows 子系统(subsystem)
+### Windows 子系统
 
-　　基本内容参见以上 PC(Win32) 平台关于 Windows 子系统(subsystem) 的介绍。
+　　基本内容参见以上 [PC(Win32) 平台](#pcwin32)关于 [Windows 子系统](#windows-子系统)的介绍。
 
 　　在 MinGW 工具链的命令行中，选项 `-mconsole` 和 `-mwindows` 对应 Microsoft VC++ 工具链的子系统选项。若没有指定，一般默认为前者。通常 `-mwindows` 隐式使用一些附加的库，如 `-lgdi32 -lcomdlg32` 。和 VC++ 不同，当前使用的 MinGW 实现一般可以支持统一使用 `main` 作为入口，不需要特别修改。
 
@@ -347,7 +347,7 @@ export make=/path-to-another-msys2-root/mingw32/make
 
 　　支持的构建环境：
 
-* Android 开发环境（仅测试 Windows x64 宿主环境），包括：
+* Android 开发环境（仅测试 Windows x64 [宿主环境](Terminology.zh-CN.md#环境)），包括：
 	* 使用 `make` 的公共构建环境。
 	* JDK（仅测试 Oracle JDK 1.8 ；注意 Android 仅支持部分 Java 8 特性）。
 	* Android SDK 。
@@ -360,7 +360,7 @@ export make=/path-to-another-msys2-root/mingw32/make
 * Android 模拟器，运行操作系统 Android 5 （对应 API level 21 ），或更高版本（未测试，可能有兼容性问题）。
 * 物理设备，操作系统要求同上（未正式测试，可能有兼容性问题）。
 
-# PC/Linux
+## PC/Linux
 
 　　当前仅用于可移植性测试。要点：
 

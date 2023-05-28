@@ -132,7 +132,7 @@ yassume(&pnl == FetchContainerPtrOf(ctl)); // 宏 yassume 由 YBase 提供，默
 
 ### 顶层窗口(top level window)
 
-　　部件最终需要通过顶层部件的 `UI::Paint` 事件被显示。在独立实现中，顶层部件一般是模块 YSLib::UI::YDesktop 提供的 `UI::Desktop` 。在宿主实现中，由于需要和宿主环境的 GUI 集成，使用不同的接口。在一个有桌面环境的宿主平台中，这样的顶层部件一般称为**顶层窗口**。
+　　部件最终需要通过顶层部件的 `UI::Paint` 事件被显示。在独立实现中，顶层部件一般是模块 YSLib::UI::YDesktop 提供的 `UI::Desktop` 。在[宿主实现](../Terminology.zh-CN.md#环境)中，由于需要和[宿主环境](../Terminology.zh-CN.md#环境)的 GUI 集成，使用不同的接口。在一个有桌面环境的宿主平台中，这样的顶层部件一般称为**顶层窗口**。
 
 　　Helper 模块对顶层窗口提供了和平台相关的实现。通过模块 Helper::HostedUI 提供的函数 Host::ShowTopLevel 使一个部件成为一个顶层窗口。
 

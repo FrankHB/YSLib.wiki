@@ -62,9 +62,9 @@ V0.6 起不单独提供头文件，可使用源代码包或 Sysroot 包代替。
 
 　　V0.6(build 600) 起[版本库中不再保持二进制文件](Development.zh-CN.md)。源代码包 `src-*.7z` 中包括已经编译的外部依赖项。此外，各个平台目录下的 `External-*.7z` 单独对依赖项打包，可参照前文中的位置自行放置。
 
-## [Sysroot](Sysroot.zh-CN.md)
+## Sysroot
 
-　　b600 起提供在 release 配置下构建部署的 MinGW Sysroot ，包名为 `Sysroot` 。
+　　自 build 600 起提供在 release 配置下构建部署的 MinGW [Sysroot](Sysroot.zh-CN.md) ，包名为 `Sysroot` 。
 
 　　因为归档文件限制，符号链接压缩为空文件。如需使用符号链接位置的库，可以手动恢复，流程参见[构建脚本](Tools/Scripts.zh-CN.md)。
 
@@ -72,9 +72,9 @@ V0.6 起不单独提供头文件，可使用源代码包或 Sysroot 包代替。
 
 　　源代码中默认构建的[测试用示例项目](Features.zh-CN.md)，按内容命名为 YReader 。
 
-## [YDE](YDE.zh-CN.md)
+## YDE
 
-　　b600 起提供 release 配置下在 Sysroot 上构建的 YDE 合集，包名为 `YDE` 。
+　　自 build 600 起提供 release 配置下在 Sysroot 上构建的 [YDE](YDE.zh-CN.md) 合集，包名为 `YDE` 。
 
 　　其中的可执行文件依赖 YBase 和 YFramework 动态库。
 
@@ -84,7 +84,9 @@ V0.6 起不单独提供头文件，可使用源代码包或 Sysroot 包代替。
 
 ## 基本环境和工具链
 
-　　仅提供宿主环境操作系统为 Windows 的二进制文件。
+　　仅提供[宿主环境](Terminology.zh-CN.md#环境)操作系统为 Windows 的二进制文件。
+
+　　这些资源仅作为存档以重现历史版本的构建。一般开发建议首先尝试使用最新版本的构建环境。
 
 ### MinGW32 目标和宿主环境
 
