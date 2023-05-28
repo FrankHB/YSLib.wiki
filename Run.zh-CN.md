@@ -6,11 +6,11 @@
 
 # 平台环境
 
-　　以下适用包含 YSLib 程序和其它程序的构建和运行环境。并非每一个程序都需要区分特定平台，一些程序的行为是平台中立的。关于 YSLib 版本库内的及安装 YSLib 部署的脚本的运行环境，另见[脚本运行](Development.zh-CN.md)的相关说明。
+　　以下适用包含 YSLib 程序和其它程序的构建和运行环境。并非每一个程序都需要区分特定[平台](Terminology.zh-CN.md#平台)，一些程序的行为是[平台中立](Terminology.zh-CN.md#兼容性和可移植性)的。
 
 ## YSLib 程序
 
-**注意** 示例程序最大化地使用了 YSLib 的平台模拟特性，支持特定的[目标平台](Development.zh-CN.md)在运行时作为[宿主平台](Development.zh-CN.md)对另一平台的[平台模拟](Development.zh-CN.md)，即运行的原生示例程序和被模拟平台的原生程序保持基本相同的功能效果；但并不保证所有其它 YSLib 程序同样支持。
+**注意** 示例程序最大化地使用了 YSLib 的[平台模拟](Development.zh-CN.md#平台模拟)特性，支持特定的[目标平台](Development.zh-CN.md#平台)在运行时作为[宿主平台](Development.zh-CN.md)对另一平台的平台模拟，即运行的原生示例程序和被模拟平台的原生程序保持基本相同的功能效果；但并不保证所有其它 YSLib 程序同样支持。
 
 　　被正式支持的平台模拟列表如下：
 
@@ -28,7 +28,7 @@
 
 # 环境变量
 
-　　[环境变量](https://zh.wikipedia.org/zh-cn/%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F)是程序的实现环境（典型地，如操作系统）的运行环境提供的一种机制。程序在运行时可能访问这些环境变量，以提供不同的行为，或在程序之间、程序与外部环境之间传递信息。
+　　[环境变量](https://zh.wikipedia.org/zh-cn/%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F)是程序的实现环境（典型地，如操作系统）的运行[环境](Terminology.zh-CN.md#环境)提供的一种机制。程序在运行时可能访问这些环境变量，以提供不同的行为，或在程序之间、程序与外部环境之间传递信息。
 
 **注释** 非宿主实现的平台可能不支持环境变量。本项目的程序在这些平台上不使用环境变量。
 
@@ -43,8 +43,9 @@
 	* 因此，作为公开接口提供的环境变量应当总是具有固定的、大小写敏感的拼写，且避免出现仅有不同大小写的可能因同名冲突的不同环境变量名。
 * 环境变量可被设置为空值。具有空值的环境变量可能会或不会被视为没有被设置（或被取消设置）的环境变量。
 	* 例如，设置 Windows 的某个环境变量为空值，效果即删除环境变量。其它大部分实现环境中，设置环境变量为空值，环境变量不被删除。
-	* 一些环境可能指定不同的行为，如[较新版本的 MSYS2 支持配置 `MSYS=noemptyenvvalues` ](https://www.msys2.org/news/#2022-09-24-changed-behavior-for-empty-env-vars) 。
-	* 因此，不直接判断环境变量被设置，而判断环境变量是否为空值。
+	* 一些环境可能指定不同的行为，如[较新版本的 MSYS2 支持配置 `MSYS=noemptyenvvalues`](https://www.msys2.org/news/#2022-09-24-changed-behavior-for-empty-env-vars) 。
+	* 特定的实现被设置的环境变量具有空值，如 [PowerShell](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_environment_variables) 。
+	* 为避免这些不同实现的复杂性，不直接判断环境变量被设置，而访问环境变量并检查是否为空值。未设置的环境变量被视为具有空值。
 * 环境变量名可能具有不同的限制。
 	* 仅假定 ISO C 基本字符集的标识符（大小写拉丁字母、数字和下划线 `_` ）可被用于环境变量名。
 * 具体环境变量的访问方式可能和具体宿主平台中访问环境变量的具体程序相关，如：
@@ -52,12 +53,86 @@
 	* [Windows `set` 命令](https://learn.microsoft.com/windows-server/administration/windows-commands/set_1) 显示或设置环境变量，可使用 `%VAR%` 访问变量 `VAR` 的值。
 	* [Powershell 支持环境变量](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_environment_variables)，可通过 `$Env:VAR` 访问变量 `VAR` 的值。
 * 以下*周知的(well-known)* 环境变量因在各个被本项目支持的宿主实现平台普遍可用，而可被直接使用，但使用方式并非完全相同：
+	* **原理** 以下约定简化可移植的使用。
 	* [`PATH`](https://zh.wikipedia.org/zh-cn/PATH_%28%E5%8F%98%E9%87%8F%29) 表示程序中执行（外部程序提供的）命令使用的搜索路径。
 		* 对 Windows ，另见 [`path` 命令](https://learn.microsoft.com/windows-server/administration/windows-commands/path)（其中使用 `%PATH%` 引用环境变量 `PATH` ）。
 		* 另见 [POSIX](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#tag_18_09_01_01) 的规定。
 		* `PATH` 的值可支持多个路径名称，其中分隔符不一定相同，如 Windows 使用 `;` ，而 POSIX 使用 `:` 。
+		* Windows 可能直接提供 `Path` 环境变量，而在 `cmd.exe` 中仍然被识别为 `PATH` 。此时，使用 `PATH` 。
+	* [环境变量 `COMSPEC` 或 `ComSpec` (en-US)](https://en.wikipedia.org/wiki/COMSPEC) 指定命令解释器。
+		* Windows 可能直接提供 `ComSpec` 环境变量，而在 `cmd.exe` 中仍然被识别为 `COMSPEC` 。此时，使用 `COMSPEC` 。
 
 　　除非需要依赖具体实现环境或另行指定，本项目中提供的环境变量应当避免上述依赖差异。
+
+## 应用程序变量
+
+　　应用程序继承环境，可能根据环境变量指定不同的行为。
+
+　　除非另行指定，以下环境变量若被本项目提供的程序支持，则具有一致的含义：
+
+* `NO_COLOR` ：若这个环境变量被设置为非空值，宿主实现环境忽略终端支持的彩色和其它视觉效果格式（如下划线）特性。
+	* **注释** `NO_COLOR` 的检查符合 [no-color.org](https://no-color.org/) 的约定。
+	* **注释** 一些命令解释环境的实现直接支持 `NO_COLOR` ，如 [PowerShell](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_environment_variables)。
+
+　　除标准库和系统配置外，YFramework 可使用特定的环境变量改变运行时行为，参见 YSLib 项目文档 `doc/YFramework.txt` 。
+
+　　除非另行指定，程序可假定以上环境变量不变，即仅在程序初始化时检查一次。
+
+　　提供给程序的环境变量可能被命令行工具的选项覆盖，如 [SHBuild 构建模式](Tools/SHBuild.zh-CN.md#构建模式)中指定变量定义的选项 。
+
+# 多任务环境
+
+　　以下执行其它程序的约定在以下情形适用：
+
+* 通过用户界面运行 YSLib 程序。
+* 以上方式间接运行的其它程序。
+	* **注释** 例如，在程序中调用[脚本](Development.zh-CN.md#脚本)，或者程序使用基于 `std::system` 等本机 [API](Terminology.zh-CN.md#程序设计语言) 实现的互操作。YSLib 安装程序可能间接调用其它程序。
+
+　　除非另行指定，通过 YSLib 安装程序调用的程序或者依赖 YSLib 的命令行程序假定以下的外部环境：
+
+* 非[宿主环境](Terminology.zh-CN.md#环境)：执行其它程序的*宿主(host)* 未指定。
+	* 被视为默认不支持外部程序。
+	* **注释** 程序使用 `std::system` 等实现定义的行为可能导致非预期但可被定义的结果。
+* 宿主环境：
+	* 以被执行的当前程序或脚本解释器作为执行其它程序的宿主。
+		* **注释** 一般由操作系统在用户空间规范提供约定，且系统的安装提供完整的环境。例如，Windows 提供 `cmd.exe` 作为命令行解释器，而 UNIX 系统提供 shell 程序解释 shell 语言命令和脚本。
+	* 使用[环境变量](#环境变量)的约定。
+	* 若[环境变量 `SHELL`](https://pubs.opengroup.org/onlinepubs/9699919799/xrat/V4_xbd_chap08.html#tag_21_08_03_03) 被设置，则：
+		* 假定被正确设置至支持的 shell 程序的路径。
+		* 假定 [POSIX.1-2004 环境的命令](https://pubs.opengroup.org/onlinepubs/009695299/utilities/contents.html)可用。
+		* **注释** 在 shell 环境内部通常不需要检查。可能使用其它 POSIX 兼容 shell 兼容 POSIX shell 或 GNU bash 的运行环境。
+	* 非 Windows 宿主平台：使用 POSIX shell 或 GNU bash 作为执行环境的 shell 。
+	* Windows ：使用随系统分发的 `cmd.exe` 作为命令行解释器。
+		* 不显式依赖[环境变量 `COMSPEC` 或 `ComSpec`](#环境变量)。
+		* 对使用 [MSYS2](https://www.msys2.org/) 或与之兼容的环境，使用[环境变量 `MSYSTEM`](https://www.msys2.org/docs/environments/) 指定活动的环境和子系统。
+	* 不要求支持嵌套不同的命令行环境最终重入到非 POSIX 兼容 shell 的情形。
+		* **注释** 若 `SHELL` 被设置为非空值，即视当前 shell 是 POSIX 兼容 shell 。
+		* **原理** 被继承的环境变量检查可能嵌套的命令行环境不可靠。可靠检查通常依赖进程间通信确定当前的程序，为减少复杂性，不被要求。
+	* 以上环境变量在相关规范定义明确允许的情形以外，可被程序假定不被修改。
+	* 运行其它程序时，不检查或隔离外部环境。
+		* **警告** 尽管 YSLib 项目提供的程序的大部分实现会避免明显的安全性问题，任何可能执行第三方程序仍然可能有潜在的安全性风险。因此，在完全审计环境并确保外部环境可信之前，**不建议使用特权运行包括 YSLib 安装脚本内的这些程序**。
+			* **注释** 利用方式如拦截在程序中已知会调用的外部命令（包括命令解释器），以及使用环境变量 `IFS` 等特定外部命令的机制注入。
+	* 使用包含带有 Windows 环境变量展开语法（以 `%` 起始和结尾）的参数未指定。
+		* **原理** Windows 命令行解释器脚本可使用 `%%` 转义，但这对交互式命令行环境的调用不适用。因此，包含这种形式的参数可因是否使用 Windows 命令行解释器表现不同的行为。
+		* **注释** [NPLA1 脚本](Development.zh-CN.md#npla1-脚本)可调用依赖 Windows 命令行解释器执行的命令。
+* **原理** POSIX shell 和 `cmd.exe` 是平台默认分发的应用，通过[构建平台或宿主平台](Terminology.zh-CN.md#依赖和外延)直接区分是可行的。
+	* 同时，一些语法兼容，使有些命令不需要区分两者。即便在一些基本语法上（如重定向错误流）不完全兼容，默认仍然可以通过特定的环境区分两者。
+	* 环境变量 `SHELL` 在不同实现的支持情形不同，不适合提供统一的假定：
+		* 环境变量 `SHELL` 在 [POSIX.1-2017](https://pubs.opengroup.org/onlinepubs/9699919799/mindex.html) 的 [基本定义中出现](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap08.html#tag_08)，而其含义决定若这个环境变量被定义，其值非空。[相关原理](https://pubs.opengroup.org/onlinepubs/9699919799/xrat/V4_xbd_chap08.html#tag_21_08_03_03)解释了 `SHELL` 具有可被系统配置为非 POSIX shell 的含义。
+		* 环境变量 `SHELL` 不是[被定义的 shell 执行环境](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#tag_18_05_03)的一部分，不被要求影响 shell 的执行，但仍能判断系统配置。
+		* 环境变量 `SHELL` 的值通常被初始化环境的启动程序（如传统的 `login`，仍被 [BSD](https://www.unix.com/man-page/posix/1/login/) 和 [Linux](https://man7.org/linux/man-pages/man1/login.1.html) 等使用）设置。
+		* GNU bash [确保启动时 `SHELL` 的值被设置](https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html#index-SHELL)。
+		* 其它兼容 POSIX shell 可使用环境变量 `SHELL` 执行命令，但通常不设置它的值（如 [Korn shell](https://www.ibm.com/docs/aix/7.1?topic=shell-variables-used-by-korn-posix)）。
+	* 环境变量 `COMSPEC` 和 `ComSpec` 缺乏标准化，且会被继承。
+		* 这通常仅用于判断在 Windows 同时使用兼容 POSIX shell 环境。
+		* Windows 可能使用嵌套的兼容 POSIX 的 shell 而同时继承 `COMSPEC` 且被设置 `SHELL` 的情形。
+		* 为避免复杂性，一般避免单独检查这些环境变量。
+		* C 运行时实现使用 [`std::system` 和 `::_wsystem`](https://learn.microsoft.com/cpp/c-runtime-library/reference/system-wsystem) 实际可能总是依赖 `COMSPEC` 和 `cmd.exe` ，因此成功互操作时已经隐含依赖了这项运行时配置。
+* **注释** [PowerShell](https://learn.microsoft.com/powershell/) 、[PowerShell Core](https://github.com/PowerShell/PowerShell) 或 [`pwsh`](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pwsh) 默认不被支持。
+	* **原理** PowerShell 和上述命令行解释器支持的语法都不兼容，且不直接提供简便可靠的可移植的方式检查差异。
+	* **注释** 可靠检查 PowerShell 通常依赖[进程间通信](https://stackoverflow.com/questions/55597797)。
+
+　　关于 YSLib 版本库内的及安装 YSLib 部署的脚本的运行环境，另见[脚本运行](Development.zh-CN.md)的相关说明。
 
 # 文件系统
 
@@ -161,7 +236,7 @@
 
 　　在 Win32 上一个正确的公共配置文件的内容可能是这样的：
 
-```
+```yconf.txt
 YFramework
 (
 	DataDirectory "C:\Data\\"
@@ -184,9 +259,9 @@ YFramework
 
 　　自动生成的配置中数据目录的默认路径如下：
 
-* DS ： `/Data` 目录
+* DS ：`/Data` 目录
 * Win32 ：同默认生成配置文件所在的目录
-* Android ： SD 卡目录（自动检测同上）下的 `Data` 目录
+* Android ：SD 卡目录（自动检测同上）下的 `Data` 目录
 * 其它平台：当前工作目录
 
 　　当前可用数据文件位于 YSLib 存储库的 `Data` 目录下，可自行复制到数据目录。
@@ -200,7 +275,7 @@ YFramework
 * 通过读取注册表取得 NLS 文件路径，默认为系统目录下的 `C_936.NLS`（文件名大小写可能不同，这不影响加载）。
 * **注意** 并非所有 Windows 安装带有指定的 NLS 文件。
 	* 具体支持的 NLS 文件名由注册表读取。这些文件在系统目录（`%WINDIR%\System32` 或 `%WINDIR%\SysWOW64`）存在。这些目录中是否存在注册表中指定文件的 NLS 文件首先和系统支持的语言相关。
-	* 新近版本的 64 位 Windows 10 可能在 `%WINDIR%\System32\C_936.NLS` 但不存在 `%WINDIR%\SysWOW64\C_936.NLS` 。由于 64 位 Windows 默认[对系统目录重定向](https://msdn.microsoft.com/en-us/library/windows/desktop/aa384187.aspx)，导致 32 位系统中直接读取系统目录找不到 NLS 文件。在 build 937 前，YFramework 初始化加载 NLS 文件时不特别处理这种情况，因此 NLS 不可用。
+	* 新近版本的 64 位 Windows 10 可能在 `%WINDIR%\System32\C_936.NLS` 但不存在 `%WINDIR%\SysWOW64\C_936.NLS` 。由于 64 位 Windows 默认[对系统目录重定向](https://msdn.microsoft.com/library/windows/desktop/aa384187.aspx)，导致 32 位系统中直接读取系统目录找不到 NLS 文件。在 build 937 前，YFramework 初始化加载 NLS 文件时不特别处理这种情况，因此 NLS 不可用。
 * 若 Win32 NLS 初始化仍然失败，则 CHRLib 初始化 GBK 转换例程失败。
 
 　　对其它平台，数据文件读取失败则 CHRLib 初始化 GBK 转换例程失败。
@@ -217,15 +292,15 @@ YFramework
 
 　　自动生成的配置中字体文件的默认路径如下：
 
-* DS ： `/Font/FZYTK.ttf`
+* DS ：`/Font/FZYTK.ttf`
 * Win32 ：系统字体目录下的 `SimSun.ttc`
-* Android ： `/system/fonts/DroidSansFallback.ttf`
-* Linux ： `./SimSun.ttc`
+* Android ：`/system/fonts/DroidSansFallback.ttf`
+* Linux ：`./SimSun.ttc`
 
 　　自动生成的配置中字体目录的默认路径如下：
 
-* DS ： `/Font` 目录
-* Android ： `/system/fonts` 目录
+* DS ：`/Font` 目录
+* Android ：`/system/fonts` 目录
 * 其它平台：同数据目录
 
 # 特定平台运行环境
@@ -250,7 +325,7 @@ YFramework
 
 　　运行命令行示例：
 
-```
+```shell
 "$NDSEmulator" "$TargetPath" --preload-rom --slot1-fat-dir="$FAT_Path"
 ```
 
@@ -262,7 +337,7 @@ YFramework
 
 　　运行命令行示例：
 
-```
+```shell
 "$NDSEmulator" "$TargetPath" --cflash-path="$FAT_Path"
 ```
 
@@ -274,7 +349,7 @@ YFramework
 
 　　在 `desmume.ini` 中有效的最小配置：
 
-```
+```ini
 [GBAslot]
 type=1
 [GBAslot.CFlash]
@@ -296,7 +371,7 @@ path=H:\NDS\efsroot\
 
 　　可使用 `adb` 命令安装 APK 包，如：
 
-```
+```shell
 "$ANDROID_SDK/platform-tools/adb" -e install -r "$1"
 ```
 
@@ -355,10 +430,10 @@ path=H:\NDS\efsroot\
 
 * Linux（除 Android ）：
 	* 首先使用首选的配置路径。
-	* 若环境变量 `HOME` 非空，则路径 `$HOME/.YSLib/` 是后备配置路径。
-* Win32 ：在 Linux 的基础上：若 `$HOME` 非空，则路径 `$HOME/.YSLib/` 是后备配置路径。
-	* 同 Linux 平台的使用顺序（对应使用 Win32 的环境变量和路径语法，即备份路径 `%HOME%\.YSLib\` ）。
-	* 若环境变量 `USERPROFILE` 非空，则路径 `%USERPROFILE%\.YSLib\` 是后备配置路径。
+	* 若环境变量 `HOME` 的值非空，则路径 `$HOME/.YSLib/` 是后备配置路径。
+* Win32 ：
+	* 同 Linux 平台的顺序（对应使用 Win32 的环境变量和路径语法，即后备配置路径 `%HOME%\.YSLib\` ）。
+	* 若环境变量 `USERPROFILE` 的值非空，则路径 `%USERPROFILE%\.YSLib\` 是后备配置路径。
 
 　　后备配置路径中若子目录 `.YSLib` 不存在则被创建。若创建失败，配置路径访问失败。
 

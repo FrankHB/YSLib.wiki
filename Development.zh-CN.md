@@ -206,11 +206,11 @@
 
 　　当前版本中，存储库中不同宿主平台对应的静态库文件（后缀名为 `.a` ）的目录如下：
 
-* YFramework/DS/lib
-* YFramework/MinGW32/lib
-* YFramework/MinGW64/lib
-* YFramework/Android/lib
-* YFramework/Linux/lib
+* `YFramework/DS/lib`
+* `YFramework/MinGW32/lib`
+* `YFramework/MinGW64/lib`
+* `YFramework/Android/lib`
+* `YFramework/Linux/lib`
 
 　　其中，使用的 FreeImage 静态库对应 YFramework 的 `debug` 和非 `debug` 配置，文件名分别为 `libFreeImaged.a` 和 `libFreeImage.a` 。这可在同一个目录树中共存。
 
@@ -224,10 +224,10 @@
 
 　　在 build 885 之前，版本库历史的对应的宿主平台中的静态库位于以下位置：
 
-* YFramework/DS/lib
-* YFramework/MinGW32/lib-i686
-* YFramework/Android/lib
-* YFramework/Linux/lib-x86_64
+* `YFramework/DS/lib`
+* `YFramework/MinGW32/lib-i686`
+* `YFramework/Android/lib`
+* `YFramework/Linux/lib-x86_64`
 
 　　其中 Android 平台只包括 FreeType2 ，Linux 平台只包括 FreeImage 。其它平台包括 FreeType2 和 FreeImage 库文件。
 
@@ -348,7 +348,7 @@
 
 # 脚本
 
-　　YSLib 版本库中包含若干脚本。这些脚本和 YSLib 安装部署的脚本使用本章中的约定。
+　　YSLib 版本库中包含若干脚本。这些脚本和 YSLib 安装部署的脚本使用[命令行程序运行环境](Run.zh-CN.md#命令行程序)和本章中的约定。
 
 　　脚本一般通过调用解释器运行。脚本的运行要求宿主环境（符合 YSLib 源码 `YF_Hosted` 定义支持的平台，指具有操作系统的环境）。
 
@@ -376,7 +376,7 @@
 
 　　Windows 命令解释器脚本因为实现限制使用本机 ANSI 代码页的编码，约定为兼容 ASCII 。
 
-　　NPLA1 脚本约定使用带有 BOM 的 UTF-8 编码（去除 BOM 的脚本可能兼容 ASCII ）。详见 [stage 1 SHBuild 中关于 NPL 支持的说明](Tools/SHBuild.zh-CN.md#npl-支持)。
+　　[NPLA1 脚本](#npla1-脚本)约定使用带有 BOM 的 UTF-8 编码（去除 BOM 的脚本可能兼容 ASCII ）。详见 [stage 1 SHBuild 中关于 NPL 支持的说明](Tools/SHBuild.zh-CN.md#npl-支持)。
 
 ## 接口约定
 
@@ -400,25 +400,25 @@
 
 　　扩展名 `.sh` 的脚本文件是 shell 脚本文件。大多数脚本需要使用 [GNU bash](https://www.gnu.org/software/bash/) 运行，如：
 
-```
+```shell
 #!/usr/bin/bash
 ```
 
 　　需要考虑兼容性时，一般使用以下替代：
 
-```
+```bash
 #!/usr/bin/env bash
 ```
 
 　　其它可以直接兼容 POSIX shell 的 `.sh` 脚本使用 Shebang 如：
 
-```
+```shell
 #!/usr/bin/sh
 ```
 
 　　需要考虑兼容性时，一般使用以下替代：
 
-```
+```shell
 #!/usr/bin/env sh
 ```
 
@@ -454,7 +454,7 @@
 
 **注意** 当前版本库中的文件不保证跟踪权限。在一些环境中可能因为可执行权限问题导致无法立即执行脚本，参见[这里的说明](GettingSources.zh-CN.md) 。
 
-　　[正式支持的发布版本](../Releases.zh-CN.md)中的公开 Shell 脚本应保证用 [ShellCheck](https://www.shellcheck.net/) 0.7 或以上版本（任选）检查没有诊断消息。检查的命令行为 `shellcheck -x -P SCRIPTDIR` 跟随文件名。除非另行指定，使用明确的方式避免引起检查的问题而不是使用指令消除检查的结果，如使用 `${BASH_SOURCE[0]}` 代替 `$BASH_SOURCE` 以避免 ShellCheck 警告 SC2128 。
+　　[正式支持的发布版本](Releases.zh-CN.md)中的公开 Shell 脚本应保证用 [ShellCheck](https://www.shellcheck.net/) 0.7 或以上版本（任选）检查没有诊断消息。检查的命令行为 `shellcheck -x -P SCRIPTDIR` 跟随文件名。除非另行指定，使用明确的方式避免引起检查的问题而不是使用指令消除检查的结果，如使用 `${BASH_SOURCE[0]}` 代替 `$BASH_SOURCE` 以避免 ShellCheck 警告 SC2128 。
 
 ### Shell 语言使用规约
 
@@ -462,7 +462,7 @@
 
 　　除非另行指定，已定义的 shell 函数假定不被其它变量覆盖。这允许实现省略 `readonly -f` 或 `declare -g -r -f` 声明，且允许使用相同的定义覆盖以简化调试。
 
-　　依照[运行时环境的约定](Run.zh-CN.md)，除非另行指定，脚本不区分未设置的环境变量和已设置但具有空值的环境变量，以允许在外部环境配置脚本的执行。这两种情形下，被用于脚本中的变量的环境变量都可能指定一个非空的初始值，称为变量的*默认值(default value)* 。变量是否使用默认值总在先于第一次使用变量的值的初始化时确定。变量的初始化和默认值满足以下约定：
+　　依照[运行时环境的约定](Run.zh-CN.md#环境变量)，除非另行指定，脚本不区分未设置的环境变量和已设置但具有空值的环境变量，以允许在外部环境配置脚本的执行。这两种情形下，被用于脚本中的变量的环境变量都可能指定一个非空的初始值，称为变量的*默认值(default value)* 。变量是否使用默认值总在先于第一次使用变量的值的初始化时确定。变量的初始化和默认值满足以下约定：
 
 * 初始化的变量是否只读未指定。
 * 初始化变量时若需使用默认值，可能发生附加的求值（如命令调用）以其结果确定具体默认值。
@@ -544,6 +544,24 @@
 	* 引用其它脚本文件时可直接指定包含，如：`. "$(dirname "${BASH_SOURCE[0]}")/SHBuild-common.sh"` 。
 
 　　除指定入口的环境变量，是否支持外部可覆盖默认值的上述环境变量是可选的，取决于各个脚本的具体支持。
+
+　　典型地，Shell 指定的环境变量可被以下方式在被 shell 运行的命令中使用：
+
+* 标记导出变量，在调用的命令访问变量：
+	* [`export`](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#tag_18_22) 命令。
+	* [`declare -x`](https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html#index-declare) 命令。
+	* 使用 [`set -a`](https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html) 命令后的变量声明。
+* 启用子 shell(subshell) 或调用 shell 解释器等方式运行 shell 脚本或以下命令等方式使用当前环境或继承环境：
+	* [`.`](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#tag_18_18_01) 命令。
+	* [`source`](https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html#index-source) 命令。
+	* [`eval`](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#eval) 命令。
+* 临时指定特定的环境并调用命令：
+	* 使用 [`env`](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/env.html) 命令。
+	* 调用命令时以兼容 Bourne shell 的[使用前缀参数赋值的命令调用](https://www.gnu.org/software/bash/manual/html_node/Environment.html)临时指定特定的环境。
+	* 使用 [`set -k`](https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html) 命令后的参数赋值。
+* **注释** 另见 [POSIX 命令执行环境](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#tag_18_12) 和 [GNU bash 命令执行环境](https://www.gnu.org/software/bash/manual/html_node/Command-Execution-Environment.html)。
+
+　　关于这些环境变量如何影响其它程序，参见[运行时的环境变量](Run.zh-CN.md#环境变量)。
 
 ## NPLA1 脚本
 
