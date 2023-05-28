@@ -1,30 +1,32 @@
 ﻿# 概要
 
-　　本文档记录发布工程(release engineering) 相关的规则、历史记录和相关计划。
+　　本文档记录*发布工程(release engineering)* 相关的规则、历史记录和相关计划。
 
 　　发布策略控制版本更新。
 
-　　关于版本(revison) 的详细规则参见 YSLib 项目文档 `doc/ProjectRules.txt` 。
+　　关于*版本(revison)* 的详细规则参见 YSLib 项目文档 `doc/ProjectRules.txt` 。
 
-# 分支(Branching)
+# 分支
 
-　　一个项目可有多个分支(branch) ，包括至少一个保持工作进行的活动(active) 分支。
+　　一个项目可有多个*分支(branch)* ，包括至少一个保持工作进行的活动(active) 分支。
 
 　　发布时使用活动分支，以项目版本库的分支为准。
 
-　　当前只有主分支(master branch) 。
+　　当前只有*主分支(master branch)* 。
 
-# 标识(Identification)
+# 标识
 
-　　阶段(phase) 标识连续的版本，描述一个分支在一个时期内版本的发布状态。
+　　具体的*版本(version)* 和*修订版本(revision)* 可具有*标识(identification)* 以便明确地被引用和[指称](Terminology.zh-CN.md#程序设计语言)其中的状态。
+
+　　*阶段(phase)* 是连续的版本的一种标识，描述一个分支在一个时期内版本的发布状态。
 
 　　当前位于 Alpha 非正式发布阶段。
 
-## 迭代阶段(Iteration phase)
+## 迭代阶段
 
-　　迭代阶段是工程意义上的版本标识，适用于所有在开发、测试和维护生命周期中的分支，包括仅包含开发和测试版本的场合。
+　　*迭代阶段(iteration phase)* 是工程意义上的版本标识，适用于所有在开发、测试和维护生命周期中的分支，包括仅包含开发和测试版本的场合。
 
-　　PreAlpha 阶段不对 API（应用程序编程接口）稳定性进行任何保证。
+　　PreAlpha 阶段不对 [API](Terminology.zh-CN.md#程序设计语言) 的稳定性进行任何保证。
 
 　　Alpha 阶段尽量保证公开 API 的非向后兼容的修改最小化，但仍然不保证兼容。
 
@@ -36,11 +38,30 @@
 
 　　关于项目内的提交版本(revision) ，详见项目文档 `doc/Dependencies.txt` 的约定。
 
-## 发布阶段(Release phase)
+## 发布阶段
 
-　　发布阶段使用的版本标识是被用户用于区分产品特性的标识。
+　　*发布阶段(release phase)* 使用的版本标识是被用户用于区分产品特性的标识。
 
 　　正式标记形式为以 `V` 起始，跟随符合[语义化版本](http://semver.org/lang/zh-CN/)规范**语法**的版本号。作为扩展，表示分支的版本号中的 `.y` 或 `.y.z` 以及表示具体版本的非可选部分的后缀 `.0` 或 `.0.0` 可省略。对省略后缀 `.0` 或 `.0.0` 的具体版本号，视为和不省略这些后缀的版本具有等价的含义。
+
+**注释** 标记的大小写敏感。
+
+　　*发布(release)* 提供*可重复分发(redistributable)* 的、和版本控制机制相对独立的、集成的项目输出，通常以*包(package)* 为单位。
+
+　　典型的发布的包可以是：
+
+* 源代码包。
+* （二进制）目标文件包。
+
+　　公开提供版本标识发布的版本是*发布版本(released version)* 。
+
+　　为发布准备的[分支](#分支)是*发布分支(relase branch)* 。发布分支可使用语义化版本的版本号标记。
+
+　　语义化版本之间能确定一个[全序](https://zh.wikipedia.org/zh-cn/%E5%85%A8%E5%BA%8F%E5%85%B3%E7%B3%BB)，即*版本顺序(version order)* ，允许同一个项目目标的任意的不同版本之间全局地比较大小，以确定版本演进的拓扑顺序。
+
+　　版本顺序不一定和发布时间顺序完全对应，但只有一个版本组件的不同的两个语义化版本之间，顺序和发布顺序应保持一致。
+
+**原理** 序是反自反(irreflexive) 的。这保证了同一个发布分支版本演进的因果性(causality) 。
 
 　　版本号同时符合语义化版本规范的**语义**：在语言实现保持兼容的前提下，相同*主版本(major version)* 的发布应保持公开的命令行调用接口、API 和 ABI 向后兼容。主版本变化可引入不和先前迭代周期中保证兼容的改动。
 
@@ -48,17 +69,17 @@
 
 **注意** 非标记为发布版本的开发版本不需要保证以上要求。
 
-　　不兼容未来计划的改动的特性可标记为*弃用(deprecated)* 以表示可能在之后不继续支持。
+　　不兼容未来计划的改动的特性可被标记为[废弃](Terminology.zh-CN.md#规范)以表示可能在之后不继续支持。
 
 ### 非正式版
 
-　　非正式版的版本号小于 1.0.0 ，不保证任何 ABI（应用程序二进制接口）兼容性。
+　　非正式版的版本号小于 `1.0.0` ，不保证任何 ABI（应用程序二进制接口）兼容性。
 
 　　所有非正式版共享一组迭代阶段。
 
 ### 正式版
 
-　　正式版的初始版本号为 1.0.0 。
+　　正式版的初始版本号为 `1.0.0` 。
 
 　　正式版提供版本检查的 API 。
 
@@ -72,21 +93,23 @@
 
 　　正式版适用的规则另行具体指定。
 
-# 持续集成(Continuous integration)
+# 持续集成
+
+　　*持续集成(continuous integration)* 是支持使项目保持持续演进的开发流程和实践。
 
 ## 构建
 
-　　提供有限的构建自动化(build automation) 支持。
+　　提供有限的*构建自动化(build automation)* 支持。
 
 　　关于使用的构建工具，参见[先决条件](Prerequisitions.zh-CN.md)，并参见[构建](Build.zh-CN.md)过程。
 
-　　在宿主环境下使用项目内自行开发的工具支持，参见 [SHBuild](Tools/SHBuild.zh-CN.md) 和 [Sysroot](Sysroot.zh-CN.md) 。
+　　在[宿主环境](Terminology.zh-CN.md#环境)下使用项目内自行开发的工具支持，参见 [SHBuild](Tools/SHBuild.zh-CN.md) 和 [Sysroot](Sysroot.zh-CN.md) 。
 
 # 里程碑和路线图
 
 　　本节略述发布版本的参照目标，包括重要的特性实现。
 
-　　关于包含较详细特性变更说明的发布版本的发布注记(release note) ，参见版本库中的文档 `doc/Dependencies.txt` ；关于提交版本的详细变更记录(change log) ，参见项目文档 `doc/ChangeLog.*.txt` 。
+　　关于包含较详细特性变更说明的发布版本的*发布注记(release note)* ，参见版本库中的文档 `doc/Dependencies.txt` ；关于提交版本的详细变更记录(change log) ，参见项目文档 `doc/ChangeLog.*.txt` 。
 
 ## 已实现的重要特性
 
@@ -159,49 +182,45 @@
 
 　　关于被发布的资源，参见[归档](Archives.zh-CN.md) 。
 
+　　发布页基于历史因素归档。链接可能失效。
+
 ## PreAlpha 发布页
 
 ### PreAlpha 1
 
-http://tieba.baidu.com/p/767225536 。
-
-http://www.yayabo.cn/forum.php?mod=viewthread&tid=3878 。
+* [百度贴吧](http://tieba.baidu.com/p/767225536)。
+* [掌机开发者之家](http://www.yayabo.cn/forum.php?mod=viewthread&tid=3878)。
 
 ### PreAlpha 2
 
-http://tieba.baidu.com/p/1043526998 。
-
-http://www.yayabo.cn/forum.php?mod=viewthread&tid=17543 。
+* [百度贴吧](http://tieba.baidu.com/p/1043526998)。
+* [掌机开发者之家](http://www.yayabo.cn/forum.php?mod=viewthread&tid=17543)。
 
 ### PreAlpha 3
 
-http://tieba.baidu.com/p/1511876559 。
-
-http://www.yayabo.cn/forum.php?mod=viewthread&tid=22988 。
+* [百度贴吧](http://tieba.baidu.com/p/1511876559)。
+* [掌机开发者之家](http://www.yayabo.cn/forum.php?mod=viewthread&tid=22988)。
 
 ### PreAlpha 4
 
-http://tieba.baidu.com/p/2288320823 。
-
-http://www.yayabo.cn/forum.php?mod=viewthread&tid=25961 。
+* [百度贴吧](http://tieba.baidu.com/p/2288320823)。
+* [掌机开发者之家](http://www.yayabo.cn/forum.php?mod=viewthread&tid=25961)。
 
 ### PreAlpha 5
 
-http://tieba.baidu.com/p/3069607390 。
-
-http://www.yayabo.cn/forum.php?mod=viewthread&tid=26450 。
+* [百度贴吧](http://tieba.baidu.com/p/3069607390)。
+* [掌机开发者之家](http://www.yayabo.cn/forum.php?mod=viewthread&tid=26450)。
 
 ## Alpha 发布页
 
 ### 0.6
 
-http://tieba.baidu.com/p/3747376832 。
-
-http://www.yayabo.cn/forum.php?mod=viewthread&tid=26718 。
+* [百度贴吧](http://tieba.baidu.com/p/3747376832)。
+* [掌机开发者之家](http://www.yayabo.cn/forum.php?mod=viewthread&tid=26718)。
 
 ### 0.7
 
-http://tieba.baidu.com/p/4701412006 。
+* [百度贴吧](http://tieba.baidu.com/p/4701412006) 。
 
 # 版本日程记录
 
@@ -261,6 +280,9 @@ http://tieba.baidu.com/p/4701412006 。
 * 同时，抽取 6 周用于 **V0.8** 发布准备。
 	* 原计划外推 **V0.8** 发布时间为 2017-06 W4 ，推迟后为 2017-08 W2 。
 	* 新计划外推 1 次 2018-08 W2 ，同步版本后相差 24 月，补充到后续发布版本中。
+* **V0.10** 计划周期起每发布版本补充 8 周缓冲准备时间。
+	* 原计划外推 **V0.10** 发布时间为 2023-12 W2 ，推迟后为 2024-12 W2 。
+	* 新计划外推 1 次 2027-01 W2 ，同步版本后相差 4 月，补充到后续发布版本中。
 
 　　随之改订的计划及待定发布版本：
 
@@ -268,9 +290,9 @@ http://tieba.baidu.com/p/4701412006 。
 	* YSLib b800: 2017-08-10
 * **V0.9** 2020-10 W2
 	* YSLib b900: 2020-10-13
-* **V0.10** 2023-12 W2
+* **V0.10** 2024-02 W2
 	* YSLib b1000: TBD
-* **V0.11** 2027-01 W2
+* **V0.11** 2027-05 W2
 	* YSLib b1100: TBD
 
 ## Beta
