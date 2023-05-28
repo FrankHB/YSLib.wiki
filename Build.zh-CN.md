@@ -42,26 +42,33 @@
 
 ## Microsoft Visual Studio
 
-　　源代码包含 Microsoft Visual Studio 2012/2013 解决方案 .sln 文件。可以直接生成解决方案。注意若修改被依赖项目代码后直接生成，依赖项目也不会重新编译，需要手动清除或重新编译。
+　　源代码包含 Microsoft Visual Studio 解决方案 `.sln` 文件。可以直接生成解决方案。注意若修改被依赖项目代码后直接生成，依赖项目也不会重新编译，需要手动清除或重新编译。
 
-　　当前包含了平台中立项目（便于源代码管理，不实际生成）、DS 项目 、MinGW32 项目和 Android 项目，但仅支持生成使用 make 的平台（ DS 和 Android ，需要对应的工具链支持）。因为正确支持的语言特性不足，Visual Studio 使用的编译器不能正常生成 Win32 项目。
+**注释** 早期支持可追溯到 Microsoft Visual Studio 2012 。当前仅对提交时的正式发布的 Microsoft Visual Studio 最新版本和前一个正式版本提供支持。这里的支持仅包括集成开发环境可打开其中的文件，不保证其中的构建工具可用。
 
-　　使用 Microsoft Visual Studio 打开文件，需特定的环境变量以保证使用 makefile 的项目可构建。以下（使用 兼容 `bash` 的）路径仅为示例：
+　　当前包含了平台中立项目（便于源代码管理，不实际生成）、DS 项目 、MinGW32 项目和 Android 项目，但仅支持生成使用 make 的平台（ DS 和 Android ，需要对应的工具链支持）。
+
+　　因为正确支持的语言特性不足或存在缺陷，Visual Studio 使用的工具链不保证正常生成其中的 Win32 项目，仅有以下不依赖 YSLib 主要输出目标的项目被支持：
+
+* `Tools/CreationTimeManager`
+* `Tools/PredefinedMacroDetector`
+
+　　使用 Microsoft Visual Studio 打开文件，需特定的环境变量以保证使用 makefile 的项目可构建。以下（使用兼容 [shell 语言](Development.zh-CN#shell-脚本)的）路径仅为示例：
 
 　　DS 项目：
 
-```
+```shell
 DEVKITPRO=/opt/devkitpro
 ```
 
 　　Android 项目：
 
-```
-ANDROID_SDK = /d/Android/sdk
-PATH = /d/clang-android/bin:/c/Program\ Files/Java/jdk1.8.0_211/bin:$PATH
+```shell
+ANDROID_SDK=/d/Android/sdk
+PATH=/d/clang-android/bin:/c/Program\ Files/Java/jdk1.8.0_211/bin:$PATH
 ```
 
-**注意** Visual Studio 项目使用的 makefile 命令行依赖 `bash` 以及时检测到错误停止生成，可参见[先决条件](Prerequisitions.zh-CN.md)配置宿主环境。
+**注意** Visual Studio 项目使用的 makefile 命令行依赖 `bash` 以便及时检测到错误停止生成，可参见[先决条件](Prerequisitions.zh-CN.md)配置[宿主环境](Terminology.zh-CN.md#环境)。
 
 　　支持生成的 Visual Studio 项目包含依赖性，不需要另行设置；也支持清理命令。
 
@@ -77,9 +84,13 @@ PATH = /d/clang-android/bin:/c/Program\ Files/Java/jdk1.8.0_211/bin:$PATH
 
 　　对于 DS 可以分别编译其它各个项目，但不能运行。可以在工具菜单添加 DeSmuME 命令行运行。
 
-　　b599 (2015-05-21) 起支持通过[脚本 GenerateProjects.sh](Tools/Scripts.zh-CN.md) 生成 .cbp 文件。和 Visual Studio 不同，项目文件的内容不保证最新。这些文件以后仅保证在[发布版本](Releases.zh-CN.md)更新。
+　　b599 (2015-05-21) 起支持通过[脚本 GenerateProjects.sh](Tools/Scripts.zh-CN.md#toolsscriptsgenerateprojectssh) 生成 `.cbp` 文件。
 
-　　b600 前用于发布和测试的二进制文件使用此方式构建。因为编译时使用的文件路径不同等原因，构建的二进制文件和 SHBuild 不完全等价。
+　　和 Visual Studio 不同，生成 `.cbp` 的项目文件的内容不保证随[提交版本](Releases.zh-CN.md#迭代阶段)保持最新。这些文件以后仅保证在[发布版本](Releases.zh-CN.md)更新。
+
+　　b600 前用于发布和测试的二进制文件使用此方式构建。
+
+　　因为编译时使用的文件路径和可能存在动态确定的个别选项不同等原因，构建的二进制文件和通过 SHBuild 和 Sysroot 环境构建的输出不完全等价，但受支持的功能相同。
 
 ## make 命令行
 
@@ -89,12 +100,12 @@ PATH = /d/clang-android/bin:/c/Program\ Files/Java/jdk1.8.0_211/bin:$PATH
 
 * 头文件搜索使用字符串匹配。
 	* 这直接导致在编辑器中无法定位宏名形式的 `#include` 的路径。
-    * 这种形式实际被 YFramework 及 FreeType 使用。
+	* 这种形式实际被 YFramework 及 FreeType 使用。
 * 在运行时环境插入 `PATH` 环境变量的前缀，不保证和构建时相同也不可由用户指定去除。
 	* 前缀包括 `.` 、链接器和调试器的可执行文件所在的路径。
 	* 因为是前缀，当前路径及链接器和调试器可执行文件的路径直接污染环境变量，无法通过其它设置去除。
 	* 当这些路径具有和构建时不同版本的动态库时，使用 Code::Blocks 运行程序会使用错误的动态库。
-    * 因此，使用 Code::Blocks 运行程序时，为了使用正确的动态库，不同的版本的动态库不能和工具链共存。
+	* 因此，使用 Code::Blocks 运行程序时，为了使用正确的动态库，不同的版本的动态库不能和工具链共存。
 
 　　由于这些自身的局限性，Code::Blocks 不适合作为现代的集成开发环境，没有在现状以外其它的改进支持的计划。
 
@@ -104,7 +115,7 @@ PATH = /d/clang-android/bin:/c/Program\ Files/Java/jdk1.8.0_211/bin:$PATH
 
 　　在各个项目目录下运行
 
-```
+```shell
 make -r BUILD=$Configuration
 ```
 
@@ -112,7 +123,7 @@ make -r BUILD=$Configuration
 
 　　在各个项目目录下运行
 
-```
+```shell
 make -r BUILD=$Configuration rebuild
 ```
 
@@ -120,7 +131,7 @@ make -r BUILD=$Configuration rebuild
 
 　　在各个项目目录下运行
 
-```
+```shell
 make -r BUILD=$Configuration clean
 ```
 
