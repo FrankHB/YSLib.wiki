@@ -14,13 +14,29 @@
 
 　　工具主要用于开发，包括构建和版本库维护。
 
-　　一部分工具脚本也可被部署到 [Sysroot](../Sysroot.zh-CN.md) 。在 [stage 2 SHBuild](SHBuild.zh-CN.md) 安装后运行的脚本可依赖安装的 Sysroot 实例的文件系统布局。支持维护版本库的开发脚本应保证在此之前（不依赖 Sysroot 的实例或仅依赖构建 stage 1 后可用的有限环境）可用。
+　　一部分工具脚本也可被部署到 [Sysroot](../Sysroot.zh-CN.md) 。在 [stage 2 SHBuild](SHBuild.zh-CN.md#多阶段构建) 安装后运行的脚本可依赖安装的 Sysroot 实例的文件系统布局。支持维护版本库的开发脚本应保证在此之前（不依赖 Sysroot 的实例或仅依赖构建 stage 1 后可用的有限环境）可用。
+
+　　除非另行指定，公开的脚本 shell 和 NPLA1 脚本被 [`Tools/install-sysroot.sh`](#toolsinstall-sysrootsh) 分别部署到安装路径下的 `bin` 和 `share/NPLA1` 目录下。
+
+## 公共构建配置变量
+
+　　以下配置行为的环境变量可在多个构建脚本中被支持且具有一致的含义：
+
+* 除非另行指定，以下变量的值当且仅当非空表示启用特性。
+* `SS_DebugEnv` 启用脚本执行时系统环境相关的调试输出。
+* `SS_DirectExtract` 启用直接解压缩。
+* `SS_NoParallel` 不使用并行命令调用。
+* `SS_Offline` 离线模式：不使用互联网。
+* `SS_Verbose` 启用详细消息输出。
+* 具体作用可能在具体脚本的说明中详细描述。
+
+**注释** 环境变量名称中的 `SS` 前缀表示 SHBuild Settings 。
 
 ## Tools/install-sysroot.sh
 
 　　Sysroot 安装脚本。用于直接构建和部署基础环境。
 
-　　构建时会调用 `Tools/Scripts` 目录下的脚本，按需构建 [stage 1 SHBuild](SHBuild.zh-CN.md) 后间接调用 `SHBuild` 构建 `YBase` 和 `YFramework` 的静态库和动态库，再构建依赖于动态库的 `SHBuild` 。
+　　构建时会调用 `Tools/Scripts` 目录下的脚本，按需构建 [stage 1 SHBuild](SHBuild.zh-CN.md#多阶段构建) 后间接调用 `SHBuild` 构建 `YBase` 和 `YFramework` 的静态库和动态库，再构建依赖于动态库的 `SHBuild` 。
 
 　　构建使用变量 `SHBuild_BuildDir` 指定的路径作为中间输出目录，默认为 YSLib 版本库根目录下的 `build/$(SHBuild_GetBuildName)` 目录。
 
@@ -129,13 +145,21 @@ SHBuild_PrepareBuild
 
 ## Tools/Scripts/SHBuild-bootstrap.sh
 
-　　编译 [stage 1 SHBuild](SHBuild.zh-CN.md) 时被包含的脚本。
+　　编译 [stage 1 SHBuild](SHBuild.zh-CN.md#多阶段构建) 时被包含的脚本。
 
 　　其中指定了静态链接需要依赖的 YSLib 源文件以及头文件路径等。
 
 ## Tools/Scripts/SHBuild-build.sh
 
-　　编译 [stage 1 SHBuild](SHBuild.zh-CN.md) 的脚本。
+　　编译 [stage 1 SHBuild](SHBuild.zh-CN.md#多阶段构建) 的脚本。
+
+　　以下[公共构建配置变量](#公共构建配置变量)影响脚本的特定行为：
+
+* `SS_NoParallel` 的作用当前包括：
+	* 不检查并行命令的可用性。
+	* 不使用并行命令构建。
+* `SS_Verbose` 的作用当前包括：
+	* 调用命令前回显。
 
 　　使用变量 `SHBuild_Output` 指定输出路径。默认值为 `SHBuild` ，即在当前工作目录下生成名为 `SHBuild` 的可执行文件（视宿主平台不同可能带后缀如 Win32 带 `.exe` ）。
 
@@ -159,23 +183,30 @@ SHBuild_PrepareBuild
 
 **已知缺陷** 构建时不自动更新预编译头。
 
+　　除非环境变量 `SS_NoParallel` 的值非空，构建前可选地检查可用的并行命令。支持如下：
+
+* 支持 [GNU parallel](https://www.gnu.org/software/parallel/) 命令 `parallel` 。
+* 不支持 [moreutils `parallel`](https://manpages.debian.org/testing/moreutils/parallel.1.en.html) 且 `parallel` 命令的可用性会忽略。
+* 不对并行数指定选项。
+	* **原理** 默认应已能充分使用宿主环境的计算资源。
+
 ## Tools/Scripts/SHBuild-BuildApp.sh
 
 　　应用程序构建脚本。这个脚本被保留，不再具有实际功能。
 
-　　**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到安装路径下的 `bin` 目录下。
+　　**这个脚本是公开的工具**，被安装脚本部署。
 
 ## Tools/Scripts/SHBuild-BuildPkg.sh
 
-　　包构建脚本。当前只支持构建应用程序，具体步骤和使用的参数参见 `Tools/Script/SHBuild-BuildApp.txt` 。
+　　包构建脚本。当前只支持构建应用程序，具体步骤和使用的参数参见 [`Tools/Script/SHBuild-BuildApp.txt`](#toolsscriptsshbuild-buildapptxt) 。
 
-　　**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到安装路径下的 `bin` 目录下。
+　　**这个脚本是公开的工具**，被安装脚本部署。
 
 ## Tools/Scripts/SHBuild-common.sh
 
 　　被应用程序构建脚本包含的脚本，提供公共基础功能。
 
-　　**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到安装路径下的 `bin` 目录下。
+　　**这个脚本是公开的工具**，被安装脚本部署。
 
 **注意** 这个脚本包含 `INC_SHBuild_common` 守卫变量检查，默认重复包含只被执行一次。
 
@@ -430,7 +461,7 @@ SHBuild_PrepareBuild
 
 　　若某个变量提供默认值且执行脚本时没有非空值，则设置为脚本提供的默认值。
 
-　　**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到安装路径下的 `bin` 目录下。
+　　**这个脚本是公开的工具**，被安装脚本部署。
 
 　　包含 `Tools/Scripts/SHBuild-common-toolchain.sh` 确定工具链。
 
@@ -709,7 +740,7 @@ LDFLAGS_OPT_DBG=' '
 * `SHBuild_CXX_Name` ：C++ 编译器名称，在确定 `CXXFLAGS` 和 `AR` 等配置变量的默认值值前初始化。参见函数 `SHBuild_CheckCXX` 。
 * `SHBuild_CXX_Version` ：C++ 编译器版本号。参见函数 `SHBuild_CXX_GetVersion` 。
 
-　　**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到安装路径下的 `bin` 目录下。
+　　**这个脚本是公开的工具**，被安装脚本部署。
 
 ### 函数 SHBuild_CheckCompiler
 
@@ -809,7 +840,7 @@ LDFLAGS_OPT_DBG=' '
 
 　　[SHBuild](SHBuild.zh-CN.md) 自举测试用脚本。
 
-　　使用 SHBuild 编译并静态链接构建 SHBuild 。和 stage 1 SHBuild 类似，直接使用 YSLib 源文件。
+　　使用 SHBuild 编译并静态链接构建 SHBuild 。和 [stage 1 SHBuild](SHBuild.zh-CN.md#多阶段构建) 类似，直接使用 YSLib 源文件。
 
 ## Tools/Scripts/SHBuild-self-host-DLL.sh
 
@@ -819,15 +850,15 @@ LDFLAGS_OPT_DBG=' '
 
 ## Tools/Scripts/SHBuild-YSLib.sh
 
-　　作为 stage 1 SHBuild 公共配置脚本被不同的 stage 1 构建脚本包含。
+　　作为 [stage 1 SHBuild](SHBuild.zh-CN.md#多阶段构建) 公共配置脚本被不同的 stage 1 构建脚本包含。
 
 　　包含脚本依次执行：
 
 * 初始化变量 [`SHBuild_ToolDir`](../Development.zh-CN.md#环境变量) 。
 * 初始化变量 [`YSLib_BaseDir`](../Development.zh-CN.md#环境变量) 。
 * 初始化变量 `SHBuild_PCH_stdinc_h` 。
-* 包含脚本 Tools/Scripts/SHBuild-common-options.sh 。
-* 赋值变量 `INCLUDE_PCH` 为版本库的 YBase/include/stdinc.h 。
+* 包含脚本 [`Tools/Scripts/SHBuild-common-options.sh`](#toolsscriptsshbuild-common-optionssh) 。
+* 赋值变量 `INCLUDE_PCH` 为指定版本库下 `YBase/include/stdinc.h` 的路径字符串。
 * 赋值变量 `INCLUDES` 为版本库目录下的适合作为编译器选项使用的头文件目录列表。
 * 定义函数。
 
@@ -849,8 +880,8 @@ SHBuild_CheckPCH "$INCLUDE_PCH" "$SHBuild_PCH_stdinc_h"
 
 　　构建 YSLib 用的 NPLA1 脚本，包含以下文件：
 
-* Tools/Scripts/SHBuild-YSLib-common.txt ：被 `Tools/Scripts/SHBuild-YSLib-build.txt` 加载的 NPLA1 脚本。
-* Tools/Scripts/SHBuild-YSLib-build.txt ：使用 SHBuild 构建 debug 或 release 配置的 YBase 和 YFramework 库的 NPLA1 脚本，被 `Tools/install-sysroot.sh` 调用，其中 SHBuild 默认为 stage 1 SHBuild 。
+* [`Tools/Scripts/SHBuild-YSLib-common.txt`](#toolsscriptsshbuild-yslib-commontxt) ：被 `Tools/Scripts/SHBuild-YSLib-build.txt` 加载的 NPLA1 脚本。
+* [`Tools/Scripts/SHBuild-YSLib-build.txt`](#toolsscriptsshbuild-yslib-buildtxt) ：使用 SHBuild 构建 debug 或 release 配置的 YBase 和 YFramework 库的 NPLA1 脚本，被 `Tools/install-sysroot.sh` 调用，其中 [SHBuild 默认为 stage 1 SHBuild](SHBuild.zh-CN.md#多阶段构建) 。
 
 　　调用方式详见 [stage 1 SHBuild 中关于 NPL 支持的说明](SHBuild.zh-CN.md)。
 
@@ -896,6 +927,14 @@ SHBuild_CheckPCH "$INCLUDE_PCH" "$SHBuild_PCH_stdinc_h"
 
 　　这个脚本被 `Tools/Scripts/SHBuild-YSLib-build.txt` 加载，并被 `Tools/install-sysroot.sh` 间接调用。
 
+　　以下[公共构建配置变量](#公共构建配置变量)影响脚本的特定行为：
+
+* `SS_DebugEnv` 的作用当前包括：
+	* 对环境变量修改时输出修改的变量名和对应的值。
+* `SS_Verbose` 的作用当前包括：
+	* 在 `LDFLAGS` 变量中附加 `-mwindows` 时提示。
+	* 在安装文件时输出安装类型、目标和源。
+
 　　脚本支持外部调用这个脚本的命令行设置变量的默认值，以覆盖直接指定构建环境变量检测确定的选项，如：
 
 ```
@@ -904,7 +943,7 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 **警告** 使用预编译头选项和缺陷同 [`Tools/Scripts/SHBuild-build.sh`](#toolsscriptsshbuild-buildsh) 。其中的特性未指定使用 shell 实现，和后者可能存在 shell 环境中可见的差异。
 
-　　**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到安装路径下的 `var/NPLA1` 目录下。
+　　**这个脚本是公开的工具**，被安装脚本部署。
 
 ### 变量 LDFLAGS_DYN_BASE
 
@@ -989,9 +1028,25 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 ## Tools/Scripts/SHBuild-YSLib-build.txt
 
-　　这个脚本当前包括和安装相关的流程，实现 `Tools/install-sysroot.sh` 在 stage 1 SHBuild 构建后的主要逻辑。
+　　这个脚本当前包括和安装相关的流程，实现 `Tools/install-sysroot.sh` 在 [stage 1 SHBuild 构建后的主要逻辑](SHBuild.zh-CN.md#多阶段构建)。
 
-　　脚本使用 `Tools/Scripts/SHBuild-YSLib-common.txt` 中提供的一些函数。
+　　脚本支持在构建前自动从网络安装[外部依赖项二进制归档文件](../Archives.zh-CN.md#External)以准备从源代码构建安装 YFramework 库。这仅在环境变量 `YSLib_DistDir` 被设置非空值时启用。这需要一些外部工具命令的支持：
+
+* 下载归档依次检查以下工具命令：
+	* `wget`
+	* `curl`
+	* **注释** 因为 [PowerShell 不被支持](../Run.zh-CN.md#多任务环境)，实现不检查[对 `wget` 和 `curl` 的不兼容别名](https://daniel.haxx.se/blog/2016/08/19/removing-the-powershell-curl-alias/)。
+	* **注释** 另见以下环境变量 `SS_Offline` 的说明。
+* 解压缩归档依次检查以下工具命令：
+	* `bsdtar`
+	* `7za`
+* **注释** 当前不提供这些工具的自动安装。
+	* **原理** 这些工具广泛可用，在不同环境中具有不同情形。
+		* [自 Microsoft Windows 10 Insider Build 17063/1809](https://techcommunity.microsoft.com/t5/containers/tar-and-curl-come-to-windows/bc-p/3272679) 起，[随系统提供 `curl` 的可执行文件](https://curl.se/windows/microsoft.html) 。
+		* MSYS2 和一些 Linux 发行版等环境通过包管理器提供这些命令行工具。
+	* **原理** 这些工具通常被全局安装，可能需要系统管理员权限才能执行安装命令。考虑潜在的[安全性](../Run.zh-CN.md#多任务环境)和复杂性问题，本脚本不支持确保提供这个前提。
+
+　　脚本使用 [`Tools/Scripts/SHBuild-YSLib-common.txt`](#toolsscriptsshbuild-yslib-commontxt) 中提供的一些函数。
 
 　　脚本支持 `SHBuild_` 为前缀的环境变量指定构建和部署目标：
 
@@ -1004,13 +1059,16 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 * `SHBuild_NoDev` 非空时跳过可选的开发工具构建和安装。
 * `SHBuild_Rebuild_S1` 非空时跳过文件存在性检查，总是重新构建 stage 1 SHBuild 。
 * `SHBuild_NoDev` 非空时跳过 stage 2 SHBuild 后的开发工具构建和安装。
+* `YSLib_DistDir` 非空时应指定包含一个绝对路径作为储存 YSLib 归档的目录。
 
-　　以下配置行为的环境变量（其中 `SS` 表示 SHBuild Settings ）被支持：
+　　以下[公共构建配置变量](#公共构建配置变量)影响脚本的特定行为：
 
-* `SS_DebugEnv` 值非空时启用脚本执行时系统环境相关的调试输出，当前包括：
-	* 对环境变量修改时输出修改的变量名和对应的值。
-* `SS_Verbose` 值非空时启用详细消息输出，当前包括：
-	* 在 `LDFLAGS` 变量中附加 `-mwindows` 时提示。
+* 所有调用 `Tools/Scripts/SHBuild-YSLib-common.txt` 而生效的公共构建配置变量在此作用相同。
+* `SS_DirectExtract` 的作用包括：
+	* 安装下载的归档时，直接用工具命令行覆盖对应位置的文件，而不先解压缩释放到临时目录后再更新。
+* `SS_Offline` 的作用包括：
+	* 不检查下载工具命令的可用性。
+	* 不使用网络下载资源。
 
 　　以下构建时的中间变量可被外部配置，当外部没有配置或为空值时使用默认值：
 
@@ -1025,19 +1083,19 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 　　`Tools/Scripts/SHBuild-YSLib-build.txt` 也可能使用其它变量用于传递参数给被调用的命令，包括一些 `SHBuild` 预期的变量；后者作为公开接口，但**其具体含义和使用不保证在不同版本间稳定**。
 
-　　在 stage 1 构建时，接受以下环境变量：
+　　在[自举构建 stage 2 SHBuild](SHBuild.zh-CN.md#多阶段构建) 前构建安装 YFramework 库时，接受以下环境变量：
 
 * `INCLUDES_freetype` 指定覆盖包含路径的编译器命令行选项。
 	* 默认值以 `-I` 起始，使用版本库目录下的 `3rdparty/freetype/include` 目录带有适当引号的完整路径。
 * [环境变量 `SHBuild_VCS_hg` 或 `SHBuild_VCS_git`](../Development.zh-CN.md#环境变量) 指定构建时的版本控制系统，作用参见以下说明。
 
-　　在 stage 2 构建时接受以下外部环境变量（部分被 SHBuild 直接以环境变量的方式接受）：
+　　在 stage 2 环境中构建其它目标时接受以下外部环境变量（部分被 SHBuild 直接以环境变量的方式接受）：
 
 * `INCLUDES` ：包含路径，和非 SHBuild 中的 `Makefile` 惯用法含义类似。
 * `LDFLAGS` ：链接命令行选项。
 * `LIBS` ：作为命令行选项的链接时使用的库路径。
 * `LIBS_RPATH` ：非 Windows 平台使用的 `rpath` 路径。
-* SHBuild 附加构建选项环境变量：参见 Tools/Scripts/SHBuild-YSLib-common.txt 。其中变量 `SHBuild_CXXFLAGS` 同时作用在预编译头构建。
+* SHBuild 附加构建选项环境变量：参见 `Tools/Scripts/SHBuild-YSLib-common.txt` 。其中变量 `SHBuild_CXXFLAGS` 同时作用在预编译头构建。
 
 ### 版本字符串
 
@@ -1059,7 +1117,7 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 　　NPLA1 应用程序构建脚本。可利用此工具脚本调用 SHBuild 构建特定*配置(configuration)* 下使用 YSLib 库和基础环境开发的应用程序。
 
-　　**这个脚本是公开的工具**，被 `Tools/install-sysroot.sh` 部署到安装路径下的 `var/NPLA1` 目录下。
+　　**这个脚本是公开的工具**，被安装脚本部署。
 
 ### 基本原理
 
