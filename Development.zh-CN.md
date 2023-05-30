@@ -220,7 +220,17 @@
 
 　　当前已经使用的详细外部依赖项详见 YSLib 项目文档 `doc/Dependencies.txt` 。
 
-**注意** 版本库历史中包括静态库(`.a`) 文件，但为减少版本库大小，不再更新且可能移除，使用外部源或自行构建的方式替代。参见[归档](Archives.zh-CN.md)获取单独配置或和源代码目录集成的已编译的外部依赖项。
+**注意** 版本库历史中包括静态库(`.a`) 文件，但为减少版本库大小，不再更新且可能移除，使用外部源或自行构建的方式替代。
+
+　　可使用以下方式安装外部依赖项：
+
+* 参见[归档](Archives.zh-CN.md)，获取[单独](Archives.zh-CN.md#External)或[源代码目录集成的](Archives.zh-CN.md#Sysroot)已编译的外部依赖项。
+	* 非正式支持并[发布](Releases.zh-CN.md#发布阶段)的平台当前不都提供归档。
+	* 关于正式支持，另见存储库中的 `doc/ProjectRules.txt` 的说明。
+* 若在宿主平台使用 [Sysroot](Sysroot.zh-CN.md) ，[脚本可自动从网络下载安装归档](Tools/Scripts.zh-CN.md#toolsscriptsshbuild-yslib-buildtxt)。
+	* 非宿主平台当前不支持使用 Sysroot 构建。
+	* 对全新安装，设置[环境变量 `SS_DirectExtract`](Tools/Scripts.zh-CN.md#公共构建配置变量) 为非空值可能（很小地）提升性能。
+* 参见存储库中的 `3rdparty` 中的内容，手动构建所需的外部依赖项。
 
 　　在 build 885 之前，版本库历史的对应的宿主平台中的静态库位于以下位置：
 
