@@ -181,7 +181,7 @@ This document is used by the YSLib project. It may be also referenced by other r
 
 **Except for the following list, do not edit unless ultimately necessary.**
 
-Known refereced by:
+Known referenced by:
 
 * [Programming Language Documentations](https://github.com/FrankHB/pl-docs) by FrankHB
 

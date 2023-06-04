@@ -6,7 +6,6 @@ Use "dev" version to debug with GDB.
 
 It is possible to debug with Visual Studio debugger with WinGDB.
 
-
 # Resources
 
 See [official website](http://desmume.org/) for details.
