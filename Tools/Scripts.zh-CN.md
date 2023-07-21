@@ -563,6 +563,7 @@ LDFLAGS_OPT_DBG=' '
 * `-Wredundant-decls`
 * `-Wshadow`
 * `-Wsign-conversion`
+* `-Wstringop-overflow=0`
 * `-Wsuggest-attribute=const`
 * `-Wsuggest-attribute=noreturn`
 * `-Wsuggest-attribute=pure`
@@ -706,6 +707,7 @@ LDFLAGS_OPT_DBG=' '
 　　默认值依次包含以下内容：
 
 * 变量 `C_CXXFLAGS_PIC` 的内容。
+* 变量 `CXXFLAGS_WARNING` 的内容。
 * 和变量 `CXXFLAGS_IMPL_COMMON` 中等价的线程命令行选项。
 * 变量 `LDFLAGS_OPT_DBG` 的内容。
 * 可选的其它选项（参见以下 `Tools/Scripts/SHBuild-YSLib-common.txt` ）。
