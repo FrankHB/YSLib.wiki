@@ -436,15 +436,16 @@
 
 * 使用满足要求的 Shell 语言实现：
 	* 对 bash 脚本：
-		* 满足版本要求：**当前 Bash 最低版本为 4.0 。**
+		* 满足版本要求：**当前 Bash 最低版本为 4.4 。**
+			* **注释** 要求 4.0 保证能使用 [`mapfile`](https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html#index-mapfile) 等 [bash 内建命令](https://www.gnu.org/software/bash/manual/html_node/Shell-Builtin-Commands.html)。
+			* **注释** 要求 4.4 保证能使用 `${@@Q}` 等[参数替换](https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html)。
 		* 不使用 POSIX 兼容模式。
-		* 保证能使用 `mapfile` 等 `bash` 内建命令。
 	* 对其它 POSIX shell 脚本：
 		* 使用符合 POSIX 的 shell ，或使用以上要求相同的 `bash` 运行 shell 脚本。
 * 不论是否设置了变量 `POSIXLY_CORRECT` ，命令解释环境的变量满足：
 	* [特殊内建工具](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#tag_18_14)没有被用户定义的同名变量或别名覆盖。
 	* 被脚本调用的 POSIX 定义的工具命令没有被用户定义的同名变量或别名覆盖为调用时可观察行为不等价的实体。
-	* 变量 `IFS` 未设置或设置为默认值 `:` 。
+	* 变量 `IFS` 未设置或设置为默认值。
 * 命令解释器同 `bash` 的 `-p` 选项启用时效果相同。
 	* 用户应保证不设置 `CDPATH` 等 `-p` 忽略的[环境变量](Run.zh-CN.md)及 `$BASH_ENV` 等启动文件，以避免未预期的不同行为。
 * 脚本文件不是目标在不同目录中的符号链接。
