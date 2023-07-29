@@ -222,9 +222,13 @@ SHBuild_PrepareBuild
 
 　　使用 `printf` 输出非格式字符串。
 
+　　使用 `$*` 形式传递字符串，此时 `IFS` 是默认值。
+
 ### 函数 SHBuild_Puts
 
 　　使用 `printf` 输出非格式的换行的字符串。
+
+　　使用 `$*` 形式传递字符串，此时 `IFS` 是默认值。
 
 　　换行符由变量 `SHBuild_EOL` 指定。当前默认值通过检查 `$COMSPEC` 是否定义，以确保 Windows 环境（包括 MSYS ）使用 CR+LF ，其它情况使用 LF 。
 
@@ -250,7 +254,9 @@ SHBuild_PrepareBuild
 
 ### 函数 SHBuild_InitReadonly
 
-　　断言第一参数为名称的变量非空，若空则使用 `eval` 对后续求值并初始化第一参数指定的只读变量。若发生初始化则在标准输出中显示。
+　　断言第一参数为名称的变量非空，若空则使用 `eval` 对后续求值并初始化第一参数指定的只读变量。
+
+　　若发生初始化则在标准输出中显示。
 
 ### 函数 SHBuild_2m
 
@@ -272,15 +278,41 @@ SHBuild_PrepareBuild
 
 **已知缺陷** 不检查 `$TERM` 支持。
 
+### 函数 SHBuild_EchoString
+
+　　接受 2 个参数，输出转义序列指定格式的内容，包含以下步骤：
+
+* 使用 `SHBuild_EchoEscape` 输出第二参数指定的转义序列。
+* 使用 `SHBuild_Put` 输出第一参数的内容。
+* 使用 `SHBuild_EchoEscape` 输出复位格式的转义序列。
+
 ### 函数 SHBuild_EchoVar
 
-　　接受 2 个参数 x 和 y ，以特定颜色显示为 x = y 的形式。
+　　接受 2 个参数 `x` 和 `y` ，以特定颜色显示为 `x = "$y"` 的形式，其中 `$y` 是 `y` 的值。
+
+　　第二参数一般是字符串。
 
 ### 函数 SHBuild_EchoVar_N
 
-　　接受 1 个参数 x ，调用 `SHBuild_EchoVar` 显示为 x = $x 的形式。
+　　接受 1 个参数 `x` ，调用 `SHBuild_EchoVar` 显示为 `x = $x` 的形式。
 
 　　右侧求值时会替换参数中的 `.` 为 `_` 。
+
+　　参数一般是字符串。
+
+### 函数 SHBuild_EchoVarA
+
+　　接受 2 个参数 `x` 和 `y` ，以特定颜色显示为 `x = ($y)` 的形式，其中 `$y` 是 `y` 的值。
+
+　　第二参数一般是数组。
+
+### 函数 SHBuild_EchoVarA_N
+
+　　接受 1 个参数 `x` ，调用 `SHBuild_EchoVarA` 显示为 `x = $x` 的形式。
+
+　　右侧求值时会替换参数中的 `.` 为 `_` 。
+
+　　参数一般是数组。
 
 ### 函数 SHBuild_CheckUName
 
@@ -371,9 +403,16 @@ SHBuild_PrepareBuild
 
 ### 函数 SHBuild_CheckPCH
 
-　　检查是否设置了非空的变量 `SHBuild_NoPCH` ，否则调用 `SHBuild_BuildGCH` 并生成 GNU 风格预编译头文件并设置内部变量 `SHBuild_IncPCH` 为合适的命令行选项用于包含生成的预编译头文件。
+　　检查和按需构建 GNU 预编译头文件并设置变量，依次执行：
 
-　　支持两个参数，同 `SHBuild_BuildGCH` 的前两个参数。
+* 检查变量 `SHBuild_NoPCH` 的值，若为空值，则：
+	* 以第一参数、第二参数和 `$CXX -xc++-header $CXXFLAGS` 调用 `SHBuild_BuildGCH` 生成 GNU 风格预编译头文件。
+	* 设置内部变量 `SHBuild_IncPCH` 为合适的命令行选项的数组（以 `"-include"` 和头文件名作为其元素）用于包含生成的预编译头文件。
+* 否则：
+	* 输出跳过消息。
+	* 设置 `SHBuild_IncPCH` 的值为空数组。
+
+**已知限制** 构建命令仅支持 GNU 兼容工具链。
 
 ### 函数 SHBuild_2w
 
