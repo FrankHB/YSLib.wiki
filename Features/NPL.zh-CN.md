@@ -3606,6 +3606,16 @@ C ::= [] | Ce | vC
 
 　　除非另行指定，NPLA 使用宿主语言提供的异常作为[异常执行机制](#异常)。
 
+　　除非另行指定，程序不使用使宿主语言*区域指定的行为(locale-specific behavior)* 改变的特性。
+
+**原理**
+
+　　默认避免改变区域指定行为简化设计约定。
+
+**注释**
+
+　　关于类似的对宿主语言程序的要求，另见 YSLib 项目文档 [`doc/LanguageConvention.txt`](https://osdn.net/projects/yslib/scm/hg/YSLib/blobs/tip/doc/LanguageConvention.txt) 。
+
 ### 附加功能
 
 　　NPLA 支持*数值(numerical value)* ，但不要求支持具体的数值计算。
@@ -11264,27 +11274,73 @@ $def! f $lambda/e (() get-current-environment)
 
 　　判断字符串是否为空。
 
+**注释** 同 [\[SRFI-152\]](https://srfi.schemers.org/srfi-152/srfi-152.html) 的过程 `string-null?` 。
+
 `string<- <string1> <string2>`
 
 　　字符串[赋值](#赋值)。
 
 　　以第二参数为源，修改第一参数指定的目标。
 
-`string-split <string1> <string2>`
+`string-trim <string1>`
 
-　　取第二参数分隔第一参数得到的字符串的列表。
+　　删除字符串中指定的连续前缀空白符。
 
-**注释** 类似 [\[SRFI-152\]](https://srfi.schemers.org/srfi-152/srfi-152.html) 的同名过程，但不支持可选参数。
+　　空白符是 C++ 字符串中 `" \n\r\t\v"` 的字符之一。
+
+**注释** 同 \[SRFI-152] 的过程 `string-trim-both` ，但不支持可选参数，且默认指定的空白符不同。
+
+`string-trim-left <string1>`
+
+　　删除字符串中指定的连续后缀空白符。
+
+　　空白符同 `string-trim` 中的定义。
+
+**注释** 同 \[SRFI-152] 的过程 `string-trim` ，但不支持可选参数，且默认指定的空白符不同。
+
+`string-trim-right <string1>`
+
+　　删除字符串中指定的连续前缀和后缀空白符。
+
+　　空白符同 `string-trim` 中的定义。
+
+**注释** 同 \[SRFI-152] 的同名过程，但不支持可选参数，且默认指定的空白符不同。
+
+`string-prefix? <string1> <string2>`
+
+　　判断第一参数是否包含第二参数作为前缀子串。
+
+**注释** 同 \[SRFI-152] 的同名过程，但不支持可选参数。
+
+`string-suffix? <string1> <string2>`
+
+　　判断第一参数是否包含第二参数作为后缀子串。
+
+**注释** 同 \[SRFI-152] 的同名过程，但不支持可选参数。
 
 `string-contains? <string1> <string2>`
 
 　　判断第一参数是否包含第二参数作为子串。
+
+**注释**
+
+　　一个串总是包含相等的串。空串被任何串包含，且总是不包含任何非空串。
+
+　　同 \[SRFI-152] 的过程 `string-contains` ，但不支持可选参数，且结果是 `#t` 或 `#f` 。
 
 `string-contains-ci? <string1> <string2>`
 
 　　判断第一参数是否包含第二参数作为子串，忽略大小写。
 
 　　只在单字节字符集内的字符中区分大小写。
+
+**注释** 除不区分大小写外同 `string-contains?` 。
+
+`string-split <string1> <string2>`
+
+　　取第二参数分隔第一参数得到的字符串的列表。
+
+**注释** 同 \[SRFI-152] 的同名过程，但不支持可选参数。
 
 `string->symbol <string>`
 
@@ -11560,12 +11616,6 @@ $def! f $lambda/e (() get-current-environment)
 　　返回一个两个元素的列表，分别是管道输出字符串和宿主环境命令返回的命令退出状态。
 
 　　调用命令和 `system` 的方式类似。
-
-`system-quote <string>`
-
-　　检查参数，按需返回以半角双引号引用的用于命令行参数的字符串。
-
-　　带空格或水平制表符的字符串、以半角引号开始或结束的字符串和空字符串会被引用。
 
 `remove-file <string>`
 
