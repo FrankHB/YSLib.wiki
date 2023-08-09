@@ -88,7 +88,7 @@
 * 以上方式间接运行的其它程序。
 	* **注释** 例如，在程序中调用[脚本](Development.zh-CN.md#脚本)，或者程序使用基于 `std::system` 等本机 [API](Terminology.zh-CN.md#程序设计语言) 实现的互操作。YSLib 安装程序可能间接调用其它程序。
 
-　　除非另行指定，通过 YSLib 安装程序调用的程序或者依赖 YSLib 的命令行程序假定以下的外部环境：
+　　除非另行指定，通过 YSLib 安装程序调用的程序或者依赖 YSLib 的命令行程序假定以下的外部环境和交互方式：
 
 * 非[宿主环境](Terminology.zh-CN.md#环境)：执行其它程序的*宿主(host)* 未指定。
 	* 被视为默认不支持外部程序。
@@ -96,6 +96,10 @@
 * 宿主环境：
 	* 以被执行的当前程序或脚本解释器作为执行其它程序的宿主。
 		* **注释** 一般由操作系统在用户空间规范提供约定，且系统的安装提供完整的环境。例如，Windows 提供 `cmd.exe` 作为命令行解释器，而 UNIX 系统提供 shell 程序解释 shell 语言命令和脚本。
+	* 以宿主定义的规则解析命令行参数。
+		* Windows ：命令行[由程序实现指定](https://daviddeley.com/autohotkey/parameters/parameters.htm#WINPASS)。对未指定宿主程序的情形，视为和 `cmd.exe` 一致。
+			* **注释** Windows 可通过 shell 程序传递命令，这*不是*默认假定的环境。
+			* Windows ：对引号的解析，兼容[未被文档指定的新规则](https://daviddeley.com/autohotkey/parameters/parameters.htm#WINCRULESDOC)，即仅在引号有效地块中 `""` 转义未 `"`。
 	* 使用[环境变量](#环境变量)的约定。
 	* 若[环境变量 `SHELL`](https://pubs.opengroup.org/onlinepubs/9699919799/xrat/V4_xbd_chap08.html#tag_21_08_03_03) 被设置，则：
 		* 假定被正确设置至支持的 shell 程序的路径。
