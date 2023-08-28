@@ -11384,7 +11384,16 @@ $def! f $lambda/e (() get-current-environment)
 
 **模块约定：**
 
-　　文件系统链接支持同[系统库](#系统库)的模块约定。
+　　文件系统中创建或移除项的函数的[返回值](#函数调用)是表示操作是否成功的 `<bool>` 值。
+
+　　除非另行指定：
+
+* 对创建目录的操作，在若目录已存在，则视为操作失败且无作用；否则，若创建失败，则[引起错误](#npla1-错误)。
+* 对创建多个目录的操作，仅在所有目录都创建成功时操作成功。操作失败可能仍存在部分目录被创建成功。
+* 对访问文件的操作，若读或写失败，则引起错误。
+* 对访问文件系统路径的操作，除非另行指定，若[实现环境](../Terminology.zh-CN.md#规范)支持跟随文件系统对象的链接，隐含跟随链接（即解析指定链接的文件系统路径到最终的非链接对象作为路径指定的资源）。
+	* 解析链接可能引起错误。
+	* **注释** 文件系统对象链接的实例如 POSIX 符号链接(symbolic link) 和 Windows 重解析点(reparse point) 。
 
 **原理**
 
@@ -11403,7 +11412,49 @@ $def! f $lambda/e (() get-current-environment)
 
 　　因此，一般的 API 应当允许区分访问文件是否跟随链接。
 
+**注释**
+
+　　当前派生实现依赖可用的 [`std.strings`](#字符串库)环境。
+
+　　当前实现的文件系统操作失败可能修改宿主环境的 `errno` 。
+
 **操作：**
+
+`file-exists? <string>`
+
+　　判断参数指定的文件名对应的文件是否存在。
+
+**注释**
+
+　　同：
+
+* \[R<sup>7</sup>RS] 的同名过程，但明确跟随链接。
+* [Chez Scheme 的同名过程](https://cisco.github.io/ChezScheme/csug9.5/io.html#./io:s141)，但不支持可选参数。
+	* Chez Scheme（至少在截至版本 9.5.6 ）在 Windows 上[并没有实现可选参数，实际总是不跟随链接](https://github.com/cisco/ChezScheme/issues/716)。
+
+`file-directory? <string>`
+
+　　判断参数指定的文件名对应的文件是否存在且为目录文件。
+
+**注释**
+
+　　同：
+
+* [Chez Scheme 的同名过程](https://cisco.github.io/ChezScheme/csug9.5/io.html#./io:s143)，但不支持可选参数。
+	* 参见 `file-exists?` 的注释。
+* [Gauche](https://practical-scheme.net/gauche/man/gauche-refe/System-interface.html#index-file_002dis_002ddirectory_003f) 和 [STklos](https://stklos.net/Doc/html/stklos-ref-4.html#--index-entry-32817) 的 `file-is-directory?` ，但明确跟随链接。
+
+`file-regular? <string>`
+
+　　判断参数指定的文件名对应的文件是否存在且为常规文件。
+
+**注释**
+
+　　同：
+
+* [Chez Scheme 的同名过程](https://cisco.github.io/ChezScheme/csug9.5/io.html#./io:s142)，但不支持可选参数。
+	* 参见 `file-exists?` 的注释。
+* [Gauche](https://practical-scheme.net/gauche/man/gauche-refe/System-interface.html#index-file_002dis_002dregular_003f) 和 [STklos](https://stklos.net/Doc/html/stklos-ref-4.html#--index-entry-32813) 的 `file-is-regular?` ，但明确跟随链接。
 
 `readable-file? <string>`
 
@@ -11500,122 +11551,35 @@ $def! f $lambda/e (() get-current-environment)
 * 按 \[Shu09] 一致的描述和 klisp 的实际实现，调用 `load` 时应在当前环境求值，而不同于 \[Shu09] 的 `get-module` 中描述的使用创建的新标准环境进行求值。
 * 否则，使用 \[Shu09] 的 `get-module` 的派生不能实现 klisp 和 \[Shu09] 中描述的 `get-module` 的预期语义。
 
-## 系统库
+`absolute-path? <string>`
 
-　　提供和[实现环境](../Terminology.zh-CN.md#规范)的交互功能。
-
-　　默认加载为根环境下的 `std.system` 环境。
-
-**模块约定：**
-
-　　文件系统中创建或移除项的函数的[返回值](#函数调用)是表示操作是否成功的 `<bool>` 值。
-
-　　除非另行指定：
-
-* 对创建目录的操作，在若目录已存在，则视为操作失败且无作用；否则，若创建失败，则[引起错误](#npla1-错误)。
-* 对创建多个目录的操作，仅在所有目录都创建成功时操作成功。操作失败可能仍存在部分目录被创建成功。
-* 对访问文件的操作，若读或写失败，则引起错误。
-* 对访问文件系统路径的操作，除非另行指定，若[实现环境](../Terminology.zh-CN.md#规范)支持跟随文件系统对象的链接，隐含跟随链接（即解析指定链接的文件系统路径到最终的非链接对象作为路径指定的资源）。
-	* 解析链接可能引起错误。
-	* **注释** 文件系统对象链接的实例如 POSIX 符号链接(symbolic link) 和 Windows 重解析点(reparse point) 。
+　　判断参数是否指定绝对路径。
 
 **注释**
 
-　　当前派生实现依赖可用的 [`std.strings`](#字符串库)环境。
+　　同：
 
-　　当前实现的文件系统操作失败可能修改宿主环境的 `errno` 。
+* [Gauche 的同名过程](https://practical-scheme.net/gauche/man/gauche-refe/Filesystem-utilities.html#index-absolute_002dpath_003f)。
+* [Chez Scheme 的 `path-absolute?`](https://cisco.github.io/ChezScheme/csug9.5/io.html#./io:s154) 。
+* [Chicken 的 `absolute-pathname?`](http://api.call-cc.org/5/doc/chicken/pathname#sec:absolute-pathname.3f) 。
+* [Guile 的 `absolute-file-name?`](https://www.gnu.org/software/guile/manual/html_node/File-System.html) 。
 
-**对象：**
+`path-parent <string>`
 
-`version-string`
+　　参数字符串视为路径，结果是字符串指定的路径所在的父目录（当路径非根目录），或路径自身转换到的字符串值。
 
-　　当前实现的版本字符串。
-
-　　类型为 `<string>` 。
-
-`build-number`
-
-　　当前实现的构建版本号。
-
-　　类型为 `<integer>` ，值为正整数。
-
-`revision-description`
-
-　　实现的版本说明。
-
-　　类型为 `<string>` 。
-
-**操作：**
-
-`() get-current-repl`
-
-　　取表示当前 REPL 环境的引用值。
-
-`eval-string <string> <environment>`
-
-　　在参数指定的环境中求值作为外部表示的字符串。
-
-　　类似 [klisp 的同名操作](http://klisp.org/docs/Environments.html#Environments)。
-
-`eval-string% <string> <environment>`
-
-　　在参数指定的环境中求值作为外部表示的字符串。
-
-　　同 `eval-string` ，但保留引用值。
-
-`eval-unit <string> <object>`
-
-　　在参数指定的 REPL 环境中规约字符串表示的翻译单元以求值。
-
-`() cmd-get-args`
-
-　　返回[宿主环境](#嵌入宿主语言实现)程序接受的命令行参数列表。
-
-　　其中参数数组保存在实现内部访问的对象中。
-
-　　传递给 REPL 的命令行参数通常是宿主程序中主函数的 `argv` 参数数组中处理后去除特定参数后的程序。
-
-　　宿主程序复制 `argv` 到这个数组作为副本后，作为返回值的列表的来源。
-
-`env-get <string>`
-
-　　取宿主环境的环境变量字符串。
-
-　　字符串参数指定环境变量的名称。
-
-`env-set <string1> <string2>`
-
-　　设置宿主环境的环境变量字符串。
-
-　　两个字符串参数分别指定环境变量的名称和设置的值。
-
-　　使用 `env-get` 和 `env-set` 及对应宿主环境的操作不保证线程安全。
-
-`env-empty? <string>`
-
-　　判断字符串指定名称的环境变量是否为空。
-
-`system <string>`
-
-　　以 `std::system` 兼容的方式调用外部命令。
-
-　　结果是宿主环境命令返回的命令退出状态。
+　　结果的路径不带有结尾分隔符。不检查路径实际存在。
 
 **注释**
 
-　　类似 [Chez Scheme 的外部接口](https://cisco.github.io/ChezScheme/csug9.5/foreign.html) ，但更接近 \[ISO C] 和 \[ISO C++] 的原始含义，当前不提供关于信号等依赖特定实现环境的保证。
+　　同：
 
-　　使用 \[ISO C] 和 [\[ISO C++\] 的宿主环境的命令退出状态是 `int` 值](https://eel.is/c++draft/basic.start.main#2)。由 [NPLA 实现环境](#npla-实现环境)，这里的结果的[宿主类型](#类型映射)是确定的。而 [NPLA1 数值](#npla1-数值)使用 [NPLA 数学功能](#npla-数学功能)确保其被[映射](#类型映射)为[确定的数值类型](#数值类型)。
-
-`system-get <string>`
-
-　　调用命令，返回命令调用结果。
-
-**注释** 在典型的 C++ 宿主实现中，命令的调用结果是来自标准输出的数据。
-
-　　返回一个两个元素的列表，分别是管道输出字符串和宿主环境命令返回的命令退出状态。
-
-　　调用命令和 `system` 的方式类似。
+* [Chez Scheme 的同名过程](https://cisco.github.io/ChezScheme/csug9.5/io.html#./io:s154)。
+* [Chicken 的 `pathname-directory`](http://api.call-cc.org/5/doc/chicken/pathname#sec:pathname-directory) ，但对不包含目录的参数，结果是空串而不是 `#f` 。
+	* **注释** 文档没有显示指出结果是 `#f` 。
+* [Gauche 的 `sys-dirname`](https://practical-scheme.net/gauche/man/gauche-refe/System-interface.html#index-sys_002ddirname) ，但对不包含目录的参数，结果是空串而不是 `.` 。
+	* **注释** 文档没有显示指出结果是 `.` 。
+* [Guile 的 `dirname`](https://www.gnu.org/software/guile/manual/html_node/File-System.html) ，但对不包含目录的参数，结果是空串而不是 `.` 。
 
 `remove-file <string>`
 
@@ -11678,18 +11642,103 @@ $def! f $lambda/e (() get-current-environment)
 
 　　当前实现中，若创建目录失败而引起错误，抛出 `std::system_error` 异常。
 
-`absolute-path? <string>`
+## 系统库
 
-　　判断参数是否指定绝对路径。
+　　提供和[实现环境](../Terminology.zh-CN.md#规范)的交互功能。
+
+　　默认加载为根环境下的 `std.system` 环境。
+
+**对象：**
+
+`version-string`
+
+　　当前实现的版本字符串。
+
+　　类型为 `<string>` 。
+
+`build-number`
+
+　　当前实现的构建版本号。
+
+　　类型为 `<integer>` ，值为正整数。
+
+`revision-description`
+
+　　实现的版本说明。
+
+　　类型为 `<string>` 。
+
+**操作：**
+
+`() get-current-repl`
+
+　　取表示当前 REPL 环境的引用值。
+
+`eval-string <string> <environment>`
+
+　　在参数指定的环境中求值作为外部表示的字符串。
+
+　　类似 [klisp 的同名操作](http://klisp.org/docs/Environments.html#Environments)。
+
+`eval-string% <string> <environment>`
+
+　　在参数指定的环境中求值作为外部表示的字符串。
+
+　　同 `eval-string` ，但保留引用值。
+
+`eval-unit <string> <object>`
+
+　　在参数指定的 REPL 环境中规约字符串表示的翻译单元以求值。
+
+`() cmd-get-args`
+
+　　返回[宿主环境](#嵌入宿主语言实现)程序接受的命令行参数列表。
+
+　　其中参数数组保存在实现内部访问的对象中。
+
+　　传递给 REPL 的命令行参数通常是宿主程序中主函数的 `argv` 参数数组中处理后去除特定参数后的程序。
+
+　　宿主程序复制 `argv` 到这个数组作为副本后，作为[返回值](#函数调用)的列表的来源。
+
+`env-get <string>`
+
+　　取宿主环境的环境变量字符串。
+
+　　字符串参数指定环境变量的名称。
+
+`env-set <string1> <string2>`
+
+　　设置宿主环境的环境变量字符串。
+
+　　两个字符串参数分别指定环境变量的名称和设置的值。
+
+　　使用 `env-get` 和 `env-set` 及对应宿主环境的操作不保证线程安全。
+
+`env-empty? <string>`
+
+　　判断字符串指定名称的环境变量是否为空。
+
+`system <string>`
+
+　　以 `std::system` 兼容的方式调用外部命令。
+
+　　结果是宿主环境命令返回的命令退出状态。
 
 **注释**
 
-　　同：
+　　类似 [Chez Scheme 的外部接口](https://cisco.github.io/ChezScheme/csug9.5/foreign.html) ，但更接近 \[ISO C] 和 \[ISO C++] 的原始含义，当前不提供关于信号等依赖特定实现环境的保证。
 
-* [Gauche 的同名过程](https://practical-scheme.net/gauche/man/gauche-refe/Filesystem-utilities.html#index-absolute_002dpath_003f)。
-* [Chez Scheme 的 `path-absolute?`](https://cisco.github.io/ChezScheme/csug9.5/io.html#./io:s154) 。
-* [Chicken 的 `absolute-pathname?`](http://api.call-cc.org/5/doc/chicken/pathname#sec:absolute-pathname.3f) 。
-* [Guile 的 `absolute-file-name?`](https://www.gnu.org/software/guile/manual/html_node/File-System.html) 。
+　　使用 \[ISO C] 和 [\[ISO C++\] 的宿主环境的命令退出状态是 `int` 值](https://eel.is/c++draft/basic.start.main#2)。由 [NPLA 实现环境](#npla-实现环境)，这里的结果的[宿主类型](#类型映射)是确定的。而 [NPLA1 数值](#npla1-数值)使用 [NPLA 数学功能](#npla-数学功能)确保其被[映射](#类型映射)为[确定的数值类型](#数值类型)。
+
+`system-get <string>`
+
+　　调用命令，返回命令调用结果。
+
+**注释** 在典型的 C++ 宿主实现中，命令的调用结果是来自标准输出的数据。
+
+　　返回一个两个元素的列表，分别是管道输出字符串和宿主环境命令返回的命令退出状态。
+
+　　调用命令和 `system` 的方式类似。
 
 `make-temporary-filename <string1> <string2>`
 
