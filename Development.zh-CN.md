@@ -115,7 +115,7 @@
 			* 调整 `__GXX_TYPEINFO_EQUALITY_INLINE` 对启用 `__GXX_MERGED_TYPEINFO_NAMES` 是必要的。
 			* **注释** `__GXX_MERGED_TYPEINFO_NAMES` 默认值被[修改](https://gcc.gnu.org/viewcvs/gcc?view=revision&revision=149964) 以支持上述影响符号可见性的特性。
 		* 其它实现暂不使用选项支持，以避免和上述二进制约定冲突。
-			* libc++ 不支持另行调整，由实现根据平台环境指定 `_LIBCPP_HAS_NONUNIQUE_TYPEINFO` 。
+			* libc++ 不支持另行调整，由实现根据[平台环境](Terminology.zh-CN.md#平台)指定 `_LIBCPP_HAS_NONUNIQUE_TYPEINFO` 。
 			* 另见以下关于 `std::type_info` 比较的限制。
 	* 链接时除上述二进制约定，假定 `std::type_info` 相关的符号被共享。
 		* 这不允许在实现生成以外显式地[隐藏相关的符号](https://stackoverflow.com/questions/19496643/using-clang-fvisibility-hidden-and-typeinfo-and-type-erasure)（如通过 `#pragma` 预处理指令或 `-fvisibility=hidden` 编译器命令行选项）。
@@ -390,7 +390,11 @@
 
 ## 接口约定
 
-　　脚本变量可能被读取和加载。除非另行指定，非导出的变量和名称以 `_` 结尾的变量，都不是公开接口。
+　　脚本变量可能被读取和加载。
+
+　　除非另行指定，脚本引入的非导出的变量和名称以 `_` 结尾的变量，都不是公开接口。
+
+**原理** 基于名称约定便于和构成公开接口的名称区分。
 
 ### 路径
 
@@ -442,6 +446,9 @@
 		* 不使用 POSIX 兼容模式。
 	* 对其它 POSIX shell 脚本：
 		* 使用符合 POSIX 的 shell ，或使用以上要求相同的 `bash` 运行 shell 脚本。
+	* 可支持使用特定的公共非 POSIX 扩展：
+		* 使用 [`mktemp`](https://unix.stackexchange.com/questions/614808) 命令创建临时文件名。
+		* **注释** 这些扩展在应在受支持的[平台环境](Terminology.zh-CN.md#平台)中可用。
 * 不论是否设置了变量 `POSIXLY_CORRECT` ，命令解释环境的变量满足：
 	* [特殊内建工具](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#tag_18_14)没有被用户定义的同名变量或别名覆盖。
 	* 被脚本调用的 POSIX 定义的工具命令没有被用户定义的同名变量或别名覆盖为调用时可观察行为不等价的实体。
@@ -451,6 +458,11 @@
 * 脚本文件不是目标在不同目录中的符号链接。
 	* 对 bash 脚本，允许使用变量 `BASH_SOURCE` 的值（如 `${BASH_SOURCE[0]}` 或 `${BASH_SOURCE%/*}` 等形式） 较可靠地判断脚本文件的路径。此时，隐含需要附加假定通过脚本文件路径确定其它资源的位置。
 	* 部分脚本可能有更进一步的使用限制或不依赖 `.` 命令及命令解释器调用的差异。此时，可直接使用 `"$0"` 判断路径。
+* 除非另行指定，调用的外部命令的程序满足以下可用性要求：
+	* 以 POSIX 实用程序名称直接调用的满足 POSIX 对应的要求。
+	* 当前使用的 shell 的名称（如 `bash` ）总是能被 POSIX `env` 实用程序搜索到并调用。
+	* `/usr/bin/env` 总是提供可用的 [POSIX `env` 实用程序](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/env.html)。
+		* **注释** 这允许上述 Shebang 可用。同时，`/usr/bin/env` 作为命令名称一般等同于 `env` 。
 
 　　脚本实现中的调用不受以上限制。
 
@@ -471,21 +483,28 @@
 
 　　脚本程序不调整影响别名扩展的 shell 选项（如 bash 的 `shopt -u expand_aliases` ）。
 
-　　除非另行指定，已定义的 shell 函数假定不被其它变量覆盖。这允许实现省略 `readonly -f` 或 `declare -g -r -f` 声明，且允许使用相同的定义覆盖以简化调试。
+　　依照[运行时环境的约定](Run.zh-CN.md#环境变量)，除非另行指定，脚本不区分未设置的环境变量和已设置但具有空值的环境变量，以允许在外部环境配置脚本的执行。这两种情形下，被用于脚本中的变量的环境变量都可能指定一个非空的初始值，称为变量的*默认值(default value)* 。变量是否使用默认值总在先于第一次使用变量的值的初始化时确定。
 
-　　依照[运行时环境的约定](Run.zh-CN.md#环境变量)，除非另行指定，脚本不区分未设置的环境变量和已设置但具有空值的环境变量，以允许在外部环境配置脚本的执行。这两种情形下，被用于脚本中的变量的环境变量都可能指定一个非空的初始值，称为变量的*默认值(default value)* 。变量是否使用默认值总在先于第一次使用变量的值的初始化时确定。变量的初始化和默认值满足以下约定：
+　　变量的初始化和默认值满足以下约定：
 
 * 初始化的变量是否只读未指定。
 * 初始化变量时若需使用默认值，可能发生附加的求值（如命令调用）以其结果确定具体默认值。
 * 除非变量的初始化被指定为由特定的函数确定，变量在未指定的脚本被执行时无条件初始化，而不需要使用变量的值前调用特定的函数。
-* 除非另行指定，在特定函数中初始化的变量由此函数指定其默认值。
-* 除非另行指定，初始化时使用的外部环境变量的值可假定和脚本运行环境直接或间接调用脚本前相同。
+* 除非另行指定：
+	* 在特定函数中初始化的变量由此函数指定其默认值。
+	* 初始化时使用的外部环境变量的值可假定和脚本运行环境直接或间接调用脚本前相同。
 
-　　除非另行指定，返回非数值的 shell 函数使用 `echo` 或功能蕴含 `echo` 的命令调用输出返回的值。
+　　除非另行指定，shell 函数满足以下约定：
+
+* 已定义的 shell 函数假定不被其它变量覆盖。
+	* **原理** 这允许实现省略 `readonly -f` 或 `declare -g -r -f` 声明，且允许使用相同的定义覆盖以简化调试。
+* Shell 函数返回值是通过接口语义中蕴含的最后的命令调用的返回值；或当不存在这样的命令时，默认为 `0` 。
+* Shell 函数的结果是标准输出的内容。
+	* **注释** 通常使用 `echo` 或功能蕴含 `echo` 的命令调用输出返回的值。
 
 　　非生成的脚本源代码中不使用包含 `__` 的名称。
 
-　　公开函数的函数名及公开的变量名不以 `_` 结尾，否则以一个 `_` 结尾。
+　　公开函数的函数名及公开的变量名[不以 `_` 结尾](#接口约定)，否则以一个 `_` 结尾。
 
 　　对 [SHBuild](Tools/SHBuild.zh-CN.md) 相关工具使用的函数，使用前缀 `SHBuild` 。
 
@@ -513,20 +532,20 @@
 			* 对不依赖 Sysroot 的以及 `YSLib/YSTest` 目录下的项目构建脚本，默认值指定在完整的版本库中和 `"$YSLib_BaseDir/build/$(SHBuild_GetBuildName)"` 相同的目录，且构建 [stage 1](Sysroot.zh-CN.md) YSLib 时确保为绝对路径。
 			* 对 `YSLib/YDE` 目录下的项目构建脚本，默认值是 `".$(SHBuild_GetBuildName)"` 。
 			* 否则，默认值是当前工作目录 `.` 。
-			* 以上调用的函数 `SHBuild_GetBuildName` 在脚本 Tools/Scripts/SHBuild-common.sh 中，依赖具有非空值的变量 `SHBuild_Host_OS` 和 `SHBuild_Host_Arch` 。
+			* 以上调用的函数 `SHBuild_GetBuildName` 在[脚本 `Tools/Scripts/SHBuild-common.sh`](Tools/Scripts.zh-CN.md#toolsscriptsshbuild-commonsh) 中，依赖具有非空值的变量 `SHBuild_Host_OS` 和 `SHBuild_Host_Arch` 。
 	* `SHBuild_SysRoot` ：输出的 Sysroot 根路径。
 		* 在 stage 1 中，默认值是 `"$YSLib_BaseDir/sysroot"` 。
 * 用于配置构建环境：
 	* 其它情形不用于指定输出目录，不保证具有默认值。
 	* `SHBuild_Env_TempDir` ：构建时使用的临时目录路径。
-		* 由脚本 Tools/Scripts/SHBuild-common.sh 的函数 `SHBuild_PrepareBuild` 初始化。
-		* 默认值由脚本 `Tools/Scripts/SHBuild-common.sh` 中的函数 `SHBuild_GetTempDir` 的调用确定。
+		* 由脚本 `Tools/Scripts/SHBuild-common.sh` 的[函数 `SHBuild_PrepareBuild`](Tools/Scripts.zh-CN.md#函数-shbuild_preparebuild) 初始化。
+		* 默认值由脚本 `Tools/Scripts/SHBuild-common.sh` 中的[函数 `SHBuild_GetTempDir`](Tools/Scripts.zh-CN.md#函数-shbuild_gettempdir) 的调用确定。
 	* `SHBuild_Env_Arch` ：构建系统架构。
-		* 由脚本 Tools/Scripts/SHBuild-common.sh 的函数 `SHBuild_CheckUName` 初始化。
+		* 由脚本 `Tools/Scripts/SHBuild-common.sh` 的[函数 `SHBuild_CheckUName`](Tools/Scripts.zh-CN.md#函数-shbuild_checkuname) 初始化。
 	* `SHBuild_Env_OS` ：构建系统操作系统。
 		* 初始化和确定值的方式同 `SHBuild_Env_Arch` 。
 	* `SHBuild_Host_Arch` ：宿主架构。
-		* 由脚本 Tools/Scripts/SHBuild-common.sh 的函数 `SHBuild_PrepareBuild` 初始化。
+		* 由脚本 `Tools/Scripts/SHBuild-common.sh` 的函数 `SHBuild_PrepareBuild` 初始化。
 		* 默认值使用以下方式指定：
 			* 当 `SHBuild_Env_OS` 的值是 `Win32` 且外部变量 `MSYSTEM` 的值是 `MSYSTEM64` 时，默认值为 `x86_64` 。
 			* 当 `SHBuild_Env_OS` 的值是 `Win32` 且外部变量 `MSYSTEM` 的值是 `MSYSTEM32` 时，默认值为 `i686` 。
