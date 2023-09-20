@@ -449,6 +449,7 @@
 	* 可支持使用特定的公共非 POSIX 扩展：
 		* 使用 [`mktemp`](https://unix.stackexchange.com/questions/614808) 命令创建临时文件名。
 		* **注释** 这些扩展在应在受支持的[平台环境](Terminology.zh-CN.md#平台)中可用。
+	* **注释** 除非另行指定，不要求对 shell 环境进行检查。
 * 不论是否设置了变量 `POSIXLY_CORRECT` ，命令解释环境的变量满足：
 	* [特殊内建工具](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#tag_18_14)没有被用户定义的同名变量或别名覆盖。
 	* 被脚本调用的 POSIX 定义的工具命令没有被用户定义的同名变量或别名覆盖为调用时可观察行为不等价的实体。
@@ -463,6 +464,10 @@
 	* 当前使用的 shell 的名称（如 `bash` ）总是能被 POSIX `env` 实用程序搜索到并调用。
 	* `/usr/bin/env` 总是提供可用的 [POSIX `env` 实用程序](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/env.html)。
 		* **注释** 这允许上述 Shebang 可用。同时，`/usr/bin/env` 作为命令名称一般等同于 `env` 。
+	* **注释** 除非另行指定，不使用 `which` 。
+		* 在 GNU bash 中，对检查一个操作数的情形，使用 `type -P` 代替。
+		* 注意 `command -v` 对别名等非 `$PATH` 中可搜索的程序处理不同。
+		* 另见 [ShellCheck 警告 SC2230](https://www.shellcheck.net/wiki/SC2230) 和[相关讨论](https://github.com/koalaman/shellcheck/issues/1162)。
 
 　　脚本实现中的调用不受以上限制。
 
@@ -477,7 +482,7 @@
 
 **注意** 当前版本库中的文件不保证跟踪权限。在一些环境中可能因为可执行权限问题导致无法立即执行脚本，参见[这里的说明](GettingSources.zh-CN.md) 。
 
-　　[正式支持的发布版本](Releases.zh-CN.md)中的公开 Shell 脚本应保证用 [ShellCheck](https://www.shellcheck.net/) 0.7 或以上版本（任选）检查没有诊断消息。检查的命令行为 `shellcheck -x -P SCRIPTDIR` 跟随文件名。除非另行指定，使用明确的方式避免引起检查的问题而不是使用指令消除检查的结果，如使用 `${BASH_SOURCE[0]}` 代替 `$BASH_SOURCE` 以避免 ShellCheck 警告 SC2128 。
+　　[正式支持的发布版本](Releases.zh-CN.md)中的公开 Shell 脚本应保证用 [ShellCheck](https://www.shellcheck.net/) 0.7 或以上版本（任选）检查没有诊断消息。检查的命令行为 `shellcheck -x -P SCRIPTDIR` 跟随文件名。除非另行指定，使用明确的方式避免引起检查的问题而不是使用指令消除检查的结果，如使用 `${BASH_SOURCE[0]}` 代替 `$BASH_SOURCE` 以避免 [ShellCheck 警告 SC2128](https://www.shellcheck.net/wiki/SC2128) 。
 
 ### Shell 语言使用规约
 

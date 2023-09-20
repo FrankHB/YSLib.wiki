@@ -252,7 +252,7 @@ internal error in mingw32_gt_pch_use_address, at config/i386/host-mingw32.c:184:
 		* **注意** 因为 MSYS 和 MinGW 是不同的目标，使用不同的 GCC （可能被同时安装），需要保证 MinGW 编译器被优先搜索，所以 MinGW 目录一般应在 MSYS 目录之前。
 	* [一些构建环境可能会依赖环境变量 `MSYSTEM` 的值，MSYS2 根目录批处理文件进入的不同环境对此有不同的设置](http://sourceforge.net/p/msys2/tickets/4/)。YSLib 中的构建脚本可使用此变量判断平台。MSYS2 中对应的启动脚本会自动完成这些设置。
 * 确保能搜索到正确的 MinGW 编译器。
-	* 可以进入 Shell 执行命令 `/usr/bin/which gcc` ，确定输出的结果为 MinGW 编译器（默认为 `/mingw32/bin/gcc.exe` 和 `/mingw64/bin/gcc.exe` 之一）而不是 MSYS 编译器（默认为 `/usr/bin/gcc.exe` ）
+	* 可以进入 Shell 执行命令 `type -P gcc` ，确定输出的结果为 MinGW 编译器（默认为 `/mingw32/bin/gcc.exe` 和 `/mingw64/bin/gcc.exe` 之一）而不是 MSYS 编译器（默认为 `/usr/bin/gcc.exe` ）
 	* 若已确保 MSYS 根目录下 `/usr/bin` 目录在环境变量 `PATH` 中，直接进入 `cmd` 或 Shell 直接执行 `which gcc` ，方法和效果与上述方法相同
 	* 可以直接在命令行执行 `gcc -v` 查看输出，确认 `Target:` 带有后缀 `-w64-mingw32`
 * 建议手动执行 `pacman -Syu` 自行升级，或 `pacman -S` 安装所需的包的最新版本

@@ -97,7 +97,7 @@ SHBuild_PrepareBuild
 
 ### 变量 ProjectGenerator
 
-　　调用 RevisionPatcher 的命令。默认直接使用 `which ProjectGenerator` 的结果，一般要求可执行文件在环境变量 `PATH` 中。
+　　调用 RevisionPatcher 的命令。默认直接使用 `type -P ProjectGenerator` 的结果，一般要求可执行文件在环境变量 `PATH` 中。
 
 ## Tools/Scripts/PatchRevision.sh
 
@@ -131,7 +131,7 @@ SHBuild_PrepareBuild
 
 ### 变量 RevisionPatcher
 
-　　调用 RevisionPatcher 的命令。默认值为 `which RevisionPatcher` 的结果。
+　　调用 RevisionPatcher 的命令。默认值为 `type -P RevisionPatcher` 的结果。
 
 **注释** 可执行文件可以在环境变量 `PATH` 中。
 
