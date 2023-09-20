@@ -2,7 +2,13 @@
 
 　　YSLib 项目提供一系列工具脚本。这些脚本主要集中位于 `Tools` 和 `Tools/Scripts` 。其余特定局部用途的脚本可能位于其它目录，这些脚本可能依赖版本库内的工具脚本或 YSLib 安装时部署的工具脚本。
 
-　　关于脚本的解释环境和其它一般规则，参见[关于脚本的开发说明](../Development.zh-CN.md#脚本)。
+　　关于脚本的解释环境和其它一般规则，参见[关于脚本的开发说明](../Development.zh-CN.md#脚本)。关于 shell 脚本，同时参见 [shell 语言使用规约](../Development.zh-CN.md#shell-语言使用规约)。
+
+　　本文档附加约定，除非另行指定：
+
+* 公开的 shell 脚本和 NPLA1 脚本被 [`Tools/install-sysroot.sh`](#toolsinstall-sysrootsh) 分别部署到安装路径下的 `bin` 和 `share/NPLA1` 目录下。
+* 除[用于构建选项的环境配置](#环境配置)外，提供的 shell 变量可能设置为只读。
+* 脚本引入不具有后缀 `_` 的名称若不是被导出的变量，可在脚本之间使用，满足关于名称的约束，但不保证接口稳定性。
 
 **注释** 维护者和开发者需要阅读开发说明，以保持脚本程序符合文档的描述。其中的一些信息（如关于环境变量等运行时环境的描述）也可能提供对脚本的非开发者用户有帮助的说明，作为[运行环境](../Run.zh-CN.md)中说明的补充。
 
@@ -14,31 +20,75 @@
 
 　　工具主要用于开发，包括构建和版本库维护。
 
-　　一部分工具脚本也可被部署到 [Sysroot](../Sysroot.zh-CN.md) 。在 [stage 2 SHBuild](SHBuild.zh-CN.md#多阶段构建) 安装后运行的脚本可依赖安装的 Sysroot 实例的文件系统布局。支持维护版本库的开发脚本应保证在此之前（不依赖 Sysroot 的实例或仅依赖构建 stage 1 后可用的有限环境）可用。
+　　一部分工具脚本也可被部署到 [Sysroot](../Sysroot.zh-CN.md) 。在 [stage 2 SHBuild](SHBuild.zh-CN.md#多阶段构建) 安装后运行的脚本可依赖安装的 Sysroot 实例的文件系统布局。支持维护版本库的开发脚本应保证在此之前（不依赖 Sysroot 的实例或仅依赖构建 [stage 1](SHBuild.zh-CN.md#多阶段构建) 后可用的有限环境）可用。
 
-　　除非另行指定，公开的脚本 shell 和 NPLA1 脚本被 [`Tools/install-sysroot.sh`](#toolsinstall-sysrootsh) 分别部署到安装路径下的 `bin` 和 `share/NPLA1` 目录下。
+## 环境配置
 
-## 公共构建配置变量
+　　一些环境变量可能被可选地在外部环境或在调用脚本的其它脚本中指定。若没有被指定为非空值，则可被特定上下文按需初始化。初始化后的值可能被断言非空，断言失败则非正常地退出脚本。
+
+　　这些变量可能指定外部环境的配置。
+
+　　在[开发文档中的环境变量](../Development.zh-CN.md#环境变量)的基础上，以下各节补充指定适用于多个脚本的变量。在对应的脚本的文档中可能补充描述。
+
+　　一些环境变量具有特定的命名模式：
+
+* [开发文档](../Development.zh-CN.md)中的环境变量具有相同前缀的外部扩展环境变量：
+	* 具有前缀 `SHBuild_` ：可能适用于所有构建脚本流程。
+		* **注释** 具有前缀 `SHBuild_S1_` 和 `SHBuild_S2_` 的名称不指定环境变量，而是函数名称。
+	* 具有前缀 `YSLib_` ：指定和 YSLib 库相关的环境和配置。
+	* **注释** 这些前缀的变量通常在开发文档中指定。仅在个别脚本中适用或不在 shell 脚本（而仅在 NPLA1 脚本）适用时，在本文档指定扩展。
+* 具有前缀 `SS_` ：[公共构建配置变量](#公共构建配置变量)。
+	* **注释** 环境变量名称中的 `SS` 前缀表示 SHBuild Settings 。
+* 具有前缀 `S1_` ：在 [stage 1 SHBuild](SHBuild.zh-CN.md#多阶段构建) 构建流程中作用的变量。
+	* **注释** 环境变量名称中的 `S1` 前缀表示 Stage 1 。
+* 具有前缀 `CFLAGS` 、`CXXFLAGS` 和 `LDFLAGS` 等：指定构建工具使用的选项。
+	* **注释** 在 shell 环境中这主要通过 [`Tools/Scripts/SHBuild-common-options.sh`](#toolsscriptsshbuild-common-optionssh) 配置。
+
+### 公共构建配置变量
 
 　　以下配置行为的环境变量可在多个构建脚本中被支持且具有一致的含义：
 
-* 除非另行指定，以下变量的值当且仅当非空表示启用特性。
 * `SS_DebugEnv` 启用脚本执行时系统环境相关的调试输出。
 * `SS_DirectExtract` 启用直接解压缩。
 * `SS_NoParallel` 不使用并行命令调用。
 * `SS_Offline` 离线模式：不使用互联网。
 * `SS_Verbose` 启用详细消息输出。
-* 具体作用可能在具体脚本的说明中详细描述。
 
-**注释** 环境变量名称中的 `SS` 前缀表示 SHBuild Settings 。
+　　除非另行指定，这些变量的值当且仅当非空表示启用特性。
+
+　　具体作用在具体脚本的说明中详细描述。
+
+### Stage 1 共享变量
+
+　　以下变量影响 stage 1 的多个构建脚本的行为。
+
+* `S1_BuildConf` 内部配置名称。
+	* 通常指定不同的值对应不共享的构建配置组合。
+	* **注释** 可影响默认构建目录。
+* `S1_BuildDir` Stage 1 SHBuild 构建和输出文件目录路径。
+* `S1_CacheFile` 缓存文件名。
+* `S1_DistDir` Stage 1 SHBuild 可执行程序目录路径。
+* `S1_SHBuild` Stage 1 SHBuild 可执行文件路径。
+	* **注释** Win32 平台实际的可执行文件可隐含后缀 `.exe` 。
+
+　　具体作用可在具体脚本的说明中详细描述。
 
 ## Tools/install-sysroot.sh
 
 　　Sysroot 安装脚本。用于直接构建和部署基础环境。
 
-　　构建时会调用 `Tools/Scripts` 目录下的脚本，按需构建 [stage 1 SHBuild](SHBuild.zh-CN.md#多阶段构建) 后间接调用 `SHBuild` 构建 `YBase` 和 `YFramework` 的静态库和动态库，再构建依赖于动态库的 `SHBuild` 。
+　　构建时会调用 `Tools/Scripts` 目录下的脚本，按需构建 [stage 1 SHBuild](SHBuild.zh-CN.md#多阶段构建) 后间接调用 `SHBuild` 构建 `YBase` 和 `YFramework` 的静态库和动态库，再构建依赖于动态库的 `SHBuild` ：
 
-　　构建使用变量 `SHBuild_BuildDir` 指定的路径作为中间输出目录，默认为 YSLib 版本库根目录下的 `build/$(SHBuild_GetBuildName)` 目录。
+* 按需初始化[变量 `SHBuild_ToolDir`](../Development.zh-CN.md#环境变量) 。
+* 包含脚本 [`Tools/Scripts/SHBuild-common.sh`](#toolsscriptsshbuild-commonsh) 以按需初始化确定默认构建位置依赖的环境变量。
+* 设置[变量 `S1_BuildConf`](#stage-1-共享变量) 的值，并调用[函数 `SHBuild_S1_InitConf`](#函数-shbuild_s1_initconf) 初始化必要的变量，以允许判断是否在预期位置存在 stage 1 SHBuild 。
+* 按需构建 stage 1 SHBuild 。
+* 间接调用 stage 1 SHBuild 构建 `YBase` 和 `YFramework` 的静态库和动态库。
+* 再构建依赖于动态库的 `SHBuild` 。
+
+　　构建使用[变量 `SHBuild_BuildDir`](../Development.zh-CN.md#环境变量) 指定的路径作为中间输出目录。
+
+**注释** 另见 [`Tools/Scripts/SHBuild-bootstrap.sh`](#toolsscriptsshbuild-bootstrapsh) 。
 
 　　构建脚本同时可安装文件，完成 Sysroot 所需文件的部署。安装的起始目标位置由称为**安装路径**的目录路径指定，其字符串形式去除结尾分隔符的目录文件名为**安装路径前缀**。安装过程在必要时可创建 Sysroot 根目录、安装路径指定的目录及其子目录。安装路径的确定方式详见以下的使用方式。
 
@@ -58,7 +108,6 @@ Tools/install-sysroot.sh -xj,2
 
 ```bash
 : ${SHBuild_SysRoot:="$YSLib_BaseDir/sysroot"}
-SHBuild_PrepareBuild
 : ${SHBuild_BuildDir:="$YSLib_BaseDir/build/$(SHBuild_GetBuildName)"}
 ```
 
@@ -147,7 +196,11 @@ SHBuild_PrepareBuild
 
 　　编译 [stage 1 SHBuild](SHBuild.zh-CN.md#多阶段构建) 时被包含的脚本。
 
-　　其中指定了静态链接需要依赖的 YSLib 源文件以及头文件路径等。
+　　脚本执行构建配置的环境初始化。其中指定静态链接需要依赖的 YSLib 源文件以及头文件路径等的必要变量。
+
+　　脚本按需设置[变量 `S1_BuildConf`](#stage-1-共享变量) 的值，以确保部分变量之后在包含 [`Tools/Scripts/SHBuild-YSLib.sh`](#toolsscriptsshbuild-yslibsh) 时能被按需初始化。默认值为 `stage1` 。
+
+* **注释** 有的脚本如 [`Tools/install-sysroot.sh`](#toolsinstall-sysrootsh) 在此之前应已初始化部分变量。其它脚本可能依赖这里的初始化。
 
 ## Tools/Scripts/SHBuild-build.sh
 
@@ -230,11 +283,23 @@ SHBuild_PrepareBuild
 
 　　使用 `$*` 形式传递字符串，此时 `IFS` 是默认值。
 
-　　换行符由变量 `SHBuild_EOL` 指定。当前默认值通过检查 `$COMSPEC` 是否定义，以确保 Windows 环境（包括 MSYS ）使用 CR+LF ，其它情况使用 LF 。
+　　换行符由变量 `SHBuild_EOL` 指定。若值为空，则首先初始化为全局只读变量。当前默认值通过检查 `$COMSPEC` 是否定义，以确保 Windows 环境（包括 MSYS ）使用 CR+LF ，其它情况使用 LF 。
 
 　　这个函数在可用时可用于代替 `echo` ，以取得对环境更好的适应性。
 
 **注意** 具体的检查逻辑实现可能在以后改变。
+
+### 函数 SHBuild_Puts_Err
+
+　　同[函数 `SHBuild_Puts`](#函数-shbuild_puts)，但重定向标准输出到标准错误。
+
+### 函数 SHBuild_Puts_Exit
+
+　　第一参数指定错误码，以之后的参数调用[函数 `SHBuild_Puts_Exit`](#函数-shbuild_puts_exit)，然后以错误码退出。
+
+### 函数 SHBuild_Puts_Verbose
+
+　　当[变量 `SS_Verbose`](#公共构建配置变量) 的值非空时，调用[函数 `SHBuild_Puts`](#函数-shbuild_puts)。
 
 ### 函数 SHBuild_AssertNonempty
 
@@ -256,7 +321,15 @@ SHBuild_PrepareBuild
 
 　　断言第一参数为名称的变量非空，若空则使用 `eval` 对后续求值并初始化第一参数指定的只读变量。
 
-　　若发生初始化则在标准输出中显示。
+　　初始化时在当前 shell 中求值初值。
+
+　　若发生初始化且[变量 `SS_Verbose`](#公共构建配置变量) 的值非空，则在标准输出中显示。
+
+**已知限制** 当前实现使用临时文件 `/tmp/InitReadonly` 暂存作为初值的调用结果。需确保这个临时文件所在的目录和这个文件可写。
+
+**原理**
+
+　　保证当前 shell 中求值允许初值中调用可能修改当前 shell 环境的 shell 函数。这使一个 `SHBuild_InitReadonly` 调用中，间接的嵌套调用可使用先前已通过同一个调用者初始化的变量。
 
 ### 函数 SHBuild_2m
 
@@ -316,20 +389,20 @@ SHBuild_PrepareBuild
 
 ### 函数 SHBuild_CheckUName
 
-　　调用 `SHBuild_CheckedCall` 初始化只读变量 `SHBuild_Env_OS` 和 `SHBuild_Env_Arch` 的值。
+　　调用 `SHBuild_CheckedCall` 按需初始化只读变量 `SHBuild_Env_OS` 和 `SHBuild_Env_Arch` 的值。
 
 　　变量 `SHBuild_Env_OS` 的值通过分类系统的值（一般即 `SHBuild_Env_uname` 的值）标识操作系统：
 
-* `OS_X` ：输入匹配 \*Darwin\* ，用于标识 OS X 系统
-* `Win32` ：输入匹配 \*MIGW\* 或 \*MSYS\* ，用于标识 Windows （桌面）系统
-* `Linux` ：输入匹配 \*Linux\* ，用于标识 Linux 系统。
-* `unknown` ： 不支持的系统。
+* `OS_X` ：输入匹配 `*Darwin*` ，用于标识 OS X 系统。
+* `Win32` ：输入匹配 `*MINGW*` 或 `*MSYS*` ，用于标识 Windows 系统。
+* `Linux` ：输入匹配 `*Linux*` ，用于标识 Linux 系统。
+* `unknown` ：不支持的系统。
 
 　　变量 `SHBuild_Env_Arch` 的值通过分类输入的处理器体系结构的值（一般即 `SHBuild_Env_uname_m` 的值）标识体系结构：
 
-* `x86_64` ：输入匹配 x86_64 或 i*86-64 。
-* `i*86` ：输入匹配 i*86 ，使用原值。
-* `aarch64` ：输入是 aarch64 。
+* `x86_64` ：输入匹配 `x86_64` 或 `i*86-64` 。
+* `i*86` ：输入匹配 `i*86` ，使用原值。
+* `aarch64` ：输入是 `aarch64` 。
 * `unknown` ：不支持的体系结构。
 
 　　若同时指定环境变量 `SHBuild_Env_Arch` 和 `SHBuild_Env_OS` ，不进行[自动环境检测](../Prerequisitions.zh-CN.md)，不依赖 `uname` 。
@@ -363,9 +436,9 @@ SHBuild_PrepareBuild
 
 ### 函数 SHBuild_Platform_Detect
 
-　　通过参数指定的操作系统和体系结构名，并结合环境变量，确定平台名称，检查非空并返回。
+　　通过参数指定的操作系统和体系结构名，结合环境变量，确定平台名称，检查非空并返回。
 
-　　第一个和第二个参数分别指定操作系统名和体系结构名，接受的取值参见函数 `SHBuild_CheckUName` 。
+　　第一和第二参数分别指定操作系统名和体系结构名，接受的取值参见[函数 `SHBuild_CheckUName`](#函数-shbuild_checkuname) 。
 
 　　当前 `Win32` 系统外的结果和 `SHBuild_CheckUName` 初始化 `SHBuild_Env_OS` 的结果一致。处理如下：
 
@@ -383,23 +456,34 @@ SHBuild_PrepareBuild
 
 ### 函数 SHBuild_PrepareBuild
 
-　　准备构建环境。初始化以下变量使之具有非空值：
+　　准备构建环境。按以下方式初始化变量使之具有非空值：
 
-* `SHBuild_Env_TempDir`
-* `SHBuild_Env_Arch`
-* `SHBuild_Env_OS`
-* `SHBuild_Host_Arch`
-* `SHBuild_Host_OS`
+* 调用[函数 `SHBuild_GetTempDir`](#函数-shbuild_gettempdir) 初始化 `SHBuild_Env_TempDir` 。
+* 调用[函数 `SHBuild_CheckUName`](#函数-shbuild_checkuname) 初始化 `SHBuild_Env_OS` 和 `SHBuild_Env_Arch` 。
+* 初始化 `SHBuild_Host_OS` 为 `SHBuild_Env_OS` 的值。
+* 当变量 `SHBuild_Host_OS` 的值是 `Win32` 时，且环境变量 `MSYSTEM` 的值是 [MSYS2 支持的环境](https://www.msys2.org/docs/environments/)支持的值，初始化 `SHBuild_Host_Arch` 对应的目标体系结构；否则，初始化 `SHBuild_Host_Arch` 为 `SHBuild_Env_Arch` 的值。
 
 ### 函数 SHBuild_GetBuildName
 
 　　取用于进一步初始化构建路径的构建名称。
 
-　　首先断言变量 `SHBuild_Env_Arch` 和 `SHBuild_Env_OS` 非空。结果为以变量 `SHBuild_Env_OS` 和 `SHBuild_Env_Arch` 的值作为参数调用函数 `SHBuild_Platform_Detect` 的结果。
+　　首先调用[函数 `SHBuild_PrepareBuild`](#函数-shbuild_preparebuild) 按需初始化变量 `SHBuild_Env_Arch` 和 `SHBuild_Env_OS` 为非空值。
+
+　　结果为以变量 `SHBuild_Env_OS` 和 `SHBuild_Env_Arch` 的值作为参数调用[函数 `SHBuild_Platform_Detect`](#函数-shbuild_platform_detect) 的结果。
 
 ### 函数 SHBuild_BuildGCH
 
-　　接受第一个参数指定的路径的头文件安装到第二个参数指定的路径下并使用第三个参数指定的命令行构建 GNU 预编译头。
+　　构建 GNU 预编译头文件，依次执行：
+
+* 以第二参数指定的路径附加 `.gch` 后缀确定输出路径。
+* 检查输出路径是否已存在文件，若存在则视为目标已被构建，输出消息并跳过以下步骤。
+* 确保输出路径所在的目录被创建。
+* 输出开始构建的消息。
+* 硬链接第一参数指定输入的头文件路径到第二参数指定的安装路径。
+* 按第一参数指定的输入路径和输出路径调用第三个参数指定构建命令。
+* 输出构建完成的消息。
+
+**已知限制** 构建命令仅支持 GNU 兼容工具链。
 
 ### 函数 SHBuild_CheckPCH
 
@@ -458,15 +542,56 @@ SHBuild_PrepareBuild
 
 ### 函数 SHBuild_Install_Link
 
-　　接受 2 个表示路径的参数，安装前者指定的可执行文件到后者为符号链接。
+　　接受 2 个表示路径的参数，安装前者指定的文件到后者为符号链接。
 
 　　首先删除目标，其次调用 Windows 命令解释器的 `mklink` ，若失败调用 `ln` 。
 
 **注意** `mklink` 需要 Windows Vista 后的命令解释器(`cmd`) 的支持。符号链接需要文件系统（如 NTFS ）支持。权限不足可能导致 `mklink` 创建符号链接失败，可在组策略改变相关默认行为。在一些版本的系统上，可能需要[进一步的配置](https://support.microsoft.com/en-us/kb/2856739/en-us)以通过链接执行文件。
 
+### 函数 SHBuild_LoadCache
+
+　　加载环境缓存。
+
+　　函数接收 2 个参数，分别是缓存文件路径和被缓存的变量名的正则表达式模式的数组。
+
+　　加载缓存通过解析文件内容验证后包含实现。
+
+　　文件的内容应为可执行的 shell 赋值代码。当前检查支持的格式如下：
+
+* 每行一个条目，忽略首尾空白符。
+* 若条目的形式是 `if ... then; ASSIGNMENT; fi` ，简化为 `ASSIGNMENT` 进行下一步检查，忽略其余部分。
+* 进一步地，若条目的形式是 `declare -X VAR=...` ，其中 `X` 是匹配正则表达式模式 `(-|[Aagirx]+)` 的属性之一，简化为 `VAR` 进行下一步检查，忽略其余部分。
+	* **注释** 作为全局变量，`declare` 条目一般应具有 `-g` 属性，否则声明为局部变量，实际没有加载配置。
+* 进一步地，`VAR` 应为合法的标识符，匹配正则表达式模式 `[A-Za-z_][A-Za-z_0-9]*` 。
+
+　　若任意检查失败，则缓存格式无效，内容不会被加载；否则，包含缓存文件，以执行其中的赋值代码。
+
+　　函数的返回值如下：
+
+* `0` ：成功。
+* `1` ：内容无效。
+* `2` ：指定的缓存文件无法读取。
+
+### 函数 SHBuild_SaveCache
+
+　　保存环境缓存。
+
+　　函数接受的参数及其含义和[函数 `SHBuild_LoadCache`](#函数-shbuild_loadcache) 一致。
+
+　　首先打开文件，然后解析 `declare -p` 结果，把其中变量名匹配第二参数中任意的正则表达式且内容满足函数 `SHBuild_LoadCache` 格式要求的行写入指定的缓存文件。
+
+　　写入前，替换内容中的 `declare --` 或 `declare -` 为 `declare -g` 以确保声明全局变量。
+
+**注释** 不要求支持 `declare -p` 结果中的所有变量属性。不支持的属性被忽略。
+
+　　函数的返回值如下：
+
+* `0` ：成功。
+* `2` ：指定的缓存文件无法写入。
+
 ### 函数 SHBuild_GetSystemPrefix
 
-　　按参数指定的平台名称字符串返回系统前缀字符串。
+　　转换参数指定的平台名称字符串为系统前缀字符串。
 
 　　系统前缀用于在文件系统中安装部署。
 
@@ -480,19 +605,45 @@ SHBuild_PrepareBuild
 
 　　本函数的结果符合 [Sysroot](../Sysroot.zh-CN.md) 中关于 Sysroot 的目录布局的约定。
 
+**注释** 参数典型地来自调用[函数 `SHBuild_Platform_Detect`](#函数-shbuild_platform_detect) 的结果。
+
+### 函数 SHBuild_S1_InitConf
+
+　　初始化 [stage 1 Sysroot](../Sysroot.zh-CN.md) 构建配置，依次执行：
+
+* 断言[变量 `SHBuild_ToolDir`](../Development.zh-CN.md#环境变量) 非空。
+* 按需初始化[变量 `YSLib_BaseDir`](../Development.zh-CN.md#环境变量) ，默认值为 `"$SHBuild_ToolDir/../.."` 。
+	* **注释** Stage 1 环境下总是可通过脚本所在目录推断 YSLib 源代码和存储库中的其它源文件的位置。
+* 尝试以切换当前目录的方式访问 `$YSLib_BaseDir` 。
+* 按需初始化[变量 `SHBuild_BuildDir`](../Development.zh-CN.md#环境变量) ，默认值为 YSLib 版本库根目录下的 `build/$(SHBuild_GetBuildName)` 。
+* 确保变量 `SHBuild_BuildDir` 指定的目录被创建，并尝试以切换当前目录的方式访问。
+* 若[变量 `S1_BuildDir`](#stage-1-共享变量) 的值为空，断言[变量 `S1_BuildConf`](#stage-1-共享变量) 的值非空。
+	* **注释** 这排除以下的初始化默认值使用非预期路径。
+* 按需初始化变量 `S1_BuildDir` ，默认值为 `"$SHBuild_BuildDir/.$S1_BuildConf"` 。
+* 按需初始化[变量 `S1_DistDir`](#stage-1-共享变量) ，默认值为 `"$S1_BuildDir/.stage1"` 。
+* 按需初始化[变量 `S1_SHBuild`](#stage-1-共享变量) ，默认值为 `"$S1_DistDir/SHBuild"` 。
+* 确保变量 `S1_BuildDir` 指定的目录被创建，并尝试以切换当前目录的方式访问。
+* 确保变量 `S1_DistDir` 指定的目录被创建，并尝试以切换当前目录的方式访问。
+
+　　以上变量初始化后只读。
+
 ### 函数 SHBuild_S2_Prepare
 
-　　初始化 [stage 2 Sysroot](../Sysroot.zh-CN.md) 环境。
+　　准备 [stage 2 Sysroot](../Sysroot.zh-CN.md) 环境，依次执行：
 
-　　函数可使用一个参数作为变量 `SHBuild_SysRoot` 的默认值。
-
-　　初始化这个变量后，断言其值非空，以其值作为创建目录，若指定的目录已存在则忽略。然后，初始化变量 `SHBuild_SystemPrefix`（参见 `Tools/Scripts/SHBuild-YSLib-build.txt` 的说明）。之后，初始化变量 `SR_Prefix` 的值为 `"$SHBuild_SysRoot$SHBuild_SystemPrefix"` 。
+* 确保变量 `SHBuild_SysRoot` 的初始化。
+	* 使用第一参数作为这个变量的默认值。若变量这个未被设置，则以默认值赋值。
+* 断言这个变量的值非空，以其值作为创建目录，若指定的目录已存在则忽略。
+* 初始化变量 `SHBuild_SystemPrefix` 。
+	* **注释** 参见 [`Tools/Scripts/SHBuild-YSLib-build.txt`](#toolsscriptsshbuild-yslib-buildtxt) 的说明。
+* 初始化变量 `SR_Prefix` 的值为 `"$SHBuild_SysRoot$SHBuild_SystemPrefix"` 。
 
 ### 函数 SHBuild_S2_Prepare_Build
 
-　　初始化 stage 2 Sysroot 构建环境。
+　　准备 stage 2 Sysroot 构建环境，依次执行
 
-　　函数可使用一个参数。以这个参数调用 `SHBuild_S2_Prepare` ，然后导出变量 `SHBuild` 的值为 `"$SR_Prefix/bin/SHBuild"` 。
+* 以第一参数调用 `SHBuild_S2_Prepare` 。
+* 导出变量 `SHBuild` 的值为 `"$SR_Prefix/bin/SHBuild"` 。
 
 ## Tools/Scripts/SHBuild-common-options.sh
 
@@ -636,17 +787,19 @@ LDFLAGS_OPT_DBG=' '
 
 　　默认值包括若干特定实现的选项。
 
+### 线程命令行选项
+
+　　线程命令行选项是一组未指定名称的内部命令行选项，包含编译器选项和链接器选项的默认值。其中，编译器选项被[变量 `CFLAGS`](#变量-cflags) 和[变量 `CXXFLAGS`](#变量-cxxflags) 的默认值使用，链接器选项被[变量 `LDFLAGS`](#变量-ldflags) 的默认值使用。
+
 　　默认值按以下方式检查和指定线程参数：
 
 * 通过 `-dumpspecs` 的内容检查是否匹配 `mthreads:` 。若成功，编译器和链接器选项添加 `-mthreads` 。
-* 否则，检查带有 `-mthread` 选项的构建。若（直接调用编译器驱动）构建通过，则链接器选项添加 `-mthreads` ，并检查编译。
+* 否则，测试带有 `-mthread` 选项的构建。若（直接调用编译器驱动）构建通过，则链接器选项添加 `-mthreads` ，并检查编译。
 	* 若编译不通过，则编译器选项添加 `-D_MT` ，否则添加 `-mthreads` 。
 * 否则，若通过 `-dumpspecs` 的内容检查匹配 `no-pthread:` 且带有 `-pthread` 时无法构建，则保持编译器和链接器选项不变。
 * 否则，编译器和链接器选项添加 `-pthread` 。
 
-**注意** 当前不检查失败原因。参见函数 `SHBuild_GetTempDir` 的已知限制。
-
-　　当前暂不支持判断其它环境。
+**注意** 不论 C 或 C++ ，当前实现在调用编译器测试构建时总是使用[函数 SHBuild_CXX_TestSimple](#函数-shbuild_cxx_testsimple) 。
 
 ### 变量 CXXFLAGS_IMPL_OPT
 
@@ -723,7 +876,7 @@ LDFLAGS_OPT_DBG=' '
 
 　　C 编译器使用的命令行选项。
 
-　　默认值为 `$CFLAGS_STD $C_CXXFLAGS_PIC $C_CXXFLAGS_COMMON $CFLAGS_WARNING $C_CXXFLAGS_COMMON_IMPL_ $CXXFLAGS_OPT_DBG` 。其中，`C_CXXFLAGS_COMMON_IMPL_` 是根据支持的编译器在内部定义的非公开变量。
+　　默认值为 `$CFLAGS_STD $C_CXXFLAGS_PIC $C_CXXFLAGS_COMMON $CFLAGS_WARNING $C_CXXFLAGS_IMPL_THRD_ $C_CXXFLAGS_COMMON_IMPL_ $CXXFLAGS_OPT_DBG` 。其中，`C_CXXFLAGS_COMMON_IMPL_` 是[编译器线程命令行选项](#线程命令行选项)，而 `C_CXXFLAGS_COMMON_IMPL_` 是根据支持的编译器在内部定义的非公开变量。
 
 **注意** 当前和 C++ 编译器选项共用 `CXXFLAGS_OPT_DBG` 。
 
@@ -731,7 +884,7 @@ LDFLAGS_OPT_DBG=' '
 
 　　C++ 编译器使用的命令行选项。
 
-　　默认值为 `$CXXFLAGS_STD $C_CXXFLAGS_PIC $C_CXXFLAGS_COMMON $CXXFLAGS_WARNING $CXXFLAGS_IMPL_COMMON $C_CXXFLAGS_COMMON_IMPL_ $CXXFLAGS_OPT_DBG` 。其中，`C_CXXFLAGS_COMMON_IMPL_` 是根据支持的编译器在内部定义的非公开变量。
+　　默认值为 `$CXXFLAGS_STD $C_CXXFLAGS_PIC $C_CXXFLAGS_COMMON $CXXFLAGS_WARNING $C_CXXFLAGS_IMPL_THRD_ $CXXFLAGS_IMPL_COMMON $CXXFLAGS_OPT_DBG` 。其中，`C_CXXFLAGS_COMMON_IMPL_` 是[编译器线程命令行选项](#线程命令行选项)，而 `CXXFLAGS_IMPL_COMMON` 的默认值包含[变量 `C_CXXFLAGS_COMMON_IMPL_`](#变量-cflags) 的内容。
 
 ### 变量 LDFLAGS_OPT_DBG
 
@@ -747,9 +900,9 @@ LDFLAGS_OPT_DBG=' '
 
 * 变量 `C_CXXFLAGS_PIC` 的内容。
 * 变量 `CXXFLAGS_WARNING` 的内容。
-* 和变量 `CXXFLAGS_IMPL_COMMON` 中等价的线程命令行选项。
+* 默认的[线程命令行选项](#线程命令行选项)。
 * 变量 `LDFLAGS_OPT_DBG` 的内容。
-* 可选的其它选项（参见以下 `Tools/Scripts/SHBuild-YSLib-common.txt` ）。
+* 可选的其它选项（参见以下 [`Tools/Scripts/SHBuild-YSLib-common.txt`](#toolsscriptsshbuild-yslib-commontxt) ）。
 
 　　默认使用 `-Wl,` 传递链接器特定的命令行。
 
@@ -774,18 +927,34 @@ LDFLAGS_OPT_DBG=' '
 * `LD`
 	* 默认值为变量 `CXX` 的值。
 
-　　关于 `MSYSTEM` 指定的环境和使用的工具链的对应关系，参见 [MSYS2 支持的环境](https://www.msys2.org/docs/environments/)；关于支持的 `MSYSTEM` 的值和 MSYS2 环境，另见函数 `SHBuild_Platform_Detect` 。
+　　关于 `MSYSTEM` 指定的环境和使用的工具链的对应关系，参见 [MSYS2 支持的环境](https://www.msys2.org/docs/environments/)；关于支持的 `MSYSTEM` 的值和 MSYS2 环境，另见[函数 `SHBuild_Platform_Detect`](#函数-shbuild_platform_detect) 。
 
-　　以下只读变量在初始化配置时被初始化：
+　　以下只读变量在初始化配置时被按需初始化并断言非空：
 
-* `SHBuild_CXX_Name` ：C++ 编译器名称，在确定 `CXXFLAGS` 和 `AR` 等配置变量的默认值值前初始化。参见函数 `SHBuild_CheckCXX` 。
-* `SHBuild_CXX_Version` ：C++ 编译器版本号。参见函数 `SHBuild_CXX_GetVersion` 。
+* `SHBuild_CC_Name` ：C 编译器名称。
+	* 在调用函数 `SHBuild_CC_GetVersion` 时被首先初始化。
+	* 初值是 `$CC` 作为参数调用函数 `SHBuild_CheckCC` 的结果。
+* `SHBuild_CC_Version` ：C 编译器版本号。
+	* 当前未使用。
+	* 初值是调用函数 `SHBuild_CC_GetVersion` 的结果。
+* `SHBuild_CXX_Name` ：C++ 编译器名称。
+	* 在调用[函数 `SHBuild_CXX_GetVersion`](#函数-shbuild_cxx_getversion) 时被首先初始化。
+	* 在脚本 [`Tools/Scripts/SHBuild-common-toolchain.sh`](#toolsscriptsshbuild-common-toolchainsh) 确定 `AR` 的默认值值前初始化。
+	* 在脚本 [`Tools/Scripts/SHBuild-common-options.sh`](#toolsscriptsshbuild-common-optionssh) 确定 `CXXFLAGS` 等其它配置变量的默认值值前初始化。
+	* 初值是 `$CXX` 作为参数调用函数 `SHBuild_CheckCXX` 的结果。
+* `SHBuild_CXX_Version` ：C++ 编译器版本号。
+	* 在脚本 `Tools/Scripts/SHBuild-common-toolchain.sh` 确定 C++ 版本号前初始化。
+	* 初值是调用函数 `SHBuild_CXX_GetVersion` 的结果。
+
+　　上述按需初始化使用[函数 `SHBuild_InitReadonly`](#函数-shbuild_initreadonly)。
+
+**注释** 可通过外部执行环境指定这些变量具有非空值而跳过初始化。
 
 　　**这个脚本是公开的工具**，被安装脚本部署。
 
 ### 函数 SHBuild_CheckCompiler
 
-　　尝试调用以参数指定的编译器，并按检查结果选择和输出参数的值。
+　　尝试以参数指定的编译参数和输入调用参数指定的编译器，并按检查结果选择和输出参数的值。
 
 　　检查编译器时，首先排除参数指定的编译器不可执行的情形，然后通过尝试编译以参数指定的源程序进行。
 
@@ -801,25 +970,35 @@ LDFLAGS_OPT_DBG=' '
 
 　　结果是以下之一：
 
-* 空值（第一参数指定不可执行的路径）
-* 第三参数（检查成功时的结果）
-* 第四参数（检查失败时的结果）
+* 空值（第一参数指定不可执行的路径）。
+* 第三参数（检查成功时的结果）。
+* 第四参数（检查失败时的结果）。
+
+**注意** 当前不检查失败原因。编译命令调用依赖可写的临时目录。参见函数 `SHBuild_GetTempDir` 的已知限制。
 
 ### 函数 SHBuild_CheckCC
 
-　　尝试调用参数指定的编译器以检查 C 编译器风格。结果是以下之一：
+　　尝试调用参数指定的编译器以检查 C 编译器风格。
 
-* 空值（不支持的编译器）
-* `Clang`
-* `GCC`
+　　第一参数指定编译器可执行文件路径。
+
+　　结果是以下之一：
+
+* 空值（不支持的编译器）。
+* `Clang` 。
+* `GCC` 。
 
 ### 函数 SHBuild_CheckCXX
 
-　　尝试调用参数指定的编译器以检查 C++ 编译器名称。结果是以下之一：
+　　尝试调用参数指定的编译器以检查 C++ 编译器名称。
 
-* 空值（不支持的编译器）
-* `Clang++`
-* `G++`
+　　第一参数指定编译器可执行文件路径。
+
+　　结果是以下之一：
+
+* 空值（不支持的编译器）。
+* `Clang++` 。
+* `G++` 。
 
 ### 函数 SHBuild_CC_Test
 
@@ -832,6 +1011,8 @@ LDFLAGS_OPT_DBG=' '
 ### 函数 SHBuild_CC_TestSimple
 
 　　测试 `"$CC"` 指定的编译器 C 编译器命令行编译最小程序是否可成功调用。
+
+　　参数指定编译选项。
 
 　　以 `SHBuild_CC_Test` 实现编译器调用。
 
@@ -848,6 +1029,8 @@ LDFLAGS_OPT_DBG=' '
 ### 函数 SHBuild_CXX_TestSimple
 
 　　测试 `"$CXX"` 指定的编译器 C++ 编译器命令行编译最小程序是否可成功调用。
+
+　　参数指定编译选项。
 
 　　以 `SHBuild_CXX_Test` 实现编译器调用。
 
@@ -895,23 +1078,28 @@ LDFLAGS_OPT_DBG=' '
 
 　　包含脚本依次执行：
 
-* 初始化变量 [`SHBuild_ToolDir`](../Development.zh-CN.md#环境变量) 。
-* 初始化变量 [`YSLib_BaseDir`](../Development.zh-CN.md#环境变量) 。
-* 初始化变量 `SHBuild_PCH_stdinc_h` 。
-* 包含脚本 [`Tools/Scripts/SHBuild-common-options.sh`](#toolsscriptsshbuild-common-optionssh) 。
-* 赋值变量 `INCLUDE_PCH` 为指定版本库下 `YBase/include/stdinc.h` 的路径字符串。
-* 赋值变量 `INCLUDES` 为版本库目录下的适合作为编译器选项使用的头文件目录列表。
-* 定义函数。
+* 按需初始化[变量 `SHBuild_ToolDir`](../Development.zh-CN.md#环境变量) 。
+* 包含脚本 [`Tools/Scripts/SHBuild-common.sh`](#toolsscriptsshbuild-commonsh) 以按需初始化确定默认构建位置依赖的环境变量。
+* 调用[函数 `SHBuild_S1_InitConf`](#函数-shbuild_s1_initconf) 初始化 stage 1 SHBuild 配置。
+* 初始化缓存：
+	* 按需初始化[变量 `S1_CacheFile`](#stage-1-共享变量) ，默认值为 `"$S1_BuildDir/config.cache"` 。
+	* 初始化缓存配置并调用[函数 `SHBuild_LoadCache`](#函数-shbuild_loadcache) 加载缓存。
+* 初始化 stage 1 公共构建资源和配置：
+	* 按需初始化[变量 `SHBuild_PCH_stdinc_h`](#变量-shbuild_pch_stdinc_h) 。
+	* 包含脚本 [`Tools/Scripts/SHBuild-common-options.sh`](#toolsscriptsshbuild-common-optionssh) 以按需初始化构建工具使用的选项。
+	* 初始化变量 `INCLUDE_PCH` 为指定版本库下 `YBase/include/stdinc.h` 的路径字符串。
+	* 初始化变量 `INCLUDES` 为版本库目录下的适合作为编译器选项使用的头文件目录列表。
+* 定义函数（参见以下各节）。
 
 **注意** 这个脚本包含 `INC_SHBuild_YSLib` 守卫变量检查，默认重复包含只被执行一次。
 
 ### 变量 SHBuild_PCH_stdinc_h
 
-　　预编译头文件名称，默认为 "`stdinc.h`" 。
+　　预编译头文件名称，默认值为 `"$S1_BuildDir/stdinc.h"` 。
 
 ### 函数 SHBuild_S1_InitializePCH
 
-　　初始化 stage 1 使用的预编译头文件。
+　　初始化 stage 1 使用的预编译头文件：即调用：
 
 ```
 SHBuild_CheckPCH "$INCLUDE_PCH" "$SHBuild_PCH_stdinc_h"
@@ -926,7 +1114,7 @@ SHBuild_CheckPCH "$INCLUDE_PCH" "$SHBuild_PCH_stdinc_h"
 
 　　调用方式详见 [stage 1 SHBuild 中关于 NPL 支持的说明](SHBuild.zh-CN.md)。
 
-　　可通过外部环境变量配置脚本行为。
+　　可通过[外部环境变量](#环境配置)配置脚本行为。
 
 ### 版本控制系统支持
 
@@ -942,8 +1130,8 @@ SHBuild_CheckPCH "$INCLUDE_PCH" "$SHBuild_PCH_stdinc_h"
 
 * 被检查的命令应在 `$PATH` 中。
 	* 若在 Windows 中使用 shell ，可能需要提前设置环境以确保继承环境变量。
-　　* **注意** MSYS2 提供的 `mercurial` 包的可执行文件是脚本而不是可执行文件，不被 NPLA1 脚本调用的 Windows 命令行支持。
-　　* **注释** 不使用 `HG` 环境变量，因为可能设置为不被支持的 `hg` 程序路径。事实上，MSYS2 的包 `mercurial` 安装到 `/etc/profile.d/mercurial.sh` 设置 `HG` 为脚本，覆盖从其它位置继承的 `hg.exe` 。
+	* **注意** MSYS2 提供的 `mercurial` 包的可执行文件是脚本而不是可执行文件，不被 NPLA1 脚本调用的 Windows 命令行支持。
+	* **注释** 不使用 `HG` 环境变量，因为可能设置为不被支持的 `hg` 程序路径。事实上，MSYS2 的包 `mercurial` 安装到 `/etc/profile.d/mercurial.sh` 设置 `HG` 为脚本，覆盖从其它位置继承的 `hg.exe` 。
 * 且当前工作目录求在对应的版本库中，同时确定仓库的顶层目录路径。
 	* 对 Git ，要求存在工作区。
 
@@ -966,7 +1154,7 @@ SHBuild_CheckPCH "$INCLUDE_PCH" "$SHBuild_PCH_stdinc_h"
 		* **注释** `LDFLAGS_GC` 的值仍被保持。对使用空的 `C_CXXFLAGS_GC` 值构建的目标文件这没有预期的作用，但对其它情形（典型地，静态库）仍然有效。
 * 提供部分和 shell 脚本不同的函数，详见版本库中的 `doc/NPL.txt` 。
 
-　　这个脚本被 `Tools/Scripts/SHBuild-YSLib-build.txt` 加载，并被 `Tools/install-sysroot.sh` 间接调用。
+　　这个脚本被 [`Tools/Scripts/SHBuild-YSLib-build.txt`](#toolsscriptsshbuild-yslib-buildtxt) 加载，并被 [`Tools/install-sysroot.sh`](#toolsinstall-sysrootsh) 间接调用。
 
 　　以下[公共构建配置变量](#公共构建配置变量)影响脚本的特定行为：
 
@@ -1089,7 +1277,7 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 　　脚本使用 [`Tools/Scripts/SHBuild-YSLib-common.txt`](#toolsscriptsshbuild-yslib-commontxt) 中提供的一些函数。
 
-　　脚本支持 `SHBuild_` 为前缀的环境变量指定构建和部署目标：
+　　脚本支持以下[外部扩展环境变量](#环境配置)指定构建和部署目标：
 
 * `SHBuild_UseDebug` 非空时启用构建和安装 debug 配置的库。
 * `SHBuild_UseRelease` 非空时启用构建和安装 release 配置的库。
@@ -1122,7 +1310,7 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 * `SHBuild_YF_Libs_FreeImage` ：FreeImage 库链接参数。
 	* 默认值为 `-lFreeImaged` 或 `-lFreeImage` ，对应 debug 和非 debug 配置。
 
-　　`Tools/Scripts/SHBuild-YSLib-build.txt` 也可能使用其它变量用于传递参数给被调用的命令，包括一些 `SHBuild` 预期的变量；后者作为公开接口，但**其具体含义和使用不保证在不同版本间稳定**。
+　　这个脚本也可能使用其它变量用于传递参数给被调用的命令，包括一些 `SHBuild` 预期的变量；后者作为公开接口，但**其具体含义和使用不保证在不同版本间稳定**。
 
 　　在[自举构建 stage 2 SHBuild](SHBuild.zh-CN.md#多阶段构建) 前构建安装 YFramework 库时，接受以下环境变量：
 
@@ -1130,7 +1318,7 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 	* 默认值以 `-I` 起始，使用版本库目录下的 `3rdparty/freetype/include` 目录带有适当引号的完整路径。
 * [环境变量 `SHBuild_VCS_hg` 或 `SHBuild_VCS_git`](../Development.zh-CN.md#环境变量) 指定构建时的版本控制系统，作用参见以下说明。
 
-　　在 stage 2 环境中构建其它目标时接受以下外部环境变量（部分被 SHBuild 直接以环境变量的方式接受）：
+　　在 stage 2 环境中构建其它目标时接受以下[外部环境变量](#环境配置)（部分被 SHBuild 直接以环境变量的方式接受）：
 
 * `INCLUDES` ：包含路径，和非 SHBuild 中的 `Makefile` 惯用法含义类似。
 * `LDFLAGS` ：链接命令行选项。
@@ -1142,7 +1330,7 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 　　在 stage 1 构建 YFramework 前，通过选择的版本控制系统指定确定版本字符串，可在被构建的 YFramework 库中引用。
 
-　　确定版本字符串时，检查对应的命令，具体方式详见以上关于版本控制系统支持的描述。若检查都失败，则版本字符串为空串。否则，使用第一个检查成功的命令生成对应的版本字符串。
+　　确定版本字符串时，检查对应的命令，具体方式详见关于[版本控制系统支持](#版本控制系统支持)的描述。若检查都失败，则版本字符串为空串。否则，使用第一个检查成功的命令生成对应的版本字符串。
 
 **已知限制** 若使用 `git` 生成版本字符串，当前同时依赖 `sed` 命令。
 
