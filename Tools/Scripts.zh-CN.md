@@ -66,7 +66,58 @@
 	* 通常指定不同的值对应不共享的构建配置组合。
 	* **注释** 可影响默认构建目录。
 * `S1_BuildDir` Stage 1 SHBuild 构建和输出文件目录路径。
-* `S1_CacheFile` 缓存文件名。
+* `S1_CacheFile` Stage 1 缓存文件名。
+* `S1_CacheMode` Stage 1 缓存模式。
+	* 可选模式是如下子模式的组合：
+		* 读模式：加载缓存时，无条件忽略或不忽略缓存之一。
+		* 默认写模式：保存缓存且缓存文件不存在时，不写入、写入空文件或写入缓存之一。
+		* 覆盖写模式：保存缓存且缓存文件存在时，不写入、写入空文件、覆盖写入缓存或清除缓存文件之一。
+	* 组合模式如下：
+		* 加载缓存时忽略：
+			* 默认不写入：
+				* `disable` 禁用缓存：不覆盖写入。
+				* `reset` 复位为空文件：覆盖写入空文件。
+				* `update` 只更新：覆盖写入。
+				* `clean` 清理：清除缓存文件。
+			* 默认写入空文件：
+				* `touch` 只创建空文件：不覆盖写入。
+				* `mark` 标记：覆盖写入空文件。
+			* 默认写入：
+				* `create` 只创建新文件：不覆盖写入。
+				* `writeonly` 只写：覆盖写入。
+		* 加载缓存时不忽略：
+			* 默认不写入：
+				* `readonly` 只读：不覆盖写入。
+				* `clear` 清除：覆盖写入空文件。
+				* `writeback` 写回：覆盖写入。
+				* `purge` 清洗：清除缓存文件。
+			* 默认写入空文件：
+				* `move` 转移：不覆盖写入。
+				* `absorb` 吸收：覆盖写入空文件。
+			* 默认写入：
+				* `keep` 保持：不覆盖写入。
+				* `force` 强制：覆盖写入。
+	* 别名：
+		* `disabled` 同 `disable` 。
+		* `false` 同 `disable` 。
+		* `ignore` 同 `disable` 。
+		* `n` 同 `disable` 。
+		* `no` 同 `disable` 。
+		* `none` 同 `disable` 。
+		* `once` 同 `purge` 。
+		* `overwrite` 同 `force` 。
+		* `skip` 同 `disable` 。
+		* `writethrough` 同 `update` 。
+		* 其它值的含义同未设置此变量，默认启用缓存，同 `keep` ：加载和保存缓存，但不覆盖已有缓存。
+* 前缀为 `S1_Cached_` 的变量是可在外部指定的缓存项。作为配置项的变量支持以下值：
+	* `disable` 禁用：不使用。
+	* `disabled` 同 `disable` 。
+	* `false` 同 `disable` 。
+	* `n` 同 `disable` 。
+	* `no` 同 `disable` 。
+	* `none` 同 `disable` 。
+	* 其它非空值视为 `true` ，指定启用库：使用库配置参数。
+	* 空值（未缓存）：自动检查可用性并确定配置项的变量值，之后可写入缓存。
 * `S1_DistDir` Stage 1 SHBuild 可执行程序目录路径。
 * `S1_SHBuild` Stage 1 SHBuild 可执行文件路径。
 	* **注释** Win32 平台实际的可执行文件可隐含后缀 `.exe` 。
@@ -201,6 +252,14 @@ Tools/install-sysroot.sh -xj,2
 　　脚本按需设置[变量 `S1_BuildConf`](#stage-1-共享变量) 的值，以确保部分变量之后在包含 [`Tools/Scripts/SHBuild-YSLib.sh`](#toolsscriptsshbuild-yslibsh) 时能被按需初始化。默认值为 `stage1` 。
 
 * **注释** 有的脚本如 [`Tools/install-sysroot.sh`](#toolsinstall-sysrootsh) 在此之前应已初始化部分变量。其它脚本可能依赖这里的初始化。
+
+　　包含 `Tools/Scripts/SHBuild-YSLib.sh` 后，[被缓存的变量](#toolsscriptsshbuild-yslibsh)的值可首先从持久存储的缓存文件中获取。
+
+　　以下在这个脚本中可被使用的 stage 1 共享变量属于被缓存的变量：
+
+* `S1_Cached_quadmath` 支持使用 quadmath ，作为[配置项](#stage-1-共享变量)。
+
+　　配置结束后，通过调用[函数 SHBuild_SaveCache](#函数-shbuild_savecache)写入所有被缓存的变量。
 
 ## Tools/Scripts/SHBuild-build.sh
 
@@ -554,6 +613,11 @@ Tools/install-sysroot.sh -xj,2
 
 　　函数接收 2 个参数，分别是缓存文件路径和被缓存的变量名的正则表达式模式的数组。
 
+　　[变量 `S1_CacheMode`](#stage-1-共享变量) 可配置模式控制缓存行为：
+
+* 若配置忽略，则无作用。
+* 否则加载缓存。
+
 　　加载缓存通过解析文件内容验证后包含实现。
 
 　　文件的内容应为可执行的 shell 赋值代码。当前检查支持的格式如下：
@@ -578,11 +642,19 @@ Tools/install-sysroot.sh -xj,2
 
 　　函数接受的参数及其含义和[函数 `SHBuild_LoadCache`](#函数-shbuild_loadcache) 一致。
 
-　　首先打开文件，然后解析 `declare -p` 结果，把其中变量名匹配第二参数中任意的正则表达式且内容满足函数 `SHBuild_LoadCache` 格式要求的行写入指定的缓存文件。
+　　[变量 `S1_CacheMode`](#stage-1-共享变量) 可配置缓存模式控制缓存行为：
 
-　　写入前，替换内容中的 `declare --` 或 `declare -` 为 `declare -g` 以确保声明全局变量。
+* 若配置忽略，则无作用。
+* 若缓存模式配置为清除缓存文件则删除缓存文件。
+* 否则保存缓存。
 
-**注释** 不要求支持 `declare -p` 结果中的所有变量属性。不支持的属性被忽略。
+　　保存缓存操作如下：
+
+* 打开并清空缓存文件。
+* 若缓存模式配置为清除缓存内容则打开文件成功时直接视为成功。
+* 否则，继续解析 `declare -p` 结果，把其中变量名匹配第二参数中任意的正则表达式且内容满足函数 `SHBuild_LoadCache` 格式要求的行写入指定的缓存文件。
+	* 写入前，替换内容中的 `declare --` 或 `declare -` 为 `declare -g` 以确保声明全局变量。
+	* **注释** 不要求支持 `declare -p` 结果中的所有变量属性。不支持的属性被忽略。
 
 　　函数的返回值如下：
 
@@ -1083,7 +1155,8 @@ LDFLAGS_OPT_DBG=' '
 * 调用[函数 `SHBuild_S1_InitConf`](#函数-shbuild_s1_initconf) 初始化 stage 1 SHBuild 配置。
 * 初始化缓存：
 	* 按需初始化[变量 `S1_CacheFile`](#stage-1-共享变量) ，默认值为 `"$S1_BuildDir/config.cache"` 。
-	* 初始化缓存配置并调用[函数 `SHBuild_LoadCache`](#函数-shbuild_loadcache) 加载缓存。
+	* 初始化缓存相关的内部状态，并调用[函数 `SHBuild_LoadCache`](#函数-shbuild_loadcache) 加载缓存。
+	* 内部状态决定传递给函数 `SHBuild_LoadCache` 被缓存的变量的名称模式：`(CC CXX LD AR '(C|CXX|LD|AR)FLAGS.*' 'SHBuild_(C|CXX)_.*' 'S1_Cached_.*'`)。
 * 初始化 stage 1 公共构建资源和配置：
 	* 按需初始化[变量 `SHBuild_PCH_stdinc_h`](#变量-shbuild_pch_stdinc_h) 。
 	* 包含脚本 [`Tools/Scripts/SHBuild-common-options.sh`](#toolsscriptsshbuild-common-optionssh) 以按需初始化构建工具使用的选项。
@@ -1137,7 +1210,7 @@ SHBuild_CheckPCH "$INCLUDE_PCH" "$SHBuild_PCH_stdinc_h"
 
 ## Tools/Scripts/SHBuild-YSLib-common.txt
 
-　　`Tools/Scripts/SHBuild-YSLib-common.txt` 包含一些公共的库，包括支持类似 `Tools/Scripts/SHBuild-common-options.sh` 和 `Tools/Scripts/SHBuild-common-toolchain.sh` 的选项以环境变量的方式配置，但 C 编译器相关的选项除外（不使用而被忽略）。
+　　这个脚本提供一些公共的库，包括支持类似 [`Tools/Scripts/SHBuild-common-options.sh`](#toolsscriptsshbuild-common-optionssh) 和 [`Tools/Scripts/SHBuild-common-toolchain.sh`](#toolsscriptsshbuild-common-toolchainsh) 的选项以环境变量的方式配置，但 C 编译器相关的选项除外（不使用而被忽略）。
 
 　　除关于 [shell 脚本](../Development.zh-CN.md#shell-脚本)和 [NPLA1 脚本](../Development.zh-CN.md#npla1-脚本)之间的一般差异外，与 `Tools/Scripts/SHBuild-common-options.sh` 和 `Tools/Scripts/SHBuild-common-toolchain.sh` 的不同为：
 
@@ -1153,6 +1226,15 @@ SHBuild_CheckPCH "$INCLUDE_PCH" "$SHBuild_PCH_stdinc_h"
 		* **原理** 这些选项[影响编译时代码生成，不总是优化的](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html)。对静态库，因为始终无法预测可能需要排除的定义，启用这些选项是合理的。否则，通常从源代码直接确保排除冗余定义更有效。
 		* **注释** `LDFLAGS_GC` 的值仍被保持。对使用空的 `C_CXXFLAGS_GC` 值构建的目标文件这没有预期的作用，但对其它情形（典型地，静态库）仍然有效。
 * 提供部分和 shell 脚本不同的函数，详见版本库中的 `doc/NPL.txt` 。
+* 提供单独的缓存机制。
+	* 配置缓存的变量的名称具有 `SHBuild_` ，可能具有名称前缀为 `S1_` 的对应的 [stage 1 共享变量](#stage-1-共享变量)。
+		* 两者功能相同，但指定 [stage 2 和之后阶段而非 stage 1](SHBuild.zh-CN.md#多阶段构建) 的缓存行为。
+	* 支持以下被缓存的变量：
+		* [Stage 1 被缓存的变量](#toolsscriptsshbuild-yslibsh)的一个子集，名称以 NPLA1 字符串列表定义为：`list "CXX" "LD" "AR" "CFLAGS" "CXXFLAGS" "LDFLAGS" "ARFLAGS" "SHBuild_CXX_Name" "SHBuild_CXX_Version"` 。
+		* 缓存的配置变量，作为配置项取值同 [stage 1 共享变量](#stage-1-共享变量)，且支持 `#f` 同 `"false"` ，`#t` 同 `"true"` 。
+			* 变量 `SHBuild_Cached_quadmath` ：类似变量 [`S1_Cached_quadmath`](#toolsscriptsshbuild-bootstrapsh) 。
+	* `SHBuild_CacheFile` ：类似变量 `S1_CacheFile` 。默认值为构建目录下的 `config.cache` 。
+	* `SHBuild_CacheMode` ：类似变量 `S1_CacheMode` 。
 
 　　这个脚本被 [`Tools/Scripts/SHBuild-YSLib-build.txt`](#toolsscriptsshbuild-yslib-buildtxt) 加载，并被 [`Tools/install-sysroot.sh`](#toolsinstall-sysrootsh) 间接调用。
 
@@ -1356,7 +1438,7 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 　　脚本支持区分 debug 和非 debug 配置以及静态和 DLL 配置。详见以下说明。
 
-　　debug 配置总称 debug 模式。非 debug 配置总称 release 模式。
+　　使用 debug 配置总称 debug 模式。使用其它配置总称 release 模式。
 
 ### 调用方式
 
@@ -1366,11 +1448,11 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 　　脚本依赖 Sysroot 。
 
-　　这个脚本被 `Tools/Scripts/SHBuild-BuildPkg.sh` 调用。
+　　这个脚本被 [`Tools/Scripts/SHBuild-BuildPkg.sh`](#toolsscriptsshbuild-buildpkgsh) 调用。
 
 　　当前只支持构建，不支持部署。
 
-　　构建时调用的工具链命令行及配置详见 `Tools/Scripts/SHBuild-YSLib-common.txt` 的说明。
+　　构建时调用的工具链命令行及配置详见 [`Tools/Scripts/SHBuild-YSLib-common.txt`](#toolsscriptsshbuild-yslib-commontxt) 的说明。
 
 　　需要先确保源代码可访问。**注意**源代码目录会被递归扫描，建议在目录中只包含所有需要构建的源文件或被包含的文件。
 
