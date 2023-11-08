@@ -956,6 +956,12 @@
 
 　　多态文法规则：[派生实现](#略称)可完全不提供本章明确定义的词法和语法构造的支持，仅当提供同构的替代文法且符合语义规则。
 
+　　本章定义的[对象语言](../Terminology.zh-CN.md#程序设计语言)的正式文法以 [BNF（Backus–Naur Form ，Backus–Naur 形式）](https://zh.wikipedia.org/zh-cn/%E5%B7%B4%E7%A7%91%E6%96%AF%E8%8C%83%E5%BC%8F)作为元语法形式地描述，且在与对象语言之间无歧义时不在终结符(terminal) 边界使用引号（即 `"` 和 `'` ）。
+
+**注释**
+
+　　因为这种 BNF 使用符合 [`highlight.js` 支持的语法](https://github.com/highlightjs/highlight.js/blob/main/src/languages/bnf.js)，在 Markdown 源代码中直接使用[支持的语言别名 `bnf` 标记](https://github.com/highlightjs/highlight.js/blob/main/SUPPORTED_LANGUAGES.md)。
+
 ## 基本文法概念
 
 * 字符(character) ：组成语言代码的最小实体。
@@ -1121,7 +1127,7 @@
 
 ## 语法
 
-　　本节指定 NPL 作为[对象语言](../Terminology.zh-CN.md#程序设计语言)的[语法](../Terminology.zh-CN.md#程序设计语言)。
+　　本节指定 NPL 作为对象语言的[语法](../Terminology.zh-CN.md#程序设计语言)。
 
 　　约定[元语言](../Terminology.zh-CN.md#程序设计语言)语法 `<x>` 表示语法元素 `x` ，`::=` 表示定义，`|` 表示析取。
 
@@ -1180,10 +1186,14 @@
 　　文法：
 
 ```
-<list-expression> ::= <left-list-bound> <expression>* <right-list-bound>
+<separators> ::= <separator> | <separator><separators>
+<expressions> ::= | <expression> | <expression><separators><expressions>
+<list-expression> ::= <left-list-bound><expressions><right-list-bound>
 <left-list-bound> ::= ( | <extended-left-list-bound>
 <right-list-bound> ::= ) | <extended-right-list-bound>
 ```
+
+　　其中，`<separator>` 是 [NPL 分隔符](#分隔符)。
 
 　　列表表达式是在其他表达式的序列（可能为空）左右附加一组 `<left-list-bound>` 和 `<right-list-bound>` 作为边界构成的表达式。
 
@@ -1192,6 +1202,8 @@
 　　边界为 `(` 和 `)` 的表达式是基本列表表达式。其它可能的边界由派生实现定义，构成扩展列表表达式。
 
 **注释**
+
+　　对 `<list-expression>` 的定义，以[形式语义使用的元语言](#npl-公共语义) 中的元语法符号 `*` 扩展元语法，可以简记作 `<list-expression> ::= <left-list-bound> <expression>* <right-list-bound>` 。
 
 　　[列表表达式](#列表表达式)的边界是 [NPL 图形分隔符](#分隔符)。
 
@@ -1268,6 +1280,35 @@
 * 本章内的规则应不引入[未定义行为](../Terminology.zh-CN.md#程序设计语言)。
 
 　　NPL 允许程序具有语义等价的[未指定行为](../Terminology.zh-CN.md#程序设计语言)。派生实现可能通过约定和限制其具体选项的选取以指定更具体的[实现行为](#实现行为)。
+
+　　本章内的语言语义基于一种[EBNF（扩展 BNF ）](https://zh.wikipedia.org/zh-cn/%E6%89%A9%E5%B1%95%E5%B7%B4%E7%A7%91%E6%96%AF%E8%8C%83%E5%BC%8F) 的方言，其中：
+
+* 规则定义符号(defining symbol) 为 `::=` 。
+* 除非元素的含义和用法被单独另行指定，作为文法类的元素使用 `<` 和 `>` 作为分隔符。
+	* **注释** 这和 BNF 相同，但和常见 EBNF 可能不同。
+* 在和对象语言之间没有歧义的情形时：
+	* 使用 `*` 作为修饰前一个元素的 [Kleene 星号](https://zh.wikipedia.org/zh-cn/%E5%85%8B%E8%8E%B1%E5%B0%BC%E6%98%9F%E5%8F%B7)，表示之前修饰的项可出现 0 次或多次。
+	* 使用 `(` 和 `)` 组合之间的元素。
+* 若对象语言直接出现元语言的元符号(metasymbol) 而出现歧义，需要用一对 `"` 或 `'` 标记。
+	* **注释** 此时和非原始版本的 BNF 以及常见 EBNF 可能相同。
+
+**原理**
+
+　　[ISO/IEC 14977:1996](https://www.cl.cam.ac.uk/~mgk25/iso-14977.pdf)正式定义了最常见的方言，但这一标准没有简化业已分歧的元语法方言，以至于[仅在 ISO 的不同编程语言标准中，就存在多种记法并用](https://www.grammarware.net/text/2012/bnf-was-here.pdf)。
+
+　　BNF 作为元语法形式地描述适用描述形式语言的[串](../Terminology.zh-CN.md#程序设计语言)的[重写系统](#演绎规则)，而非对描述语义更灵活的[项重写系统](#项重写系统)。
+
+　　在语法之外，元素之间的空白符通常不是重要的。因此，可直接省略元语言分隔符 `<` 和 `>` 。这也是大多数 EBNF 的典型用法（即便描述的是语法）。描述语义的例子如 \[Shu10] ，其中使用特定的字体支持元语言中出现的元素。
+
+　　然而，为便于在代码中表示而不依赖特设的字体，此处仍然使用 `<` 和 `>` ，除非元素的含义和用法被单独另行指定。
+
+**注释**
+
+　　因为这种 EBNF 使用不符合 [`highlight.js` 支持的语法](https://github.com/highlightjs/highlight.js/blob/main/src/languages/ebnf.js)，在 Markdown 源代码中不使用[支持的语言别名 `ebnf` 标记](https://github.com/highlightjs/highlight.js/blob/main/SUPPORTED_LANGUAGES.md)，而记作自定义语言标记 `xbnf` 。
+
+　　ISO EBNF 被 `highlight.js` 的 `ebnf` 语法定义支持。
+
+　　\[Shu10] 也使用 `::=` 作为规则定义符号。
 
 ## 基本语义概念
 
@@ -1481,15 +1522,15 @@ C ::= □ | ...
 
 　　其中 `...` 是演算支持的项的语法中替换[子项](#基本语义概念)得到的对应构造。
 
+**注释** 例如，对作为对象语言的 λ 演算，语义变量 `x` 表示约束变量，其上下文为：`C ::= □ | (CT) | (TC) | (λx.C) 。这里的记法基本同 \[Shu10] 。
+
 　　一般的项记作语义变量 `T` ，则 `C[T]` 表示上下文 `C` 中作为元变量通过语法代换(syntactic replacement) 为项 `T` 的结果，它是一个项。
 
 　　作为对象语言的[变量](#基本语义概念)的项可依赖不同的上下文指称不同的实体。
 
 　　一个变量 `x` 被上下文 `C` *捕获(capture)* ，若对任意 `x` 是其[自由变量](#基本语义概念)的项 `T` ，`T` 中自由出现的 `x` 在 `C[T]` 中是[约束变量](#基本语义概念)。
 
-* **注释** `C` 中仍可因自由出现的 `x` 而使 `x` 是 `C[T]` 中的自由变量。
-
-**注释** 例如，对作为对象语言的 λ 演算，语义变量 `x` 表示约束变量，其上下文为：`C ::= □ | (CT) | (TC) | (λx.C) 。
+**注释** `C` 中仍可因自由出现的 `x` 而使 `x` 是 `C[T]` 中的自由变量。
 
 ### 状态和行为
 
@@ -3001,7 +3042,7 @@ C ::= [] | Ce | vC
 * 续延和操作子在被调用时都接受一个实际参数对象。
 	* 对前者，对象典型地表示计算的结果，即已被求值。
 	* 对后者，对象是操作数。典型地，操作子作为应用子的底层合并子，操作数已被作为应用子的实际参数被求值算法求值。
-	* 类似 \[R<sup>n</sup>RK] 而和 \[R<sup>n</sup>RS] 不同，因为[函数合并](#函数合并)可接受非真列表作为参数，非列表的操作数可以和非列表的续延实际参数直接对应。
+	* 类似 \[R<sup>n</sup>RK] 而和 \[R<sup>n</sup>RS] 不同，因为[函数合并](#函数合并)可接受[非真列表](#广义列表)作为参数，非列表的操作数可以和非列表的续延实际参数直接对应。
 		* 因为函数合并的这种性质，续延关联的应用子的应用和续延应用存在直接的一一对应关系。
 * 但是，为避免和[简单性](#简单性)冲突，\[R<sup>n</sup>RK] 的*选择器(selector)* 支持在此未被要求。
 
@@ -5838,7 +5879,22 @@ C ::= [] | Ce | vC
 
 **注释** 这仅用于描述接口，不依赖 NPL 语言的[基本文法](#基本文法)。
 
-　　规约操作中项的约束通过以 `<>` 中的同类名称表示。
+　　元语言文法：
+
+```
+<left-constraint-bound> ::= <
+<right-constraint-bound> ::= >
+<constraint> ::= <left-constraint-bound><constraint-name><right-constraint-bound>
+<prefix> ::= .
+<suffix> ::= ? | ...
+<trailing-constraint> ::= <constraint> | <constraint><suffix> | <prefix><trailing-constraint>
+<sequence> ::= <constraint>*<trailing-constraint>
+<left-sequence-bound> ::= (
+<right-sequence-bound> ::= )
+<form> := <sequence> | <left-sequence-bound><sequence><right-sequence-bound>
+```
+
+　　规约操作中[项](#基本语义概念)的约束通过具有同类[名称](#基本语义概念)（即 `<constraint-name>` 元素）的前后以 `<` 和 `>` 作为边界的文法元素表示，即 `<constraint>` 文法元素。
 
 　　为区分同类约束的不同项，约束的名称后（在 `>` 之前）的可带有以 1 起始的正整数序数。除非另行指定，这些序数仅用于区分不同的同类约束项，无其它附加含义。
 
@@ -5850,11 +5906,15 @@ C ::= [] | Ce | vC
 
 ### 元文法基本约定
 
-　　[元语言](../Terminology.zh-CN.md#程序设计语言)文法：
+　　描述接口的[元语言](../Terminology.zh-CN.md#程序设计语言)的文法具有以下含义：
 
-* `...` ：Kleene 星号，重复之前修饰的项 0 次或多次。
-* `+` ：重复之前修饰的项 1 次或多次。
-* `?` ：重复之前修饰的项 0 次或 1 次。
+* 表达操作的文法是 `<sequence>` ，表示匹配项的文法元素 `<constraint>` 或 `<trailing-constraint>` 的序列。
+* 当 `<sequence>` 不存在具有非空 `<prefix>` 的 `<trailing-constraint>` 时，序列是[真列表](#广义列表)。
+* `.` 仅在序列的最后一个文法元素中出现，表示后继的项和可选的文法元素后缀是有序对的最后一个元素。
+* 文法元素后缀的含义如下：
+	* `...` ：Kleene 星号，重复之前修饰的 `<constraint>` 0 次或多次。
+	* `+` ：重复之前修饰的 `<constraint>` 1 次或多次。
+	* `?` ：重复之前修饰的 `<constraint>` 0 次或 1 次。
 
 **注释**
 
@@ -5871,6 +5931,8 @@ C ::= [] | Ce | vC
 　　名义不同的约束可能蕴含相同的[检查](#错误检查)。
 
 　　除非另行指定，应用子的操作数的约束也适用其[底层合并子](#合并子)。
+
+**注释** 这意味着意味着按求值算法，被求值的应用子的[函数合并](#函数合并)对象不能是[非真列表](#广义列表)。特别地，`...` 形式的结尾序列一般被要求是真列表，除非是其底层操作子被求值且具有存在 `.` 前缀的最后一个文法元素。
 
 　　文法形式上，使用本节约定指定[应用子的操作数](#求值得到的操作数)时，指定表达式形式的求值结果。
 
@@ -5889,8 +5951,6 @@ C ::= [] | Ce | vC
 　　文法形势的匹配应避免歧义。
 
 **注释**
-
-　　底层合并子适用应用子的约束，意味着按求值算法，被求值的[函数合并](#函数合并)对象不能是[非真列表](#广义列表)。
 
 　　对非[前缀元素](#广义列表)的支持和[绑定匹配](#绑定匹配)规则对应。其中：
 
@@ -5920,7 +5980,8 @@ C ::= [] | Ce | vC
 	* 和 Kernel 不同，`<symbol>` 后不要求是整个 `<expression>` 。
 * `<binding>` 绑定列表，形式为 `<symbol> <expressions>` ，用于指定被求值的表达式和绑定参数的符号值。
 * `<bindings>` ：绑定列表，即元素为 `<binding>` 的列表，形式为 `(<binding>...)` 。
-* `<body>`： 出现在元素的末尾 `<expressions>` 形式，用于[函数体](#函数体)等替换求值的目标。
+* `<body>`： 出现在元素的结尾 `<expressions>` 形式。
+	* **注释** 一般用于[函数体](#函数)等替换求值的目标。
 * `<expression-sequence>` ：同 `<expression>...` 但蕴含顺序求值其中的子项。
 	* 求值 `<expression-sequence>` 的结果是求值其最后一个子表达式（若存在）的结果，或当不存在子表达式时为[未指定值](#基本语义概念)。
 * `<consequent>` ：同 `<expression>` ，仅用于 [`<test>`](#求值得到的操作数) 求值结果经[左值到右值转换](#值类别转换)不为 `#f` 时。
@@ -5940,7 +6001,7 @@ C ::= [] | Ce | vC
 
 　　以 `<expressions>` 代替 `<expression>` 可避免语法中要求过多的括号及 `eval` 等求值形式中显式构造列表的需要。
 
-　　因为 `<body>` 存在元素的末尾，明确元素中的其它词法元素后即可自然确定边界。
+　　因为 `<body>` 存在元素的结尾，明确元素中的其它词法元素后即可自然确定边界。
 
 　　`<body>` 可以是多个表达式的词法组合，允许具体使用时不需要附加括号即可实现整体求值。
 
@@ -9823,11 +9884,11 @@ $def! f $lambda/e (() get-current-environment)
 
 **注释** 使用 `idv` 可指定在函数值中[保留引用值的不安全操作](#在函数值中保留引用值的操作) 的个别操作数不再保留引用值。
 
-`list <object>...`
+`list .<object>...`
 
-　　创建列表（类型为 `<list>` ）对象。
+　　创建列表（类型为 `<list>` ）对象。结果是操作数的元素经蕴含左值到右值转换的值。
 
-　　`list` 的[底层合并子](#合并子)接受 `<pair>`（而不要求是列表）作为函数合并对象，结果是操作数的元素经蕴含左值到右值转换的值。
+　　`list` 的[底层合并子](#合并子)接受 `<pair>`（而不要求是列表）作为函数合并对象，结果的类型是 `<pair>` 而不一定是 `<list>` 。
 
 **注释** 除元素的转换，类似 \[R<sup>n</sup>RK] 的 `list` 。
 
@@ -9862,11 +9923,11 @@ $def! f $lambda/e (() get-current-environment)
 
 　　这个函数类似宿主语言以对象类型参数和推断的函数参数类型作为模板参数调用 `std::forward` ，但若需转移，直接转移而非如 [`expire`](#对象基本函数)返回指定结果是[消亡值](#值类别)的[唯一引用](#引用值的属性)。
 
-`list% <object>...`
+`list% .<object>...`
 
 　　同 `list` ，但每个参数都不蕴含左值到右值转换，[在结果中保留参数的引用值](#可能使结果包含引用值的容器构造器)。
 
-　　`list%` 的底层合并子接受 `<pair>` 作为操作数（而不要求是列表），结果是操作数。
+　　`list%` 的底层合并子接受 `<pair>` 作为操作数（而不要求是列表），结果的类型是 `<pair>` 而不一定是 `<list>` 。
 
 **注释** 类似 \[R<sup>n</sup>RK] 的 `list` 。
 
