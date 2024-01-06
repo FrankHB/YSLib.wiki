@@ -149,7 +149,7 @@
 
 　　脚本接受在 stage 2 使用的 `SHBuild` 命令行中的选项为命令行参数，如
 
-```
+```shell
 Tools/install-sysroot.sh -xj,2
 ```
 
@@ -737,7 +737,7 @@ Tools/install-sysroot.sh -xj,2
 
 　　非空时，指定变量的值：
 
-```
+```shell
 CXXFLAGS_OPT_DBG='-O0 -g -D_GLIBCXX_DEBUG_PEDANTIC'
 LDFLAGS_OPT_DBG=' '
 ```
@@ -1174,7 +1174,7 @@ LDFLAGS_OPT_DBG=' '
 
 　　初始化 stage 1 使用的预编译头文件：即调用：
 
-```
+```shell
 SHBuild_CheckPCH "$INCLUDE_PCH" "$SHBuild_PCH_stdinc_h"
 ```
 
@@ -1248,7 +1248,7 @@ SHBuild_CheckPCH "$INCLUDE_PCH" "$SHBuild_PCH_stdinc_h"
 
 　　脚本支持外部调用这个脚本的命令行设置变量的默认值，以覆盖直接指定构建环境变量检测确定的选项，如：
 
-```
+```bash
 CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 ```
 
@@ -1468,7 +1468,7 @@ CXX=clang++ CXXFLAGS='-std=c++11 -O2' Tools/install-sysroot.sh
 
 　　若有必要，在调用本脚本之前设置 `SHBuild_BuildDir` 变量为指定输出文件所在的目录的完整路径，如：
 
-```
+```shell
 export SHBuild_BuildDir=$(dirname "$0"`/../build)
 ```
 

@@ -21,7 +21,7 @@
 
 　　一个 Rect 对象可以直接通过位置和大小构造：
 
-```
+```cpp
 Rect r1(Point(10, 20), Size(40, 50));
 Rect r2({10, 20}, {40, 50}); // 同上。
 Rect r3(10, 20, 40, 50); // 同上。
@@ -42,7 +42,7 @@ Rect r4{10, 20, 40, 50}; // 同上。
 
 　　通过 YSLib::UI::YGUI 提供的函数 `UI::FetchGUIState` 取得取默认图形用户界面公共状态：
 
-```
+```cpp
 using namespace UI;
 auto& state(FetchGUIState());
 ```
@@ -78,7 +78,7 @@ auto& state(FetchGUIState());
 
 　　从一个控件取得一个指定事件标识的的事件左值，可以使用 YSLib::UI::YControl 提供的函数模板 `UI::FetchEvent` 。可以直接在取得的事件上进行操作，所以不必要直接声明一个变量。
 
-```
+```cpp
 using namespace Drawing; // 使用 Drawing::Size 等。模块 YSLib::UI::YControl 已在命名空间 YSLib 中有此声明，若包含了对应的头文件，可以省略。
 using namespace UI;
 Control ctl(Size(80, 20)); // 创建一个 Control 类型的控件 ctl ，初始大小为 (80, 20) 。
@@ -105,7 +105,7 @@ FetchEvent<Click>(ctl) += []{ // 得力于 GHEvent 允许省略参数的特性�
 
 　　也可以通过直接指定 `Rect` 类型的矩形的**边界**：
 
-```
+```cpp
 Control ctl2(Rect(10, 20, 40, 20)); // 位置为 (10, 20) ，大小为 (40, 20) 。
 Control ctl3({10, 20, 40, 20}); // 同上。
 ```
@@ -120,7 +120,7 @@ Control ctl3({10, 20, 40, 20}); // 同上。
 
 　　容器通过 `UI::IWdiget` 提供一般的迭代遍历支持。不是所有容器都支持动态添加子部件。模块 YSLib::UI::YPanel 提供一般的面板容器 `UI::Panel` 支持这个特性：
 
-```
+```cpp
 using namespace Drawing;
 using namespace UI;
 Panel pnl(Size(200, 100));
@@ -136,7 +136,7 @@ yassume(&pnl == FetchContainerPtrOf(ctl)); // 宏 yassume 由 YBase 提供，默
 
 　　Helper 模块对顶层窗口提供了和平台相关的实现。通过模块 Helper::HostedUI 提供的函数 Host::ShowTopLevel 使一个部件成为一个顶层窗口。
 
-```
+```cpp
 using namespace UI;
 Control ctl(Size(200, 100));
 

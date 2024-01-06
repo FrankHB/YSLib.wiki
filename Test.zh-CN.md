@@ -30,7 +30,7 @@
 
 　　在包含工具脚本前，测试脚本使用（当前被直接硬编码在脚本中）以下配置：
 
-```
+```shell
 CXXFLAGS_OPT_UseAssert=true
 SHBuild_Debug=debug
 SHBuild_NoAdjustSubsystem=true

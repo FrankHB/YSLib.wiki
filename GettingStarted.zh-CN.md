@@ -55,7 +55,7 @@
 
 　　新建 C++ 源文件（名称任意，但需要[以 `.cpp` 等作为扩展名以保证 SHBuild 作为 C++ 源文件处理](Tools/SHBuild.zh-CN.md#markdown-header-_1)），内容如下：
 
-```
+```cpp
 #include <YSBuild.h>
 #include YFM_Helper_GUIApplication
 #include YFM_YSLib_UI_Label
@@ -90,7 +90,7 @@ main()
 
 　　执行以下命令：
 
-```
+```shell
 bash -c "cd $SRC; SHBuild-BuildPkg.sh release ."
 ```
 

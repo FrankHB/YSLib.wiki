@@ -8,7 +8,7 @@
 
 　　安装 Mercurial ，使用命令行
 
-```
+```console
 hg clone https://hg.osdn.net/view/yslib/YSLib YSLib
 ```
 
@@ -16,7 +16,7 @@ hg clone https://hg.osdn.net/view/yslib/YSLib YSLib
 
 　　若已有本地副本，可使用
 
-```
+```console
 hg pull -u
 ```
 
@@ -28,17 +28,17 @@ hg pull -u
 
 　　安装 Git ，使用以下命令行之一得到源代码的本地副本：
 
-```
+```console
 git clone https://github.com/FrankHB/YSLib.git YSLib
 ```
 
-```
+```console
 git clone https://gitee.com/FrankHB/YSLib.git YSLib
 ```
 
 　　若已有本地副本，可使用
 
-```
+```console
 git pull
 ```
 
@@ -62,7 +62,7 @@ git pull
 
 　　若在其它环境中因此无法执行脚本，在版本库根目录下执行以下 shell 命令变通：
 
-```
+```shell
 find . -type f -name "*.sh" -exec chmod +x {} \;
 ```
 

@@ -994,7 +994,7 @@
 
 　　文法：
 
-```
+```bnf
 <token> ::= <literal> | <$punctuator> | <$identifier>
 ```
 
@@ -1034,7 +1034,7 @@
 
 　　文法：
 
-```
+```bnf
 <char-escape-content-seq> ::= <$single-escape-char> | <$escape-prefix-char><$escape-content-seq>
 <char-seq> ::= <$literal-char> | <char-escape-seq>
 ```
@@ -1060,7 +1060,7 @@
 
 　　文法：
 
-```
+```bnf
 <literal-content> ::= <char-seq> | <literal-char-seq><literal-data>
 <code-literal> ::= '<literal-content>'
 <data-literal> ::= "<literal-content>"
@@ -1147,7 +1147,7 @@
 
 　　文法：
 
-```
+```bnf
 <expression> ::= <atom-expression> | <composite-expression> | <list-expression>
 ```
 
@@ -1163,7 +1163,7 @@
 
 　　文法：
 
-```
+```bnf
 <atom-expression> ::= <token>
 ```
 
@@ -1173,7 +1173,7 @@
 
 　　文法：
 
-```
+```bnf
 <composite-expression> ::= <token-expression> | <expression-token>
 ```
 
@@ -1185,7 +1185,7 @@
 
 　　文法：
 
-```
+```bnf
 <separators> ::= <separator> | <separator><separators>
 <expressions> ::= | <expression> | <expression><separators><expressions>
 <list-expression> ::= <left-list-bound><expressions><right-list-bound>
@@ -1516,7 +1516,7 @@
 
 　　对每个演算，存在和项对应的*上下文(context)* 。元语言中，一般的上下文以语义变量 `C` 表示，形式化为具有元变量(meta variable) □ 的以下构造：
 
-```
+```xbnf
 C ::= □ | ...
 ```
 
@@ -2636,7 +2636,7 @@ C ::= □ | ...
 
 　　作为[项重写系统的上下文](#项重写系统)的实例，元语言中，一般的求值上下文 `C` 形式化为具有占位符 `[]` 和可选前缀 `v` 及可选后缀 `e` 的递归组合的串：
 
-```
+```xbnf
 C ::= [] | Ce | vC
 ```
 
@@ -5881,7 +5881,7 @@ C ::= [] | Ce | vC
 
 　　元语言文法：
 
-```
+```xbnf
 <left-constraint-bound> ::= <
 <right-constraint-bound> ::= >
 <constraint> ::= <left-constraint-bound><constraint-name><right-constraint-bound>
@@ -7448,7 +7448,7 @@ C ::= [] | Ce | vC
 
 　　不显式访问环境的操作也可能引入循环引用（而引起未定义行为），例如 [NPLA1 参照实现环境](#npla1-参照实现环境) 下：
 
-```
+```npla1
 $def! l ();
 $def! l list% l;
 ```
@@ -7457,7 +7457,7 @@ $def! l list% l;
 
 　　例如 NPLA1 参照实现环境下求值以下表达式：
 
-```
+```npla1
 $let ((nenv () make-environment)) $set! nenv self nenv
 ```
 
@@ -7471,13 +7471,13 @@ $let ((nenv () make-environment)) $set! nenv self nenv
 
 　　否则，容易引起循环引用，如以下表达式：
 
-```
+```npla1
 $def! f $lambda ()
 ```
 
 　　会相当于当前设计的：
 
-```
+```npla1
 $def! f $lambda/e (() lock-current-environment)
 ```
 
@@ -7485,7 +7485,7 @@ $def! f $lambda/e (() lock-current-environment)
 
 　　而求值当前设计中等价的：
 
-```
+```npla1
 $def! f $lambda/e (() get-current-environment)
 ```
 
@@ -10150,7 +10150,7 @@ $def! f $lambda/e (() get-current-environment)
 
 　　设参数列表 `(&appv (&x .))` ，作用同求值：
 
-```
+```npla1
 (forward! appv) (list% ($move-resolved! x))
 ```
 

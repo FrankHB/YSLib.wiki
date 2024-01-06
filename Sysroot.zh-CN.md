@@ -55,7 +55,7 @@
 
 　　可进入 `bash` 运行以下 GNU bash 脚本：
 
-```
+```shell
 Tools/install-sysroot.sh
 ```
 
@@ -63,7 +63,7 @@ Tools/install-sysroot.sh
 
 **注意** 当前构建脚本默认使用 `uname` 判断构建系统的体系结构。对 MSYS2 等环境，结果为基本系统的体系结构而不一定和作为构建目标的宿主系统相同。如使用 64 位基本系统构建 32 位目标，需确保环境变量 `MSYSTEM` 设置为 `MINGW32`（在启动 MSYS2 提供的 shell 入口时应正确设置，但直接调用 `bash` 并不保证），或使用以下命令代替：
 
-```
+```bash
 SHBuild_Host_Arch=i686 Tools/install-sysroot.sh
 ```
 
