@@ -144,6 +144,8 @@
 
 　　仅在此给出本文档中的外部引用的名称。其它引用文献的内容详见 YSLib 项目文档 [`doc/NPL.txt`](https://osdn.net/projects/yslib/scm/hg/YSLib/blobs/tip/doc/NPL.txt) 。
 
+<!-- markdownlint-capture -->
+<!-- markdownlint-disable MD049 -->
 * \[ISO C] [ISO/IEC 9899](https://www.iso.org/standard/74528.html)
 * \[ISO C++] [ISO/IEC 14882](https://www.iso.org/standard/79358.html)
 	* \[ISO C++11] [ISO/IEC 14882:2011](https://www.iso.org/standard/50372.html)
@@ -176,6 +178,7 @@
 * \[IEC 60559] [ISO/IEC 60559](https://www.iso.org/standard/80985.html)
 * \[ECMAScript] [ECMA-262](https://www.ecma-international.org/publications-and-standards/standards/ecma-262/)
 	* \[ECMAScript 2019] [ECMA-262 10.0](https://262.ecma-international.org/10.0/)
+<!-- markdownlint-restore -->
 
 ## 领域设计原则
 
@@ -593,6 +596,7 @@
 
 > Premature optimization is the root of all evil (or at least most of it) in programming.
 
+<!-- markdownlint-disable-next-line MD049 -->
 　　— _The Art of Computer Programming_
 
 　　原始含义适合计算机程序设计中以效率为目标的决策。
@@ -1427,6 +1431,7 @@
 
 　　由[基本文法](#基本文法)，空白符和参与的表示，不一一对应。为便于输出标准化，NPL 约定以下*规范(canonical)* 外部表示：
 
+<!-- markdownlint-disable-next-line MD038 -->
 * 对列表，输出的表示是以 `(` 和 `)` 作为边界，元素以单个 ` ` 为分隔符的序列，其中的元素在括号中被递归地嵌套表示。
 * 对非列表的存在唯一的对应词法形式（如字面量）的值，输出这个值的词法形式。
 * 其它值的外部表示[未指定](../Terminology.zh-CN.md#程序设计语言)。
@@ -10828,6 +10833,7 @@ $def! f $lambda/e (() get-current-environment)
 		* 父续延对续延组合（接受两个续延结果是和两者连续调用等效的续延）操作是必要的输入。
 		* 更一般地，即便不支持续延组合操作，在抽象机语义描述续延的捕获得到一等续延依赖这种语义（即便父续延不是一等对象）。
 			* 只要描述依赖可组合的求值算法，除了最后一个[无界续延](#续延)，其它续延都对应可组合的求值步骤，因此这隐含续延的可组合性。
+			<!-- markdownlint-disable-next-line MD034 -->
 			* 其它在求值算法以外的机制的描述也可能依赖这种组合性，如：https://docs.racket-lang.org/reference/eval-model.html#(part._mark-model) 。
 			* 最后一个无界续延可不考虑可组合性。但只要它不是唯一的，为作为一等续延被直接捕获和调用，它仍应当接受程序指定的操作数。
 				* 仅当这个续延唯一时可不提供单独的续延类型。
@@ -11332,11 +11338,14 @@ $def! f $lambda/e (() get-current-environment)
 
 　　更一般的定义参见 [\[SRFI-141\]](https://srfi.schemers.org/srfi-141/srfi-141.html) 和其它相关参考文献：
 
+<!-- markdownlint-capture -->
+<!-- markdownlint-disable MD034 -->
 * http://dl.acm.org/citation.cfm?id=128862
 * http://people.csail.mit.edu/riastradh/tmp/division.txt
 * https://www.gnu.org/software/guile/manual/html_node/Arithmetic.html
 * https://github.com/johnwcowan/r7rs-work/blob/master/WG1Ballot3Results.md#185-add-sixth-centered-division-operator
 * https://wiki.call-cc.org/eggref/5/srfi-141
+<!-- markdownlint-restore -->
 
 ## 字符串库
 
@@ -11687,6 +11696,7 @@ $def! f $lambda/e (() get-current-environment)
 
 　　同：
 
+<!-- markdownlint-disable-next-line MD034 -->
 * \[STklos 的同名过程](https://stklos.net/Doc/html/stklos-ref-4.html#delete-file) ，但通过函数值指定调用失败而非引起错误。
 * \[R<sup>7</sup>RS] 的 `delete-file` ，但通过函数值指定调用失败而非引起错误。
 
