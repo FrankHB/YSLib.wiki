@@ -126,6 +126,10 @@ Unless otherwise specified, all text files should be encoded as UTF-8 with [BOM]
 
 Any use of encoding which may not be converted verbatim and losslessly in binary form to UTF-8 shall be explicit specified in documantation.
 
+Any UTF BOMs shall not exist in a derived text format with normative specification which excludes the BOM explicitly.
+
+* **Rationale** The specification such text format may assume the contents are all the payload in a known UTF encoding.
+
 BOM should be omitted for text files dedicated to tools without capability of properly handling it. Otherwise, BOM shall be used as possible when it can clarify the encoding being used.
 
 Unless definitely intended and explictly specified in documentation, newlines shall be consistent. Default use of newline is [CR+LF](http://en.wikipedia.org/wiki/CRLF).
@@ -147,6 +151,10 @@ There are also some default rules on typography implemented by ordinary characte
 ## [Markdown](http://en.wikipedia.org/wiki/Markdown)
 
 Names of markdown files should be with `.md` extension.
+
+**NOTE** Several rules here can be enforced by [markdownlint](https://github.com/DavidAnson/markdownlint) tools like [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2). A compatible configuration file is included in this project.
+
+**NOTE** Markdown files derive text files. The rule of [subsequent newlines](#text-files) is covered by a modified setting of [markdownlint rule MD009](https://github.com/DavidAnson/markdownlint/blob/v0.32.1/doc/md009.md) with "strict" mode.
 
 ### Dialects
 
@@ -174,6 +182,28 @@ There should be no redundant characters allowed between the annotated words and 
 **Rational** This is for the sake of compact annotation representations.
 
 **NOTE** The whitespace rules in the language annotation is also applicable. Instead, it is also allowed to use word combination (instead of the annotation) when gramatically correct, so this rule does not apply.
+
+### Code block names
+
+Laugnage names are required on the code blocks.
+
+**NOTE** This is covered by [markdownlint rule MD040](https://github.com/DavidAnson/markdownlint/blob/v0.32.1/doc/md040.md).
+
+The following requirements are hold on the names:
+
+* Use the langauge names in a well-known style, unless explicitly noted here.
+	* Currently, this is specified in the [list of supported languages of hightlight.js](https://github.com/highlightjs/highlight.js/blob/main/SUPPORTED_LANGUAGES.md).
+	* For all other cases (including program output), use `text`.
+	* **Rationale** Proper language identifiers make syntactic highlight and other cosumers of Markdown work appropriately.
+	* As an exception, custom names can be used only when it is either explicitly defined or mentioned unambiguously in the document contents.
+		* **Rationale** This is only for human readers of the Markdown source. Otherwise it should be like `text`.
+* Use the most proper language names actually reflect the contents of the code with maximum portability in the intended use cases, even they are equivalent in some implementaions of the consumer of the Markdown code.
+	* Use `shell` when the code is conforming to [POSIX shell language](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html).
+		* **NOTE** For instance, `shell` is preferred than `bash` even if the command is to call a script only compatible to [GNU Bash](https://www.gnu.org/software/bash/manual/).
+		* **Rationale** The source language shall be respected. It is irrelavant to how the contents are handled in the actually execution (e.g. specifying a different language by [Shebang](https://en.wikipedia.org/wiki/Shebang)).
+	* Use `console` when the code is conforming to both of shell and DOS/Windows batch scripts.
+	* Use `dos`/`bat`/`cmd` contextually. The differences of batch commands in interactive script environment and in files shall be respected.
+	* **Rationale** These rules make it clear to the human readers of the Markdown source by clear intent.
 
 # Cross references
 
