@@ -58,7 +58,9 @@
 
 　　**这个 wiki 规则被视为共识。** 在项目文档内部的规则对维护者而不是其他贡献者有效。但是，项目中的内容应符合项目规则。
 
-　　要反馈或报告问题，使用 [Bitbucket 问题跟踪系统](https://bitbucket.org/FrankHB/yslib/issues/)，或按如下方式联系项目维护者。
+　　要反馈或报告问题，~~使用 [Bitbucket 问题跟踪系统](https://bitbucket.org/FrankHB/yslib/issues/)，或~~按如下方式联系项目维护者。
+
+**注释** Bitbucket 项目已[不再可用](https://bitbucket.org/blog/sunsetting-mercurial-support-in-bitbucket)。项目归档在[此处](https://bitbucket-archive.softwareheritage.org/projects/fr/FrankHB/yslib.html)。
 
 ## 项目内容规则
 

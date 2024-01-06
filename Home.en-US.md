@@ -58,7 +58,9 @@ Contributions to the projects are welcomed. Provided materials thereby shall be 
 
 **Rules in this wiki are treated as consensus.** Rules in project documentation have effect on maintainers but not other contributors. However, the contents in the projects shall always be conforming to the project rules.
 
-To feedback or report issues, use [Bitbucket issue tracker](https://bitbucket.org/FrankHB/yslib/issues/), or contact the project maintainer as noted below.
+To feedback or report issues, ~~use [Bitbucket issue tracker](https://bitbucket.org/FrankHB/yslib/issues/), or~~ contact the project maintainer as noted below.
+
+**NOTE** The Bitbucket project [is no longer available](https://bitbucket.org/blog/sunsetting-mercurial-support-in-bitbucket). The project is archived [here](https://bitbucket-archive.softwareheritage.org/projects/fr/FrankHB/yslib.html).
 
 ## Rules for project contents
 
