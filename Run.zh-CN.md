@@ -119,6 +119,16 @@
 	* 使用包含带有 Windows 环境变量展开语法（以 `%` 起始和结尾）的参数未指定。
 		* **原理** Windows 命令行解释器脚本可使用 `%%` 转义，但这对交互式命令行环境的调用不适用。因此，包含这种形式的参数可因是否使用 Windows 命令行解释器表现不同的行为。
 		* **注释** [NPLA1 脚本](Development.zh-CN.md#npla1-脚本)可调用依赖 Windows 命令行解释器执行的命令。
+	* 除非被功能蕴含或另行指定：
+		* 不和程序处理的外部对象或外部程序执行时的安全机制或其它附加元数据的机制显式交互。
+			* 外部对象可能是文件系统对象或其它对象。
+			* 安全机制可能是对象具有的权限(permission) 或权能(capability) 。
+			* 附加元数据在 API 的意义上明确，如依赖具体文件系统的扩展属性(extend attribute) 。
+			* 交互包含对状态的访问，如检查和配置。
+		* 若有必要使用：
+			* 尽量使用可确定不具有全局（整个系统）影响的方式。
+			* 当不能避免全局影响时，使用影响较小的方式。
+		* **注释** 系统可能具有对用户可见的默认设置。例如，POSIX 进程可继承[文件创建掩码](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#tag_18_12)，且可被用户通过 [`umask`](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/umask.html) 设置。
 * **原理** POSIX shell 和 `cmd.exe` 是平台默认分发的应用，通过[构建平台或宿主平台](Terminology.zh-CN.md#依赖和外延)直接区分是可行的。
 	* 同时，一些语法兼容，使有些命令不需要区分两者。即便在一些基本语法上（如重定向错误流）不完全兼容，默认仍然可以通过特定的环境区分两者。
 	* 环境变量 `SHELL` 在不同实现的支持情形不同，不适合提供统一的假定：
@@ -132,6 +142,8 @@
 		* Windows 可能使用嵌套的兼容 POSIX 的 shell 而同时继承 `COMSPEC` 且被设置 `SHELL` 的情形。
 		* 为避免复杂性，一般避免单独检查这些环境变量。
 		* C 运行时实现使用 [`std::system` 和 `::_wsystem`](https://learn.microsoft.com/cpp/c-runtime-library/reference/system-wsystem) 实际可能总是依赖 `COMSPEC` 和 `cmd.exe` ，因此成功互操作时已经隐含依赖了这项运行时配置。
+	* 安全机制、附加元数据及其交互方式往往依赖具体外部环境，可移植性较低。除外部环境已明确的默认配置，仅在必要时使用。
+		* 一般地，这也适用于不同机制之间的比较。例如，若有必要使用不同上下文的文件系统附加属性，一般默认[仅在用户空间使用](https://www.freedesktop.org/wiki/CommonExtendedAttributes/)。
 * **注释** [PowerShell](https://learn.microsoft.com/powershell/) 、[PowerShell Core](https://github.com/PowerShell/PowerShell) 或 [`pwsh`](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pwsh) 默认不被支持。
 	* **原理** PowerShell 和上述命令行解释器支持的语法都不兼容，且不直接提供简便可靠的可移植的方式检查差异。
 	* **注释** 可靠检查 PowerShell 通常依赖[进程间通信](https://stackoverflow.com/questions/55597797)。
@@ -140,7 +152,13 @@
 
 # 文件系统
 
-　　为最大化可移植性，原则上 YSLib 的程序逻辑**不依赖自身组件具有显式编码的具体文件路径**，因此默认不要求在具体系统约定的周知(well-known) 的文件系统位置（如 [Windows DLL 搜索路径](https://docs.microsoft.com/zh-cn/windows/win32/dlls/dynamic-link-library-search-order)中的目录和 [FHS](https://zh.wikipedia.org/zh-cn/%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E5%B1%82%E6%AC%A1%E7%BB%93%E6%9E%84%E6%A0%87%E5%87%86) 定义的目录）部署。但具体平台配置可以自行限定目录布局作为默认运行时环境，如 [Sysroot](Sysroot.zh-CN.md) 。其中外部文件可有默认路径，参见以下相关章节。
+　　为最大化可移植性，原则上 YSLib 的程序逻辑**不依赖自身组件具有显式编码的具体文件路径**，且默认**不要求在具体系统约定的周知(well-known) 的文件系统位置**，除以下例外：
+
+* 特定平台环境中的实现可能隐式地依赖特定的文件系统路径。
+	* 例如，Linux 平台的实现可能依赖 `/proc` 访问进程相关的运行时信息。
+* 具体安装配置可以自行限定外部文件的[目录布局](#文件系统布局)作为默认运行时环境，且外部文件可约定默认路径。
+
+**注释** 系统约定的路径如 [Windows DLL 搜索路径](https://docs.microsoft.com/zh-cn/windows/win32/dlls/dynamic-link-library-search-order)中的目录和 [FHS](https://zh.wikipedia.org/zh-cn/%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E5%B1%82%E6%AC%A1%E7%BB%93%E6%9E%84%E6%A0%87%E5%87%86) 定义的目录。
 
 　　YSLib 中的库使用的文件系统路径具有以下约束：
 
@@ -185,11 +203,13 @@
 
 ## 文件系统布局
 
-　　除配置文件可能指定默认的具体位置（详见下文）外，YFramework 程序的不需依赖特别的文件系统布局。
+　　除[配置文件](#外部文件)可能指定默认的具体位置（详见[下文](#配置路径)）外，YFramework 程序不需依赖特定的文件系统布局。
 
 　　除非另行指定（暂无），YFramework 不创建文件系统目录。
 
-　　[Sysroot](Sysroot.zh-CN.md) 提供类 UNIX 系统使用的布局作为可选项。
+　　[Sysroot](Sysroot.zh-CN.md) 使用类似 [FHS](https://zh.wikipedia.org/zh-cn/%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E5%B1%82%E6%AC%A1%E7%BB%93%E6%9E%84%E6%A0%87%E5%87%86) 的文件系统布局，称为*局部 FHS 目录布局(local FHS directory layout)* 。
+
+**原理** 在不同环境下都可使用一般类 UNIX 系统使用的布局，有助于减少安装后运行时环境的差异，便于部署。
 
 ## 文件访问约定
 
@@ -443,7 +463,7 @@ path=H:\NDS\efsroot\
 
 　　对不具有后备路径的平台，首选的配置路径总是根路径。否则，首选的配置路径由以下方式确定：
 
-* 程序映像所在的位置可推断出符合类似 FHS 的文件系统布局（称为局部 FHS 目录布局），则首选的配置路径为程序映像所在的目录的上一级目录的 `var` 子目录下的 `YSLib` 子目录。
+* 程序映像所在的位置可推断出[局部 FHS 目录布局](#文件系统布局)，则首选的配置路径为程序映像所在的目录的上一级目录的 `var` 子目录下的 `YSLib` 子目录。
 	* 推断文件系统布局为以 POSIX 环境变量语法表示为 `$PREFIX/`、`$PREFIX/$BIN/`、`$PREFIX/lib/` 和 `$PREFIX/share/` 这些路径前缀都存在且可作为目录访问，其中 `$PREFIX` 是程序映像所在的目录的上级目录，而 `$BIN` 是程序映像所在的目录的名称（按 FHS 通常为 `bin` ，此处不检查）。
 	* 这保证创建映像的可执行程序映像的目录中内容不被修改，以符合 FHS 。
 * 否则，首选的配置路径为根路径。
